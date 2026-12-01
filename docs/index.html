@@ -233,7 +233,7 @@ a{color:var(--ink)}
       <section class="passo dir" aria-labelledby="t-sol">
         <div class="texto">
           <h2 id="t-sol">O sol é de todos.</h2>
-          <p>A energia da cobertura reparte-se pelas 14 casas, à medida de cada uma.</p>
+          <p>A energia da cobertura reparte-se pelas 16 casas, à medida de cada uma.</p>
           <ol class="cascata" role="list" aria-label="Ordem da energia">
             <li>Frações</li>
             <li>Sobra</li>
@@ -285,7 +285,7 @@ a{color:var(--ink)}
   function mix(a, b, t) { return a + (b - a) * t; }
   function pt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 
-  /* Edifício: piso 0 e três pisos, catorze frações (sete T1 e sete T2) e cobertura fotovoltaica.
+  /* Edifício: piso 0 e três pisos, dezasseis frações (oito T1 e oito T2) e cobertura fotovoltaica.
      Medidas em metros; x de -10 a 10 ao longo da fachada principal, z de -9 a 9 em profundidade. */
   var PE = 3, LJ = 0.3, PD = 2.7, GAP = 2.1, SEP = 0.8, FORA = 1.4, DESTAQUE = '2.3';
   var AREA_T = 7 * 65 + 7 * 87, PM = {T1: 65 / AREA_T * 1000, T2: 87 / AREA_T * 1000};
@@ -305,7 +305,7 @@ a{color:var(--ink)}
     elem({papel: 'parede', f: f, parte: 'paredes', x: XT2, y: alt, z: [-0.5, 0.5]});
     elem({papel: 'parede', f: f, parte: 'paredes', x: XT1, y: alt, z: [-0.5, 0.5]});
     [['T2', XT2, [[-8.9, -7.1], [-5.5, -3.7], [-2.3, -0.9]], -6.3], ['T1', XT1, [[3.2, 4.9], [7.1, 8.6]], 6]].forEach(function (d, i) {
-      var id = f === 0 ? '0.' + (i + 1) : f + '.' + (i + 3);
+      var id = f + '.' + (i + 3);
       elem({papel: 'parede', f: f, parte: 'paredes', x: d[1], y: alt, z: [0.5, 9], id: id});
       d[2].forEach(function (j) { elem({papel: 'janela', f: f, parte: 'paredes', x: j, y: [LJ + 0.9, LJ + 2.4], z: [9, 9.06]}); });
       elem({papel: 'enchimento', f: f, parte: 'paredes', x: [d[1][0] + 0.25, d[1][1] - 0.25], y: [LJ, LJ + PD * PM[d[0]] / 100], z: [9.12, 9.16]});
