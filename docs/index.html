@@ -122,7 +122,7 @@ a{color:var(--ink)}
 
 /* Vistas paradas: sem movimento reduzido ou sem WebGL, cada passo com o seu desenho */
 .vista{margin:0}
-.vista:empty{display:none}
+:root:not(.estatico) .vista:empty{display:none}
 .vista svg{display:block;width:100%;height:auto;overflow:visible}
 .estatico .bloco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-32);align-items:center}
 .estatico .capa{padding-top:var(--space-128)}
@@ -167,7 +167,7 @@ a{color:var(--ink)}
   .vivo .cena{display:block;padding-inline:0}
   .vivo .bloco{display:block;min-height:0;padding:var(--space-32) var(--margem)}
   .vivo .capa{padding-top:var(--space-96);padding-bottom:var(--space-32)}
-  .vivo .passo{min-height:100svh;padding-top:var(--space-24)}
+  .vivo .passo{min-height:114svh;padding-top:var(--space-24)}
   .vivo .passo .texto{position:sticky;top:calc(46svh + var(--space-24))}
   .vivo .palco{z-index:3;height:46svh;margin-right:0;background:var(--surface);border-bottom:1px solid var(--line)}
   .estatico .bloco{grid-template-columns:minmax(0,1fr);gap:var(--space-24);padding-block:var(--space-64)}
@@ -530,7 +530,7 @@ a{color:var(--ink)}
   function vistas() {
     document.querySelectorAll('.vista').forEach(function (fig) {
       var w = Math.round(fig.getBoundingClientRect().width) || 640;
-      fig.innerHTML = svgCena(+fig.getAttribute('data-estado'), w, Math.round(w * 0.9), w < 560);
+      fig.innerHTML = svgCena(+fig.getAttribute('data-estado'), w, Math.round(w * (w < 560 ? 0.84 : 0.9)), w < 560);
     });
   }
   function modoParado() {
