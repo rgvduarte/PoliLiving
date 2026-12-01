@@ -138,7 +138,7 @@ main{padding:16px 16px 28px}
   <form class="card" id="lf">
     <a class="mark" href="index.html"><i></i><b>Poli</b><span>Living</span></a>
     <h1 id="lt" style="font-size:30px;margin:22px 0 4px">Entrar na plataforma</h1>
-    <p class="note" style="margin:0">Demonstração com dados simulados. Não é preciso palavra-passe.</p>
+    <p class="note" style="margin:0">Ambiente de demonstração com dados simulados.</p>
     <label for="lu">Utilizador</label><input id="lu" value="demonstracao" readonly>
     <label for="lb">Edifício</label><input id="lb" value="Renda Acessível, Pombal" readonly>
     <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn" type="submit">Entrar</button><a class="btn ghost" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Voltar ao site</a></div>
@@ -272,14 +272,14 @@ function unitPanel() {
   <p class="data" style="margin:4px 0 14px">${fmt(u.kwh)} kWh este mês · filtro VMC ${u.vmc} % · fugas: nenhuma</p>
   <div class="rooms"><div class="room h"><span>Divisão</span><span>Temp.</span><span>HR</span><span>CO2</span></div>
   ${u.rooms.map(r => `<div class="room"><span>${esc(r.r)}</span><span class="data">${fmt(r.t, 1)} °C</span><span class="data ${r.h > 75 ? 'warn' : ''}">${fmt(r.h)} %</span><span class="data ${r.co2 > 1200 ? 'warn' : ''}">${r.co2 ? fmt(r.co2) + ' ppm' : ''}</span></div>`).join('')}</div>
-  ${st === 'warn' ? `<p style="margin:14px 0 0;color:var(--steel)">Humidade acima de 75 % no quarto durante a noite. Provável falta de ventilação: o relatório deste mês já sugere abrir a janela 10 minutos de manhã.</p>` : ''}`;
+  ${st === 'warn' ? `<p style="margin:14px 0 0;color:var(--steel)">Humidade acima de 75 % no quarto em 6 noites. Ordem de trabalho criada: verificar a VMC do quarto e contactar o inquilino.</p>` : ''}`;
 }
 
 /* ---------- vistas ---------- */
 const views = {
   edificio() {
     const warn = units.filter(u => unitState(u) === 'warn').length;
-    return `<header class="top"><div><h1>O edifício está bem, com um aviso.</h1><p class="sub">Escolha um piso no modelo 3D ou nos botões, depois um fogo na planta. Arraste o modelo para o rodar.</p></div></header>
+    return `<header class="top"><div><h1>Estado do edifício</h1><p class="sub">${envelope.online} de ${envelope.sensors} sensores da envolvente ativos, ${warn} fogo com aviso, ${alerts.filter(a => !a.done).length} ordens em aberto. Selecione um piso no modelo 3D e um fogo na planta.</p></div></header>
     <div class="kpis">
       <div class="kpi"><div class="n">${envelope.online}<small>/ ${envelope.sensors}</small></div><div class="l">Sensores da envolvente a comunicar</div></div>
       <div class="kpi"><div class="n">${units.length}</div><div class="l">Fogos monitorizados</div></div>
@@ -289,7 +289,7 @@ const views = {
     <div class="grid2">
       <div class="panel"><div class="floorbtns">${[0, 1, 2, 3].map(f => `<button class="chip" data-floor="${f}" aria-pressed="${f === state.floor}">Piso ${f}</button>`).join('')}</div>
         <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center"><div class="fig" id="three" style="aspect-ratio:1/1.05">${axo()}</div><div class="fig">${plan()}</div></div>
-        <div class="legend"><span><i style="background:var(--sky)"></i>Humidade normal</span><span><i style="background:var(--red)"></i>Humidade alta</span><span><i style="border:2px solid var(--ink)"></i>Tarefa de manutenção</span><span><i style="background:var(--orange);border-radius:50%"></i>Sol às ${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}, mude a hora em Energia</span></div>
+        <div class="legend"><span><i style="background:var(--sky)"></i>Humidade normal</span><span><i style="background:var(--red)"></i>Humidade alta</span><span><i style="border:2px solid var(--ink)"></i>Tarefa de manutenção</span><span><i style="background:var(--orange);border-radius:50%"></i>Posição solar: ${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")} (definida em Energia)</span></div>
       </div>
       <div class="panel plain" id="up">${unitPanel()}</div>
     </div>`;
@@ -299,7 +299,7 @@ const views = {
     let dayP = 0, dayL = 0, dayS = 0; for (let h = 0; h < 24; h += .25) { dayP += pv(h) * .25; dayL += load(h) * .25; dayS += Math.min(pv(h), load(h) + 9) * .25; }
     const hh = String(Math.floor(hour)).padStart(2, '0') + ':' + String(Math.round(hour % 1 * 60)).padStart(2, '0');
     const tank = Math.round(Math.min(100, 38 + Math.max(0, Math.min(hour, 16) - 9) * 9));
-    return `<header class="top"><div><h1>Às ${hh}, o sol ${p > l ? 'chega para o prédio e aquece a água' : p > 0 ? 'cobre parte do consumo' : 'já não produz; a água aquecida de dia está nos depósitos'}.</h1><p class="sub">Simulação de 1 de dezembro em Pombal, com céu limpo e o sol real dessa data. Arraste para mudar a hora.</p></div></header>
+    return `<header class="top"><div><h1>Energia, ${hh}</h1><p class="sub">Simulação para 1 de dezembro em Pombal, céu limpo, posição solar calculada para a data. Autoconsumo ${fmt(self / Math.max(l, .1) * 100)} %, ${surplus > 0 ? 'excedente encaminhado para AQS' : p > 0 ? 'défice coberto pela rede' : 'sem produção'}.</p></div></header>
     <label for="hr" class="note">Hora simulada: <b class="data" style="color:var(--ink)">${hh}</b></label>
     <input id="hr" class="range" type="range" min="0" max="23.75" step="0.25" value="${hour}">
     <div class="flowg" style="margin:14px 0 24px">
@@ -311,30 +311,30 @@ const views = {
       <p class="data" style="margin:10px 0 0">Produzido ${fmt(dayP)} kWh · consumido ${fmt(dayL)} kWh · aproveitado no prédio ${fmt(Math.min(dayS, dayP))} kWh</p></div>`;
   },
   alertas() {
-    return `<header class="top"><div><h1>${alerts.filter(a => !a.done).length} assuntos por tratar.</h1><p class="sub">Cada alarme chega já escrito como tarefa, por prioridade.</p></div></header>
+    return `<header class="top"><div><h1>Alertas e ordens de trabalho</h1><p class="sub">${alerts.filter(a => !a.done).length} em aberto, ordenados por prioridade.</p></div></header>
     <div class="list">${alerts.map(a => `<div class="item ${a.done ? 'done' : ''}"><span class="tag ${a.done ? 'ok' : a.cls}">${a.done ? 'Resolvido' : esc(a.pr)}</span><div><b>${esc(a.where)}: ${esc(a.what)}</b><p>${esc(a.task)}</p></div>${a.done ? '<span></span>' : `<button class="btn ghost" data-done="${a.id}">Marcar resolvido</button>`}</div>`).join('')}</div>`;
   },
   agente() {
-    return `<header class="top"><div><h1>O agente escreve. Não mexe em nada.</h1><p class="sub">Modelo de linguagem aberto a correr no servidor do prédio.</p></div><button class="btn" id="run">Executar agora: resumo de alertas</button></header>
+    return `<header class="top"><div><h1>Agente local</h1><p class="sub">Modelo de linguagem aberto em execução no servidor do edifício.</p></div><button class="btn" id="run">Executar resumo de alertas</button></header>
     <div class="kpis">
       <div class="kpi"><div class="n">0</div><div class="l">Chamadas à internet hoje</div></div>
       <div class="kpi"><div class="n">8<small>mil M parâm.</small></div><div class="l">Modelo aberto, local</div></div>
-      <div class="kpi"><div class="n">0<small>€</small></div><div class="l">Custo de IA: corre no servidor do prédio</div></div>
+      <div class="kpi"><div class="n">0<small>€</small></div><div class="l">Custo de IA externa</div></div>
       <div class="kpi sig"><div class="n">14</div><div class="l">Relatórios prontos</div></div>
     </div>
     <div class="grid2">
-      <div><h2>O que o agente pode fazer</h2><div class="ladder">
-        <div class="rung on"><span class="box"></span><span><b>Ler</b> sensores e histórico</span><span class="tag ok">Ativo</span></div>
-        <div class="rung on"><span class="box"></span><span><b>Escrever</b> relatórios, avisos e textos do ecrã</span><span class="tag ok">Ativo</span></div>
-        <div class="rung on"><span class="box"></span><span><b>Sugerir</b> tarefas de manutenção ao gestor</span><span class="tag ok">Ativo</span></div>
-        <div class="rung lock"><span class="box"></span><span><b>Atuar</b> em equipamentos, portas ou válvulas</span><span class="tag">Bloqueado</span></div>
-      </div><p class="note">A válvula de corte e os equipamentos obedecem a regras fixas, não ao modelo.</p></div>
+      <div><h2>Permissões</h2><div class="ladder">
+        <div class="rung on"><span class="box"></span><span>Leitura de sensores e histórico</span><span class="tag ok">Ativo</span></div>
+        <div class="rung on"><span class="box"></span><span>Relatórios, comunicações e ecrã da entrada</span><span class="tag ok">Ativo</span></div>
+        <div class="rung on"><span class="box"></span><span>Criação de ordens de trabalho</span><span class="tag ok">Ativo</span></div>
+        <div class="rung lock"><span class="box"></span><span>Atuação em equipamentos e válvulas</span><span class="tag">Bloqueado</span></div>
+      </div><p class="note">Equipamentos e válvulas de corte operam por regras fixas.</p></div>
       <div><h2>Registo de execuções</h2><div class="log" style="border-top:0;color:var(--muted)"><div><span>Hora</span><span>Tarefa</span><span>Tokens</span><span>Estado</span></div></div><div class="log" id="log">${runs.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span>${esc(r[3])}</span></div>`).join('')}</div>
       <div class="out" id="aout" style="margin-top:16px;min-height:120px"><span class="note">O resultado da próxima execução aparece aqui.</span></div></div>
     </div>`;
   },
   relatorios() {
-    return `<header class="top"><div><h1>O relatório de cada casa, na língua de quem lá vive.</h1><p class="sub">Gerado durante a noite pelo agente local. Aqui pode gerar de novo.</p></div></header>
+    return `<header class="top"><div><h1>Relatórios por fogo</h1><p class="sub">Gerados mensalmente pelo agente local. Selecione o fogo e a língua.</p></div></header>
     <div class="ctrls"><label class="note" for="ru">Fogo</label><select id="ru">${units.map(u => `<option ${u.id === state.repUnit ? 'selected' : ''}>${u.id}</option>`).join('')}</select>
     <label class="note" for="rl">Língua</label><select id="rl">${[['pt', 'Português'], ['en', 'English'], ['fr', 'Français'], ['uk', 'Українська']].map(([k, n]) => `<option value="${k}" ${k === state.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
     <button class="btn" id="gen">Gerar relatório</button></div>
@@ -462,7 +462,7 @@ document.addEventListener('click', e => {
     runs.unshift([t, 'Resumo de alertas, pedido manual', '0,9 mil', 'OK']);
     const log = $('#log'); log.insertAdjacentHTML('afterbegin', `<div><span>${t}</span><span>Resumo de alertas, pedido manual</span><span>0,9 mil</span><span>OK</span></div>`);
     const open = alerts.filter(a => !a.done);
-    typeOut($('#aout'), [`Resumo para o gestor, ${t}`, open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`).join('\n') : 'Nada por tratar. O edifício está normal.']);
+    typeOut($('#aout'), [`Resumo para o gestor, ${t}`, open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`).join('\n') : 'Sem ordens em aberto.']);
   }
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
