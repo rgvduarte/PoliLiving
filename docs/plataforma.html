@@ -463,8 +463,7 @@ const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
 const AREA = {T1: 65, T2: 87};
 const units = [];
 for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
-  if (f === 0 && q < 2) continue;
-  const id = `${f}.${f === 0 ? q - 1 : q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
+  const id = `${f}.${q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
   const rooms = ROOMS.filter(r => tipo === 'T2' || r !== 'Quarto 2').map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null}));
   units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), consent: null, req: false, occupied: true, since: `${MESC[Math.floor(rnd() * 6)]} 2026`, access: []});
 }
@@ -1017,7 +1016,6 @@ function build3D() {
   const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); scene.add(m); return edge(m); };
   const FH = 3.2, picks = [];
   for (let f = 0; f <= 4; f++) box(20.4, 0.3, 18.4, new T.MeshLambertMaterial({color: C.c300}), 0, f * FH + 0.15, 0);
-  box(19.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), 0, 0.3 + (FH - 0.3) / 2, -4.5);
   units.forEach(u => { const m = box(9.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), u.q % 2 === 0 ? -5 : 5, u.f * FH + 0.3 + (FH - 0.3) / 2, u.q < 2 ? -4.5 : 4.5); m.userData = {unit: u.id}; picks.push(m); });
   box(3.4, 2.4, 3.4, new T.MeshLambertMaterial({color: C.c100}), 0, 4 * FH + 0.3 + 1.2, 0);
   const pvMat = new T.MeshLambertMaterial({color: C.c600});
