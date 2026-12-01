@@ -93,7 +93,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 <body>
 <nav><div class="wrap">
   <a class="mark" href="#topo"><i></i><b>Poli</b><span>Living</span></a>
-  <div class="links"><a href="#conceito">Conceito</a><a href="#como">Como funciona</a><a href="#ia">IA local</a><a href="#gestao">Gestão</a></div>
+  <div class="links"><a href="#conceito">Conceito</a><a href="#como">Como funciona</a><a href="#ia">Agente local</a><a href="#gestao">Gestão</a></div>
   <a class="btn" href="plataforma.html">Entrar na plataforma</a>
 </div></nav>
 
@@ -108,8 +108,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 </div></section>
 
 <section class="band soft" id="conceito"><div class="wrap">
-  <h2>O valor está no que acontece sem ninguém tocar em nada.</h2>
-  <p class="lead" style="margin-bottom:0">São casas arrendadas. O inquilino não instala, não configura e não paga nada a mais. O edifício trabalha em segundo plano e só fala quando tem algo útil para dizer.</p>
+  <h2>Monitorização passiva em três camadas.</h2>
+  <p class="lead" style="margin-bottom:0">Os sistemas funcionam sem intervenção do inquilino. A informação é tratada no edifício e chega a quem gere sob a forma de alertas e ordens de trabalho.</p>
   <div class="cols">
     <div class="col"><h3>Envolvente e estrutura</h3><p>Humidade sob a membrana da cobertura, nível de água nas caleiras, juntas de fachada e inclinação dos painéis. Sensores colocados no fabrico.</p><span class="data">cerca de 20 sensores</span></div>
     <div class="col"><h3>Cada fogo</h3><p>Humidade e temperatura em cada divisão, fugas de água, CO2 no quarto e fumo. Avisa semanas antes do bolor.</p><span class="data">5 a 7 sensores por fogo</span></div>
@@ -118,12 +118,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 </div></section>
 
 <section class="band" id="como"><div class="wrap">
-  <h2>A inteligência fica dentro do edifício.</h2>
+  <h2>Processamento local, sem dependência da internet.</h2>
   <p class="lead" style="margin-bottom:0">Os sensores falam por rádio com um pequeno servidor na zona técnica. Os dados das casas não saem do prédio; uma ligação 4G dedicada serve só para atualizações e alertas.</p>
   <div class="flow">
     <div class="node"><b>Sensores e equipamentos</b><p>Rádio para os sensores a pilha. Cabo para inversor, bomba de calor e VMC.</p><p class="data">LoRaWAN, Zigbee e Modbus</p></div>
     <div class="arrow" aria-hidden="true"></div>
-    <div class="node hub"><b>Servidor local</b><p>Um mini PC recolhe, guarda e analisa. Um modelo de linguagem aberto escreve os textos durante a noite.</p><p class="data">Home Assistant e modelo aberto</p></div>
+    <div class="node hub"><b>Servidor local</b><p>Um mini PC recolhe, guarda e analisa. Um modelo de linguagem aberto gera relatórios e ordens de trabalho durante a noite.</p><p class="data">Home Assistant e modelo aberto</p></div>
     <div class="arrow" aria-hidden="true"></div>
     <div class="outs"><div>Relatório de cada casa</div><div>Painel de gestão</div><div>Ecrã da entrada</div></div>
   </div>
@@ -131,8 +131,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 
 <section class="band soft" id="ia"><div class="wrap split">
   <div>
-    <h2>A IA escreve. Não decide.</h2>
-    <p class="lead">O modelo local transforma leituras em texto claro, na língua de cada inquilino. Nunca abre portas nem desliga equipamentos: isso fica com regras fixas e com pessoas.</p>
+    <h2>Agente local de operação.</h2>
+    <p class="lead">Um modelo de linguagem aberto, no servidor do edifício, produz os relatórios de cada fogo, converte alarmes em ordens de trabalho e prepara as comunicações aos inquilinos. A atuação sobre equipamentos segue regras fixas e as permissões definidas pelo gestor.</p>
     <div class="rows">
       <div class="row"><span>Relatório mensal de cada casa</span><span class="data">por fogo</span></div>
       <div class="row"><span>Alarmes escritos como tarefas</span><span class="data">gestão</span></div>
@@ -150,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 </div></section>
 
 <section class="band" id="gestao"><div class="wrap">
-  <div class="dash"><div><h2>A gestão é um painel.</h2><p class="lead" style="margin:0">O modelo de gestão fica por definir. Seja quem for a gerir, o trabalho de todos os dias é abrir o painel, ver o que está bem e tratar o que precisa.</p></div></div>
+  <div class="dash"><div><h2>Gestão centralizada num painel.</h2><p class="lead" style="margin:0">O modelo de gestão fica por definir. A operação diária concentra-se num único painel: estado do edifício, alertas por prioridade e ordens de trabalho.</p></div></div>
   <div style="margin-top:36px;border-top:1px solid var(--ink)">
     <div class="state"><b>Envolvente e estrutura</b><span class="dot ok">Normal</span><span class="data">23 sensores, todos a comunicar</span></div>
     <div class="state"><b>Fogos</b><span class="dot warn">1 aviso</span><span class="data">Fogo 2.1: humidade alta no quarto, 6 noites</span></div>
@@ -161,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 </div></section>
 
 <section class="band soft"><div class="wrap cta">
-  <div><h2 style="margin:0">Veja o edifício a funcionar.</h2><p class="lead" style="margin:16px 0 0">Uma demonstração da plataforma com dados simulados: o edifício piso a piso, a energia ao longo do dia, os alertas e o agente local.</p></div>
+  <div><h2 style="margin:0">Demonstração da plataforma.</h2><p class="lead" style="margin:16px 0 0">Simulação da operação completa com dados fictícios: edifício em 3D, energia ao longo do dia, alertas, agente local e relatórios.</p></div>
   <a class="btn" href="plataforma.html">Entrar na plataforma</a>
 </div></section>
 
