@@ -9,6 +9,7 @@
 <title>PoliLiving, plataforma</title>
 <meta name="description" content="Demonstração da plataforma PoliLiving com dados fictícios: estado do edifício, partilha solar por permilagem, fundo, alertas, manutenção, frações e relatórios, nas vistas de administrador e de inquilino.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
 <meta property="og:title" content="PoliLiving, plataforma">
 <meta property="og:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
 <meta property="og:image" content="img/poliliving.png">
@@ -16,15 +17,20 @@
 <meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="Logótipo PoliLiving: quadrado laranja e o nome, com a assinatura Casas que duram.">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PoliLiving, plataforma">
 <meta name="twitter:image" content="img/poliliving.png">
 <link rel="apple-touch-icon" href="img/poliliving.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Aileron-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Aileron";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:400 700;unicode-range:U+2030}
+@font-face{font-family:"Aileron";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:400;unicode-range:U+2030}
+@font-face{font-family:"Aileron";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:600;unicode-range:U+2030}
+@font-face{font-family:"Aileron";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:700;unicode-range:U+2030}
 :root{color-scheme:light dark;
 --surface:#ffffff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;--concrete-600:#8e8a84;
 --ink:#141414;--steel:#4c4b4b;--muted:#6a6866;--draft:rgba(20,20,20,.55);
@@ -76,7 +82,7 @@ a:hover{text-decoration-thickness:2px}
 .tbtn:last-child{margin-right:0}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--ink);border-radius:999px}
-.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .seg button:hover{background:var(--concrete-100)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .fld{margin:0 0 24px}
@@ -98,7 +104,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .nav .gh{font-size:14px;font-weight:600;color:var(--muted);margin:24px 12px 4px}
 .nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:400;transition:background-color 150ms var(--ease)}
 .nav a:hover{background:var(--line)}
-.nav a[aria-current=page]{background:var(--surface);font-weight:600}
+.nav a[aria-current=page]{background:var(--surface);font-weight:600;border-left:3px solid var(--ink);padding-left:9px}
 .cnt{font-size:14px;font-weight:600;color:var(--ink);min-width:24px;text-align:right}
 .side-foot{margin-top:auto;padding:32px 12px 0}
 .side-foot .sim{margin:0 0 8px}
@@ -107,8 +113,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 main{display:block;padding:48px 48px 128px;max-width:1280px;width:100%}
 .sim{font-size:14px;line-height:1.45;color:var(--muted)}
 main>.sim{display:none;margin:0 0 24px}
-.vhead{margin:0 0 64px;max-width:760px}
-.lede{font-size:20px;line-height:1.45;margin:12px 0 0;max-width:48ch;color:var(--steel);text-wrap:pretty}
+.vhead{margin:0 0 48px}
+.vtop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.lede{font-size:20px;line-height:1.45;margin:12px 0 0;max-width:64ch;color:var(--steel);text-wrap:pretty}
 .nw{white-space:nowrap}
 .vact{margin-top:24px}
 .vact:empty{display:none}
@@ -120,19 +127,21 @@ main>.sim{display:none;margin:0 0 24px}
 .cap{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0;max-width:68ch}
 .hero{font-size:48px;line-height:1.05;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .lbl{font-weight:600;color:var(--ink)}
-.facts{font-size:18px;color:var(--ink);margin:0 0 8px}
+.big{font-size:20px;line-height:1.45;color:var(--steel);max-width:32ch;text-wrap:pretty}
 .pick{margin:16px 0 0;color:var(--ink);min-height:48px;max-width:72ch}
 
-/* como funciona */
-.how{margin-top:64px;border-top:1px solid var(--line);max-width:760px}
+/* mais */
+.how{margin-top:64px;border-top:1px solid var(--line)}
 .how summary{display:flex;align-items:center;gap:12px;min-height:56px;color:var(--ink);font-weight:600;cursor:pointer;list-style:none}
 .how summary::-webkit-details-marker{display:none}
 .how summary:hover{text-decoration:underline;text-underline-offset:4px}
 .pm{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
 .pm .v{transform-box:fill-box;transform-origin:center;transition:transform 200ms var(--ease)}
 .how[open] .pm .v{transform:scaleY(0)}
-.how-b{padding:0 0 16px 28px;max-width:68ch}
-.how-b p+p{margin-top:12px}
+.how-b{padding:8px 0 32px}
+.how-b>p,.how-b .txt{max-width:68ch}
+.how-b>p+p{margin-top:12px}
+.how-b h2{font-size:18px;margin:0 0 12px}
 
 /* marcas */
 .mk{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);white-space:nowrap}
@@ -140,29 +149,34 @@ main>.sim{display:none;margin:0 0 24px}
 .mk.alta .tri{color:var(--danger)}
 .mk.media .tri{color:var(--ink)}
 .dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:2px;background:var(--turquoise)}
+.dot.vaga{background:none;border:1.5px solid var(--muted)}
 
 /* tabelas */
 .tw{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}
-.tbl th{font-size:14px;font-weight:600;color:var(--muted);text-align:left;vertical-align:bottom;padding:8px 16px 8px 0;border-bottom:1px solid var(--line-strong)}
+.tbl th{font-size:14px;font-weight:600;color:var(--muted);text-align:left;vertical-align:bottom;padding:12px 16px 12px 0;background:var(--concrete-100);border-bottom:1px solid var(--line-strong)}
 .tbl td{height:48px;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 .tbl th:last-child,.tbl td:last-child{padding-right:0}
 .tbl .n{text-align:right;white-space:nowrap}
 .tbl tr.sel td{background:var(--concrete-100);font-weight:600}
+.tbl tr.sel td:first-child{border-left:3px solid var(--orange);padding-left:5px}
 .tbl th:first-child,.tbl td:first-child{padding-left:8px}
 .tbl tr.total td{font-weight:600;border-top:1px solid var(--line-strong);border-bottom:0}
 .tbl .sub{display:block;color:var(--steel);font-size:14px;margin-top:2px}
-.tbl .tbtn{font-size:15px;min-height:40px}
+.tbl .tbtn{font-size:15px;min-height:44px}
+@media (min-width:640px){.tbl td>.tbtn,.tbl td>.rowbtn{margin-top:-10px;margin-bottom:-10px}}
+.rowbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+.rowbtn[aria-pressed=true]{text-decoration:none}
+.tbl tr.det td{background:var(--concrete-100);padding:12px 8px 16px;height:auto}
+.tbl tr.det p{margin:0 0 4px;color:var(--steel)}
+.more-rows{margin-top:8px}
 .tbl tr.out td{padding:24px 0 32px;background:var(--concrete-100)}
 .tbl tr.out .a4{margin:0 auto}
 .tbl tr.out .tbtn{display:flex;margin:16px auto 0;width:max-content}
 .ok{color:var(--turquoise);font-weight:600}
 
 /* listas */
-.todo,.dated,.ladder,.cl{list-style:none;margin:0;padding:0}
-.todo{border-top:1px solid var(--line-strong)}
-.todo li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px 16px;padding:16px 0 8px;border-bottom:1px solid var(--line)}
-.todo .pl{font-weight:600;color:var(--ink)}
+.dated,.ladder,.cl{list-style:none;margin:0;padding:0}
 .dated{border-top:1px solid var(--line-strong)}
 .dated li{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
 .dated time{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
@@ -177,23 +191,36 @@ main>.sim{display:none;margin:0 0 24px}
 .ladder .lk .bx{border-style:dashed;border-color:var(--muted)}
 .ladder .st{font-size:14px;color:var(--muted)}
 
-/* corte esquemático */
-.corte .fl{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr))}
-.corte .fl>span{font-size:14px;font-weight:600;color:var(--muted);align-self:center}
-.cell{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;margin:0 0 0 -1px;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:var(--surface);color:var(--ink);font:600 15px/1.2 var(--sans);text-align:left;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
-.cell:first-of-type{margin-left:0}
-.cell:hover{background:var(--concrete-100)}
-.cell[aria-pressed=true]{background:var(--ink);color:var(--surface)}
-.cell[aria-pressed=true] .tri{color:var(--surface)}
-.cell:focus-visible{z-index:2}
-.cell .cs{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400}
-.cell.common{grid-column:span 2;background:var(--concrete-100);cursor:default;font-weight:400;color:var(--steel)}
-.slab{height:8px;margin-left:64px;background:var(--concrete-300);border:1px solid var(--ink)}
-.pvrow{height:6px;margin:0 8% 2px calc(64px + 8%);background:var(--orange)}
-.ground{margin:0 0 0 48px;border-top:2px solid var(--ink)}
+/* lista de frações por piso */
+.est{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:48px;align-items:start}
+.est-r{position:sticky;top:24px}
+.est .three{aspect-ratio:16/10}
+.flhead{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
+.flhead span:last-child{text-align:right}
+.fr .fl{font-size:14px;font-weight:400;color:var(--muted)}
+.flh{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
+.fr{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;padding:0 8px 0 5px;border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
+.fr:hover{background:var(--concrete-100)}
+.fr[aria-selected=true]{background:var(--concrete-100);border-left-color:var(--orange)}
+.fr:focus-visible{outline-offset:-2px}
+.fr .id{font-weight:600}
+.fr .ty{color:var(--steel)}
+.fr .st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.fr .fg{text-align:right;white-space:nowrap}
+.fr.alerta .tri{color:var(--danger)}
+#sel{min-height:236px}
+.facts{font-size:18px;color:var(--ink);margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
+.figs>div{border-top:1px solid var(--line-strong);padding-top:8px}
+.figs dt{font-size:14px;color:var(--muted)}
+.figs dd{margin:4px 0 0;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink)}
+.sel-act{margin-top:24px;min-height:44px}
 
 /* 3D */
+.v3{position:relative}
 .three{position:relative;aspect-ratio:4/3;width:100%}
+.btn.rot{position:absolute;right:0;bottom:0;padding:0 16px;font-size:14px;background:var(--surface)}
+.btn.rot:hover{background:var(--concrete-100)}
 .three canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .three canvas:active{cursor:grabbing}
 .fallback{padding:24px 0;color:var(--muted)}
@@ -204,13 +231,14 @@ main>.sim{display:none;margin:0 0 24px}
 .bullet i{position:absolute;left:0;top:4px;bottom:4px;background:var(--ink)}
 .bullet.sun i{background:var(--orange)}
 .bullet b{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:var(--concrete-600)}
+.tick{position:relative;height:20px;margin:0 0 8px;font-size:13px;line-height:20px;color:var(--muted)}
+.tick span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .ruler{margin:0}
 .rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin:0 0 8px}
 .rhead h2{margin:0}
 .readout{font-size:28px;font-weight:600;color:var(--ink);line-height:1.1}
-.rtxt{color:var(--steel)}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-.steps .btn{min-height:40px;padding:0 16px;font-size:14px}
+.steps .btn{min-height:44px;padding:0 16px;font-size:14px}
 .track{display:block;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .track svg{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted);margin:8px 0 0}
@@ -240,7 +268,6 @@ main>.sim{display:none;margin:0 0 24px}
 .gantt{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
 .gantt svg,.plan svg{display:block}
 .plan svg.sm .t14,.plan svg.sm .t15,.plan svg.sm .tcr{font-size:12.5px}
-.alert-line{display:flex;gap:12px;align-items:baseline;margin:16px 0 0;max-width:66ch;color:var(--ink)}
 
 /* folha A4 e ecrã */
 .a4{display:flex;flex-direction:column;width:100%;max-width:560px;aspect-ratio:210/297;padding:40px;background:var(--surface);border:1px solid var(--line);color:var(--steel)}
@@ -267,6 +294,7 @@ main>.sim{display:none;margin:0 0 24px}
 .card .sim{margin-top:24px}
 
 /* transições */
+::view-transition{pointer-events:none}
 ::view-transition-group(*){animation-duration:200ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:200ms}
 
@@ -274,8 +302,9 @@ main>.sim{display:none;margin:0 0 24px}
 @media (max-width:1099px){
 .shell{display:block}
 html{scroll-padding-top:80px}
-.top{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;height:64px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line)}
-.top .logo{font-size:20px;margin-right:auto}
+.top{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;height:64px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line);view-transition-name:pl-top}
+.top .logo{display:inline-flex;align-items:center;min-height:44px;font-size:20px;margin-right:auto}
+.est-r{top:88px}
 .side{display:none;position:fixed;top:64px;left:0;right:0;z-index:29;height:auto;max-height:calc(100vh - 64px);padding:8px 24px 24px;border-bottom:1px solid var(--line-strong)}
 .side.open{display:block}
 .side>.logo,.side>.whoami,.side-foot{display:none}
@@ -286,13 +315,20 @@ main>.sim{display:block}
 @media (max-width:899px){
 .g>*{grid-column:1/-1!important}
 .g>*+*{margin-top:48px}
+.est{display:flex;flex-direction:column}
+.est-r{display:contents}
+.est{align-items:stretch}
+.est .v3{order:-1;position:sticky;top:64px;z-index:5;margin:0 -24px 16px;padding:0 24px 8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.est .three{aspect-ratio:auto;height:40vh}
+.est #sel{order:2;margin-top:32px}
+.est #rooms{order:3}
 }
 @media (max-width:767px){
 .menu-btn{display:none}
 .side.open{display:none}
 .top{padding:0 16px;height:56px}
 html{scroll-padding-top:72px}
-.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 2px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
 .bnav svg{width:20px;height:20px;flex:none}
 .bnav [aria-current=page],.bnav .on,.bnav [aria-expanded=true]{background:var(--concrete-100)}
@@ -313,12 +349,9 @@ h1{font-size:28px}
 .three{aspect-ratio:1/1}
 .dated li{grid-template-columns:minmax(0,1fr)}
 .ctrls{grid-template-columns:minmax(0,1fr)}
-.corte .fl{grid-template-columns:48px repeat(4,minmax(0,1fr))}
-.slab{margin-left:48px}
-.pvrow{margin-left:calc(48px + 8%)}
-.ground{margin-left:32px}
-.cell{padding:8px;font-size:14px}
-.cell .cs{font-size:13px}
+.est .v3{top:56px;margin:0 -16px 16px;padding:0 16px 8px}
+.est .btn.rot{right:16px;bottom:8px}
+.figs dd{font-size:20px}
 .steps{margin-left:0}
 .screen{padding:24px}
 }
@@ -332,7 +365,9 @@ h1{font-size:28px}
 .tbl:not(.keep) td[colspan]{display:block;padding:16px 0}
 .tbl:not(.keep) td[colspan]::before{content:none}
 .tbl:not(.keep) th:first-child,.tbl:not(.keep) td:first-child{padding-left:0}
-.tbl:not(.keep) tr.sel{background:var(--concrete-100)}
+.tbl:not(.keep) tr.sel{background:var(--concrete-100);border-left:3px solid var(--orange);padding-left:8px}
+.tbl:not(.keep) tr.sel td:first-child{border-left:0;padding-left:0}
+.tbl:not(.keep) tr.det{padding:8px}
 .tbl:not(.keep) .n{text-align:left;white-space:normal}
 .tbl:not(.keep) tr.total td{border-top:0}
 .tbl:not(.keep) td:empty{display:none}
@@ -400,10 +435,10 @@ function nf(d) {
 const fmt = (n, d = 0) => { const k = Math.pow(10, d); return nf(d).format(Math.round(n * k) / k + 0); };
 const un = (n, d, u) => fmt(n, d) + NB + u;
 const kw = (n, d = 1) => un(n, d, 'kW');
-const kwh = (n, d = 1) => un(n, d, 'kWh');
+const kwh = (n, d = 0) => un(n, d, 'kWh');
 const pct = (n, d = 0) => un(n, d, '%');
 const pml = n => un(n, 1, '‰');
-const eur = (n, d = 2) => un(n, d, '€');
+const eur = (n, d = 0) => un(n, d, '€');
 const IVA = 'Acresce IVA à taxa em vigor.';
 const hhmm = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -414,7 +449,7 @@ const dDay = d => `${SEM[d.getDay()]}, ${d.getDate()} ${MESC[d.getMonth()]}`;
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
 /* Relógio da simulação: a última leitura é às 14:15 de 1 de dezembro de 2026 */
-const SIMLINE = 'Simulação. Dados fictícios. Última leitura às 14:15 de 1 de dezembro de 2026.';
+const SIMLINE = 'Simulação com dados fictícios e valores aproximados. Última leitura às 14:15 de 1 de dezembro de 2026.';
 const NOW_H = 14.25;
 let simMin = 14 * 60 + 15;
 const simNow = () => { simMin += 1; return '1 dez 2026, ' + hhmm(simMin / 60); };
@@ -443,8 +478,8 @@ U('3.2').vmc = 12;
 U('0.2').occupied = false; U('0.2').since = '';
 const envelope = {sensors: 23, online: 23};
 let alerts = [
-  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false},
-  {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Filtro da VMC a 12${NB}% da vida útil`, task: 'Trocar o filtro nos próximos 12 dias.', since: '29 nov 2026', done: false},
+  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
+  {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Filtro da VMC a 12${NB}% da vida útil`, task: 'Trocar o filtro nos próximos 12 dias.', since: '29 nov 2026', done: false, read: u => ['Filtro da VMC', pct(u.vmc)]},
   {id: 3, pr: 'Média', unit: null, where: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal depois da chuva', task: 'Rever na próxima visita se voltar a acontecer.', since: '30 nov 2026', done: false},
   {id: 4, pr: 'Alta', unit: '1.4', where: 'Fração 1.4', what: 'Fuga de água no banho, detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', since: '12 nov 2026', done: true, doneAt: '12 nov 2026, 16:40'}
 ];
@@ -543,13 +578,12 @@ const avgSun = () => { const occ = units.map((u, i) => [u, i]).filter(([u]) => u
 
 /* Pombal: tempo, feriados e agenda */
 const WXT = c => c === 0 ? 'Céu limpo' : c <= 2 ? 'Pouco nublado' : c === 3 ? 'Nublado' : c <= 48 ? 'Nevoeiro' : c <= 67 ? 'Chuva fraca' : c <= 82 ? 'Aguaceiros' : 'Trovoada';
-const CLOUD = c => c === 0 ? 1 : c <= 2 ? 0.8 : c === 3 ? 0.45 : c <= 48 ? 0.35 : c <= 67 ? 0.25 : c <= 82 ? 0.35 : 0.2;
 function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
 function holidays(y) {
   const E = easter(y), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   return [[new Date(y, 0, 1), 'Ano Novo', 'nacional'], [add(E, -2), 'Sexta-feira Santa', 'nacional'], [E, 'Páscoa', 'nacional'], [new Date(y, 3, 25), 'Dia da Liberdade', 'nacional'], [new Date(y, 4, 1), 'Dia do Trabalhador', 'nacional'], [add(E, 60), 'Corpo de Deus', 'nacional'], [new Date(y, 5, 10), 'Dia de Portugal', 'nacional'], [new Date(y, 7, 15), 'Assunção de Nossa Senhora', 'nacional'], [new Date(y, 9, 5), 'Implantação da República', 'nacional'], [new Date(y, 10, 1), 'Dia de Todos os Santos', 'nacional'], [new Date(y, 10, 11), 'São Martinho, feriado municipal de Pombal', 'municipal'], [new Date(y, 11, 1), 'Restauração da Independência', 'nacional'], [new Date(y, 11, 8), 'Imaculada Conceição', 'nacional'], [new Date(y, 11, 25), 'Natal', 'nacional']];
 }
-const TODAY = new Date();
+const TODAY = new Date(2026, 11, 1);
 const t0 = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
 const inDays = n => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n);
 const HOL = [...holidays(t0.getFullYear()), ...holidays(t0.getFullYear() + 1)].filter(x => x[0] >= t0);
@@ -557,34 +591,31 @@ const holidayOn = d => HOL.find(h => sameDay(h[0], d));
 const nextMunicipal = () => HOL.find(h => h[2] === 'municipal');
 const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro-Cine de Pombal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao Celeiro do Marquês', 'Museu Municipal'], [inDays(9), 'Sessão do cineclube', 'Auditório Municipal']];
 const AGENDA_URL = 'https://www.cm-pombal.pt';
-const SIMWX = [[2, 15, 7], [3, 14, 8], [61, 12, 9], [1, 15, 6], [0, 16, 5], [2, 15, 6], [80, 13, 8]];
-let wx = {live: false, now: 13, days: SIMWX.map(([code, max, min], i) => ({d: inDays(i), code, max, min, rad: null}))};
-const prodDay = x => x.rad != null ? Math.min(DT.P * 1.1, x.rad / 3.6 * KWP * 0.8 * 1.3) : DT.P * CLOUD(x.code);
+const SIMWX = [2, 15, 7];
+let wx = {live: false, now: 13, days: [{d: t0, code: SIMWX[0], max: SIMWX[1], min: SIMWX[2]}]};
 const wxCredit = () => `Dados meteorológicos: Open-Meteo.${wx.live ? '' : ' Sem ligação ao serviço: valores simulados.'}`;
 function loadWeather() {
   /* Navegadores automatizados não consultam o serviço de previsão e ficam com os valores simulados. */
   if (!window.fetch || !window.AbortController || navigator.webdriver) return;
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,shortwave_radiation_sum&timezone=Europe%2FLisbon&forecast_days=7`, {signal: ctl.signal})
+  /* O dia pedido é o dia da simulação, para que tempo, feriados e agenda sigam o mesmo relógio */
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLisbon&start_date=2026-12-01&end_date=2026-12-01`, {signal: ctl.signal})
     .then(r => r.ok ? r.json() : Promise.reject(new Error('previsão indisponível')))
     .then(j => {
       clearTimeout(to);
-      const dd = j && j.daily; if (!dd || !Array.isArray(dd.time)) return;
-      const ok = v => typeof v === 'number' && isFinite(v);
-      const days = dd.time.slice(0, 7).map((t, i) => {
-        const [y, m, d] = String(t).split('-').map(Number), sim = wx.days[i] || wx.days[0];
-        return {d: new Date(y, m - 1, d), code: ok(dd.weather_code[i]) ? dd.weather_code[i] : sim.code, max: ok(dd.temperature_2m_max[i]) ? dd.temperature_2m_max[i] : sim.max, min: ok(dd.temperature_2m_min[i]) ? dd.temperature_2m_min[i] : sim.min, rad: dd.shortwave_radiation_sum && ok(dd.shortwave_radiation_sum[i]) ? dd.shortwave_radiation_sum[i] : null};
-      });
-      if (days.length < 7) return;
-      wx = {live: true, now: j.current && ok(j.current.temperature_2m) ? j.current.temperature_2m : days[0].max, days};
-      if (role) refresh(['wx-week', 'wx-today'], false);
+      const dd = j && j.daily; if (!dd || !Array.isArray(dd.time) || !dd.time.length) return;
+      const ok = v => typeof v === 'number' && isFinite(v), sim = wx.days[0];
+      const d = {d: t0, code: ok(dd.weather_code[0]) ? dd.weather_code[0] : sim.code, max: ok(dd.temperature_2m_max[0]) ? dd.temperature_2m_max[0] : sim.max, min: ok(dd.temperature_2m_min[0]) ? dd.temperature_2m_min[0] : sim.min};
+      const live = sameDay(new Date(), TODAY) && j.current && ok(j.current.temperature_2m);
+      wx = {live: true, now: live ? j.current.temperature_2m : d.max, days: [d]};
+      if (role) refresh(['wx-line', 'wx-today'], false);
     })
     .catch(() => { clearTimeout(to); });
 }
 
 
 /* Estado da interface */
-const state = {unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
+const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
 let role = null, moreOpen = false;
 const RMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
 const EASE = 'cubic-bezier(.23,1,.32,1)';
@@ -596,11 +627,22 @@ const btnP = (label, attrs = '') => `<button type="button" class="btn primary" $
 const linkP = (label, href) => `<a class="btn primary" href="${href}">${label}</a>`;
 const LOGO = '<span class="logo" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></span>';
 const strip = s => String(s).replace(/<[^>]+>/g, '');
-const how = items => `<details class="how"><summary><svg class="pm" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg>Como funciona</summary><div class="how-b">${items.map(t => `<p>${t}</p>`).join('')}</div></details>`;
+/* Bloco recolhido «Mais»: tudo o que não é a tarefa principal da vista */
+const mais = (html, id) => `<details class="how"${id ? ` id="${id}"` : ''}><summary><svg class="pm" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg>Mais</summary><div class="how-b">${html}</div></details>`;
+/* Tabelas longas: 6 linhas e «Mostrar tudo»; a linha escolhida fica sempre à vista */
+const MAXR = 6;
+function cut(list, id, isSel) {
+  if (state.all[id] || list.length <= MAXR) return list;
+  const head = list.slice(0, MAXR), s = list.slice(MAXR).find(isSel || (() => false));
+  return s ? head.concat([s]) : head;
+}
+const moreRows = (id, n) => n <= MAXR ? '' : `<button type="button" class="tbtn more-rows" data-all="${id}" aria-expanded="${!!state.all[id]}">${state.all[id] ? 'Mostrar menos' : `Mostrar tudo (${n})`}</button>`;
+/* Barra com traço de referência, legendado no próprio traço */
+const bullet = (v, ref, refTxt, aria, cls = '') => `<div class="bullet${cls ? ' ' + cls : ''}" role="img" aria-label="${esc(aria)}"><i style="width:${Math.min(100, Math.max(0, v)).toFixed(1)}%"></i><b style="left:${ref.toFixed(1)}%"></b></div><div class="tick" aria-hidden="true"><span style="left:${ref.toFixed(1)}%">${refTxt}</span></div>`;
 function table(cols, rows, label, cls) {
   const th = cols.map(([l, n]) => `<th scope="col"${n ? ' class="n"' : ''}>${l}</th>`).join('');
   const tb = rows.map(r => {
-    if (r.full) return `<tr class="out"><td colspan="${cols.length}">${r.full}</td></tr>`;
+    if (r.full) return `<tr class="${r.cls || 'out'}"><td colspan="${cols.length}">${r.full}</td></tr>`;
     const cells = Array.isArray(r) ? r : r.cells, cls = Array.isArray(r) ? '' : (r.cls || ''), row = Array.isArray(r) ? '' : (r.row || '');
     return `<tr${cls ? ` class="${cls}"` : ''}${row ? ` data-row="${row}"` : ''}>${cells.map((c, i) => `<td data-label="${esc(strip(cols[i][0]))}"${cols[i][1] ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`;
   }).join('');
@@ -618,13 +660,17 @@ const PARTS = {}, PH = {};
 function part(id, fn, tag = 'div', attrs = '') { const h = fn(); PARTS[id] = fn; PH[id] = h; return `<${tag} id="${id}"${attrs ? ' ' + attrs : ''}>${h}</${tag}>`; }
 let vtN = 0;
 function swap(jobs, fx, after) {
-  /* A página nunca encolhe por baixo de quem está a ler: assim a posição de leitura não salta */
-  const run = () => { const m = $('#main'); if (jobs.length && m) m.style.minHeight = m.offsetHeight + 'px'; jobs.forEach(j => j[1]()); if (after) after(); };
+  /* A página guarda só a altura que mantém o ecrã cheio: a posição de leitura não salta e não sobra espaço vazio */
+  const run = () => {
+    const m = $('#main');
+    if (jobs.length && m) { const top = m.getBoundingClientRect().top + window.scrollY; m.style.minHeight = Math.max(0, Math.ceil(window.scrollY + window.innerHeight - top)) + 'px'; }
+    jobs.forEach(j => j[1]()); if (after) after();
+  };
   if (!jobs.length || !fx || RMQ.matches) { run(); return; }
   if (document.startViewTransition) {
     const els = jobs.map(j => j[0]), clear = () => els.forEach(el => { el.style.viewTransitionName = ''; });
     els.forEach(el => { el.style.viewTransitionName = 'pt' + (++vtN); });
-    try { document.startViewTransition(run).finished.then(clear, clear); } catch (_) { clear(); run(); }
+    try { const vt = document.startViewTransition(run); vt.ready.catch(() => {}); vt.finished.then(clear, clear); } catch (_) { clear(); run(); }
     return;
   }
   run();
@@ -637,9 +683,11 @@ function refresh(ids, fx, after) {
     if (el._fn) { jobs.push([el, () => { el._w = 0; drawEl(el); }]); return; }
     const fn = PARTS[id]; if (!fn) return;
     const h = fn(); if (h === PH[id]) return;
-    PH[id] = h; jobs.push([el, () => { el.innerHTML = h; }]);
+    PH[id] = h; jobs.push([el, () => { el.innerHTML = PH[id]; }]);
   });
-  swap(jobs, fx, () => { if (after) after(); restoreFocus(fk, jobs.map(j => j[0])); });
+  /* Se o foco estava numa parte que muda, é nessa parte que volta a ficar */
+  const host = jobs.map(j => j[0]).find(el => el.contains(document.activeElement));
+  swap(jobs, fx, () => { if (after) after(); restoreFocus(fk, host ? [host] : null); });
 }
 const setPressed = (attr, val) => document.querySelectorAll(`#main [data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === val)));
 
@@ -673,7 +721,10 @@ const BNAV = {
   tenant: [['casa', 'Casa', 'home'], ['t-energia', 'Energia', 'sun'], ['t-edificio', 'Edifício', 'building'], ['avisos', 'Avisos', 'mail'], ['t-relatorio', 'Relatório', 'doc']]
 };
 const navKeys = r => NAV[r].flatMap(g => g[1].map(x => x[0]));
-const view = () => { const v = location.hash.slice(1), k = navKeys(role); return k.includes(v) ? v : k[0]; };
+/* Um endereço que não é uma vista (por exemplo #acessos) mantém a vista atual */
+let curRoute = null, navClick = false;
+const scrollMem = {};
+const view = () => { const v = location.hash.slice(1), k = navKeys(role); return k.includes(v) ? v : (curRoute && k.includes(curRoute) ? curRoute : k[0]); };
 
 /* Régua de horas: a curva da produção solar é a pista do cursor */
 function rulerTxt() {
@@ -682,10 +733,10 @@ function rulerTxt() {
 }
 function rulerHTML() {
   const tx = rulerTxt(), q = Math.round(hour * 4);
-  return `<div class="ruler" role="group" aria-labelledby="h-hr"><div class="rhead"><h2 id="h-hr">Hora simulada</h2><span class="readout" id="hr-read">${hhmm(hour)}</span><span class="rtxt" id="hr-txt">${tx}</span>
+  return `<div class="ruler" role="group" aria-labelledby="h-hr"><div class="rhead"><h2 id="h-hr">Hora simulada</h2><span class="readout" id="hr-read">${hhmm(hour)}</span>
     <span class="steps"><button type="button" class="btn" data-step="-1">Menos 15 min</button><button type="button" class="btn" data-step="1">Mais 15 min</button><button type="button" class="btn" data-step="now">Agora</button></span></div>
     <div id="hr" class="track" role="slider" tabindex="0" aria-labelledby="h-hr" aria-valuemin="0" aria-valuemax="95" aria-valuenow="${q}" aria-valuetext="${hhmm(hour)}, ${tx}"><div id="hr-svg"></div></div>
-    <p class="legend"><span><i class="ln"></i>Produção solar</span>${role === 'tenant' ? '' : '<span><i class="ln con"></i>Consumo do edifício</span>'}<span>kW, dia de céu limpo</span></p></div>`;
+    <p class="legend"><span><i class="ln"></i>Produção solar</span>${role === 'tenant' ? '' : '<span><i class="ln con"></i>Consumo do edifício</span>'}<span>kW</span></p></div>`;
 }
 const RM = {l: 46, r: 14, t: 16, b: 34};
 function rulerSVG(W) {
@@ -722,7 +773,7 @@ function mountRuler() {
 function updRuler() {
   const t = $('#hr'); if (!t) return;
   const tx = rulerTxt();
-  $('#hr-read').textContent = hhmm(hour); $('#hr-txt').textContent = tx;
+  $('#hr-read').textContent = hhmm(hour);
   t.setAttribute('aria-valuenow', Math.round(hour * 4)); t.setAttribute('aria-valuetext', `${hhmm(hour)}, ${tx}`);
   const s = $('#hr-svg'); if (s && s._fn) { s._w = 0; drawEl(s); }
 }
@@ -736,7 +787,7 @@ function setQ(q, fx) {
 /* Cadeia de permilagens: largura de cada segmento igual à permilagem da fração */
 function chainSVG(W, s, sel) {
   const rows = s.rows, vmax = Math.max(0.4, ...rows.map(r => Math.max(r.quota + r.extra, r.load))) * 1.08;
-  const lab = r => `Fração ${r.u.id}, ${pml(r.u.pm)}${r.u.occupied ? '' : ', vaga'}: quota ${kw(r.quota, 2)}, sobra recebida ${kw(r.extra, 2)}, consumo ${kw(r.load, 2)}`;
+  const lab = r => `Fração ${r.u.id}, ${pml(r.u.pm)}${r.u.occupied ? '' : ', vaga'}: quota ${kw(r.quota)}${r.extra >= 0.05 ? `, sobra recebida ${kw(r.extra)}` : ''}, consumo ${kw(r.load)}`;
   let g = '', cum = 0;
   if (W >= 600) {
     const top = 14, bh = 140, base = top + bh, lh = 12, H = base + lh + 52, k = bh / vmax;
@@ -750,19 +801,19 @@ function chainSVG(W, s, sel) {
       g += `<line x1="${x + 1}" x2="${x + ww - 1}" y1="${ly}" y2="${ly}" stroke="var(--ink)" stroke-width="2"/>`;
       g += `<rect x="${x}" y="${base}" width="${ww}" height="${lh}" fill="${on ? 'var(--ink)' : 'var(--surface)'}" stroke="var(--ink)"/>`;
       g += `<text x="${x + ww / 2}" y="${base + lh + 20}" text-anchor="middle" class="${on ? 't15b' : 't15'}">${u.id}</text>`;
-      if (!u.occupied || ww >= 44) g += `<text x="${x + ww / 2}" y="${base + lh + 40}" text-anchor="middle" class="t14">${u.occupied ? pml(u.pm) : 'Vaga'}</text>`;
+      if (!u.occupied) g += `<text x="${x + ww / 2}" y="${base + lh + 40}" text-anchor="middle" class="t14">Vaga</text>`;
       if (on) g += `<rect x="${x - 0.5}" y="${top - 8}" width="${ww + 1}" height="${H - top + 6}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
       g += '</g>';
     });
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
   }
-  const kk = 0.7, lw = 64, H = 1000 * kk + 8, bw = W - lw - 28, k = bw / vmax;
+  const kk = 0.8, lw = 64, H = 1000 * kk + 8, bw = W - lw - 28, k = bw / vmax;
   rows.forEach(r => {
     const u = r.u, y = 4 + cum * kk + 1.5, hh = u.pm * kk - 3, on = u.id === sel, q = r.quota * k, ex = r.extra * k, lx = lw + 16 + r.load * k;
     cum += u.pm;
     g += `<g class="cseg" data-unit="${u.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(lab(r))}">`;
     g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${hh}" fill="transparent"/>`;
-    g += `<text x="4" y="${y + hh / 2 - 3}" class="${on ? 't15b' : 't15'}">${u.id}</text><text x="4" y="${y + hh / 2 + 15}" class="t14">${u.occupied ? pml(u.pm) : 'Vaga'}</text>`;
+    g += `<text x="4" y="${y + hh / 2 + (u.occupied ? 5 : -3)}" class="${on ? 't15b' : 't15'}">${u.id}</text>${u.occupied ? '' : `<text x="4" y="${y + hh / 2 + 15}" class="t14">Vaga</text>`}`;
     g += `<rect x="${lw}" y="${y}" width="10" height="${hh}" fill="${on ? 'var(--ink)' : 'var(--surface)'}" stroke="var(--ink)"/>`;
     if (q > 0.4) g += `<rect x="${lw + 16}" y="${y + 5}" width="${q}" height="${hh - 10}" fill="var(--orange)"/>`;
     if (ex > 0.4) g += `<rect x="${lw + 16 + q}" y="${y + 5}" width="${ex}" height="${hh - 10}" fill="url(#hz-or)" stroke="var(--orange)"/>`;
@@ -775,7 +826,7 @@ function chainSVG(W, s, sel) {
 /* Na vista do inquilino só o segmento da própria fração tem dados */
 function ownChainSVG(W, s) {
   const i = units.indexOf(U(ME)), r = s.rows[i];
-  const top = 10, bh = 96, base = top + bh, lh = 14, H = base + lh + 48, vmax = Math.max(0.2, r.quota + r.extra, r.load) * 1.1, k = bh / vmax;
+  const top = 10, bh = 96, base = top + bh, lh = 14, H = base + lh + 30, vmax = Math.max(0.2, r.quota + r.extra, r.load) * 1.1, k = bh / vmax;
   let g = '', cum = 0, ox = 0, ow = 0;
   s.rows.forEach(x => { const xx = cum / 1000 * W + 1, ww = x.u.pm / 1000 * W - 2; if (x.u.id === ME) { ox = xx; ow = ww; } else g += `<rect x="${xx}" y="${base}" width="${ww}" height="${lh}" fill="var(--surface)" stroke="var(--line)"/>`; cum += x.u.pm; });
   const q = r.quota * k, ex = r.extra * k;
@@ -785,8 +836,7 @@ function ownChainSVG(W, s) {
   g += `<rect x="${ox}" y="${base}" width="${ow}" height="${lh}" fill="var(--ink)" stroke="var(--ink)" stroke-width="2.5"/>`;
   const cx = ox + ow / 2, anchor = cx < 60 ? 'start' : cx > W - 60 ? 'end' : 'middle', tx = anchor === 'start' ? ox : anchor === 'end' ? ox + ow : cx;
   g += `<text x="${tx}" y="${base + lh + 20}" text-anchor="${anchor}" class="t15b">${ME}, ${pml(U(ME).pm)}</text>`;
-  g += `<text x="0" y="${base + lh + 42}" class="t14">0${NB}‰</text><text x="${W}" y="${base + lh + 42}" text-anchor="end" class="t14">1${NB}000${NB}‰</text>`;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cadeia de permilagens de 0 a 1000 ‰ com a sua fração, ${ME}: quota ${kw(r.quota, 2)}, sobra recebida ${kw(r.extra, 2)}, consumo ${kw(r.load, 2)}">${g}</svg>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cadeia de permilagens com a sua fração, ${ME}: quota ${kw(r.quota)}, consumo ${kw(r.load)}">${g}</svg>`;
 }
 const LEG_CHAIN = `<span>${swatch(1)}Quota</span><span>${swatch(2)}Sobra recebida</span><span><i class="ln con"></i>Consumo</span>`;
 /* Barra de 100 % da produção, pela ordem da cascata */
@@ -840,11 +890,9 @@ function planSVG(W, u) {
     const d = u.rooms.find(r => r.r === k); if (!d) continue;
     const [x0, y0] = R[k], bx = X(x0) + (sm ? 7 : 12), by = Y(y0) + (sm ? 20 : 26), wet = d.h > 75;
     const lines = [[k, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
-    if (d.co2) lines.push([`${un(d.co2, 0, 'ppm')} CO₂`, d.co2 > 1200 ? 'tcr' : 't15']);
-    if (wet) lines.push(['Humidade alta', 'tcr']);
     if (wet) s += `<path d="${cloud(bx - (sm ? 5 : 8), by - (sm ? 16 : 20), Math.min(L(R[k][2] - x0) - 10, 150), lines.length * lh + 12)}" fill="none" stroke="var(--danger)" stroke-width="1.5"/>`;
     lines.forEach(([t, c], i) => { s += `<text x="${bx.toFixed(1)}" y="${(by + i * lh).toFixed(1)}" class="${c}">${t}</text>`; });
-    aria.push(`${k}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${d.co2 ? `, CO₂ ${un(d.co2, 0, 'ppm')}` : ''}${wet ? ', humidade alta' : ''}`);
+    aria.push(`${k}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${wet ? ', alta' : ''}`);
   }
   return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(aria.join('; '))}.">${s}</svg>`;
 }
@@ -875,17 +923,17 @@ function report(u, lang) {
   const i = units.indexOf(u), occ = units.filter(x => x.occupied), avg = occ.reduce((a, b) => a + b.kwh, 0) / occ.length, diff = Math.round((u.kwh - avg) / avg * 100);
   const wet = u.rooms.find(r => r.h > 75), sun = Math.round(sunShare(i)), pm = fmt(u.pm, 1) + NB + '‰', n = fmt(u.kwh), ad = Math.abs(diff);
   const L = {
-    pt: [`Fração ${u.id}, relatório de novembro de 2026`, `Este mês a sua casa gastou ${n}${NB}kWh, ${diff <= 0 ? 'menos' : 'mais'} ${ad}${NB}% do que a média do edifício.`, `A sua quota solar é ${pm}. Num dia de sol como hoje, o sol cobre cerca de ${sun}${NB}% do seu consumo.`, wet ? 'O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.' : 'A humidade esteve normal em todas as divisões.'],
-    en: [`Flat ${u.id}, November 2026 report`, `This month your home used ${n}${NB}kWh, ${ad}${NB}% ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm}. On a sunny day like today, solar covers about ${sun}${NB}% of your use.`, wet ? 'The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.' : 'Humidity was normal in every room.'],
-    fr: [`Logement ${u.id}, rapport de novembre 2026`, `Ce mois-ci, votre logement a consommé ${n}${NB}kWh, ${ad}${NB}% de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm}. Par une journée ensoleillée comme aujourd’hui, le solaire couvre environ ${sun}${NB}% de votre consommation.`, wet ? 'La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.' : 'L’humidité était normale dans toutes les pièces.'],
-    uk: [`Квартира ${u.id}, звіт за листопад 2026`, `Цього місяця ваша квартира спожила ${n}${NB}кВт·год, на ${ad}${NB}% ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm}. У сонячний день, як сьогодні, сонце покриває близько ${sun}${NB}% вашого споживання.`, wet ? 'У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.' : 'Вологість була в нормі в усіх кімнатах.']
+    pt: [`Fração ${u.id}, relatório de novembro de 2026`, `Este mês a sua casa gastou ${n}${NB}kWh, ${diff <= 0 ? 'menos' : 'mais'} ${ad}${NB}% do que a média do edifício.`, `A sua quota solar é ${pm}. Num dia de sol como hoje, o sol cobre ${sun}${NB}% do seu consumo.`, wet ? 'O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.' : 'A humidade esteve normal em todas as divisões.'],
+    en: [`Flat ${u.id}, November 2026 report`, `This month your home used ${n}${NB}kWh, ${ad}${NB}% ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm}. On a sunny day like today, solar covers ${sun}${NB}% of your use.`, wet ? 'The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.' : 'Humidity was normal in every room.'],
+    fr: [`Logement ${u.id}, rapport de novembre 2026`, `Ce mois-ci, votre logement a consommé ${n}${NB}kWh, ${ad}${NB}% de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm}. Par une journée ensoleillée comme aujourd’hui, le solaire couvre ${sun}${NB}% de votre consommation.`, wet ? 'La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.' : 'L’humidité était normale dans toutes les pièces.'],
+    uk: [`Квартира ${u.id}, звіт за листопад 2026`, `Цього місяця ваша квартира спожила ${n}${NB}кВт·год, на ${ad}${NB}% ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm}. У сонячний день, як сьогодні, сонце покриває ${sun}${NB}% вашого споживання.`, wet ? 'У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.' : 'Вологість була в нормі в усіх кімнатах.']
   };
   return L[lang] || L.pt;
 }
 function municipal() {
   return ['Relatório anual agregado para o Município, 2026 (simulação)',
     `Frações: ${units.length}, das quais ${units.filter(u => u.occupied).length} ocupadas.`,
-    `Energia solar: cerca de 55${NB}MWh produzidos por ano; cerca de 55${NB}% usados dentro do edifício.`,
+    `Energia solar: 55${NB}MWh produzidos por ano; 55${NB}% usados dentro do edifício.`,
     `Fundo do edifício: saldo de ${eur(fundBalance())}, aplicado em conservação. Valores sem IVA. ${IVA}`,
     `Manutenção: ${maint.filter(m => m.st === 'Em dia').length} de ${maint.length} planos em dia; ${alerts.filter(a => a.done).length} ocorrências resolvidas.`,
     `Conforto: humidade fora do intervalo recomendado em menos de 2${NB}% das noites, todas tratadas.`,
@@ -931,7 +979,7 @@ function fileFor(kind) {
   if (kind === 'extrato') return ['fundo-do-edificio-extrato.csv', csv([['Mês', 'Movimento', 'Valor sem IVA (€)'], ...fundRows().map(x => [x.m, x.what, csvN(x.v, 2)]), [], ['Saldo', '', csvN(fundBalance(), 2)], [IVA]]), 'text/csv'];
   if (kind === 'plano') return ['plano-de-manutencao.csv', csv([['Trabalho', 'Periodicidade', 'Próxima', 'Estado'], ...maint.map(m => [m.what, m.freq, dLong(nextOf(m)), m.st])]), 'text/csv'];
   if (kind === 'fracoes') return ['fracoes.csv', csv([['Fração', 'Tipo', 'Área (m²)', 'Permilagem (‰)', 'Ocupação', 'Consentimento'], ...units.map(u => [u.id, u.tipo, u.area, csvN(u.pm, 1), u.occupied ? 'Ocupada desde ' + u.since : 'Vaga', consentTxt(u)])]), 'text/csv'];
-  if (kind === 'extrato-casa') { const i = units.indexOf(U(ME)), t = DT.units[i]; return ['extrato-energia-fracao-2.1.csv', csv([['Item', 'Energia (kWh)', 'Valor sem IVA (€)'], ['Energia solar recebida', csvN(t.solar, 2), scenario === 'B' ? csvN(t.solar * PRICE.solar, 2) : 'sem custo'], ['Energia da rede', csvN(t.grid, 2), csvN(t.grid * PRICE.grid, 2)], ['Água quente com sobra solar', csvN(t.aqs, 2), ''], ['Poupança face à rede', '', csvN(saving(i), 2)], [IVA]]), 'text/csv']; }
+  if (kind === 'extrato-casa') { const m = month(units.indexOf(U(ME))); return ['extrato-energia-fracao-2.1-novembro-2026.csv', csv([['Item', 'Energia (kWh)', 'Valor sem IVA (€)'], ['Energia solar recebida', csvN(m.sun, 1), scenario === 'B' ? csvN(m.cSun, 2) : 'sem custo'], ['Energia da rede', csvN(m.grid, 1), csvN(m.cGrid, 2)], ['Água quente com sobra solar', csvN(m.aqs, 1), ''], ['Poupança face à rede', '', csvN(m.save, 2)], [IVA]]), 'text/csv']; }
   if (kind === 'relatorio') {
     const muni = role === 'admin' && state.repKind === 'muni', lang = muni ? 'pt' : state.lang, u = role === 'tenant' ? U(ME) : U(state.repUnit);
     const lines = muni ? municipal() : report(u, lang), S = SHEET[lang] || SHEET.pt;
@@ -939,32 +987,36 @@ function fileFor(kind) {
   }
   return null;
 }
-const saving = i => DT.units[i].solar * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar);
+/* Extrato de novembro: o dia simulado é de céu limpo; um dia médio de novembro dá três quartos desse sol */
+const NOV_SUN = 0.75;
+function month(i) {
+  const u = units[i], sun = Math.min(u.kwh, u.kwh * sunShare(i) / 100 * NOV_SUN), grid = u.kwh - sun;
+  return {sun, grid, aqs: DT.units[i].aqs * 30 * NOV_SUN, cSun: scenario === 'B' ? sun * PRICE.solar : 0, cGrid: grid * PRICE.grid, save: sun * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar)};
+}
 const nextOf = m => { const now = new Date(2026, 11, 1); const r = m.runs.map(([y, mo, d]) => new Date(y, mo, d)).filter(d => d >= now); return r[0] || new Date(m.runs[0][0], m.runs[0][1], m.runs[0][2]); };
 const consentTxt = u => !u.occupied ? 'Fração vaga' : u.consent ? `Autorizado até ${u.consent.until}` : u.req ? 'Pedido enviado ao inquilino' : 'Sem acesso';
 
 /* Vista 3D: câmara ortográfica a 225° de azimute e 30° de elevação, luz do sol calculada.
-   O modelo é construído uma vez; escolher uma fração só muda materiais e move a câmara. */
+   O modelo é construído uma vez e roda devagar (uma volta em cerca de 45 s); escolher uma fração só muda as cores. */
 const V3 = {r: null};
+let rotOn = true;
 function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
 function build3D() {
   const T = THREE, scene = new T.Scene();
-  const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), orange: tok('--orange'), surface: tok('--surface'), danger: tok('--danger')};
+  const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), orange: tok('--orange'), surface: tok('--surface'), danger: tok('--danger'), black: new T.Color(0)};
   const cam = new T.OrthographicCamera(-15, 15, 15, -15, 1, 500);
   const r = new T.WebGLRenderer({antialias: true, alpha: true});
   r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
   const TGT = new T.Vector3(0, 6.2, 0), AZ = 225 * RAD, EL = 30 * RAD, DIST = 140;
-  cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ));
-  cam.lookAt(TGT);
+  const home = () => { cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ)); cam.lookAt(TGT); };
+  home();
   const ctl = new T.OrbitControls(cam, r.domElement);
-  ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableZoom = false; ctl.enableDamping = false; ctl.autoRotate = false; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD; ctl.update();
-  const hemi = new T.HemisphereLight(0xffffff, 0x8f8a86, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 260});
+  ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableZoom = false; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD;
+  ctl.autoRotateSpeed = 1.33; ctl.enableDamping = false;
+  const hemi = new T.HemisphereLight(0xffffff, C.c600, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5);
   scene.add(hemi, sun, sun.target);
-  const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: 0.07})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   const edge = m => { m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({color: C.ink}))); return m; };
-  const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return edge(m); };
+  const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); scene.add(m); return edge(m); };
   const FH = 3.2, picks = [];
   for (let f = 0; f <= 4; f++) box(20.4, 0.3, 18.4, new T.MeshLambertMaterial({color: C.c300}), 0, f * FH + 0.15, 0);
   box(19.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), 0, 0.3 + (FH - 0.3) / 2, -4.5);
@@ -975,6 +1027,25 @@ function build3D() {
   const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
   const draw = () => r.render(scene, cam);
   ctl.addEventListener('change', draw);
+  /* Rotação: pára com o ponteiro ou o dedo sobre o modelo, com o separador escondido, fora do ecrã e com movimento reduzido */
+  let hover = false, touch = false, inView = true, raf = 0;
+  const canRun = () => !RMQ.matches && !document.hidden && inView && r.domElement.isConnected;
+  const loop = () => {
+    raf = 0; if (!canRun()) return;
+    ctl.autoRotate = rotOn && !hover && !touch;
+    ctl.update();
+    raf = requestAnimationFrame(loop);
+  };
+  const start = () => { if (!raf && canRun()) raf = requestAnimationFrame(loop); };
+  const el = r.domElement;
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  el.addEventListener('pointerleave', () => { hover = false; });
+  el.addEventListener('touchstart', () => { touch = true; }, {passive: true});
+  ['touchend', 'touchcancel'].forEach(k => el.addEventListener(k, () => { touch = false; }, {passive: true}));
+  if (window.IntersectionObserver) new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) start(); }).observe(el);
+  document.addEventListener('visibilitychange', start);
+  const onRM = () => { if (RMQ.matches) { cancelAnimationFrame(raf); raf = 0; if (!el.isConnected) return; home(); ctl.update(); draw(); syncRot(); } else { syncRot(); start(); } };
+  if (RMQ.addEventListener) RMQ.addEventListener('change', onRM); else if (RMQ.addListener) RMQ.addListener(onRM);
   /* Triângulos de alerta fixos, com a identificação da fração */
   const sprites = []; let sig = null;
   function makeSprite(id, pr) {
@@ -987,19 +1058,20 @@ function build3D() {
     const sp = new T.Sprite(new T.SpriteMaterial({map: tex, depthTest: false, transparent: true}));
     sp.scale.set(4.4, 1.9, 1); sp.renderOrder = 10; return sp;
   }
+  /* Tocar numa fração também a escolhe, mas nenhuma tarefa depende disso: a lista faz o mesmo */
   const ray = new T.Raycaster(), mv = new T.Vector2(); let down = null;
-  r.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
-  r.domElement.addEventListener('pointerup', e => {
+  el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  el.addEventListener('pointerup', e => {
     const d = down; down = null;
     if (role !== 'admin' || !d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 5) return;
-    const b = r.domElement.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+    const b = el.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
     ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(picks, false)[0];
     if (hit) selectUnit(hit.object.userData.unit);
   });
-  r.domElement.setAttribute('role', 'img');
+  el.setAttribute('role', 'img');
   function update() {
     const admin = role === 'admin', sel = admin ? state.unit : ME;
-    picks.forEach(m => m.material.color.copy(m.userData.unit === sel ? C.ink : C.c100));
+    picks.forEach(m => { const on = m.userData.unit === sel; m.material.color.copy(on ? C.orange : C.c100); m.material.emissive.copy(on ? C.orange : C.black).multiplyScalar(on ? 0.45 : 0); });
     const s2 = admin ? openAlerts().filter(a => a.unit).map(a => a.unit + a.pr).join() : '';
     if (s2 !== sig) {
       sig = s2;
@@ -1011,122 +1083,120 @@ function build3D() {
     }
     const v = dir(hour), up = v.y > 0.02;
     sun.position.copy(v.clone().multiplyScalar(100)); sun.intensity = up ? 0.5 : 0; hemi.intensity = up ? 0.62 : 0.8;
-    r.domElement.setAttribute('aria-label', admin ? `Modelo 3D do edifício com a fração ${sel} selecionada e triângulos nas frações com alerta. O corte esquemático tem as mesmas frações para o teclado.` : `Modelo 3D do edifício com a sua fração, ${ME}, destacada.`);
-    draw();
+    el.setAttribute('aria-label', admin ? `Modelo 3D do edifício com a fração ${sel} a laranja e triângulos nas frações com alerta. A lista de frações tem a mesma informação.` : `Modelo 3D do edifício com a sua fração, ${ME}, a laranja.`);
+    draw(); start();
   }
-  /* Câmara: aproxima-se da fração escolhida com uma curva suave, sem perder o edifício de vista */
-  let anim = 0;
-  function focus(id, animate) {
-    const wide = asp >= 1.2, m = picks.find(p => p.userData.unit === id), to = (m ? m.position.clone() : TGT.clone()).lerp(TGT, wide ? 0.7 : 0.8), z1 = wide ? 1.05 : 0.95;
-    const from = ctl.target.clone(), z0 = cam.zoom, off = cam.position.clone().sub(ctl.target);
-    cancelAnimationFrame(anim);
-    const set = e => { ctl.target.lerpVectors(from, to, e); cam.position.copy(ctl.target).add(off); cam.zoom = z0 + (z1 - z0) * e; cam.updateProjectionMatrix(); ctl.update(); draw(); };
-    if (!animate || RMQ.matches) { set(1); return; }
-    const t0 = performance.now(), D = 600;
-    const step = now => { const k = Math.min(1, (now - t0) / D); set(1 - Math.pow(1 - k, 4)); if (k < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
-  }
-  let asp = 4 / 3;
   function size(w, h) {
     r.setSize(w, h, false);
-    const a = w / h, V = 31; let hw, hh; asp = a;
+    const a = w / h, V = 31 / (a >= 1.2 ? 1.05 : 0.95); let hw, hh;
     if (a >= 1) { hh = V / 2; hw = hh * a; } else { hw = V / 2; hh = hw / a; }
     cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); draw();
   }
   const refont = () => { sig = null; update(); };
-  return {r, update, size, focus, refont};
+  return {r, update, size, refont, start};
 }
+const rotBtn = () => `<button type="button" class="btn rot" id="rot" aria-pressed="${!rotOn}"${RMQ.matches ? ' hidden' : ''}>${rotOn ? 'Pausar rotação' : 'Retomar rotação'}</button>`;
+function syncRot() { const b = $('#rot'); if (!b) return; b.hidden = RMQ.matches; b.textContent = rotOn ? 'Pausar rotação' : 'Retomar rotação'; b.setAttribute('aria-pressed', String(!rotOn)); }
 function mount3D() {
   const box = $('#three'); if (!box) return;
-  const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. O corte esquemático mostra as mesmas frações.' : 'Modelo 3D indisponível neste navegador.';
-  if (!window.THREE || !THREE.OrbitControls) { box.innerHTML = `<p class="fallback">${fb}</p>`; return; }
-  try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { V3.r = null; box.innerHTML = `<p class="fallback">${fb}</p>`; return; }
+  const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.' : 'Modelo 3D indisponível neste navegador.';
+  const off = () => { box.innerHTML = `<p class="fallback">${fb}</p>`; const b = $('#rot'); if (b) b.remove(); };
+  if (!window.THREE || !THREE.OrbitControls) { off(); return; }
+  try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { V3.r = null; off(); return; }
   box.appendChild(V3.r.domElement);
   V3.r.domElement.style.cssText = '';
   box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) V3.size(w, h); };
-  box._r3(); V3.update(); V3.focus(role === 'admin' ? state.unit : ME, false);
+  box._r3(); V3.update();
   if (RO) RO.observe(box);
 }
 function reset3D() { if (V3.r) { try { V3.r.dispose(); if (V3.r.forceContextLoss) V3.r.forceContextLoss(); } catch (_) {} V3.r = null; } }
 const live3D = () => V3.r && document.getElementById('three') && document.getElementById('three').contains(V3.r.domElement);
 
 /* Vistas do administrador */
-function todoList() {
-  const open = openAlerts();
-  if (!open.length) return '<p>Nada por resolver.</p>';
-  return `<ul class="todo">${open.slice(0, 5).map(a => `<li><span>${mark(a.pr)}</span><div><p class="pl">${esc(a.where)}</p><p>${esc(a.what)}.</p><button type="button" class="tbtn" data-done="${a.id}">Marcar como resolvido</button></div></li>`).join('')}</ul>`;
+/* Estado de cada fração numa palavra: Alerta (prioridade alta), Tarefa (prioridade média), Vaga ou Normal */
+function unitState(u) {
+  if (!u.occupied) return 'Vaga';
+  const a = openAlerts().find(x => x.unit === u.id);
+  return a ? (a.pr === 'Alta' ? 'Alerta' : 'Tarefa') : 'Normal';
 }
-function corte() {
-  const cell = u => {
-    if (!u) return '';
-    const a = openAlerts().find(x => x.unit === u.id), on = u.id === state.unit;
-    const st = !u.occupied ? 'Vaga' : a ? `${tri(a.pr)}${a.pr}` : '<span class="dot" aria-hidden="true"></span>Normal';
-    return `<button type="button" class="cell" data-unit="${u.id}" aria-pressed="${on}" aria-label="Fração ${u.id}, ${strip(st)}"><span>${u.id}</span><span class="cs">${st}</span></button>`;
-  };
-  let s = '<div class="pvrow" aria-hidden="true"></div><div class="slab" aria-hidden="true"></div>';
+const stMark = st => st === 'Alerta' ? tri('Alta') : st === 'Tarefa' ? tri('Média') : `<span class="dot${st === 'Vaga' ? ' vaga' : ''}" aria-hidden="true"></span>`;
+/* O número que importa hoje: a leitura do alerta, se houver; senão a energia solar do dia */
+function unitFig(u) {
+  if (!u.occupied) return null;
+  const a = openAlerts().find(x => x.unit === u.id);
+  if (a && a.read) return a.read(u);
+  return ['Solar hoje', kwh(DT.units[units.indexOf(u)].solar)];
+}
+const FIGW = {'Humidade no quarto': 'humidade', 'Filtro da VMC': 'filtro'};
+function flatList() {
+  let s = '';
   for (let f = 3; f >= 0; f--) {
-    const row = [1, 2, 3, 4].map(n => U(`${f}.${n}`));
-    s += `<div class="fl"><span>Piso ${f}</span>${f === 0 ? `<span class="cell common">Entrada e áreas comuns</span>${cell(U('0.1'))}${cell(U('0.2'))}` : row.map(cell).join('')}</div><div class="slab" aria-hidden="true"></div>`;
+    const row = u => {
+      const st = unitState(u), fg = unitFig(u), on = u.id === state.unit;
+      return `<div class="fr${st === 'Alerta' ? ' alerta' : ''}" role="option" data-unit="${u.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="Fração ${u.id}, ${u.tipo}, ${st}${fg ? `, ${fg[0].toLowerCase()} ${fg[1]}` : ''}"><span class="id">${u.id}</span><span class="ty">${u.tipo}</span><span class="st">${stMark(st)}${st}</span><span class="fg">${fg && FIGW[fg[0]] ? `<span class="fl">${FIGW[fg[0]]}</span> ` : ''}${fg ? fg[1] : ''}</span></div>`;
+    };
+    s += `<div role="group" aria-label="Piso ${f}"><p class="flh" aria-hidden="true">Piso ${f}</p>${units.filter(u => u.f === f).map(row).join('')}</div>`;
   }
-  return `<div class="corte" role="group" aria-label="Corte esquemático: escolha uma fração">${s}<div class="ground" aria-hidden="true"></div></div>`;
+  return `<div class="flhead" aria-hidden="true"><span>Fração</span><span>Tipo</span><span>Estado</span><span>Solar hoje</span></div>${s}`;
 }
 function roomsTable(u) {
   return table([['Divisão'], ['Temperatura (°C)', 1], ['Humidade (%)', 1], ['CO₂ (ppm)', 1]], u.rooms.map(r => [esc(r.r), fmt(r.t, 1), r.h > 75 ? `${fmt(r.h)}, alta` : fmt(r.h), r.co2 ? (r.co2 > 1200 ? `${fmt(r.co2)}, alto` : fmt(r.co2)) : '']), `Leituras do interior da fração ${u.id}`);
 }
+/* Detalhe da fração escolhida: uma linha, até 3 números e uma ação */
 function selDetail() {
   const u = U(state.unit); if (!u) return '';
-  const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id);
-  let s = `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${pml(u.pm)}</p>`;
-  if (a) s += `<p class="alert-line">${mark(a.pr)}<span>${esc(a.what)}.</span></p>`;
-  if (!u.occupied) return s + '<p class="mt16">Fração vaga.</p>';
-  s += `<p class="mt16">Hoje recebe ${kwh(DT.units[i].solar)} solares e ${kwh(DT.units[i].grid)} da rede. Filtro da VMC a ${pct(u.vmc)}.</p>`;
-  if (u.consent) {
-    s += `<p class="mt16">Interior autorizado pelo inquilino até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}.</p>`;
-    s += state.showRooms === u.id ? `<div class="mt16">${roomsTable(u)}</div>` : `<button type="button" class="tbtn" data-see="${u.id}">Ver leituras do interior</button>`;
-    s += '<p class="cap">Cada consulta fica registada e o inquilino vê-a.</p>';
-  } else if (u.req) s += '<p class="mt16">Interior protegido. Pedido de acesso enviado ao inquilino.</p>';
-  else s += `<p class="mt16">Interior protegido: vê o estado e os alertas da fração.</p><button type="button" class="tbtn" data-req="${u.id}">Pedir acesso ao inquilino</button>`;
-  return s;
+  const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id), st = unitState(u), t = DT.units[i], figs = [];
+  if (a && a.read) figs.push(a.read(u));
+  if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar)], ['Rede hoje', kwh(t.grid)]); if (figs.length < 3) figs.push(['Filtro da VMC', pct(u.vmc)]); }
+  else figs.push(['Permilagem', pml(u.pm)]);
+  const open = state.showRooms === u.id;
+  const act = a ? `<button type="button" class="btn primary" data-done="${a.id}">Marcar resolvido</button>`
+    : !u.occupied ? ''
+    : u.consent ? `<button type="button" class="btn" data-see="${u.id}" aria-expanded="${open}" aria-controls="rooms">${open ? 'Ocultar leituras' : 'Ver leituras'}</button>`
+    : u.req ? '<p class="meta">Pedido de acesso enviado ao inquilino.</p>'
+    : `<button type="button" class="btn" data-req="${u.id}">Pedir acesso</button>`;
+  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p><dl class="figs">${figs.slice(0, 3).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="sel-act">${act}</div>`;
 }
-function weekBlock() {
-  const rows = wx.days.map(x => { const h = holidayOn(x.d); return [`<span class="nw">${dDay(x.d)}</span>${h ? `<span class="sub">${esc(h[1])}</span>` : ''}`, `${WXT(x.code)}<span class="sub">${fmt(x.max)} / ${fmt(x.min)}${NB}°C</span>`, fmt(prodDay(x))]; });
-  const nm = nextMunicipal();
-  return `<div class="g"><div class="c18">${table([['Dia'], ['Tempo'], ['Solar previsto (kWh)', 1]], rows, 'Pombal esta semana', 'keep')}
-    <p class="cap">${wxCredit()}${nm ? ` Próximo feriado municipal: ${esc(nm[1].split(',')[0])}, ${dLong(nm[0])}.` : ''}</p></div>
-    <section class="c912" aria-labelledby="h-ag"><h3 id="h-ag">Agenda de Pombal</h3><ul class="dated compact mt16">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p><a href="${AGENDA_URL}" rel="noopener">${esc(n)}</a></p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section></div>`;
+const roomsPart = () => { const u = U(state.unit); return u && u.consent && state.showRooms === u.id ? `<div class="mt24">${roomsTable(u)}<p class="cap">Cada consulta fica registada e o inquilino vê-a.</p></div>` : ''; };
+function wxLine() {
+  const nh = HOL.find(h => h[0] > t0);
+  return `<p>${un(wx.now, 0, '°C')}, ${WXT(wx.days[0].code).toLowerCase()}.${nh ? ` Próximo feriado: ${nh[0].getDate()} ${MESC[nh[0].getMonth()]}.` : ''}</p><p class="cap">${wxCredit()}</p>`;
+}
+function estMais() {
+  const used = DT.inside / DT.P * 100;
+  return `<section aria-labelledby="h-en"><h2 id="h-en">Energia hoje</h2><div class="g">
+      <div class="c17"><p class="lbl">Produção solar, ${kwh(DT.P)}</p>${spark()}<p class="legend"><span><i class="ln"></i>Produção</span><span><i class="ln con"></i>Consumo do edifício</span></p></div>
+      <div class="c812"><p class="lbl">Usada no edifício, ${pct(used)}</p>${bullet(used, 80, `objetivo 80${NB}%`, `${pct(used)} da produção usada no edifício; objetivo de 80${NB}%`)}<p><a href="#energia">Ver a partilha solar</a></p></div>
+    </div></section>
+    <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Pombal hoje</h2>${part('wx-line', wxLine)}</section>
+    <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p><a href="${AGENDA_URL}" rel="noopener">${esc(n)}</a></p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section>
+    <p class="cap sp">As leituras do interior só aparecem com autorização do inquilino, e cada consulta fica registada.</p>`;
 }
 function energiaStatus() {
   const s = share(hour);
-  if (s.P < 0.01) return `Às <strong>${hhmm(hour)}</strong> a cobertura não produz; as frações usam <strong>${kw(s.load - s.common.load)}</strong> da rede.`;
-  return `Às <strong>${hhmm(hour)}</strong> a cobertura produz <strong>${kw(s.P)}</strong> e <strong>${pct((s.P - s.exp) / s.P * 100)}</strong> fica no edifício.`;
+  if (s.P < 0.01) return `Às <strong>${hhmm(hour)}</strong> a cobertura não produz.`;
+  return `Às <strong>${hhmm(hour)}</strong>, <strong>${pct((s.P - s.exp) / s.P * 100)}</strong> do sol fica no edifício.`;
 }
 function energiaTable() {
-  const s = share(hour), tot = f => s.rows.reduce((a, r) => a + f(r), 0), L = tot(r => r.load), So = tot(r => r.solar);
-  const rows = s.rows.map(r => ({cls: r.u.id === state.unit ? 'sel' : '', row: r.u.id, cells: [r.u.id + (r.u.occupied ? '' : ', vaga'), fmt(r.u.pm, 1), fmt(r.load, 2), fmt(r.solar, 2), fmt(r.grid, 2), fmt(r.load > 0 ? r.solar / r.load * 100 : 0)]}));
-  rows.push({cls: 'total', cells: ['Total', fmt(1000, 0), fmt(L, 2), fmt(So, 2), fmt(tot(r => r.grid), 2), fmt(L > 0 ? So / L * 100 : 0)]});
-  return table([['Fração'], ['Permilagem (‰)', 1], ['Consumo (kW)', 1], ['Solar recebido (kW)', 1], ['Rede (kW)', 1], ['Cobertura (%)', 1]], rows, `Partilha por fração às ${hhmm(hour)}`);
+  const s = share(hour);
+  const all = s.rows.map(r => ({cls: r.u.id === state.unit ? 'sel' : '', row: r.u.id, cells: [r.u.id + (r.u.occupied ? '' : ', vaga'), fmt(r.load, 1), fmt(r.solar, 1), r.load > 0.005 ? fmt(r.solar / r.load * 100) : '']}));
+  return table([['Fração'], ['Consumo (kW)', 1], ['Solar (kW)', 1], ['Cobertura (%)', 1]], cut(all, 'en-table', x => x.row === state.unit), `Partilha por fração às ${hhmm(hour)}`) + moreRows('en-table', all.length);
 }
 function enPick() {
   const u = U(state.unit), r = share(hour).rows[units.indexOf(u)];
-  return `<strong>Fração ${u.id}</strong> às ${hhmm(hour)}: quota ${kw(r.quota, 2)}, sobra recebida ${kw(r.extra, 2)}, consumo ${kw(r.load, 2)}${u.occupied ? '' : '; fração vaga'}.`;
-}
-function enScn() {
-  const fr = DT.units.reduce((a, t) => a + t.solar, 0), sell = DT.exp * PRICE.sell;
-  const t = scenario === 'B'
-    ? `As frações pagam ${eur(PRICE.solar)} por kWh solar ao fundo do edifício, metade do preço da rede. Hoje o fundo recebe <strong>${eur(fr * PRICE.solar + sell)}</strong>.`
-    : `O solar é gratuito para as frações. O fundo recebe só a venda à rede, a ${eur(PRICE.sell)} por kWh: hoje <strong>${eur(sell)}</strong>.`;
-  return `<p>${t}</p><p class="cap">Valores sem IVA. ${IVA}</p>`;
+  return `<strong>Fração ${u.id}</strong> às ${hhmm(hour)}: quota ${kw(r.quota)}${r.extra >= 0.05 ? `, sobra recebida ${kw(r.extra)}` : ''}, consumo ${kw(r.load)}${u.occupied ? '' : '; fração vaga'}.`;
 }
 function fdSaldo() {
   const bal = fundBalance(), p = bal / FUND_GOAL * 100;
-  return `<p class="hero">${eur(bal)}</p><div class="bullet" role="img" aria-label="Saldo de ${eur(bal)} face ao objetivo de ${eur(FUND_GOAL, 0)}"><i style="width:${Math.min(100, p / 1.25).toFixed(1)}%"></i><b style="left:80%"></b></div><p class="cap">O traço marca o objetivo de ${eur(FUND_GOAL, 0)} para 2027.</p>`;
+  return `<p class="hero">${eur(bal)}</p>${bullet(p / 1.25, 80, `objetivo ${eur(FUND_GOAL)}`, `Saldo de ${eur(bal)}, ${pct(p)} do objetivo de ${eur(FUND_GOAL)} para 2027`)}`;
 }
 function fdScn() {
   const yr = scenario === 'A' ? [1000, 1400] : [3700, 4100];
-  return `<p>${scenario === 'B' ? `As frações pagam ${eur(PRICE.solar)} por kWh solar ao fundo, metade do preço da rede.` : `O solar é gratuito; o fundo recebe só a venda à rede, a ${eur(PRICE.sell)} por kWh.`} Receita estimada de ${eur(yr[0], 0)} a ${eur(yr[1], 0)} por ano.</p>`;
+  return `<p>${scenario === 'B' ? `As frações pagam ${eur(PRICE.solar, 2)} por kWh solar ao fundo, metade do preço da rede.` : `O solar é gratuito; o fundo recebe só a venda à rede, a ${eur(PRICE.sell, 2)} por kWh.`} Receita estimada de ${eur(yr[0])} a ${eur(yr[1])} por ano.</p>`;
 }
 function fdMov() {
-  return table([['Mês'], ['Movimento'], ['Valor (€)', 1]], fundRows().map(x => [x.m, esc(x.what), fmt(x.v, 2)]).concat([{cls: 'total', cells: ['Saldo', '', fmt(fundBalance(), 2)]}]), 'Movimentos do fundo');
+  const all = fundRows().map(x => [x.m, esc(x.what), fmt(x.v).replace('-', '−')]);
+  return table([['Mês'], ['Movimento'], ['Valor (€)', 1]], cut(all, 'fd-mov'), 'Movimentos do fundo') + moreRows('fd-mov', all.length);
 }
 function alSeg() {
   const open = openAlerts().length, done = alerts.filter(a => a.done).length, o = state.alertFilter === 'open';
@@ -1142,7 +1212,7 @@ function alList() {
 }
 const outLines = o => o ? `<h2 class="sp">${o.title}</h2>${o.lines.map(l => `<p class="mt16">${esc(l)}</p>`).join('')}` : '';
 function mtTable() {
-  return table([['Trabalho'], ['Próxima'], ['Estado'], ['Ação']], maint.map((m, i) => [`${esc(m.what)}<span class="sub">${esc(m.freq)}</span>`, dLong(nextOf(m)) + (m.note ? `<span class="sub">${esc(m.note)}</span>` : ''), m.st === 'Em dia' ? `<span class="ok">${m.st}</span>` : esc(m.st), m.st === 'Pendente' || m.st === 'Agendada' ? `<button type="button" class="tbtn" data-order="${i}">Criar ordem de trabalho</button>` : '']), 'Tarefas de manutenção');
+  return table([['Trabalho'], ['Próxima'], ['Estado'], ['Ação']], maint.map((m, i) => [esc(m.what), dLong(nextOf(m)) + (m.note ? `<span class="sub">${esc(m.note)}</span>` : ''), m.st === 'Em dia' ? `<span class="ok">${m.st}</span>` : esc(m.st), m.st === 'Pendente' || m.st === 'Agendada' ? `<button type="button" class="tbtn" data-order="${i}">Criar ordem de trabalho</button>` : '']), 'Tarefas de manutenção');
 }
 function commStatus() { const n = recipients(state.draft.to); return `<strong>${comms.length}</strong> ${plural(comms.length, 'comunicação enviada', 'comunicações enviadas')} esta semana; a próxima chega a <strong>${n}</strong> ${plural(n, 'fração', 'frações')}.`; }
 function preview() {
@@ -1150,14 +1220,22 @@ function preview() {
   return `<p class="meta">Para ${toLabel(d.to)}, 1 dez 2026</p><h3>${esc(d.title || 'Sem título')}</h3><p>${esc(d.body || 'Sem mensagem.')}</p>`;
 }
 const cmSent = () => `<ol class="dated">${comms.map(c => `<li><time>${esc(c.date)}</time><div><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><p class="meta">Para ${toLabel(c.to)}</p></div></li>`).join('')}</ol>`;
+/* Frações: 4 colunas; as ações aparecem só na linha da fração escolhida */
+function frDetail(u) {
+  const act = (u.occupied && !u.consent && !u.req ? `<button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button>` : '') + (u.occupied ? `<button type="button" class="tbtn" data-out="${u.id}">Registar saída</button>` : `<button type="button" class="tbtn" data-in="${u.id}">Registar entrada</button>`);
+  return `<p>${u.tipo}, ${un(u.area, 0, 'm²')}, ${pml(u.pm)}. ${u.occupied ? `Ocupada desde ${esc(u.since)}.` : 'Vaga.'}${u.consent ? ` Acesso ao interior até ${esc(u.consent.until)}.` : ''}</p>${act}`;
+}
 function frTable() {
-  const act = u => (u.occupied && !u.consent && !u.req ? `<button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button>` : '') + (u.occupied ? `<button type="button" class="tbtn" data-out="${u.id}">Registar saída</button>` : `<button type="button" class="tbtn" data-in="${u.id}">Registar entrada</button>`);
+  const acc = u => !u.occupied ? '' : u.consent ? 'Autorizado' : u.req ? 'Pedido enviado' : 'Sem acesso';
+  const all = units.map(u => { const on = u.id === state.unit; return {cls: on ? 'sel' : '', row: u.id, cells: [`<button type="button" class="rowbtn" data-unit="${u.id}" aria-expanded="${on}">${u.id}</button>`, u.tipo, u.occupied ? 'Ocupada' : 'Vaga', acc(u)]}; });
   const rows = [];
-  units.forEach(u => {
-    rows.push({cls: u.id === state.unit ? 'sel' : '', row: u.id, cells: [u.id, `${u.tipo}, ${un(u.area, 0, 'm²')}`, fmt(u.pm, 1), u.occupied ? `Ocupada desde ${u.since}` : 'Vaga', consentTxt(u), act(u)]});
-    if (state.fout && state.fout.id === u.id) rows.push({full: `${sheet(state.fout.lines, 'pt', 'fout-h')}<button type="button" class="tbtn" data-close-out>Fechar relatório</button>`});
+  cut(all, 'fr-table', x => x.row === state.unit).forEach(r => {
+    rows.push(r);
+    if (r.row !== state.unit) return;
+    rows.push({full: frDetail(U(r.row)), cls: 'det'});
+    if (state.fout && state.fout.id === r.row) rows.push({full: `${sheet(state.fout.lines, 'pt', 'fout-h')}<button type="button" class="tbtn" data-close-out>Fechar relatório</button>`});
   });
-  return table([['Fração'], ['Tipo'], ['Permilagem (‰)', 1], ['Ocupação'], ['Consentimento'], ['Ações']], rows, 'Frações do edifício');
+  return table([['Fração'], ['Tipo'], ['Ocupação'], ['Acesso']], rows, 'Frações do edifício') + moreRows('fr-table', all.length);
 }
 const agLog = () => table([['Hora'], ['Tarefa'], ['Estado']], runs.map(r => [r.t, esc(r.what), r.st]), 'Registo de execuções');
 function repCtrls() {
@@ -1172,15 +1250,15 @@ function repSheet() {
 }
 
 /* Vistas do inquilino */
-function plNote() {
-  const u = U(ME), al = openAlerts().find(a => a.unit === ME);
-  return `${al ? `<p class="alert-line">${mark(al.pr)}<span>${esc(al.tenant || al.what)}</span></p>` : ''}<p class="cap">Leituras das 14:15. Só o inquilino vê estes valores${u.consent ? `; o administrador tem acesso autorizado até ${esc(u.consent.until)}` : ''}.</p>`;
+function csLine() {
+  const u = U(ME);
+  const t = u.req ? 'O administrador pede acesso às leituras.' : u.consent ? `O administrador vê as leituras até ${esc(u.consent.until.replace(/ \d{4}$/, ''))}.` : 'Só a sua casa vê estas leituras.';
+  return `${t} <a class="nw" href="#acessos" data-open="acessos">Gerir acessos</a>`;
 }
 function hoje() {
   const d0 = wx.days[0], th = holidayOn(t0), nh = HOL.find(h => h[0] > t0), ag = agenda[0];
-  return `<p class="lbl">${un(wx.now, 0, '°C')} agora, ${WXT(d0.code).toLowerCase()}</p><p>Máxima de ${un(d0.max, 0, '°C')}, mínima de ${un(d0.min, 0, '°C')}.</p>
-  <p class="mt16">${th ? `Hoje é feriado: ${esc(th[1])}.` : ''}${nh ? `${th ? ' ' : ''}Próximo feriado: ${esc(nh[1])}, ${dDay(nh[0])}.` : ''}</p>
-  <p class="mt16">Agenda, exemplo: <a href="${AGENDA_URL}" rel="noopener">${esc(ag[1])}</a>, ${esc(ag[2])}, ${dDay(ag[0])}.</p>
+  return `<p>${un(wx.now, 0, '°C')}, ${WXT(d0.code).toLowerCase()}.${th ? ` Hoje é feriado: ${esc(th[1])}.` : ''}${nh ? ` Próximo feriado: ${dDay(nh[0])}.` : ''}</p>
+  <p class="mt16">Agenda, exemplo: <a href="${AGENDA_URL}" rel="noopener">${esc(ag[1])}</a>, ${dDay(ag[0])}.</p>
   <p class="cap">${wxCredit()}</p>`;
 }
 function consentBlock(u) {
@@ -1191,9 +1269,8 @@ function consentBlock(u) {
 const accLog = () => { const u = U(ME); return u.access.length ? `<ol class="dated compact">${u.access.map(a => `<li><time>${esc(a.when)}</time><p>${esc(a.what)}</p><p class="meta">${esc(a.who)}</p></li>`).join('')}</ol>` : '<p>Sem acessos registados.</p>'; };
 function teLine() {
   const i = units.indexOf(U(ME)), r = share(hour).rows[i];
-  if (r.quota < 0.005) return `Às ${hhmm(hour)} a cobertura não produz; a casa consome ${kw(r.load, 2)} da rede.`;
-  if (r.extra > 0.005) return `Às ${hhmm(hour)} a sua quota é ${kw(r.quota, 2)} e a casa consome ${kw(r.load, 2)}; recebe mais ${kw(r.extra, 2)} da sobra de outras frações.`;
-  return `Às ${hhmm(hour)} a sua quota é ${kw(r.quota, 2)} e a casa consome ${kw(r.load, 2)}${r.load < r.quota ? '; o que não usa segue para as outras frações' : ''}.`;
+  if (r.quota < 0.05) return `Às ${hhmm(hour)} a cobertura não produz; a casa usa ${kw(r.load)} da rede.`;
+  return `Às ${hhmm(hour)} a sua quota é ${kw(r.quota)} e a casa consome ${kw(r.load)}${r.extra >= 0.05 ? `; recebe mais ${kw(r.extra)} da sobra de outras frações` : r.load < r.quota ? '; o que não usa segue para as outras frações' : ''}.`;
 }
 function avList() {
   const items = tenantNotices();
@@ -1204,86 +1281,76 @@ const VIEWS = {
   edificio: {
     title: 'Estado do edifício',
     status() {
-      const open = openAlerts(), withA = new Set(open.filter(a => a.unit).map(a => a.unit)).size;
-      return `<strong>${envelope.online}</strong> de <strong>${envelope.sensors}</strong> sensores ativos, <strong>${withA}</strong> ${plural(withA, 'fração', 'frações')} com alerta e <strong>${open.length}</strong> ${plural(open.length, 'assunto', 'assuntos')} por resolver.`;
+      const n = st => units.filter(u => unitState(u) === st).length, a = n('Alerta'), t = n('Tarefa');
+      const sens = envelope.online === envelope.sensors ? 'sensores todos ativos' : `<strong>${envelope.online}</strong> sensores ativos`;
+      if (a && t) return `<strong>${a}</strong> ${plural(a, 'fração', 'frações')} com alerta e <strong>${t}</strong> com tarefa; ${sens}.`;
+      if (a || t) return `<strong>${a || t}</strong> ${plural(a || t, 'fração', 'frações')} com ${a ? 'alerta' : 'tarefa'}; ${sens}.`;
+      return `Todas as frações sem alertas; ${sens}.`;
     },
-    action: () => linkP('Rever alertas', '#alertas'),
     body() {
-      const used = DT.inside / DT.P * 100;
-      return `<div class="g">
-        <section class="c17" aria-labelledby="h-3d"><h2 id="h-3d" class="vh">Modelo do edifício</h2><div class="three" id="three"></div><p class="cap">Arraste para rodar. Luz do sol às ${hhmm(hour)}.</p></section>
-        <section class="c812" aria-labelledby="h-pr"><h2 id="h-pr">Por resolver</h2>${part('todo', todoList)}</section>
+      return `<div class="est">
+        <section class="est-l" aria-labelledby="h-fl"><h2 id="h-fl" class="vh">Frações</h2>${part('flist', flatList, 'div', 'class="flist" role="listbox" aria-label="Frações, do piso 3 ao piso 0"')}</section>
+        <div class="est-r">
+          <div class="v3"><div class="three" id="three"></div>${rotBtn()}</div>
+          ${part('sel', selDetail, 'section', 'aria-labelledby="h-sel"')}
+          ${part('rooms', roomsPart)}
+        </div>
       </div>
-      <div class="g sp">
-        <section class="c17" aria-labelledby="h-ct"><h2 id="h-ct">Frações</h2>${part('corte', corte)}</section>
-        ${part('sel', selDetail, 'section', 'class="c812" aria-live="polite" aria-labelledby="h-sel"')}
-      </div>
-      <section class="sp" aria-labelledby="h-en"><h2 id="h-en">Energia hoje</h2><div class="g">
-        <div class="c17"><p class="lbl">Produção solar, ${kwh(DT.P, 0)}</p>${spark()}<p class="legend"><span><i class="ln"></i>Produção</span><span><i class="ln con"></i>Consumo do edifício</span><span>Traço vertical: 14:15</span></p></div>
-        <div class="c812"><p class="lbl">Usada no edifício, ${pct(used)}</p><div class="bullet" role="img" aria-label="${pct(used)} da produção usada no edifício; objetivo de 80${NB}%"><i style="width:${Math.min(100, used).toFixed(1)}%"></i><b style="left:80%"></b></div><p class="cap">O traço marca o objetivo de 80${NB}%. <a href="#energia">Ver a partilha solar</a></p></div>
-      </div></section>
-      <section class="sp" aria-labelledby="h-wk"><h2 id="h-wk">Pombal esta semana</h2>${part('wx-week', weekBlock)}</section>
-      ${how(['No modelo, o triângulo cheio marca prioridade alta e o triângulo em contorno prioridade média. O corte esquemático tem as mesmas frações e funciona com o teclado.', 'O administrador vê o estado, a energia e os alertas de cada fração. As leituras do interior só aparecem com autorização do inquilino, e cada consulta fica registada.', 'A produção prevista é uma estimativa do modelo do edifício a partir da previsão do tempo. Os eventos da agenda são exemplos; na instalação vêm do site da Câmara Municipal de Pombal.'])}`;
+      <p class="vh" role="status" id="sel-say"></p>
+      ${mais(estMais())}`;
     },
     mount() { mount3D(); }
   },
   energia: {
     title: 'Partilha solar',
     status: energiaStatus,
-    action: () => btnP('Transferir partilha do dia', 'data-dl="partilha"'),
+    dl: ['partilha', 'Transferir CSV'],
     body() {
       return `${rulerHTML()}
-      <div class="g sp">
-        <section class="c17" aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
-        <section class="c812" aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('en-scn', enScn, 'div', 'class="mt16"')}</section>
-      </div>
+      <section class="sp" aria-labelledby="h-tb"><h2 id="h-tb">Frações</h2>${part('en-table', energiaTable)}</section>
+      ${mais(`<section aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
       <section class="sp" aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens</h2><p class="legend">${LEG_CHAIN}</p><div id="chain" class="chain"></div>${part('en-pick', enPick, 'p', 'class="pick" aria-live="polite"')}</section>
-      <section class="sp" aria-labelledby="h-tb"><h2 id="h-tb">Frações</h2>${part('en-table', energiaTable)}<p class="cap">O administrador vê só os totais de energia de cada fração, necessários para a partilha; não vê leituras do interior das casas.</p></section>
-      ${how(['A produção segue uma cascata: primeiro a quota de cada fração, pela permilagem; a quota que uma fração não usa passa às outras; depois as partes comuns, a água quente antecipada e, por fim, a venda à rede.', `Na cadeia, cada segmento tem a largura da permilagem da fração, de 0 a 1${NB}000${NB}‰. Escolha um segmento para o destacar na tabela.`, `Permilagens ilustrativas: T1 com 65${NB}m² e T2 com 87${NB}m², num total de 1${NB}064${NB}m². No dia simulado de céu limpo a cobertura produz ${kwh(DT.P, 0)}; ${kwh(DT.inside, 0)} ficam no edifício e ${kwh(DT.exp, 0)} vão para a rede.`])}`;
+      <p class="txt sp">A produção segue uma cascata: primeiro a quota de cada fração, pela permilagem; a quota que uma fração não usa passa às outras; depois as partes comuns, a água quente antecipada e, por fim, a venda à rede.</p>
+      <p class="cap">O administrador vê só os totais de energia de cada fração, necessários para a partilha; não vê leituras do interior das casas.</p>`)}`;
     },
     mount() { mountRuler(); paint($('#chain'), w => chainSVG(w, share(hour), state.unit)); },
     hour: ['status', 'en-casc', 'chain', 'en-pick', 'en-table']
   },
   fundo: {
     title: 'Fundo do edifício',
-    status() { const bal = fundBalance(); return `Saldo de <strong>${eur(bal)}</strong> a 30 de novembro, <strong>${pct(bal / FUND_GOAL * 100)}</strong> do objetivo para 2027.`; },
-    action: () => btnP('Transferir extrato', 'data-dl="extrato"'),
+    status() { return `O fundo já cobre <strong>${pct(fundBalance() / FUND_GOAL * 100)}</strong> do objetivo.`; },
+    dl: ['extrato', 'Transferir CSV'],
     body() {
       return `<div class="g">
-        <div class="c15 stack">
-          <section aria-labelledby="h-sal"><h2 id="h-sal">Saldo</h2>${part('fd-saldo', fdSaldo)}</section>
-          <section aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16"')}</section>
-        </div>
-        <div class="c612 stack">
-          <section aria-labelledby="h-mov"><h2 id="h-mov">Movimentos</h2>${part('fd-mov', fdMov)}</section>
-          <section aria-labelledby="h-ob"><h2 id="h-ob">Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v, 2)]), 'Obras previstas com o fundo')}<p class="cap">Estimativas ilustrativas, a orçamentar.</p></section>
-        </div>
+        <section class="c15" aria-labelledby="h-sal"><h2 id="h-sal">Saldo</h2>${part('fd-saldo', fdSaldo)}</section>
+        <section class="c612" aria-labelledby="h-mov"><h2 id="h-mov">Movimentos</h2>${part('fd-mov', fdMov)}</section>
       </div>
-      <p class="cap sp">Todos os valores sem IVA. ${IVA}</p>`;
+      <p class="cap sp">Valores sem IVA. ${IVA}</p>
+      ${mais(`<section aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16"')}</section>
+      <section class="sp" aria-labelledby="h-ob"><h2 id="h-ob">Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v)]), 'Obras previstas com o fundo')}<p class="cap">Estimativas ilustrativas, a orçamentar.</p></section>`)}`;
     }
   },
   alertas: {
     title: 'Alertas',
     status() {
-      const open = openAlerts(), hi = open.filter(a => a.pr === 'Alta').length, done = alerts.filter(a => a.done).length;
-      return open.length ? `<strong>${open.length}</strong> ${plural(open.length, 'alerta aberto', 'alertas abertos')}: <strong>${hi}</strong> de prioridade alta e <strong>${open.length - hi}</strong> de prioridade média.` : `Nenhum alerta aberto; <strong>${done}</strong> ${plural(done, 'resolvido', 'resolvidos')}.`;
+      const open = openAlerts(), hi = open.filter(a => a.pr === 'Alta').length;
+      return open.length ? `<strong>${open.length}</strong> ${plural(open.length, 'alerta aberto', 'alertas abertos')}, <strong>${hi}</strong> de prioridade alta.` : 'Nenhum alerta aberto.';
     },
     action: () => btnP('Enviar resumo ao técnico', 'id="alert-send"' + (openAlerts().length ? '' : ' disabled')),
     body() {
-      return `${part('al-seg', alSeg)}${part('al-list', alList, 'div', 'class="mt24"')}${part('al-out', () => outLines(state.alertOut), 'div', 'aria-live="polite"')}
-      ${how(['Triângulo cheio: prioridade alta. Triângulo em contorno: prioridade média. A prioridade vem sempre escrita ao lado.', 'Resolver um alerta atualiza as leituras dos sensores dessa fração e o aviso desaparece do ecrã da casa.'])}`;
+      return `${part('al-seg', alSeg)}${part('al-list', alList, 'div', 'class="mt24" tabindex="-1"')}${part('al-out', () => outLines(state.alertOut), 'div', 'aria-live="polite"')}`;
     }
   },
   manutencao: {
     title: 'Manutenção',
     status() {
-      const pend = maint.filter(m => m.st === 'Pendente').length, nx = maint.map(m => [m, nextOf(m)]).sort((a, b) => a[1] - b[1])[0];
-      return `<strong>${maint.length}</strong> trabalhos no plano, <strong>${pend}</strong> ${plural(pend, 'pendente', 'pendentes')}. Próximo: ${esc(nx[0].what.charAt(0).toLowerCase() + nx[0].what.slice(1))}, a <strong>${dLong(nx[1])}</strong>.`;
+      const nx = maint.map(m => [m, nextOf(m)]).sort((a, b) => a[1] - b[1])[0];
+      return `Próximo trabalho: ${esc(nx[0].short.toLowerCase())}, a <strong>${nx[1].getDate()} ${MESC[nx[1].getMonth()]}</strong>.`;
     },
-    action: () => btnP('Transferir plano anual', 'data-dl="plano"'),
+    dl: ['plano', 'Transferir CSV'],
     body() {
-      return `<section aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual. A mesma informação está na tabela de tarefas."></div></section>
-      <section class="sp" aria-labelledby="h-tf"><h2 id="h-tf">Tarefas</h2>${part('mt-table', mtTable)}</section>`;
+      return `<section aria-labelledby="h-tf"><h2 id="h-tf" class="vh">Tarefas</h2>${part('mt-table', mtTable)}</section>
+      ${mais(`<section aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual, com as datas da tabela de tarefas."></div></section>`)}`;
     },
     mount() { paint($('#gantt'), ganttSVG); }
   },
@@ -1301,7 +1368,7 @@ const VIEWS = {
           <button type="submit" class="btn primary">Enviar comunicação</button>
           ${part('cm-ok', () => state.commMsg, 'p', 'class="okmsg" role="status"')}
         </form>
-        <section class="c712" aria-labelledby="h-pv"><h2 id="h-pv">No ecrã da casa</h2><div class="screen" id="cprev">${preview()}</div><p class="cap">Cada casa recebe o aviso na sua língua.</p></section>
+        <section class="c712" aria-labelledby="h-pv"><h2 id="h-pv">No ecrã da casa</h2><div class="screen" id="cprev">${preview()}</div></section>
       </div>
       <section class="sp" aria-labelledby="h-env"><h2 id="h-env">Enviadas</h2>${part('cm-sent', cmSent)}</section>`;
     }
@@ -1309,33 +1376,33 @@ const VIEWS = {
   fracoes: {
     title: 'Frações',
     status() {
-      const occ = units.filter(u => u.occupied).length, cons = units.filter(u => u.consent).length, vac = units.length - occ;
-      return `<strong>${units.length}</strong> frações: <strong>${occ}</strong> ${plural(occ, 'ocupada', 'ocupadas')} e <strong>${vac}</strong> ${plural(vac, 'vaga', 'vagas')}; <strong>${cons}</strong> ${plural(cons, 'inquilino autoriza', 'inquilinos autorizam')} acesso ao interior.`;
+      const occ = units.filter(u => u.occupied).length, vac = units.length - occ;
+      return vac ? `<strong>${occ}</strong> ${plural(occ, 'fração ocupada', 'frações ocupadas')} e <strong>${vac}</strong> ${plural(vac, 'vaga', 'vagas')}.` : `Todas as <strong>${occ}</strong> frações ocupadas.`;
     },
-    action: () => btnP('Transferir lista de frações', 'data-dl="fracoes"'),
+    dl: ['fracoes', 'Transferir CSV'],
     body() {
       return `${part('fr-table', frTable)}<p class="cap">Os dados pessoais dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>`;
     }
   },
   agente: {
     title: 'Assistente local',
-    status() { return `Esta noite o assistente concluiu <strong>${runs.filter(r => r.night).length}</strong> tarefas no servidor do edifício, sem ligação à internet.`; },
+    status() { return `<strong>${runs.filter(r => r.night).length}</strong> tarefas concluídas esta noite, sem internet.`; },
     action: () => btnP('Executar resumo de alertas', 'id="run"'),
     body() {
       const rung = (cls, t, st) => `<li class="${cls}"><span class="bx" aria-hidden="true"></span><span>${t}</span><span class="st">${st}</span></li>`;
       return `<div class="g">
-        <section class="c16" aria-labelledby="h-pm"><h2 id="h-pm">Permissões</h2><ol class="ladder">
+        <section class="c16" aria-labelledby="h-nt"><h2 id="h-nt">Registo da noite</h2>${part('ag-log', agLog)}${part('ag-out', () => outLines(state.aout), 'div', 'aria-live="polite"')}</section>
+        <section class="c712" aria-labelledby="h-pm"><h2 id="h-pm">Permissões</h2><ol class="ladder">
           ${rung('on', 'Leitura de sensores e histórico do edifício', 'Ativa')}${rung('on', 'Relatórios, comunicações e ecrãs', 'Ativa')}${rung('on', 'Criação de ordens de trabalho', 'Ativa')}${rung('lk', 'Leituras do interior das casas', 'Só com consentimento')}${rung('lk', 'Atuação em equipamentos e válvulas', 'Bloqueada')}
         </ol></section>
-        <section class="c712" aria-labelledby="h-nt"><h2 id="h-nt">Registo da noite</h2>${part('ag-log', agLog)}${part('ag-out', () => outLines(state.aout), 'div', 'aria-live="polite"')}</section>
       </div>
-      ${how(['Equipamentos e válvulas de corte funcionam por regras fixas, fora do assistente.', 'O relatório de cada fração só é entregue a essa fração. As leituras do interior só entram com o consentimento do inquilino.'])}`;
+      ${mais('<p>Equipamentos e válvulas de corte funcionam por regras fixas, fora do assistente.</p><p>O relatório de cada fração só é entregue a essa fração. As leituras do interior só entram com o consentimento do inquilino.</p>')}`;
     }
   },
   relatorios: {
     title: 'Relatórios',
-    status() { return `<strong>${units.filter(u => u.occupied).length}</strong> relatórios de novembro prontos em <strong>4</strong> línguas, cada um só para a sua fração.`; },
-    action: () => btnP('Transferir relatório', 'data-dl="relatorio"'),
+    status() { return `<strong>${units.filter(u => u.occupied).length}</strong> relatórios de novembro prontos em <strong>4</strong> línguas.`; },
+    dl: ['relatorio', 'Transferir relatório'],
     body() {
       const occ = units.filter(u => u.occupied), muni = state.repKind === 'muni';
       if (!U(state.repUnit) || !U(state.repUnit).occupied) state.repUnit = occ[0].id;
@@ -1348,50 +1415,46 @@ const VIEWS = {
   casa: {
     title: 'A minha casa',
     status() {
-      const u = U(ME), avgT = u.rooms.reduce((a, r) => a + r.t, 0) / u.rooms.length, wet = u.rooms.find(r => r.h > 75);
-      return `Fração <strong>${ME}</strong>: <strong>${un(avgT, 1, '°C')}</strong> em média${wet ? `; humidade alta no ${wet.r.toLowerCase()} (<strong>${pct(wet.h)}</strong>)` : '; todas as divisões dentro dos valores recomendados'}.`;
+      const wet = U(ME).rooms.find(r => r.h > 75);
+      return wet ? `Humidade alta no ${wet.r.toLowerCase()}: <strong>${pct(wet.h)}</strong>.` : 'Todas as divisões com valores normais.';
     },
-    action: () => linkP('Ver relatório de novembro', '#t-relatorio'),
     body() {
+      const i = units.indexOf(U(ME));
       return `<div class="g">
-        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div>${part('pl-note', plNote)}</section>
-        <div class="c912 stack">
-          <section aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje)}</section>
-          <section aria-labelledby="h-cs"><h2 id="h-cs">Consentimento</h2>${part('cs-block', () => consentBlock(U(ME)))}</section>
-          <section aria-labelledby="h-ac"><h2 id="h-ac">Registo de acessos</h2>${part('acc-log', accLog)}</section>
+        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div></section>
+        <div class="c912">
+          <p class="big">Hoje o sol deu <strong>${kwh(DT.units[i].solar)}</strong> à sua casa.</p>
+          ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
-      </div>`;
+      </div>
+      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2>${part('cs-block', () => consentBlock(U(ME)))}${part('acc-log', accLog, 'div', 'class="mt24"')}</section>
+      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje)}</section>`, 'acessos')}`;
     },
     mount() { paint($('#plan'), w => planSVG(w, U(ME))); }
   },
   't-energia': {
     title: 'A minha energia',
-    status() { const i = units.indexOf(U(ME)); return `Hoje o sol cobre <strong>${pct(sunShare(i))}</strong> do consumo da sua casa; a média do edifício é <strong>${pct(avgSun())}</strong>.`; },
-    action: () => btnP('Transferir extrato de hoje', 'data-dl="extrato-casa"'),
+    status() { return `Hoje o sol cobre <strong>${pct(sunShare(units.indexOf(U(ME))))}</strong> do seu consumo.`; },
+    dl: ['extrato-casa', 'Transferir CSV'],
     body() {
-      const i = units.indexOf(U(ME)), mine = sunShare(i), avg = avgSun(), t = DT.units[i];
-      const rows = [['Energia solar recebida', fmt(t.solar, 1), scenario === 'B' ? fmt(t.solar * PRICE.solar, 2) : 'Sem custo'], ['Energia da rede', fmt(t.grid, 1), fmt(t.grid * PRICE.grid, 2)], ['Água quente com sobra solar', fmt(t.aqs, 1), ''], {cls: 'total', cells: ['Poupança face à rede', '', `<span class="ok">${fmt(saving(i), 2)}</span>`]}];
+      const i = units.indexOf(U(ME)), mine = sunShare(i), avg = avgSun(), m = month(i);
+      const rows = [['Energia solar', fmt(m.sun), scenario === 'B' ? fmt(m.cSun) : 'Sem custo'], ['Energia da rede', fmt(m.grid), fmt(m.cGrid)], ['Água quente com sobra solar', fmt(m.aqs), ''], {cls: 'total', cells: ['Poupança face à rede', '', `<span class="ok">${fmt(m.save)}</span>`]}];
       return `<div class="g">
-        <div class="c15 stack">
-          <section aria-labelledby="h-sol"><h2 id="h-sol">Energia solar hoje</h2><p class="hero">${pct(mine)}</p><p class="cap">do consumo da fração ${ME} vem do sol</p>
-            <div class="bullet sun" role="img" aria-label="${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}"><i style="width:${Math.min(100, mine).toFixed(1)}%"></i><b style="left:${Math.min(100, avg).toFixed(1)}%"></b></div>
-            <p class="cap">O traço marca a média do edifício.</p></section>
-          <section aria-labelledby="h-ex"><h2 id="h-ex">Extrato de hoje</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de hoje')}
-            <p class="cap">${scenario === 'B' ? `Tarifa solar de ${eur(PRICE.solar)} por kWh, paga ao fundo do edifício.` : 'O solar não tem custo para a fração.'} Rede a cerca de ${eur(PRICE.grid)} por kWh. Valores sem IVA. ${IVA}</p></section>
-        </div>
-        <section class="c612" aria-labelledby="h-ow">${rulerHTML()}<h2 id="h-ow" class="sp">A sua parte</h2><p class="legend">${LEG_CHAIN}</p><div id="chain-own" class="chain"></div>${part('te-line', teLine, 'p', 'class="pick" aria-live="polite"')}<p class="cap">Os outros segmentos são as restantes frações, sem dados.</p></section>
-      </div>`;
+        <section class="c15" aria-labelledby="h-sol"><h2 id="h-sol">Sol hoje</h2><p class="hero">${kwh(DT.units[i].solar)}</p>${bullet(mine, Math.min(100, avg), `média ${pct(avg)}`, `${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}`, 'sun')}</section>
+        <section class="c612" aria-labelledby="h-ex"><h2 id="h-ex">Extrato de novembro</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de novembro')}
+          <p class="cap">${scenario === 'B' ? `Tarifa solar: ${eur(PRICE.solar, 2)} por kWh. ` : ''}Valores sem IVA. ${IVA}</p></section>
+      </div>
+      ${mais(`${rulerHTML()}<section class="sp" aria-labelledby="h-ow"><h2 id="h-ow">A sua parte</h2><p class="legend">${LEG_CHAIN}</p><div id="chain-own" class="chain"></div>${part('te-line', teLine, 'p', 'class="pick" aria-live="polite"')}</section>`)}`;
     },
     mount() { mountRuler(); paint($('#chain-own'), w => ownChainSVG(w, share(hour))); },
     hour: ['te-line', 'chain-own']
   },
   't-edificio': {
     title: 'O edifício',
-    status() { return `Hoje a cobertura produz <strong>${kwh(DT.P, 0)}</strong> e <strong>${pct(DT.inside / DT.P * 100)}</strong> fica no edifício.`; },
-    action: () => linkP('Ver avisos do edifício', '#avisos'),
+    status() { return `Hoje a cobertura produz <strong>${kwh(DT.P)}</strong> e <strong>${pct(DT.inside / DT.P * 100)}</strong> fica no edifício.`; },
     body() {
       return `<div class="g">
-        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="three" id="three"></div><p class="cap">A sua fração, ${ME}, está destacada. O modelo não mostra dados de outras frações.</p></section>
+        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações.</p></section>
         <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', '<span class="ok">Normal</span>'], ['Elevador', 'Em funcionamento'], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
           <p class="cap">Valores sem IVA. ${IVA}</p></section>
       </div>`;
@@ -1406,8 +1469,8 @@ const VIEWS = {
   },
   't-relatorio': {
     title: 'Relatório',
-    status() { return `O relatório de novembro da fração <strong>${ME}</strong> está pronto em <strong>4</strong> línguas; só esta casa o recebe.`; },
-    action: () => btnP('Transferir relatório', 'data-dl="relatorio"'),
+    status() { return 'Relatório de novembro pronto em <strong>4</strong> línguas.'; },
+    dl: ['relatorio', 'Transferir relatório'],
     body() { return `<div class="ctrls">${langSel()}</div>${part('rout', repSheet, 'div', 'class="mt24"')}`; }
   }
 };
@@ -1429,7 +1492,7 @@ function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body || !$('#main').contains(a)) return null;
   if (a.id) return '#' + a.id;
-  for (const k of ['unit', 'done', 'req', 'see', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl', 'closeOut']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
+  for (const k of ['unit', 'done', 'req', 'see', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl', 'closeOut', 'all', 'open']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
   return null;
 }
 function restoreFocus(k, els) {
@@ -1439,31 +1502,47 @@ function restoreFocus(k, els) {
   if (!el && els && els[0]) { el = els[0]; if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); }
   if (el) el.focus({preventScroll: true});
 }
-function render(nav) {
+function render(nav, backY) {
   if (!role) return;
   const v = view(), V = VIEWS[v], y = window.scrollY, fk = nav ? null : focusKey(), main = $('#main');
+  curRoute = v;
   renderNav(v);
   if (RO) RO.disconnect();
   if (nav) main.style.minHeight = '';
   Object.keys(PARTS).forEach(k => { delete PARTS[k]; delete PH[k]; });
-  main.innerHTML = `<p class="sim">${SIMLINE}</p><header class="vhead"><h1 tabindex="-1">${V.title}</h1>${part('status', V.status, 'p', 'class="lede"')}${V.action ? part('vact', V.action, 'div', 'class="vact"') : ''}</header>${V.body()}`;
+  const dl = V.dl ? `<button type="button" class="tbtn" data-dl="${V.dl[0]}">${V.dl[1]}</button>` : '';
+  main.innerHTML = `<p class="sim">${SIMLINE}</p><header class="vhead"><div class="vtop"><h1 tabindex="-1">${V.title}</h1>${dl}</div>${part('status', V.status, 'p', 'class="lede"')}${V.action ? part('vact', V.action, 'div', 'class="vact"') : ''}</header>${V.body()}`;
   document.title = `${V.title}, PoliLiving`;
   if (V.mount) V.mount();
   if (nav) {
-    window.scrollTo(0, 0);
+    /* Voltar atrás repõe a posição de leitura; os outros caminhos começam no topo */
+    window.scrollTo(0, backY || 0);
     const h = main.querySelector('h1'); if (h) h.focus({preventScroll: true});
-    if (!RMQ.matches && main.animate) main.animate([{opacity: 0}, {opacity: 1}], {duration: 180, easing: EASE});
+    if (!RMQ.matches && main.animate) main.animate([{opacity: 0}, {opacity: 1}], {duration: 200, easing: EASE});
   } else { window.scrollTo(0, y); restoreFocus(fk); }
 }
 function navBadges() { renderNav(view()); }
-function selectUnit(id) {
+function markSel(id) {
+  document.querySelectorAll('#flist [role=option]').forEach(o => { const on = o.dataset.unit === id; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+}
+/* Escolher uma fração atualiza só o detalhe, a linha escolhida e as cores do modelo; a câmara continua a rodar */
+function selectUnit(id, fromList) {
   if (!U(id) || role !== 'admin') return;
-  state.unit = id; state.showRooms = null;
-  refresh(['sel', 'chain', 'en-pick'], true, () => {
-    setPressed('unit', id);
-    document.querySelectorAll('#main tr[data-row]').forEach(tr => tr.classList.toggle('sel', tr.dataset.row === id));
-  });
-  if (live3D()) { V3.update(); V3.focus(id, true); }
+  state.unit = id; state.showRooms = null; state.fout = null;
+  markSel(id);
+  refresh(['sel', 'rooms', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  const say = $('#sel-say'), u = U(id); if (say && !fromList) say.textContent = `Fração ${id}, ${u.tipo}, ${unitState(u)}`;
+  if (live3D()) V3.update();
+}
+/* Mantém à vista a linha com foco, abaixo do modelo fixo e acima da navegação inferior */
+function keepVisible(el) {
+  const b = el.getBoundingClientRect(), v3 = $('.est .v3'), top = $('.top'), bn = $('#bnav');
+  let lo = 0;
+  if (v3 && getComputedStyle(v3).position === 'sticky') lo = v3.getBoundingClientRect().bottom;
+  if (top && getComputedStyle(top).display !== 'none') lo = Math.max(lo, top.getBoundingClientRect().bottom);
+  const hi = window.innerHeight - (bn && getComputedStyle(bn).display !== 'none' ? bn.offsetHeight : 0);
+  if (b.top < lo + 4) window.scrollBy(0, b.top - lo - 8);
+  else if (b.bottom > hi - 4) window.scrollBy(0, b.bottom - hi + 8);
 }
 function closeMenus() {
   moreOpen = false; const m = $('#more'); if (m) m.classList.remove('open');
@@ -1478,7 +1557,7 @@ function setRole(r) {
   if (r === 'tenant') state.repUnit = ME;
   closeMenus(); reset3D();
   const k = navKeys(r);
-  if (!k.includes(location.hash.slice(1))) location.hash = k[0]; else render(true);
+  if (!k.includes(location.hash.slice(1))) { navClick = true; location.hash = k[0]; } else render(true);
 }
 function switchProfile() {
   role = null; try { sessionStorage.removeItem('plv-role'); } catch (_) {}
@@ -1502,43 +1581,68 @@ function validate() {
 /* Eventos: cada ação atualiza só o que mudou, sem mexer na posição da página */
 document.addEventListener('click', e => {
   const t = e.target, q = s => t.closest(s);
+  /* O atalho para o conteúdo não muda o endereço: a vista fica a mesma */
+  if (q('.skip')) { e.preventDefault(); const h = $('#main h1') || $('#main'); h.focus({preventScroll: true}); h.scrollIntoView({block: 'start'}); return; }
   const rb = q('[data-role]'); if (rb) { setRole(rb.dataset.role); return; }
   if (q('[data-switch]')) { switchProfile(); return; }
   if (q('#menu-btn')) { const o = !$('#side').classList.contains('open'); $('#side').classList.toggle('open', o); $('#menu-btn').setAttribute('aria-expanded', String(o)); return; }
   if (q('#more-btn')) { moreOpen = !moreOpen; $('#more').classList.toggle('open', moreOpen); $('#more-btn').setAttribute('aria-expanded', String(moreOpen)); return; }
   if (moreOpen && !q('#more')) closeMenus();
   if (!role) return;
-  const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.dataset.unit); return; }
+  const ln = q('a[href^="#"]'); if (ln && navKeys(role).includes(ln.getAttribute('href').slice(1))) navClick = true;
+  const op = q('[data-open]'); if (op) {
+    e.preventDefault();
+    const d = document.getElementById(op.dataset.open); if (!d) return;
+    d.open = true; const sm = d.querySelector('summary'); if (sm) sm.focus({preventScroll: true});
+    d.scrollIntoView({block: 'start', behavior: RMQ.matches ? 'auto' : 'smooth'});
+    return;
+  }
+  if (q('#rot')) { rotOn = !rotOn; syncRot(); if (V3.r) V3.start(); return; }
+  const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.dataset.unit, !!un2.closest('#flist')); return; }
   const dn = q('[data-done]'); if (dn) {
     const a = alerts.find(x => x.id === +dn.dataset.done); if (!a) return;
+    const box = dn.closest('#al-list, #sel'), idx = box && box.id === 'al-list' ? [...box.querySelectorAll('[data-done]')].indexOf(dn) : -1;
     a.done = true; a.doneAt = simNow();
     if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; }
     if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Filtros da VMC'); if (m) { m.st = 'Em dia'; m.note = 'filtro da fração 3.2 trocado'; } }
-    refresh(['status', 'vact', 'todo', 'corte', 'sel', 'al-seg', 'al-list'], true); navBadges();
+    /* O foco fica onde estava: no alerta seguinte da lista ou na ação nova do detalhe */
+    refresh(['status', 'vact', 'flist', 'sel', 'rooms', 'al-seg', 'al-list'], true, () => {
+      if (!box) return;
+      let f = null;
+      if (idx >= 0) { const bs = document.querySelectorAll('#al-list [data-done]'); f = bs[Math.min(idx, bs.length - 1)] || $('#al-list'); }
+      else f = $('#sel button') || $('#flist [aria-selected=true]');
+      if (f) f.focus({preventScroll: true});
+    });
+    navBadges();
     if (live3D()) V3.update();
     return;
   }
+  const all = q('[data-all]'); if (all) { const id = all.dataset.all; state.all[id] = !state.all[id]; refresh([id], true); return; }
   const sc = q('[data-scn]'); if (sc) {
     if (scenario === sc.dataset.scn) return;
     scenario = sc.dataset.scn;
-    refresh(['status', 'fd-saldo', 'fd-scn', 'fd-mov', 'en-scn'], true, () => setPressed('scn', scenario));
+    refresh(['status', 'fd-saldo', 'fd-scn', 'fd-mov'], true, () => setPressed('scn', scenario));
     return;
   }
   const fl = q('[data-filter]'); if (fl) { state.alertFilter = fl.dataset.filter; refresh(['al-list'], true, () => setPressed('filter', state.alertFilter)); return; }
   const rk = q('[data-rk]'); if (rk) { state.repKind = rk.dataset.rk; refresh(['rp-ctrls', 'rout'], true, () => setPressed('rk', state.repKind)); return; }
   const rq = q('[data-req]'); if (rq) { const u = U(rq.dataset.req); if (u) u.req = true; refresh(['sel', 'fr-table', 'status'], true); return; }
-  const see = q('[data-see]'); if (see) { const u = U(see.dataset.see); if (u && u.consent) { state.showRooms = u.id; u.access.unshift({when: simNow(), who: 'Administrador do edifício', what: 'Consulta das leituras do interior, ao abrigo do consentimento.'}); } refresh(['sel'], true); return; }
+  const see = q('[data-see]'); if (see) {
+    const u = U(see.dataset.see);
+    if (u && u.consent) { if (state.showRooms === u.id) state.showRooms = null; else { state.showRooms = u.id; u.access.unshift({when: simNow(), who: 'Administrador do edifício', what: 'Consulta das leituras do interior, ao abrigo do consentimento.'}); } }
+    refresh(['sel', 'rooms'], true); return;
+  }
   const cs = q('[data-consent]'); if (cs) {
     const u = U(ME), k = cs.dataset.consent, when = simNow();
     if (k === 'yes') { u.consent = {until: '31 jan 2027', purpose: 'verificação da ventilação'}; u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Autorização dada ao administrador, válida até 31 jan 2027.'}); }
     if (k === 'no') { u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Pedido de acesso recusado.'}); }
     if (k === 'revoke') { u.consent = null; u.access.unshift({when, who: 'Inquilino', what: 'Autorização retirada; o administrador deixou de ver as leituras.'}); }
-    refresh(['cs-block', 'acc-log', 'pl-note'], true); return;
+    refresh(['cs-block', 'acc-log', 'cs-line'], true); return;
   }
   const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano, para ${dLong(nextOf(m))}.`, since: '1 dez 2026', done: false}); m.st = 'Ordem criada'; refresh(['mt-table', 'status'], true); navBadges(); return; }
   const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out); state.fout = {id: u.id, lines: moveOut(u)}; u.occupied = false; u.since = ''; u.consent = null; u.req = false; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
   const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); u.occupied = true; u.since = 'dez 2026'; u.req = true; state.fout = {id: u.id, lines: moveIn(u)}; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
-  const co = q('[data-close-out]'); if (co) { const id = state.fout && state.fout.id; state.fout = null; refresh(['fr-table'], true, () => { const b = id && $(`#main [data-row="${id}"] .tbtn:last-child`); if (b) b.focus({preventScroll: true}); }); return; }
+  const co = q('[data-close-out]'); if (co) { const id = state.fout && state.fout.id; state.fout = null; refresh(['fr-table'], true, () => { const b = id && $(`#main [data-out="${id}"], #main [data-in="${id}"]`); if (b) b.focus({preventScroll: true}); }); return; }
   const st = q('[data-step]'); if (st) { const s = st.dataset.step; setQ(s === 'now' ? Math.round(NOW_H * 4) : Math.round(hour * 4) + (+s), true); return; }
   const dl = q('[data-dl]'); if (dl) { withLoading(dl, () => { const f = fileFor(dl.dataset.dl); if (f) download(f[0], f[1], f[2]); }); return; }
   if (q('#read-all')) { tenantNotices().forEach(x => { if (x.kind === 'c') x.ref.read = true; else alertRead.add(x.ref.id); }); refresh(['av-list', 'status', 'vact'], true); navBadges(); return; }
@@ -1580,9 +1684,24 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); return; }
+  /* Lista de frações: setas para cima e para baixo mudam a escolha; Enter e Espaço escolhem */
+  const opt = e.target.closest && e.target.closest('#flist [role=option]');
+  if (opt && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    const list = [...document.querySelectorAll('#flist [role=option]')], i = list.indexOf(opt);
+    const j = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1}[e.key];
+    if (j != null) { e.preventDefault(); const n = list[Math.max(0, Math.min(list.length - 1, j))]; if (n !== opt) { selectUnit(n.dataset.unit, true); n.focus({preventScroll: true}); keepVisible(n); } return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectUnit(opt.dataset.unit, true); }
+  }
 });
-window.addEventListener('hashchange', () => { closeMenus(); render(true); });
+window.addEventListener('hashchange', () => {
+  if (!role) return;
+  const h = location.hash.slice(1);
+  if (!navKeys(role).includes(h)) return;
+  if (curRoute) scrollMem[curRoute] = window.scrollY;
+  const back = !navClick; navClick = false;
+  closeMenus(); render(true, back ? scrollMem[h] : 0);
+});
 const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 if (mq) { const onTheme = () => { reset3D(); if (role) render(false); }; if (mq.addEventListener) mq.addEventListener('change', onTheme); else if (mq.addListener) mq.addListener(onTheme); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (V3.r) V3.refont(); });
