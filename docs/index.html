@@ -3,227 +3,670 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="PoliLiving: habitação acessível em painéis pré-fabricados, com um edifício que mede o seu próprio estado e uma plataforma de gestão local.">
 <title>PoliLiving</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="description" content="PoliLiving: habitação de renda acessível em Pombal, com lajes e painéis estruturais Vigobloco e paredes de limite Baupanel, feitos em fábrica, monitorização tratada no próprio edifício e partilha da energia solar por permilagem.">
+<meta name="color-scheme" content="light dark">
 <style>
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-300.woff2) format("woff2");font-weight:300}
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--soft:light-dark(#f1efeb,#1c1b1a);--plane:light-dark(#d8d5cf,#3a3836);--ink:light-dark(#141414,#f2f1ee);--steel:light-dark(#4c4b4b,#c9c7c5);--muted:light-dark(#6a6866,#a3a1a0);--line:light-dark(rgba(20,20,20,.12),rgba(242,241,238,.14));--draft:light-dark(rgba(20,20,20,.5),rgba(242,241,238,.45));--orange:light-dark(#cd500e,#e8631f);--orange-t:light-dark(#b4460c,#f07a3a);--sky:light-dark(#0b7a99,#33aacc);--turq:light-dark(#2b816c,#3fa58a);--on-ink:light-dark(#fbfaf8,#141414);--red:light-dark(#b42318,#f0675c);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Aileron,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.soft{background:var(--soft)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}
-body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-nav .wrap{display:flex;align-items:center;gap:28px}
-.mark{display:inline-flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.mark i{width:10px;height:10px;background:var(--orange);display:block}
-.mark b{font-weight:700}.mark span{font-weight:400;margin-left:-8px}
-nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--steel)}
-nav .links a{text-decoration:none}
-nav .links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink);white-space:nowrap}
-.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--on-ink)}
-.btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
-h1{text-wrap:balance;font-weight:300;font-size:clamp(52px,7.4vw,104px);line-height:.98;letter-spacing:-.035em;margin:0}
-h2{text-wrap:balance;font-weight:300;font-size:clamp(34px,4.2vw,54px);line-height:1.04;letter-spacing:-.025em;margin:0 0 20px;max-width:18ch}
-h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
-.lead{font-size:clamp(18px,1.7vw,21px);color:var(--steel);max-width:34em;margin:24px 0 32px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.fig{position:relative;aspect-ratio:1/0.95}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.note{font-size:13px;color:var(--muted)}
-.data{font-family:var(--mono);font-size:14px;color:var(--steel)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:40px}
-.col{border-top:1px solid var(--ink);padding-top:16px}
-.col.sig{border-top:3px solid var(--orange);padding-top:16px}
-.col p{margin:0 0 12px;color:var(--steel)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.15fr) 32px minmax(0,1fr);align-items:center;gap:8px;margin-top:36px}
-.node{border:1px solid var(--ink);padding:16px 20px;background:var(--bg)}
-.node.hub{background:var(--ink);color:var(--bg)}
-.node.hub .data{color:var(--plane)}
-.node p{margin:8px 0 0;font-size:15px}
-.arrow{height:2px;background:var(--ink);position:relative}
-.arrow::after{content:"";position:absolute;right:-1px;top:-5px;width:9px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
-.outs{display:grid;gap:8px}
-.outs div{border:1px solid var(--line);padding:12px 16px;font-weight:700;font-size:15px;background:var(--bg)}
-.paper{background:var(--bg);padding:28px 32px;border:1px solid var(--line)}
-.paper .big{font-size:21px;font-weight:700;line-height:1.35;margin:12px 0 16px}
-.paper p{margin:0 0 12px;color:var(--steel)}
-.rows{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.row .data{text-align:right}
-.dash{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.state{display:grid;grid-template-columns:minmax(0,180px) minmax(0,120px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
-.state b{font-size:15px}
-.dot{display:inline-flex;align-items:center;gap:8px;font-size:15px}
-.dot::before{content:"";width:9px;height:9px;background:currentColor}
-.ok{color:var(--turq)}.warn{color:var(--red)}.sun{color:var(--orange-t)}
-.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
-@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
-@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:2px;height:24px;margin:0 auto}.arrow::after{right:-5px;top:auto;bottom:-1px;width:12px;height:9px;clip-path:polygon(0 0,100% 0,50% 100%)}.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){nav .links{display:none}nav .btn{margin-left:auto;padding:0 16px}.state{grid-template-columns:minmax(0,1fr) auto}.state .data{grid-column:1/-1}.cta{grid-template-columns:minmax(0,1fr)}}
-.btn:active,.chip:active{transform:translateY(1px)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;unicode-range:U+2030}
+
+:root{
+  color-scheme:light dark;
+  --papel:#F8F5F3;--folha:#FEFCFC;--betao:#E3DFDC;--betao-escuro:#BCB6B3;--traco:#D4D0CD;
+  --tinta:#201D1B;--aco:#4C4B4B;--cota:#67625E;
+  --laranja:#CD500E;--laranja-texto:#A8410B;--laranja-escuro:#8E370A;--realce:#F3D2BE;--sobre-laranja:#FEFCFC;
+  --margem:clamp(16px,4vw,64px);--calha:24px;
+  --g160:clamp(80px,calc(50.29px + 7.619vw),160px);
+  --g128:clamp(64px,calc(40.23px + 6.095vw),128px);
+  --g96:clamp(48px,calc(30.17px + 4.571vw),96px);
+  --fs-h1:clamp(42px,calc(26.4px + 4vw),84px);
+  --fs-h2:clamp(30px,calc(23.31px + 1.714vw),48px);
+  --fs-h3:clamp(20px,calc(18.51px + .381vw),24px);
+  --fs-lead:clamp(18px,calc(16.89px + .286vw),21px);
+  --fs-corpo:clamp(16px,calc(15.63px + .095vw),17px);
+  --curva:cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --papel:#191715;--folha:#211E1D;--betao:#2E2B29;--betao-escuro:#4B4744;--traco:#3A3735;
+    --tinta:#ECE9E6;--aco:#C4C0BD;--cota:#9F9A97;
+    --laranja:#E0661F;--laranja-texto:#EE8A4E;--laranja-escuro:#F4A270;--realce:#5A2E14;--sobre-laranja:#191715;
+  }
+}
+@supports (color:light-dark(#000,#fff)){
+  :root{
+    --papel:light-dark(#F8F5F3,#191715);--folha:light-dark(#FEFCFC,#211E1D);--betao:light-dark(#E3DFDC,#2E2B29);
+    --betao-escuro:light-dark(#BCB6B3,#4B4744);--traco:light-dark(#D4D0CD,#3A3735);
+    --tinta:light-dark(#201D1B,#ECE9E6);--aco:light-dark(#4C4B4B,#C4C0BD);--cota:light-dark(#67625E,#9F9A97);
+    --laranja:light-dark(#CD500E,#E0661F);--laranja-texto:light-dark(#A8410B,#EE8A4E);--laranja-escuro:light-dark(#8E370A,#F4A270);
+    --realce:light-dark(#F3D2BE,#5A2E14);--sobre-laranja:light-dark(#FEFCFC,#191715);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Archivo",Arial,sans-serif;font-size:var(--fs-corpo);line-height:1.6;font-weight:400;font-stretch:100%;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--realce);color:var(--tinta)}
+h1,h2,h3{font-weight:600;font-stretch:87.5%;margin:0;text-wrap:balance}
+p{margin:0 0 16px;max-width:66ch}
+a{color:var(--tinta);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--laranja-texto);outline-offset:2px}
+sub{font-size:14px;line-height:0;vertical-align:-.2em}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.saltar{position:absolute;left:16px;top:-64px;z-index:10;background:var(--folha);color:var(--tinta);padding:10px 16px;border:1px solid var(--tinta);border-radius:2px}
+.saltar:focus{top:8px}
+
+.grelha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--calha);width:min(1360px,calc(100% - 2 * var(--margem)));margin-inline:auto}
+.grelha>*{grid-column:1/-1;min-width:0}
+.anot{font-size:14px;font-stretch:75%;font-weight:500;line-height:1.35}
+
+/* Linha de estado e cabeçalho */
+.estado{border-bottom:1px solid var(--traco)}
+.estado p{grid-column:1/-1;margin:0;padding:8px 0;font-size:14px;line-height:1.45;color:var(--aco);max-width:none}
+.cab{height:72px;align-items:center}
+.cab-in{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{font-weight:700;font-stretch:87.5%;font-size:22px;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.cab nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;align-items:center}
+.cab nav a{font-weight:500;font-size:16px;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+
+/* Botões */
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:2px;background:var(--laranja-texto);color:var(--sobre-laranja);font:inherit;font-size:16px;font-weight:500;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color 150ms var(--curva),transform 150ms var(--curva)}
+.botao:hover{background:var(--laranja-escuro);color:var(--sobre-laranja)}
+.botao:active{transform:scale(.98)}
+
+/* Ritmo vertical: intervalos desiguais entre secções */
+.s160{padding-top:var(--g160)}.s128{padding-top:var(--g128)}.s96{padding-top:var(--g96)}
+h2{font-size:var(--fs-h2);line-height:1.05;letter-spacing:-.015em;margin-bottom:24px}
+h3{font-size:var(--fs-h3);line-height:1.2;margin:48px 0 24px}
+.lead{font-size:var(--fs-lead);line-height:1.45;color:var(--aco);max-width:40ch}
+.legenda{font-size:14px;line-height:1.45;color:var(--aco);margin:16px 0 0;max-width:46ch}
+.legenda b{font-weight:500;color:var(--tinta)}
+
+/* Capa */
+.capa{padding-top:clamp(40px,calc(20px + 4vw),80px);row-gap:0}
+.capa h1{font-size:var(--fs-h1);line-height:1;letter-spacing:-.025em;max-width:15ch}
+.capa-texto{margin-top:32px}
+.capa-texto .lead{margin-bottom:32px}
+.capa-acao{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.capa-acao span{font-size:14px;color:var(--aco)}
+.fig1{margin:48px 0 0}
+.axo{display:block;width:100%;height:auto;overflow:visible}
+.carimbo{border:1.5px solid var(--tinta);margin-top:24px}
+.carimbo-titulo{margin:0;padding:10px 12px;border-bottom:1px solid var(--tinta);font-weight:600;font-stretch:87.5%;font-size:16px;line-height:1.3;max-width:none;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.carimbo-titulo span{font-weight:500;font-stretch:75%;font-size:14px;color:var(--cota)}
+.carimbo dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--tinta)}
+.carimbo dl div{background:var(--papel);padding:10px 12px 12px}
+.carimbo dt{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);line-height:1.35}
+.carimbo dd{margin:4px 0 0;font-size:16px;line-height:1.4}
+
+/* Tabelas */
+.tabela{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums;font-size:16px;line-height:1.45}
+.tabela th{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);text-align:left;vertical-align:bottom;padding:0 16px 8px 0;border-bottom:1px solid var(--tinta)}
+.tabela td{vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--traco);height:44px}
+.tabela td:first-child{font-weight:500}
+.tabela th:last-child,.tabela td:last-child{padding-right:0}
+
+/* Esquema unifilar: limite do edifício */
+.esq{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);grid-template-rows:auto 56px auto 32px;padding-inline:24px;position:relative;margin-top:32px}
+.esq-fora{grid-column:3;grid-row:1;margin:0;padding-bottom:8px;text-align:center;font-weight:500;font-size:16px;max-width:none}
+.esq-sobe{grid-column:3;grid-row:2;justify-self:center;width:1.5px;background:var(--tinta)}
+.esq-limite{grid-column:1/-1;grid-row:2/-1;margin:28px -24px 0;position:relative;pointer-events:none}
+.esq-limite svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.esq-limite rect{fill:none;stroke:var(--tinta);stroke-width:1.5px;stroke-dasharray:16 5 2 5;width:calc(100% - 1.5px);height:calc(100% - 1.5px)}
+.esq-rotulo{grid-column:1/3;grid-row:2;align-self:start;justify-self:start;margin:28px 0 0 -8px;transform:translateY(-50%);background:var(--papel);padding:0 8px;color:var(--cota);max-width:none}
+.esq-no{grid-row:3;align-self:start;border:1px solid var(--tinta);background:var(--papel);padding:11px 16px 14px;position:relative}
+.esq-no strong{display:block;font-weight:500;line-height:1.4}
+.esq-no span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--aco)}
+.esq-sensores{grid-column:1}
+.esq-servidor{grid-column:3}
+.esq-fio{grid-row:3;align-self:start;margin-top:23px;height:1.5px;background:var(--tinta)}
+.esq-fio.f1{grid-column:2}.esq-fio.f2{grid-column:4}
+.esq-saidas{grid-column:5;grid-row:3;align-self:start;list-style:none;margin:0;padding:0 0 0 20px;display:grid;gap:8px;position:relative}
+.esq-saidas li{border:1px solid var(--tinta);background:var(--papel);padding:11px 16px;line-height:1.4;font-weight:500;position:relative}
+.esq-saidas li::before{content:"";position:absolute;left:-21px;top:22px;width:20px;border-top:1.5px solid var(--tinta)}
+.esq-saidas li:not(:last-child)::after{content:"";position:absolute;left:-21px;top:22px;bottom:-31px;border-left:1.5px solid var(--tinta)}
+
+/* Cadeia de permilagem */
+.cadeia-grafico{display:grid;grid-template-columns:auto 1fr auto;margin-top:32px}
+.cadeia{grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex}
+.cadeia li{flex:var(--pm) 1 0;min-width:0;display:grid;grid-template-rows:176px 32px auto}
+.cadeia .barras{position:relative;border-right:1px solid var(--traco)}
+.cadeia li:first-child .barras{border-left:1px solid var(--traco)}
+.cadeia .barras i{position:absolute;display:block;left:22%;right:22%;bottom:0}
+.cadeia .proprio{height:calc(min(var(--c),var(--q)) * 360%);background:var(--laranja)}
+.cadeia .sobra{bottom:calc(var(--q) * 360%);height:calc(max(0,var(--c) - var(--q)) * 360%);background:repeating-linear-gradient(-45deg,var(--laranja) 0 1.5px,transparent 1.5px 4.5px)}
+.cadeia .recebe .sobra{outline:1px solid var(--laranja);outline-offset:-1px}
+.cadeia .moldura{height:calc(var(--q) * 360%);border:1px solid var(--tinta)}
+.cadeia .consumo{left:8%;right:8%;bottom:calc(var(--c) * 360%);height:2px;margin-bottom:-1px;background:var(--tinta)}
+.cadeia .banda{display:flex;align-items:center;justify-content:center;border:1px solid var(--tinta);border-left:0;background:var(--betao);font-size:14px;font-stretch:75%;font-weight:500;line-height:1}
+.cadeia li:first-child .banda{border-left:1px solid var(--tinta)}
+.cadeia .vaga .banda{background:var(--papel)}
+.cadeia .rotulo{padding-top:6px;text-align:center;font-size:14px;font-stretch:75%;font-weight:500;line-height:1.3;color:var(--cota)}
+.cadeia .vaga .rotulo{color:var(--tinta)}
+.cadeia-grafico .e0,.cadeia-grafico .e1{margin-top:8px;font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota)}
+.cadeia-grafico .e0{grid-column:1}.cadeia-grafico .e1{grid-column:3}
+.chave{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 32px;font-size:14px;line-height:1.4;color:var(--aco)}
+.chave li{display:flex;align-items:center;gap:8px}
+.chave i{display:inline-block;flex:none;width:16px;height:16px}
+.k-quota{border:1px solid var(--tinta)}
+.k-proprio{background:var(--laranja)}
+.k-sobra{background:repeating-linear-gradient(-45deg,var(--laranja) 0 1.5px,transparent 1.5px 4.5px);outline:1px solid var(--laranja);outline-offset:-1px}
+.k-consumo{height:2px!important;background:var(--tinta)}
+.cascata{margin:0;padding-left:1.4em;max-width:62ch}
+.cascata li{padding-left:6px;margin-bottom:12px}
+.cascata li::marker{font-weight:600;font-stretch:87.5%}
+
+/* Relatório em folha A4 */
+.a4{background:var(--folha);border:1px solid var(--traco);padding:clamp(20px,4%,48px);aspect-ratio:210/297;display:flex;flex-direction:column;gap:16px;max-width:560px}
+.a4-topo{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--tinta);font-size:14px;color:var(--cota)}
+.a4-topo strong{font-weight:700;font-stretch:87.5%;font-size:16px;color:var(--tinta)}
+.a4 h3{margin:0;font-size:19px;line-height:1.3}
+.a4 p{margin:0;font-size:16px;line-height:1.55}
+.a4-pe{margin-top:auto;padding-top:10px;border-top:1px solid var(--traco);font-size:14px;color:var(--cota)}
+.planta{display:block;width:100%;height:auto;max-height:340px}
+.pl-parede{fill:var(--aco)}
+.pl-janela{stroke:var(--tinta);stroke-width:1px;vector-effect:non-scaling-stroke;fill:none}
+.pl-porta{stroke:var(--cota);stroke-width:1px;vector-effect:non-scaling-stroke;fill:none}
+svg[data-texto] text{font-family:"Archivo",Arial,sans-serif;font-size:calc(14px * var(--k,.05));font-stretch:75%;font-weight:500}
+.pl-rotulo{fill:var(--aco)}
+.tarefas{margin-top:24px}
+
+/* Axonometria */
+.ax-sil{stroke:var(--tinta);stroke-width:1.5px;stroke-linejoin:round}
+.ax-laje{fill:var(--betao)}
+.ax-corte{fill:var(--aco)}
+.ax-parede{fill:var(--betao);stroke:var(--tinta);stroke-width:.75px;stroke-linejoin:round}
+.ax-parede-sombra{fill:var(--betao-escuro);stroke:var(--tinta);stroke-width:.75px;stroke-linejoin:round}
+.ax-corte-parede{fill:var(--aco);stroke:var(--tinta);stroke-width:.75px;stroke-linejoin:round}
+.ax-sombra-contorno{fill:none;stroke:var(--tinta);stroke-width:2px;stroke-linejoin:round}
+.ax-sombra{fill:url(#ax-hachura)}
+.ax-hach-fundo{fill:var(--betao)}
+.ax-hach-linha{stroke:var(--betao-escuro)}
+.ax-pv{fill:var(--laranja);stroke:var(--tinta);stroke-width:.75px;stroke-linejoin:round}
+.ax-contorno{fill:none;stroke:var(--tinta);stroke-width:1.5px;stroke-linejoin:round}
+.axo polygon,.axo line{vector-effect:non-scaling-stroke}
+.ax-guia{stroke:var(--cota);stroke-width:1px}
+.ax-ponto{fill:var(--tinta)}
+.ax-rotulo{fill:var(--aco)}
+.axo.compacta .ax-chamada{display:none}
+
+/* Colofão */
+.colofao{padding-bottom:48px}
+.colofao .carimbo{grid-column:1/-1}
+.colofao dl{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+.colofao .marca{font-size:22px;display:block}
+
+@media (min-width:1100px){
+  .c-texto{grid-column:4/10}
+  .c-largo{grid-column:4/13}
+  .c-legenda{grid-column:1/4}
+  .capa h1{grid-column:1/7;grid-row:1}
+  .capa-texto{grid-column:1/5;grid-row:2;margin-top:40px}
+  .fig1{grid-column:5/13;grid-row:2/4;margin-top:40px}
+  .capa .legenda.l1{grid-column:1/5;grid-row:3;align-self:end;margin:0 0 8px}
+  .capa .carimbo{grid-column:5/13;grid-row:4}
+  .lado{grid-row:span 3;align-self:end}
+  .rel-a4{grid-column:4/9}
+  .rel-lado{grid-column:9/13}
+  .rel-lado .tarefas{margin-top:0}
+  .rel-legenda{grid-column:1/4;grid-row:3;align-self:end}
+}
+@media (max-width:1099px){
+  .capa .legenda.l1{margin-bottom:0}
+  .rel-lado{margin-top:32px}
+}
+@media (max-width:767px){
+  :root{--calha:16px}
+  .carimbo dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .colofao dl{grid-template-columns:minmax(0,1fr)}
+  .esq{grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:auto 56px auto 28px auto 28px auto 24px;padding-inline:16px}
+  .esq-fora{grid-column:1/-1;text-align:right}
+  .esq-sobe{grid-column:2;grid-row:2/5}
+  .esq-limite{margin:28px -16px 0}
+  .esq-rotulo{grid-column:1}
+  .esq-sensores{grid-column:1;grid-row:3}
+  .esq-fio{margin:0;width:1.5px;height:auto;justify-self:center}
+  .esq-fio.f1{grid-column:1;grid-row:4}
+  .esq-servidor{grid-column:1/-1;grid-row:5}
+  .esq-fio.f2{grid-column:1;grid-row:6}
+  .esq-saidas{grid-column:1/-1;grid-row:7}
+}
+@media (max-width:639px){
+  .tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tabela,.tabela tbody,.tabela tr,.tabela td{display:block;width:100%}
+  .tabela tr{border-bottom:1px solid var(--traco);padding:8px 0}
+  .tabela tr:first-child{border-top:1px solid var(--tinta)}
+  .tabela td{border:0;height:auto;padding:4px 0;display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:12px}
+  .tabela td::before{content:attr(data-rotulo);font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);line-height:1.6}
+}
+@media (max-width:599px){
+  .cadeia-grafico{grid-template-columns:1fr}
+  .cadeia{flex-direction:column}
+  .cadeia li{flex:none;height:calc(var(--pm) * .72px);grid-template-rows:none;grid-template-columns:64px 40px minmax(0,1fr);grid-template-areas:"rot banda barras"}
+  .cadeia .barras{grid-area:barras;border-right:0;border-bottom:1px solid var(--traco)}
+  .cadeia li:first-child .barras{border-left:0;border-top:1px solid var(--traco)}
+  .cadeia .barras i{left:0;right:auto;top:20%;bottom:20%;height:auto}
+  .cadeia .proprio{width:calc(min(var(--c),var(--q)) * 360%)}
+  .cadeia .sobra{left:calc(var(--q) * 360%);width:calc(max(0,var(--c) - var(--q)) * 360%)}
+  .cadeia .moldura{width:calc(var(--q) * 360%)}
+  .cadeia .consumo{left:calc(var(--c) * 360%);top:8%;bottom:8%;width:2px;margin:0 0 0 -1px}
+  .cadeia .banda{grid-area:banda;border:1px solid var(--tinta);border-top:0}
+  .cadeia li:first-child .banda{border-top:1px solid var(--tinta)}
+  .cadeia .rotulo{grid-area:rot;padding:0 8px 0 0;text-align:left;align-self:center}
+  .cadeia-grafico .e0{order:-1;margin:0 0 8px 64px}
+  .cadeia-grafico .e1{grid-column:1;margin-left:64px}
+}
+@media (max-width:420px){
+  .cab nav ul{gap:16px}
+  .marca{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important}
+  .botao:active{transform:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="mark" href="#topo"><i></i><b>Poli</b><span>Living</span></a>
-  <div class="links"><a href="#conceito">Conceito</a><a href="#como">Como funciona</a><a href="#ia">Agente local</a><a href="#partilha">Partilha solar</a><a href="#gestao">Gestão</a></div>
-  <a class="btn" href="plataforma.html">Entrar na plataforma</a>
-</div></nav>
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
 
-<section class="band" id="topo"><div class="wrap hero">
-  <div>
-    <h1>Casas que duram.</h1>
-    <p class="lead">Habitação acessível em painéis pré-fabricados. O edifício mede o seu estado e avisa antes de os problemas aparecerem.</p>
-    <div class="ctas"><a class="btn" href="plataforma.html">Ver a plataforma</a><a class="btn ghost" href="#conceito">Como é feito</a></div>
-    <p class="note" style="margin-top:32px">Primeiro edifício: Renda Acessível, Pombal. Piso 0 e três pisos.</p>
+<div class="estado"><div class="grelha"><p>Conceito em desenvolvimento. Valores ilustrativos. Atualizado a 1 de dezembro de 2026.</p></div></div>
+
+<header class="cab grelha">
+  <div class="cab-in">
+    <a class="marca" href="#conteudo">PoliLiving</a>
+    <nav aria-label="Principal"><ul><li><a href="#contactos">Contactos</a></li><li><a href="plataforma.html">Abrir a demonstração</a></li></ul></nav>
   </div>
-  <div class="fig" id="axo" role="img" aria-label="Axonometria explodida do edifício: quatro pisos e a cobertura com painéis solares, com sensores assinalados"></div>
-</div></section>
+</header>
 
-<section class="band soft" id="conceito"><div class="wrap">
-  <h2>Monitorização passiva em três camadas.</h2>
-  <p class="lead" style="margin-bottom:0">Os sistemas funcionam sem intervenção do inquilino. A informação é tratada no edifício e chega a quem gere sob a forma de alertas e ordens de trabalho.</p>
-  <div class="cols">
-    <div class="col"><h3>Envolvente e estrutura</h3><p>Humidade sob a membrana da cobertura, nível de água nas caleiras, juntas de fachada e inclinação dos painéis. Sensores colocados no fabrico.</p><span class="data">cerca de 20 sensores</span></div>
-    <div class="col"><h3>Cada fogo</h3><p>Humidade e temperatura em cada divisão, fugas de água, CO2 no quarto e fumo. Avisa semanas antes do bolor.</p><span class="data">5 a 7 sensores por fogo</span></div>
-    <div class="col sig"><h3>Energia</h3><p>Fotovoltaico, solar térmico e bomba de calor geridos em conjunto. O excedente do meio-dia aquece a água: a bateria mais barata que existe.</p><span class="data">autoconsumo coletivo</span></div>
-  </div>
-</div></section>
+<main id="conteudo">
 
-<section class="band" id="como"><div class="wrap">
-  <h2>Processamento local, sem dependência da internet.</h2>
-  <p class="lead" style="margin-bottom:0">Os sensores falam por rádio com um pequeno servidor na zona técnica. Os dados das casas não saem do prédio; uma ligação 4G dedicada serve só para atualizações e alertas.</p>
-  <div class="flow">
-    <div class="node"><b>Sensores e equipamentos</b><p>Rádio para os sensores a pilha. Cabo para inversor, bomba de calor e VMC.</p><p class="data">LoRaWAN, Zigbee e Modbus</p></div>
-    <div class="arrow" aria-hidden="true"></div>
-    <div class="node hub"><b>Servidor local</b><p>Um mini PC recolhe, guarda e analisa. Um modelo de linguagem aberto gera relatórios e ordens de trabalho durante a noite.</p><p class="data">Home Assistant e modelo aberto</p></div>
-    <div class="arrow" aria-hidden="true"></div>
-    <div class="outs"><div>Relatório de cada casa</div><div>Painel de gestão</div><div>Ecrã da entrada</div></div>
-  </div>
-</div></section>
-
-<section class="band soft" id="ia"><div class="wrap split">
-  <div>
-    <h2>Agente local de operação.</h2>
-    <p class="lead">Um modelo de linguagem aberto, no servidor do edifício, produz os relatórios de cada fogo, converte alarmes em ordens de trabalho e prepara as comunicações aos inquilinos. A atuação sobre equipamentos segue regras fixas e as permissões definidas pelo gestor.</p>
-    <div class="rows">
-      <div class="row"><span>Relatório mensal de cada casa</span><span class="data">por fogo</span></div>
-      <div class="row"><span>Alarmes escritos como tarefas</span><span class="data">gestão</span></div>
-      <div class="row"><span>Manual da casa, entrada e saída</span><span class="data">por contrato</span></div>
-      <div class="row"><span>Textos do ecrã da entrada</span><span class="data">diário</span></div>
+<section class="capa grelha" aria-labelledby="capa-titulo">
+  <h1 id="capa-titulo">Habitação de renda acessível em Pombal, com lajes e paredes feitas em fábrica</h1>
+  <div class="capa-texto">
+    <p class="lead">O edifício mede o seu próprio estado e avisa antes de os problemas aparecerem. Os dados das casas ficam no prédio e a energia solar da cobertura é repartida pelas frações.</p>
+    <div class="capa-acao">
+      <a class="botao" href="plataforma.html">Abrir a demonstração</a>
+      <span>Simulação com dados fictícios</span>
     </div>
   </div>
-  <div class="paper">
-    <span class="note">Exemplo com valores fictícios. Fogo 2.1, novembro.</span>
-    <p class="big">Este mês a sua casa gastou 212 kWh, menos 18 % do que a média do prédio.</p>
-    <p>O sol pagou 41 % da sua eletricidade e quase toda a água quente.</p>
-    <p>O quarto teve humidade alta em 6 noites. Abrir a janela 10 minutos de manhã resolve.</p>
-    <span class="note">Também em inglês, francês, ucraniano, hindi e nepali.</span>
+  <figure class="fig1">
+    <svg id="fig-axo" class="axo" data-texto viewBox="-22.6 -22.4 56.9 42.75" role="img" aria-labelledby="fig1-titulo" aria-describedby="fig1-legenda"><title id="fig1-titulo">Axonometria explodida do edifício: piso 0, pisos 1 a 3 e cobertura com painéis fotovoltaicos</title></svg>
+  </figure>
+  <p class="legenda l1" id="fig1-legenda"><b>Fig. 1</b> Axonometria explodida, do piso 0 à cobertura. As paredes estão cortadas a 1,2&nbsp;m do pavimento e os cortes das lajes Vigobloco e das paredes Baupanel estão preenchidos a cheio. Sombras calculadas para as 14:15 de 1 de dezembro, com orientação ilustrativa.</p>
+  <div class="carimbo">
+    <p class="carimbo-titulo">Ficha do edifício <span>Valores ilustrativos</span></p>
+    <dl>
+      <div><dt>Local</dt><dd>Pombal</dd></div>
+      <div><dt>Regime</dt><dd>Renda acessível</dd></div>
+      <div><dt>Pisos</dt><dd>Piso 0 e três pisos</dd></div>
+      <div><dt>Frações</dt><dd>Catorze, sete T1 e sete T2</dd></div>
+      <div><dt>Sistema construtivo</dt><dd>Lajes e painéis Vigobloco, paredes de limite Baupanel</dd></div>
+      <div><dt>Energia</dt><dd>Fotovoltaico na cobertura, partilhado por permilagem</dd></div>
+    </dl>
   </div>
-</div></section>
+</section>
 
-<section class="band" id="gestao"><div class="wrap">
-  <div class="dash"><div><h2>Gestão centralizada num painel.</h2><p class="lead" style="margin:0">O modelo de gestão fica por definir. A operação diária concentra-se num único painel: estado do edifício, alertas por prioridade e ordens de trabalho.</p></div></div>
-  <div style="margin-top:36px;border-top:1px solid var(--ink)">
-    <div class="state"><b>Envolvente e estrutura</b><span class="dot ok">Normal</span><span class="data">23 sensores, todos a comunicar</span></div>
-    <div class="state"><b>Fogos</b><span class="dot warn">1 aviso</span><span class="data">Fogo 2.1: humidade alta no quarto, 6 noites</span></div>
-    <div class="state"><b>Energia</b><span class="dot sun">A produzir</span><span class="data">148 kWh hoje, 41 % consumidos no prédio</span></div>
-    <div class="state"><b>Equipamentos</b><span class="dot">1 tarefa</span><span class="data">Filtro da VMC do fogo 3.2: trocar em 12 dias</span></div>
+<section class="grelha s160" aria-labelledby="sistema-titulo">
+  <h2 class="c-texto" id="sistema-titulo">Sistema construtivo</h2>
+  <div class="c-texto">
+    <p>As lajes e os painéis estruturais são pré-fabricados Vigobloco; as paredes de limite são painéis Baupanel. Tudo é feito em fábrica. Em obra, os painéis são montados e revestidos. Os sensores da envolvente são colocados nos painéis durante o fabrico, antes de chegarem à obra.</p>
   </div>
-  <p class="note">Exemplo com valores fictícios.</p>
-</div></section>
+  <div class="c-largo" style="margin-top:24px">
+    <table class="tabela" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Elemento</th><th role="columnheader" scope="col">Sistema</th><th role="columnheader" scope="col">Feito em fábrica</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Lajes</td><td role="cell" data-rotulo="Sistema">Lajes pré-fabricadas Vigobloco</td><td role="cell" data-rotulo="Feito em fábrica">Sim</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Estrutura e paredes interiores</td><td role="cell" data-rotulo="Sistema">Painéis pré-fabricados Vigobloco</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Paredes de limite</td><td role="cell" data-rotulo="Sistema">Painéis Baupanel</td><td role="cell" data-rotulo="Feito em fábrica">Sim</td><td role="cell" data-rotulo="Feito em fábrica">Sim</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Sensores da envolvente</td><td role="cell" data-rotulo="Sistema">Colocados nos painéis</td><td role="cell" data-rotulo="Feito em fábrica">Sim, durante o fabrico</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Revestimento</td><td role="cell" data-rotulo="Sistema">Aplicado sobre os painéis</td><td role="cell" data-rotulo="Feito em fábrica">Não, em obra</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Elemento">Cobertura fotovoltaica</td><td role="cell" data-rotulo="Sistema">Painéis solares sobre a laje de cobertura</td><td role="cell" data-rotulo="Feito em fábrica">Não, montada em obra</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-<section class="band soft" id="partilha"><div class="wrap split">
-  <div>
-    <h2>Partilha solar por permilagem.</h2>
-    <p class="lead">A cobertura produz para o edifício inteiro. A cada 15 minutos, a produção é repartida pelas frações na proporção da sua permilagem: um T2 recebe mais do que um T1.</p>
-    <div class="rows">
-      <div class="row"><span>Quota de cada fração pela permilagem</span><span class="data">1</span></div>
-      <div class="row"><span>Sobra de quem consome menos, para quem consome mais</span><span class="data">2</span></div>
-      <div class="row"><span>Partes comuns: elevador, iluminação, ventilação</span><span class="data">3</span></div>
-      <div class="row"><span>Água quente aquecida antecipadamente</span><span class="data">4</span></div>
-      <div class="row"><span>Venda à rede, receita para o fundo do edifício</span><span class="data">5</span></div>
+<section class="grelha s96" aria-labelledby="mede-titulo">
+  <h2 class="c-texto" id="mede-titulo">O que o edifício mede</h2>
+  <div class="c-texto">
+    <p>A monitorização é passiva e tem três camadas. Funciona sem intervenção do inquilino: a informação é tratada no edifício e chega a quem gere sob a forma de alertas e ordens de trabalho. Dentro de cada casa, avisa semanas antes de aparecer bolor.</p>
+  </div>
+  <div class="c-largo" style="margin-top:24px">
+    <table class="tabela" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Camada</th><th role="columnheader" scope="col">Onde</th><th role="columnheader" scope="col">O que mede</th><th role="columnheader" scope="col">Quantidade</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-rotulo="Camada">Envolvente e estrutura</td><td role="cell" data-rotulo="Onde">Cobertura, caleiras e fachadas</td><td role="cell" data-rotulo="O que mede">Humidade sob a membrana da cobertura, nível de água nas caleiras, juntas de fachada e inclinação dos painéis</td><td role="cell" data-rotulo="Quantidade">Cerca de 20 sensores</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Camada">Cada fogo</td><td role="cell" data-rotulo="Onde">Todas as divisões</td><td role="cell" data-rotulo="O que mede">Humidade e temperatura, fugas de água, CO<sub>2</sub> no quarto e fumo</td><td role="cell" data-rotulo="Quantidade">5 a 7 sensores por fogo</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Camada">Energia</td><td role="cell" data-rotulo="Onde">Cobertura e zona técnica</td><td role="cell" data-rotulo="O que mede">Produção fotovoltaica, solar térmico e bomba de calor, geridos em conjunto</td><td role="cell" data-rotulo="Quantidade">Contagem por fração, a cada 15 minutos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="grelha s128" aria-labelledby="dados-titulo">
+  <h2 class="c-texto" id="dados-titulo">Os dados das casas não saem do prédio</h2>
+  <div class="c-texto">
+    <p>Os sensores comunicam com um pequeno servidor na zona técnica: por rádio, os que funcionam a pilha; por cabo, o inversor, a bomba de calor e a ventilação. O servidor recolhe, guarda e analisa, e o edifício funciona sem internet. Uma ligação 4G dedicada serve só para atualizações e alertas.</p>
+  </div>
+  <figure class="c-largo" style="margin:0" aria-labelledby="fig2-legenda">
+    <div class="esq">
+      <p class="esq-fora">4G: só atualizações e alertas</p>
+      <span class="esq-sobe" aria-hidden="true"></span>
+      <div class="esq-limite" aria-hidden="true"><svg><rect x="0.75" y="0.75" width="99%" height="99%"/></svg></div>
+      <p class="esq-rotulo anot">Limite do edifício</p>
+      <div class="esq-no esq-sensores"><strong>Sensores e equipamentos</strong><span>Rádio para os sensores a pilha; cabo para o inversor, a bomba de calor e a ventilação</span></div>
+      <span class="esq-fio f1" aria-hidden="true"></span>
+      <div class="esq-no esq-servidor"><strong>Servidor local</strong><span>Recolhe, guarda e analisa. O assistente local trabalha durante a noite</span></div>
+      <span class="esq-fio f2" aria-hidden="true"></span>
+      <ul class="esq-saidas"><li>Relatório de cada casa</li><li>Painel de gestão</li><li>Ecrã da entrada</li></ul>
+    </div>
+  </figure>
+  <p class="legenda c-texto" id="fig2-legenda"><b>Fig. 2</b> Esquema unifilar. Dentro do limite do edifício ficam os sensores, o servidor local e o que ele produz. Só a ligação 4G atravessa o limite, e apenas com atualizações e alertas.</p>
+</section>
+
+<section class="grelha s160" aria-labelledby="partilha-titulo">
+  <h2 class="c-texto" id="partilha-titulo">Partilha solar por permilagem</h2>
+  <div class="c-texto">
+    <p>A cobertura produz para o edifício inteiro. A cada 15 minutos, a produção é repartida pelas frações na proporção da sua permilagem, e a permilagem vem da área: as 14 frações somam 1&nbsp;064&nbsp;m², um T2 com 87&nbsp;m² tem 81,8&nbsp;‰ e um T1 com 65&nbsp;m² tem 61,1&nbsp;‰. Um T2 recebe mais do que um T1.</p>
+  </div>
+  <figure class="c-largo" style="margin:0" aria-labelledby="fig3-legenda">
+    <div class="cadeia-grafico">
+      <ol class="cadeia" aria-label="Cadeia de permilagem com as 14 frações">
+        <li class="recebe" style="--pm:81.77;--q:0.215;--c:0.236"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">0.1</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 0.1, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,24 kW, dos quais 0,02 kW são sobra de outras frações.</span></li>
+        <li class="vaga" style="--pm:61.09;--q:0.161;--c:0.040"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">0.2</span><span class="rotulo" aria-hidden="true">Vaga<br>61,1 ‰</span><span class="sr">Fração 0.2, T1 vaga, 61,1 ‰: quota de 0,16 kW, quase toda cedida às outras frações.</span></li>
+        <li class="recebe" style="--pm:81.77;--q:0.215;--c:0.245"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">1.1</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 1.1, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,24 kW, dos quais 0,03 kW são sobra de outras frações.</span></li>
+        <li style="--pm:61.09;--q:0.161;--c:0.143"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">1.2</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 1.2, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,14 kW, todo coberto pela própria quota.</span></li>
+        <li style="--pm:81.77;--q:0.215;--c:0.190"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">1.3</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 1.3, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,19 kW, todo coberto pela própria quota.</span></li>
+        <li class="recebe" style="--pm:61.09;--q:0.161;--c:0.176"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">1.4</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 1.4, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,18 kW, dos quais 0,02 kW são sobra de outras frações.</span></li>
+        <li class="recebe" style="--pm:81.77;--q:0.215;--c:0.249"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">2.1</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 2.1, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,25 kW, dos quais 0,03 kW são sobra de outras frações.</span></li>
+        <li class="recebe" style="--pm:61.09;--q:0.161;--c:0.183"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">2.2</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 2.2, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,18 kW, dos quais 0,02 kW são sobra de outras frações.</span></li>
+        <li style="--pm:81.77;--q:0.215;--c:0.156"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">2.3</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 2.3, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,16 kW, todo coberto pela própria quota.</span></li>
+        <li style="--pm:61.09;--q:0.161;--c:0.162"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">2.4</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 2.4, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,16 kW, praticamente igual à quota.</span></li>
+        <li style="--pm:81.77;--q:0.215;--c:0.198"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">3.1</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 3.1, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,20 kW, todo coberto pela própria quota.</span></li>
+        <li class="recebe" style="--pm:61.09;--q:0.161;--c:0.187"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">3.2</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 3.2, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,19 kW, dos quais 0,03 kW são sobra de outras frações.</span></li>
+        <li class="recebe" style="--pm:81.77;--q:0.215;--c:0.227"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">3.3</span><span class="rotulo" aria-hidden="true">T2<br>81,8 ‰</span><span class="sr">Fração 3.3, T2, 81,8 ‰: quota de 0,22 kW, consumo de 0,23 kW, dos quais 0,01 kW são sobra de outras frações.</span></li>
+        <li class="recebe" style="--pm:61.09;--q:0.161;--c:0.171"><span class="barras" aria-hidden="true"><i class="proprio"></i><i class="sobra"></i><i class="moldura"></i><i class="consumo"></i></span><span class="banda" aria-hidden="true">3.4</span><span class="rotulo" aria-hidden="true">T1<br>61,1 ‰</span><span class="sr">Fração 3.4, T1, 61,1 ‰: quota de 0,16 kW, consumo de 0,17 kW, dos quais 0,01 kW são sobra de outras frações.</span></li>
+      </ol>
+      <span class="e0" aria-hidden="true">0&nbsp;‰</span>
+      <span class="e1" aria-hidden="true">1&nbsp;000&nbsp;‰</span>
+    </div>
+    <ul class="chave">
+      <li><i class="k-quota" aria-hidden="true"></i>Quota pela permilagem: 0,22&nbsp;kW num T2, 0,16&nbsp;kW num T1</li>
+      <li><i class="k-proprio" aria-hidden="true"></i>Sol da própria quota</li>
+      <li><i class="k-sobra" aria-hidden="true"></i>Sobra recebida de frações que consomem menos</li>
+      <li><i class="k-consumo" aria-hidden="true"></i>Consumo da fração</li>
+    </ul>
+  </figure>
+  <p class="legenda c-texto" id="fig3-legenda"><b>Fig. 3</b> Cadeia de permilagem de 0 a 1&nbsp;000&nbsp;‰, uma divisão por fração. Simulação para as 16:55 de 1 de dezembro, com céu limpo e o sol já baixo: a cobertura produz 2,6&nbsp;kW e cobre o consumo de todas as casas. A fração 0.2 está vaga e cede quase toda a sua quota.</p>
+  <h3 class="c-texto">O que acontece à produção, por ordem</h3>
+  <ol class="cascata c-texto">
+    <li>Cada fração recebe a sua quota, pela permilagem.</li>
+    <li>A sobra de quem consome menos passa a quem consome mais.</li>
+    <li>O que ainda sobra vai para as partes comuns: elevador, iluminação e ventilação.</li>
+    <li>Depois, aquece antecipadamente a água quente das frações.</li>
+    <li>O resto é vendido à rede, e a receita vai para o fundo do edifício.</li>
+  </ol>
+</section>
+
+<section class="grelha s128" aria-labelledby="relatorio-titulo">
+  <h2 class="c-texto" id="relatorio-titulo">Um relatório por casa, escrito no próprio edifício</h2>
+  <div class="c-texto">
+    <p>O assistente local é um modelo de linguagem aberto que corre no servidor do edifício. Durante a noite escreve o relatório mensal de cada casa, transforma alarmes em ordens de trabalho e prepara as comunicações aos inquilinos. Não comanda equipamentos: a atuação segue regras fixas e as permissões definidas pelo gestor.</p>
+  </div>
+  <div class="rel-a4" style="margin-top:24px">
+    <article class="a4" aria-label="Exemplo de relatório mensal do fogo 2.1">
+      <header class="a4-topo"><strong>PoliLiving</strong><span>Fogo 2.1, T2 com 87&nbsp;m²</span><span>Relatório de novembro de 2026</span></header>
+      <svg class="planta" data-texto viewBox="-0.5 -0.5 11.2 9.5" role="img" aria-label="Planta do fogo 2.1: sala, cozinha, entrada, banho, quarto e quarto 2">
+        <g class="pl-parede">
+          <rect x="0" y="0" width="1.2" height=".3"/><rect x="3" y="0" width="1.8" height=".3"/><rect x="5.8" y="0" width="1.6" height=".3"/><rect x="9.2" y="0" width="1" height=".3"/>
+          <rect x="0" y="8.2" width="4.6" height=".3"/><rect x="5.6" y="8.2" width="4.6" height=".3"/>
+          <rect x="0" y=".3" width=".3" height="5.2"/><rect x="0" y="7.3" width=".3" height=".9"/>
+          <rect x="9.9" y=".3" width=".3" height="3.9"/><rect x="9.9" y="7.4" width=".3" height=".8"/>
+          <rect x="4.14" y=".3" width=".12" height="2.7"/><rect x="4.14" y="3.85" width=".12" height="2.75"/><rect x="4.14" y="7.45" width=".12" height=".75"/>
+          <rect x=".3" y="3.94" width="3.84" height=".12"/>
+          <rect x="6.34" y=".3" width=".12" height="3.7"/><rect x="6.34" y="6.5" width=".12" height="1.7"/>
+          <rect x="4.26" y="2.54" width=".64" height=".12"/><rect x="5.7" y="2.54" width=".64" height=".12"/>
+          <rect x="6.46" y="2.94" width="1.14" height=".12"/><rect x="9.6" y="2.94" width=".3" height=".12"/>
+        </g>
+        <g class="pl-janela">
+          <path d="M1.2 .1H3M1.2 .2H3M4.8 .1H5.8M4.8 .2H5.8M7.4 .1H9.2M7.4 .2H9.2M.1 5.5V7.3M.2 5.5V7.3M10 4.2V7.4M10.1 4.2V7.4"/>
+        </g>
+        <g class="pl-porta">
+          <path d="M4.6 8.2V7.2M5.6 8.2A1 1 0 0 0 4.6 7.2"/>
+          <path d="M4.14 3H3.29M4.14 3.85A.85 .85 0 0 1 3.29 3"/>
+          <path d="M4.14 7.45H3.29M4.14 6.6A.85 .85 0 0 0 3.29 7.45"/>
+          <path d="M5.7 2.6V1.8M4.9 2.6A.8 .8 0 0 1 5.7 1.8"/>
+        </g>
+        <g class="pl-rotulo" text-anchor="middle" dominant-baseline="middle">
+          <text x="2.22" y="2">Quarto</text><text x="2.22" y="6.1">Quarto 2</text><text x="5.3" y="1.3">Banho</text><text x="5.3" y="5.5">Entrada</text><text x="8.15" y="1.6">Cozinha</text><text x="8.15" y="5.7">Sala</text>
+        </g>
+      </svg>
+      <h3>Este mês a sua casa gastou 212&nbsp;kWh, menos 18&nbsp;% do que a média do prédio.</h3>
+      <p>O sol cobriu 41&nbsp;% da sua eletricidade e quase toda a água quente.</p>
+      <p>O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.</p>
+      <p class="a4-pe">Exemplo com valores fictícios.</p>
+    </article>
+  </div>
+  <div class="rel-lado">
+    <p class="lead" style="margin-bottom:24px">Também em inglês, francês e ucraniano.</p>
+    <table class="tabela tarefas" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">O que escreve</th><th role="columnheader" scope="col">Quando</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-rotulo="O que escreve">Relatório mensal de cada casa</td><td role="cell" data-rotulo="Quando">Todos os meses</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="O que escreve">Ordens de trabalho a partir dos alarmes</td><td role="cell" data-rotulo="Quando">Durante a noite</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="O que escreve">Manual da casa, entrada e saída</td><td role="cell" data-rotulo="Quando">Em cada contrato</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="O que escreve">Textos do ecrã da entrada</td><td role="cell" data-rotulo="Quando">Todos os dias</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="legenda rel-legenda"><b>Fig. 4</b> Relatório de novembro do fogo 2.1, um T2, com a planta da casa. Os valores são fictícios.</p>
+</section>
+
+<section class="grelha s96" aria-labelledby="quem-titulo">
+  <h2 class="c-texto" id="quem-titulo">Quem vê o quê</h2>
+  <div class="c-texto">
+    <p>Há duas vistas, com dados separados. O inquilino vê a sua casa, a sua quota solar e o estado do edifício, no ecrã da casa ou no telemóvel. O administrador trabalha num painel de gestão com o estado do edifício, os alertas por prioridade e as ordens de trabalho. O modelo de gestão ainda está por definir.</p>
+  </div>
+  <div class="c-largo" style="margin-top:24px">
+    <table class="tabela" role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Informação</th><th role="columnheader" scope="col">Inquilino</th><th role="columnheader" scope="col">Administrador</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell" data-rotulo="Informação">Leituras do interior da casa</td><td role="cell" data-rotulo="Inquilino">As da sua casa</td><td role="cell" data-rotulo="Administrador">Só com consentimento do inquilino, com prazo e registo de cada acesso</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Informação">Estados e alertas</td><td role="cell" data-rotulo="Inquilino">Os da sua casa e os do edifício</td><td role="cell" data-rotulo="Administrador">Os de todas as frações e os do edifício</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Informação">Energia</td><td role="cell" data-rotulo="Inquilino">O seu consumo e a sua quota solar</td><td role="cell" data-rotulo="Administrador">Os totais de cada fração, necessários para a partilha e a faturação</td></tr>
+        <tr role="row"><td role="cell" data-rotulo="Informação">Onde consulta</td><td role="cell" data-rotulo="Inquilino">No ecrã da casa ou no telemóvel</td><td role="cell" data-rotulo="Administrador">No painel de gestão</td></tr>
+      </tbody>
+    </table>
+    <div class="capa-acao" style="margin-top:40px">
+      <a class="botao" href="plataforma.html">Abrir a demonstração</a>
+      <span>As duas vistas, com dados fictícios</span>
     </div>
   </div>
-  <div>
-    <h2>Duas vistas, dados separados.</h2>
-    <p class="lead">O administrador gere o edifício e vê estados e alertas das frações. O inquilino vê a sua casa, a sua quota solar e o edifício, no ecrã da casa ou no telemóvel.</p>
-    <p class="lead" style="margin-top:0">As leituras do interior de uma casa só chegam ao administrador com consentimento do inquilino, com prazo e registo de cada acesso.</p>
+</section>
+
+</main>
+
+<footer class="colofao grelha s128" id="contactos" aria-label="Contactos">
+  <div class="carimbo">
+    <p class="carimbo-titulo">Contactos <span>Atualizado a 1 de dezembro de 2026</span></p>
+    <dl>
+      <div><dt>Marca</dt><dd><span class="marca">PoliLiving</span>Uma marca Poliune Solid Works, Lda.</dd></div>
+      <div><dt>Correio eletrónico</dt><dd><a href="mailto:info@poliune.pt">info@poliune.pt</a></dd></div>
+      <div><dt>Telefone</dt><dd><a href="tel:+351261856984">+351&nbsp;261&nbsp;856&nbsp;984</a></dd></div>
+      <div><dt>Estado</dt><dd>Conceito em desenvolvimento. Valores ilustrativos.</dd></div>
+    </dl>
   </div>
-</div></section>
-
-<section class="band soft"><div class="wrap cta">
-  <div><h2 style="margin:0">Demonstração da plataforma.</h2><p class="lead" style="margin:16px 0 0">Simulação da operação completa com dados fictícios, nas vistas de administrador e de inquilino: edifício em 3D, partilha solar, fundo do edifício, manutenção, comunicações e agente local.</p></div>
-  <a class="btn" href="plataforma.html">Entrar na plataforma</a>
-</div></section>
-
-<footer class="band" style="padding-block:28px"><div class="wrap">
-  <a class="mark" href="#topo" style="font-size:18px"><i></i><b>Poli</b><span>Living</span></a>
-  <span>Uma marca Poliune Solid Works, Lda.</span>
-  <span>info@poliune.pt</span><span>+351 261 856 984</span>
-  <span style="margin-left:auto">Conceito em desenvolvimento. Valores ilustrativos.</span>
-</div></footer>
+</footer>
 
 <script>
-{
-const box = document.getElementById('axo');
-const W = 20, D = 18, G = 6.2, T = 0.7;
-const P = (x, y, z) => [(x - y) * 0.866, (x + y) * 0.5 - z];
-const pts = a => a.map(p => P(...p).map(v => v.toFixed(2)).join(',')).join(' ');
-const quad = (x0, y0, x1, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
-const units = [[0.5, 0.5, 9.3, 8.2], [10.7, 0.5, 19.5, 8.2], [0.5, 9.8, 9.3, 17.5], [10.7, 9.8, 19.5, 17.5]];
-const sensors = [[3, 3, 'sky'], [15, 4, 'sky'], [6, 14, 'sky'], [16, 13, 'ink']];
-let s = '', pulse = '';
-for (let f = 0; f <= 4; f++) {
-  const z = f * G, roof = f === 4;
-  s += `<polygon points="${pts([[0, D, z], [W, D, z], [W, D, z - T], [0, D, z - T]])}" fill="var(--plane)" stroke="var(--ink)" stroke-width=".06"/>`;
-  s += `<polygon points="${pts([[W, 0, z], [W, D, z], [W, D, z - T], [W, 0, z - T]])}" fill="var(--soft)" stroke="var(--ink)" stroke-width=".06"/>`;
-  s += `<polygon points="${pts(quad(0, 0, W, D, z))}" fill="var(--bg)" stroke="var(--ink)" stroke-width=".08"/>`;
-  if (roof) {
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
-      const x0 = 1.5 + c * 9.5, y0 = 1.5 + r * 4;
-      s += `<polygon points="${pts(quad(x0, y0, x0 + 7.5, y0 + 2.6, z + 0.5))}" fill="none" stroke="var(--ink)" stroke-width=".09"/>`;
-    }
-    const [sx, sy] = P(9.5, 9, z);
-    pulse += `<rect x="${sx - .45}" y="${sy - .45}" width=".9" height=".9" fill="var(--sky)"/><rect class="pulse" x="${sx - .45}" y="${sy - .45}" width=".9" height=".9" fill="none" stroke="var(--sky)" stroke-width=".15"/>`;
-    continue;
-  }
-  units.forEach((u, i) => {
-    if (f === 0 && i < 2) return;
-    s += `<polygon points="${pts(quad(u[0], u[1], u[2], u[3], z))}" fill="none" stroke="var(--draft)" stroke-width=".05"/>`;
-  });
-  s += `<polygon points="${pts(quad(8.4, 7.4, 11.6, 10.6, z))}" fill="var(--plane)"/>`;
-  sensors.forEach(([x, y, c], i) => {
-    const [sx, sy] = P(x, y, z);
-    const hot = f === 2 && i === 0;
-    const col = hot ? 'var(--orange)' : c === 'sky' ? 'var(--sky)' : 'var(--ink)';
-    s += `<rect x="${sx - .4}" y="${sy - .4}" width=".8" height=".8" fill="${col}"/>`;
-    if (hot) pulse += `<rect class="pulse" x="${sx - .4}" y="${sy - .4}" width=".8" height=".8" fill="none" stroke="var(--orange)" stroke-width=".15"/>`;
-  });
-}
-const [ax, ay] = P(0, 0, 4 * G + 0.6), minX = P(0, D, 0)[0], maxX = P(W, 0, 0)[0];
-const minY = ay - 1.5, maxY = P(W, D, -T)[1] + 1;
-box.innerHTML = `<svg viewBox="${(minX - 1).toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX + 2).toFixed(1)} ${(maxY - minY).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}${pulse}</svg>`;
-}
-</script>
+/* Axonometria explodida do edifício: lajes, paredes cortadas a 1,2 m e cobertura fotovoltaica.
+   Eixos do desenho em metros: x de 0 a 20, y de 0 a 18; a face y = 18 fica a sudeste e a face x = 20 a nordeste. */
+(function () {
+  var svg = document.getElementById('fig-axo');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 20, D = 18, G = 5.2, T = 0.35, HP = 1.2, HR = 0.6;
+  /* Sombra precalculada para as 14:15 de 1 de dezembro em Pombal (sol a 208° de azimute e 23° de altura):
+     deslocamento no plano, nos eixos do desenho, por cada metro de altura do elemento. */
+  var SOMBRA = [2.238, -0.680];
+  var P = function (x, y, z) { return [(x - y) * 0.866, (x + y) * 0.5 - z]; };
+  var pts = function (a) { return a.map(function (p) { var q = P(p[0], p[1], p[2]); return q[0].toFixed(3) + ',' + q[1].toFixed(3); }).join(' '); };
+  var quad = function (x0, y0, x1, y1, z) { return [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]; };
+  var caixa = function (x0, y0, x1, y1, z0, z1, tipo) { return {x0: x0, y0: y0, x1: x1, y1: y1, z0: z0, z1: z1, tipo: tipo || 'parede'}; };
 
+  /* Paredes de um piso: contorno, núcleo de escadas e elevador, divisão entre frações e divisórias interiores. */
+  function paredes(piso) {
+    var r = [
+      [0, 0, 20, .3], [0, 17.7, 20, 18], [0, .3, .3, 17.7], [19.7, .3, 20, 17.7],
+      [8.4, 7.4, 11.6, 7.6], [8.4, 10.4, 11.6, 10.6], [8.4, 7.6, 8.6, 10.4], [11.4, 7.6, 11.6, 10.4],
+      [9.9, 10.6, 10.1, 17.7], [.3, 8.9, 8.4, 9.1], [11.6, 8.9, 19.7, 9.1],
+      [.3, 13.44, 5.5, 13.56], [4.94, 14.7, 5.06, 17.7], [14.5, 13.44, 19.7, 13.56], [14.94, 14.7, 15.06, 17.7]
+    ];
+    if (piso > 0) r.push([9.9, .3, 10.1, 7.4], [.3, 4.44, 5.5, 4.56], [4.94, .3, 5.06, 3.3], [14.5, 4.44, 19.7, 4.56], [14.94, .3, 15.06, 3.3]);
+    return r.map(function (a) { return caixa(a[0], a[1], a[2], a[3], 0, HP); });
+  }
+  function cobertura() {
+    var r = [caixa(0, 0, 20, .3, 0, HR), caixa(0, 17.7, 20, 18, 0, HR), caixa(0, .3, .3, 17.7, 0, HR), caixa(19.7, .3, 20, 17.7, 0, HR)];
+    [1.3, 11.1].forEach(function (x) { [1.4, 5.5, 9.6, 13.7].forEach(function (y) { r.push(caixa(x, y, x + 7.6, y + 2.6, .3, .42, 'pv')); }); });
+    return r;
+  }
+
+  /* Ordem de desenho: uma caixa atrás de outra no eixo x ou y desenha-se primeiro. */
+  function ordenar(cx) {
+    var n = cx.length, e = 1e-6, seg = cx.map(function () { return []; }), grau = cx.map(function () { return 0; });
+    var atras = function (a, b) { return a.x1 <= b.x0 + e || a.y1 <= b.y0 + e; };
+    var cruza = function (a, b) { return (a.x0 - a.y1) < (b.x1 - b.y0) - e && (b.x0 - b.y1) < (a.x1 - a.y0) - e; };
+    for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
+      if (!cruza(cx[i], cx[j])) continue;
+      var ab = atras(cx[i], cx[j]), ba = atras(cx[j], cx[i]);
+      if (ab && !ba) { seg[i].push(j); grau[j] += 1; } else if (ba && !ab) { seg[j].push(i); grau[i] += 1; }
+    }
+    var fila = [], out = [];
+    for (var k = 0; k < n; k++) if (!grau[k]) fila.push(k);
+    while (fila.length) {
+      fila.sort(function (a, b) { return (cx[b].x0 + cx[b].y0) - (cx[a].x0 + cx[a].y0); });
+      var v = fila.pop(); out.push(cx[v]);
+      seg[v].forEach(function (w) { grau[w] -= 1; if (!grau[w]) fila.push(w); });
+    }
+    cx.forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); });
+    return out;
+  }
+
+  function envolvente(p) {
+    p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    var x = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); };
+    var lo = [], hi = [];
+    p.forEach(function (q) { while (lo.length > 1 && x(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+    p.slice().reverse().forEach(function (q) { while (hi.length > 1 && x(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); });
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  function recortar(p) {
+    [[0, 0, 1], [0, W, -1], [1, 0, 1], [1, D, -1]].forEach(function (c) {
+      var eixo = c[0], lim = c[1], s = c[2], r = [];
+      var dentro = function (q) { return s * (q[eixo] - lim) >= -1e-9; };
+      p.forEach(function (a, i) {
+        var b = p[(i + 1) % p.length];
+        if (dentro(a)) r.push(a);
+        if (dentro(a) !== dentro(b)) { var t = (lim - a[eixo]) / (b[eixo] - a[eixo]); r.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); }
+      });
+      p = r;
+    });
+    return p;
+  }
+  function sombra(c) {
+    var base = [[c.x0, c.y0], [c.x1, c.y0], [c.x1, c.y1], [c.x0, c.y1]], q = [];
+    [c.tipo === 'pv' ? c.z0 : 0, c.z1].forEach(function (h) { base.forEach(function (b) { q.push([b[0] + SOMBRA[0] * h, b[1] + SOMBRA[1] * h]); }); });
+    if (c.tipo !== 'pv') q = q.concat(base);
+    return recortar(envolvente(q));
+  }
+
+  var s = '';
+  var poli = function (a, cls) { s += '<polygon class="' + cls + '" points="' + pts(a) + '"/>'; };
+  function faces(c, z, cls) {
+    poli([[c.x0, c.y1, z + c.z0], [c.x1, c.y1, z + c.z0], [c.x1, c.y1, z + c.z1], [c.x0, c.y1, z + c.z1]], cls[0]);
+    poli([[c.x1, c.y0, z + c.z0], [c.x1, c.y1, z + c.z0], [c.x1, c.y1, z + c.z1], [c.x1, c.y0, z + c.z1]], cls[1]);
+  }
+  function topo(c, z, cls) { poli(quad(c.x0, c.y0, c.x1, c.y1, z + c.z1), cls); }
+  function laje(z, elementos) {
+    poli([[0, D, z - T], [W, D, z - T], [W, D, z], [0, D, z]], 'ax-corte ax-sil');
+    poli([[W, 0, z - T], [W, D, z - T], [W, D, z], [W, 0, z]], 'ax-corte ax-sil');
+    poli(quad(0, 0, W, D, z), 'ax-laje ax-sil');
+    var sb = elementos.map(sombra).filter(function (p) { return p.length > 2; }).map(function (p) { return p.map(function (q) { return [q[0], q[1], z]; }); });
+    sb.forEach(function (p) { poli(p, 'ax-sombra-contorno'); });
+    sb.forEach(function (p) { poli(p, 'ax-sombra'); });
+    poli(quad(0, 0, W, D, z), 'ax-contorno');
+  }
+  for (var f = 0; f <= 3; f++) {
+    var z = f * G, pr = ordenar(paredes(f));
+    laje(z, pr);
+    pr.forEach(function (c) { faces(c, z, ['ax-parede', 'ax-parede-sombra']); });
+    pr.forEach(function (c) { topo(c, z, 'ax-corte-parede'); });
+  }
+  var zc = 4 * G, cb = ordenar(cobertura());
+  laje(zc, cb);
+  cb.forEach(function (c) {
+    var pv = c.tipo === 'pv';
+    faces(c, zc, pv ? ['ax-pv', 'ax-pv'] : ['ax-parede', 'ax-parede-sombra']);
+    topo(c, zc, pv ? 'ax-pv' : 'ax-corte-parede');
+  });
+
+  var minX = P(0, D, 0)[0], maxX = P(W, 0, 0)[0], topoY = P(0, 0, zc + HR)[1] - 0.8, baseY = P(W, D, -T)[1] + 0.8;
+  var pisos = ['Piso 0', 'Piso 1', 'Piso 2', 'Piso 3', 'Cobertura'].map(function (t, i) { return {t: t, y: P(0, D, i * G - T / 2)[1]}; });
+  var chamadas = [
+    {t: 'Painéis fotovoltaicos', p: [14.9, 6.8, zc + .42]},
+    {t: 'Laje Vigobloco', p: [W, 4, 3 * G - T / 2]},
+    {t: 'Sombra às 14:15', p: [16.4, 1.8, G]},
+    {t: 'Parede Baupanel cortada a 1,2 m', p: [19.85, 11, HP]}
+  ];
+  s = '<defs><pattern id="ax-hachura" patternUnits="userSpaceOnUse" width=".3" height=".3" patternTransform="rotate(45)"><rect class="ax-hach-fundo" width="1" height="1"/><line class="ax-hach-linha" x1=".15" y1="-1" x2=".15" y2="2"/></pattern></defs><g>' + s + '</g>';
+  s += '<g class="ax-pisos">' + pisos.map(function (p) { return '<text class="ax-rotulo" text-anchor="end" dominant-baseline="middle" y="' + p.y.toFixed(3) + '">' + p.t + '</text>'; }).join('') + '</g>';
+  s += chamadas.map(function (c) { var q = P(c.p[0], c.p[1], c.p[2]); return '<g class="ax-chamada" data-x="' + q[0].toFixed(3) + '" data-y="' + q[1].toFixed(3) + '"><line class="ax-guia"/><circle class="ax-ponto"/><text class="ax-rotulo" dominant-baseline="middle">' + c.t + '</text></g>'; }).join('');
+  svg.insertAdjacentHTML('beforeend', s);
+
+  /* Enquadramento: o desenho ocupa o espaço livre e os rótulos mantêm 14 px em qualquer largura. */
+  var ALTURA_MAX = 660;
+  function enquadrar() {
+    var w = svg.parentNode.getBoundingClientRect().width;
+    if (!w) return;
+    var compacta = w < 700;
+    svg.classList.toggle('compacta', compacta);
+    var k0 = 0.06;
+    svg.style.setProperty('--k', k0);
+    var largura = function (sel) { var m = 0; svg.querySelectorAll(sel).forEach(function (t) { m = Math.max(m, t.getBBox().width / k0); }); return m; };
+    var esq = largura('.ax-pisos text') + 12, dir = compacta ? 6 : largura('.ax-chamada text') + 40;
+    var dw = maxX - minX, dh = baseY - topoY;
+    var px = Math.min(w - esq - dir, ALTURA_MAX * dw / dh), k = dw / px;
+    var folga = w - esq - dir - px;
+    var x0 = minX - (esq + folga) * k, vw = w * k;
+    svg.setAttribute('viewBox', x0.toFixed(3) + ' ' + topoY.toFixed(3) + ' ' + vw.toFixed(3) + ' ' + dh.toFixed(3));
+    svg.style.setProperty('--k', k.toFixed(5));
+    svg.querySelectorAll('.ax-pisos text').forEach(function (t) { t.setAttribute('x', (minX - 10 * k).toFixed(3)); });
+    svg.querySelectorAll('.ax-chamada').forEach(function (g) {
+      var x = +g.dataset.x, y = +g.dataset.y, lx = maxX + 16 * k;
+      var l = g.querySelector('line'), c = g.querySelector('circle'), t = g.querySelector('text');
+      l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', lx); l.setAttribute('y2', y);
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', (2.5 * k).toFixed(4));
+      t.setAttribute('x', (lx + 6 * k).toFixed(3)); t.setAttribute('y', y);
+    });
+    var pat = svg.querySelector('#ax-hachura'), lado = 5 * k;
+    pat.setAttribute('width', lado.toFixed(4)); pat.setAttribute('height', lado.toFixed(4));
+    var ln = pat.querySelector('line');
+    ln.setAttribute('x1', (lado / 2).toFixed(4)); ln.setAttribute('x2', (lado / 2).toFixed(4));
+    ln.setAttribute('stroke-width', (1.25 * k).toFixed(4));
+  }
+  function planta() {
+    document.querySelectorAll('svg.planta').forEach(function (p) {
+      var w = p.getBoundingClientRect().width;
+      if (w) p.style.setProperty('--k', (p.viewBox.baseVal.width / w).toFixed(5));
+    });
+  }
+  function ajustar() { enquadrar(); planta(); }
+  ajustar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(ajustar); ro.observe(svg.parentNode); document.querySelectorAll('svg.planta').forEach(function (p) { ro.observe(p); }); }
+  else window.addEventListener('resize', ajustar);
+})();
+</script>
 </body>
 </html>
