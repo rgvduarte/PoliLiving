@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="PoliLiving: habitação acessível em painéis pré-fabricados, com um edifício que mede o seu próprio estado e uma plataforma de gestão local.">
+<title>PoliLiving</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · genre: editorial · theme: custom (design system PoliLiving: papel, betão, laranja Poliune) · signature: a axonometria explodida do edifício de Pombal com sensores no sítio · surface: absolute (papel branco do sistema de marca) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, o produto ainda não existe; a plataforma simulada mostra-o a funcionar em vez de prometer */
+/* VOICE occasion, hushed: a product site for Município, banco e equipa
+   IDEA uma folha de projeto de execução: cartucho, traço fino, cotas
+   PICTURE axonometria explodida do edifício de Pombal, pisos como tabuleiros, sensores a pulsar
+   COLOUR papel branco, tinta #141414, betão #f1efeb/#d8d5cf, laranja Poliune como único sinal; azul só para água
+   TYPE Aileron 300 nos títulos, Aileron 400/700 no texto, IBM Plex Mono nos dados
+   LAYOUT portátil: título à esquerda, axonometria à direita a ocupar metade; telemóvel: título, desenho, botão */
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--soft:light-dark(#f1efeb,#1c1b1a);--plane:light-dark(#d8d5cf,#3a3836);--ink:light-dark(#141414,#f2f1ee);--steel:light-dark(#4c4b4b,#c9c7c5);--muted:light-dark(#6a6866,#a3a1a0);--line:light-dark(rgba(20,20,20,.12),rgba(242,241,238,.14));--draft:light-dark(rgba(20,20,20,.5),rgba(242,241,238,.45));--orange:light-dark(#cd500e,#e8631f);--orange-t:light-dark(#b4460c,#f07a3a);--sky:light-dark(#0b7a99,#33aacc);--turq:light-dark(#2b816c,#3fa58a);--on-ink:light-dark(#fbfaf8,#141414);--red:light-dark(#b42318,#f0675c);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Aileron,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.soft{background:var(--soft)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:16px max(5vw,16px)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;align-items:center;gap:28px}
+.mark{display:inline-flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.mark i{width:10px;height:10px;background:var(--orange);display:block}
+.mark b{font-weight:700}.mark span{font-weight:400;margin-left:-8px}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--steel)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink);white-space:nowrap}
+.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--on-ink)}
+.btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+h1{text-wrap:balance;font-weight:300;font-size:clamp(52px,7.4vw,104px);line-height:.98;letter-spacing:-.035em;margin:0}
+h2{text-wrap:balance;font-weight:300;font-size:clamp(34px,4.2vw,54px);line-height:1.04;letter-spacing:-.025em;margin:0 0 20px;max-width:18ch}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--steel);max-width:34em;margin:24px 0 32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fig{position:relative;aspect-ratio:1/0.95}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.note{font-size:13px;color:var(--muted)}
+.data{font-family:var(--mono);font-size:14px;color:var(--steel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:40px}
+.col{border-top:1px solid var(--ink);padding-top:16px}
+.col.sig{border-top:3px solid var(--orange);padding-top:16px}
+.col p{margin:0 0 12px;color:var(--steel)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.15fr) 32px minmax(0,1fr);align-items:center;gap:8px;margin-top:36px}
+.node{border:1px solid var(--ink);padding:16px 20px;background:var(--bg)}
+.node.hub{background:var(--ink);color:var(--bg)}
+.node.hub .data{color:var(--plane)}
+.node p{margin:8px 0 0;font-size:15px}
+.arrow{height:2px;background:var(--ink);position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-5px;width:9px;height:12px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.outs{display:grid;gap:8px}
+.outs div{border:1px solid var(--line);padding:12px 16px;font-weight:700;font-size:15px;background:var(--bg)}
+.paper{background:var(--bg);padding:28px 32px;border:1px solid var(--line)}
+.paper .big{font-size:21px;font-weight:700;line-height:1.35;margin:12px 0 16px}
+.paper p{margin:0 0 12px;color:var(--steel)}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row .data{text-align:right}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.state{display:grid;grid-template-columns:minmax(0,180px) minmax(0,120px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.state b{font-size:15px}
+.dot{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.dot::before{content:"";width:9px;height:9px;background:currentColor}
+.ok{color:var(--turq)}.warn{color:var(--red)}.sun{color:var(--orange-t)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:2px;height:24px;margin:0 auto}.arrow::after{right:-5px;top:auto;bottom:-1px;width:12px;height:9px;clip-path:polygon(0 0,100% 0,50% 100%)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav .links{display:none}nav .btn{margin-left:auto;padding:0 16px}.state{grid-template-columns:minmax(0,1fr) auto}.state .data{grid-column:1/-1}.cta{grid-template-columns:minmax(0,1fr)}}
+.btn:active,.chip:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#topo"><i></i><b>Poli</b><span>Living</span></a>
+  <div class="links"><a href="#conceito">Conceito</a><a href="#como">Como funciona</a><a href="#ia">IA local</a><a href="#gestao">Gestão</a></div>
+  <a class="btn" href="plataforma.html">Entrar na plataforma</a>
+</div></nav>
+
+<section class="band" id="topo"><div class="wrap hero">
+  <div>
+    <h1>Casas que duram.</h1>
+    <p class="lead">Habitação acessível em painéis pré-fabricados. O edifício mede o seu estado e avisa antes de os problemas aparecerem.</p>
+    <div class="ctas"><a class="btn" href="plataforma.html">Ver a plataforma</a><a class="btn ghost" href="#conceito">Como é feito</a></div>
+    <p class="note" style="margin-top:32px">Primeiro edifício: Renda Acessível, Pombal. Piso 0 e três pisos.</p>
+  </div>
+  <div class="fig" id="axo" role="img" aria-label="Axonometria explodida do edifício: quatro pisos e a cobertura com painéis solares, com sensores assinalados"></div>
+</div></section>
+
+<section class="band soft" id="conceito"><div class="wrap">
+  <h2>O valor está no que acontece sem ninguém tocar em nada.</h2>
+  <p class="lead" style="margin-bottom:0">São casas arrendadas. O inquilino não instala, não configura e não paga nada a mais. O edifício trabalha em segundo plano e só fala quando tem algo útil para dizer.</p>
+  <div class="cols">
+    <div class="col"><h3>Envolvente e estrutura</h3><p>Humidade sob a membrana da cobertura, nível de água nas caleiras, juntas de fachada e inclinação dos painéis. Sensores colocados no fabrico.</p><span class="data">cerca de 20 sensores</span></div>
+    <div class="col"><h3>Cada fogo</h3><p>Humidade e temperatura em cada divisão, fugas de água, CO2 no quarto e fumo. Avisa semanas antes do bolor.</p><span class="data">5 a 7 sensores por fogo</span></div>
+    <div class="col sig"><h3>Energia</h3><p>Fotovoltaico, solar térmico e bomba de calor geridos em conjunto. O excedente do meio-dia aquece a água: a bateria mais barata que existe.</p><span class="data">autoconsumo coletivo</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="como"><div class="wrap">
+  <h2>A inteligência fica dentro do edifício.</h2>
+  <p class="lead" style="margin-bottom:0">Os sensores falam por rádio com um pequeno servidor na zona técnica. Os dados das casas não saem do prédio; uma ligação 4G dedicada serve só para atualizações e alertas.</p>
+  <div class="flow">
+    <div class="node"><b>Sensores e equipamentos</b><p>Rádio para os sensores a pilha. Cabo para inversor, bomba de calor e VMC.</p><p class="data">LoRaWAN, Zigbee e Modbus</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node hub"><b>Servidor local</b><p>Um mini PC recolhe, guarda e analisa. Um modelo de linguagem aberto escreve os textos durante a noite.</p><p class="data">Home Assistant e modelo aberto</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="outs"><div>Relatório de cada casa</div><div>Painel de gestão</div><div>Ecrã da entrada</div></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="ia"><div class="wrap split">
+  <div>
+    <h2>A IA escreve. Não decide.</h2>
+    <p class="lead">O modelo local transforma leituras em texto claro, na língua de cada inquilino. Nunca abre portas nem desliga equipamentos: isso fica com regras fixas e com pessoas.</p>
+    <div class="rows">
+      <div class="row"><span>Relatório mensal de cada casa</span><span class="data">por fogo</span></div>
+      <div class="row"><span>Alarmes escritos como tarefas</span><span class="data">gestão</span></div>
+      <div class="row"><span>Manual da casa, entrada e saída</span><span class="data">por contrato</span></div>
+      <div class="row"><span>Textos do ecrã da entrada</span><span class="data">diário</span></div>
+    </div>
+  </div>
+  <div class="paper">
+    <span class="note">Exemplo com valores fictícios. Fogo 2.1, novembro.</span>
+    <p class="big">Este mês a sua casa gastou 212 kWh, menos 18 % do que a média do prédio.</p>
+    <p>O sol pagou 41 % da sua eletricidade e quase toda a água quente.</p>
+    <p>O quarto teve humidade alta em 6 noites. Abrir a janela 10 minutos de manhã resolve.</p>
+    <span class="note">Também em inglês, francês, ucraniano, hindi e nepali.</span>
+  </div>
+</div></section>
+
+<section class="band" id="gestao"><div class="wrap">
+  <div class="dash"><div><h2>A gestão é um painel.</h2><p class="lead" style="margin:0">O modelo de gestão fica por definir. Seja quem for a gerir, o trabalho de todos os dias é abrir o painel, ver o que está bem e tratar o que precisa.</p></div></div>
+  <div style="margin-top:36px;border-top:1px solid var(--ink)">
+    <div class="state"><b>Envolvente e estrutura</b><span class="dot ok">Normal</span><span class="data">23 sensores, todos a comunicar</span></div>
+    <div class="state"><b>Fogos</b><span class="dot warn">1 aviso</span><span class="data">Fogo 2.1: humidade alta no quarto, 6 noites</span></div>
+    <div class="state"><b>Energia</b><span class="dot sun">A produzir</span><span class="data">148 kWh hoje, 41 % consumidos no prédio</span></div>
+    <div class="state"><b>Equipamentos</b><span class="dot">1 tarefa</span><span class="data">Filtro da VMC do fogo 3.2: trocar em 12 dias</span></div>
+  </div>
+  <p class="note">Exemplo com valores fictícios.</p>
+</div></section>
+
+<section class="band soft"><div class="wrap cta">
+  <div><h2 style="margin:0">Veja o edifício a funcionar.</h2><p class="lead" style="margin:16px 0 0">Uma demonstração da plataforma com dados simulados: o edifício piso a piso, a energia ao longo do dia, os alertas e o agente local.</p></div>
+  <a class="btn" href="plataforma.html">Entrar na plataforma</a>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="mark" href="#topo" style="font-size:18px"><i></i><b>Poli</b><span>Living</span></a>
+  <span>Uma marca Poliune Solid Works, Lda.</span>
+  <span>info@poliune.pt</span><span>+351 261 856 984</span>
+  <span style="margin-left:auto">Conceito em desenvolvimento. Valores ilustrativos.</span>
+</div></footer>
+
+<script>
+{
+const box = document.getElementById('axo');
+const W = 20, D = 18, G = 6.2, T = 0.7;
+const P = (x, y, z) => [(x - y) * 0.866, (x + y) * 0.5 - z];
+const pts = a => a.map(p => P(...p).map(v => v.toFixed(2)).join(',')).join(' ');
+const quad = (x0, y0, x1, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+const units = [[0.5, 0.5, 9.3, 8.2], [10.7, 0.5, 19.5, 8.2], [0.5, 9.8, 9.3, 17.5], [10.7, 9.8, 19.5, 17.5]];
+const sensors = [[3, 3, 'sky'], [15, 4, 'sky'], [6, 14, 'sky'], [16, 13, 'ink']];
+let s = '', pulse = '';
+for (let f = 0; f <= 4; f++) {
+  const z = f * G, roof = f === 4;
+  s += `<polygon points="${pts([[0, D, z], [W, D, z], [W, D, z - T], [0, D, z - T]])}" fill="var(--plane)" stroke="var(--ink)" stroke-width=".06"/>`;
+  s += `<polygon points="${pts([[W, 0, z], [W, D, z], [W, D, z - T], [W, 0, z - T]])}" fill="var(--soft)" stroke="var(--ink)" stroke-width=".06"/>`;
+  s += `<polygon points="${pts(quad(0, 0, W, D, z))}" fill="var(--bg)" stroke="var(--ink)" stroke-width=".08"/>`;
+  if (roof) {
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) {
+      const x0 = 1.5 + c * 9.5, y0 = 1.5 + r * 4;
+      s += `<polygon points="${pts(quad(x0, y0, x0 + 7.5, y0 + 2.6, z + 0.5))}" fill="none" stroke="var(--ink)" stroke-width=".09"/>`;
+    }
+    const [sx, sy] = P(9.5, 9, z);
+    pulse += `<rect x="${sx - .45}" y="${sy - .45}" width=".9" height=".9" fill="var(--sky)"/><rect class="pulse" x="${sx - .45}" y="${sy - .45}" width=".9" height=".9" fill="none" stroke="var(--sky)" stroke-width=".15"/>`;
+    continue;
+  }
+  units.forEach((u, i) => {
+    if (f === 0 && i < 2) return;
+    s += `<polygon points="${pts(quad(u[0], u[1], u[2], u[3], z))}" fill="none" stroke="var(--draft)" stroke-width=".05"/>`;
+  });
+  s += `<polygon points="${pts(quad(8.4, 7.4, 11.6, 10.6, z))}" fill="var(--plane)"/>`;
+  sensors.forEach(([x, y, c], i) => {
+    const [sx, sy] = P(x, y, z);
+    const hot = f === 2 && i === 0;
+    const col = hot ? 'var(--orange)' : c === 'sky' ? 'var(--sky)' : 'var(--ink)';
+    s += `<rect x="${sx - .4}" y="${sy - .4}" width=".8" height=".8" fill="${col}"/>`;
+    if (hot) pulse += `<rect class="pulse" x="${sx - .4}" y="${sy - .4}" width=".8" height=".8" fill="none" stroke="var(--orange)" stroke-width=".15"/>`;
+  });
+}
+const [ax, ay] = P(0, 0, 4 * G + 0.6), minX = P(0, D, 0)[0], maxX = P(W, 0, 0)[0];
+const minY = ay - 1.5, maxY = P(W, D, -T)[1] + 1;
+box.innerHTML = `<svg viewBox="${(minX - 1).toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX + 2).toFixed(1)} ${(maxY - minY).toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s}${pulse}</svg>`;
+}
+</script>
+
+</body>
+</html>
