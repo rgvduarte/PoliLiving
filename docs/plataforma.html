@@ -3,205 +3,344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>PoliLiving, plataforma</title>
-<meta name="description" content="Demonstração da plataforma PoliLiving: vistas de administrador e de inquilino, partilha solar por permilagem, fundo do edifício, manutenção e agente local, com dados simulados.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="description" content="Demonstração da plataforma PoliLiving com dados fictícios: estado do edifício, partilha solar por permilagem, fundo do edifício, alertas, manutenção, frações e relatórios, nas vistas de administrador e de inquilino.">
 <style>
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-300.woff2) format("woff2");font-weight:300}
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--soft:light-dark(#f1efeb,#1c1b1a);--plane:light-dark(#d8d5cf,#3a3836);--ink:light-dark(#141414,#f2f1ee);--steel:light-dark(#4c4b4b,#c9c7c5);--muted:light-dark(#6a6866,#a3a1a0);--line:light-dark(rgba(20,20,20,.12),rgba(242,241,238,.14));--draft:light-dark(rgba(20,20,20,.45),rgba(242,241,238,.4));--orange:light-dark(#cd500e,#e8631f);--orange-t:light-dark(#b4460c,#f07a3a);--sky:light-dark(#0b7a99,#33aacc);--turq:light-dark(#2b816c,#3fa58a);--red:light-dark(#b42318,#f0675c);--sel:light-dark(#fbe6db,#3a2418);--on-ink:light-dark(#fbfaf8,#141414);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html,body{height:100%;margin:0;overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button,select,textarea{font:inherit;color:inherit}
-a{color:inherit}
-.app{display:grid;grid-template-columns:236px minmax(0,1fr);height:100%}
-aside.side{background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:24px 16px calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
-.mark{display:inline-flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
-.mark i{width:9px;height:9px;background:var(--orange)}
-.mark b{font-weight:700}.mark span{font-weight:400;margin-left:-8px}
-.bld{margin:24px 0 16px;padding-top:12px;border-top:1px solid var(--ink)}
-.bld b{display:block;font-size:15px}.bld span{font-size:13px;color:var(--muted)}
-.role{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 8px;background:var(--ink);color:var(--bg)}
-.role.t{background:var(--orange);color:var(--on-ink)}
-.navl{display:flex;flex-direction:column;gap:2px}
-.navl a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;text-decoration:none;color:var(--steel);border-left:2px solid transparent;white-space:nowrap}
-.navl a:hover{color:var(--ink);background:var(--bg)}
-.navl a[aria-current=page]{color:var(--ink);background:var(--bg);border-left-color:var(--orange);font-weight:700}
-.navl .cnt{font-family:var(--mono);font-size:12px;color:var(--red)}
-.srv{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-.srv .data{display:block}
-.srv button{margin-top:12px;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--ink);font-size:13px}
-.live{display:inline-flex;align-items:center;gap:8px;color:var(--turq);font-weight:700}
-.live::before{content:"";width:8px;height:8px;background:currentColor}
-main{overflow:auto;padding:24px max(28px,env(safe-area-inset-right,0px)) 40px 32px}
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-h1{text-wrap:balance;font-weight:300;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0}
-.sub{color:var(--steel);margin:8px 0 0;max-width:64em}
-h2{text-wrap:balance;font-size:16px;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
-.data{font-family:var(--mono);font-size:13px;color:var(--steel)}
-.note{font-size:13px;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:24px}
-.kpi{border-top:1px solid var(--ink);padding-top:12px}
-.kpi.sig{border-top:3px solid var(--orange);padding-top:8px}
-.kpi .n{font-weight:300;font-size:40px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.kpi .n small{font-size:14px;color:var(--steel);letter-spacing:0;margin-left:8px}
-.kpi .l{font-size:13px;color:var(--muted);margin-top:8px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.stack{display:grid;gap:24px}
-.panel{background:var(--soft);padding:20px}
-.panel.plain{background:transparent;border:1px solid var(--line)}
-.fig{position:relative}
-.fig svg{display:block;width:100%;height:auto}
-.unit{cursor:pointer}
-.unit:hover .uf{fill:var(--sel)}
-.unit:focus{outline:none}
-.unit:focus-visible .uf{stroke:var(--orange);stroke-width:3}
-.floorbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.chip{min-height:36px;padding:0 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.chip:focus-visible,.btn:focus-visible,.navl a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap}
-.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--on-ink)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
-.btn.sm{min-height:36px;padding:0 16px;font-size:13px}
-.rooms{border-top:1px solid var(--ink)}
-.room{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px 80px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
-.room .data{text-align:right;white-space:nowrap}
-.room.h{font-size:12px;color:var(--muted)}
-.room.h span{text-align:right}
-.room.h span:first-child{text-align:left}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap}
-.tag::before{content:"";width:8px;height:8px;background:currentColor}
-.ok{color:var(--turq)}.warn{color:var(--red)}.info{color:var(--sky)}.sun{color:var(--orange-t)}.neutral{color:var(--ink)}.quiet{color:var(--muted)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--steel)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
-.list{border-top:1px solid var(--ink)}
-.item{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-.item p{margin:4px 0 0;color:var(--steel)}
-.item.done{opacity:.55}
-.range{width:100%;accent-color:var(--orange);height:32px}
-.flowg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
-.fbox{border:1px solid var(--line);padding:16px;background:var(--bg)}
-.fbox .n{font-weight:300;font-size:30px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
-.fbox .n small{font-size:13px;color:var(--steel);margin-left:4px;letter-spacing:0}
-.bar{height:8px;background:var(--plane);margin-top:12px}
-.bar i{display:block;height:100%}
-.ladder{border-top:1px solid var(--ink)}
-.rung{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.rung .box{width:18px;height:18px;border:2px solid var(--ink)}
-.rung.on .box{background:var(--ink)}
-.rung.lock{color:var(--muted)}
-.rung.lock .box{border-color:var(--muted);border-style:dashed}
-.log{font-family:var(--mono);font-size:13px;border-top:1px solid var(--ink)}
-.log div{display:grid;grid-template-columns:52px minmax(0,1fr) 70px 64px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.log span:nth-child(n+3){text-align:right;color:var(--steel)}
-.out{background:var(--bg);border:1px solid var(--line);padding:20px 24px;min-height:160px;white-space:pre-wrap;font-size:16px;line-height:1.55}
-.out b{font-size:19px}
-.ctrls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-select,textarea,input[type=text]{min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--bg);font-size:16px}
-textarea{padding:12px;width:100%;min-height:120px;resize:vertical;line-height:1.5}
-.scroll{overflow-x:auto}
-table.tbl{width:100%;border-collapse:collapse;font-size:14px;border-top:1px solid var(--ink)}
-.tbl th{font-weight:400;font-size:12px;color:var(--muted);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.tbl td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-.tbl .num{text-align:right;font-family:var(--mono);font-size:13px;white-space:nowrap}
-.tbl tr.me td{background:var(--sel)}
-.tbl tr.total td{font-weight:700;border-top:1px solid var(--ink);border-bottom:0}
-.seg{display:inline-flex;border:1px solid var(--ink)}
-.seg button{min-height:36px;padding:0 16px;border:0;background:var(--bg);cursor:pointer;font-size:13px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.casc{display:grid;gap:8px}
-.cstep{display:grid;grid-template-columns:28px minmax(0,1fr) 120px;gap:12px;align-items:center}
-.cstep b.k{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
-.cbar{height:20px;background:var(--plane);position:relative}
-.cbar i{position:absolute;inset:0 auto 0 0}
-.cstep .data{text-align:right;white-space:nowrap}
-.strip{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.3fr);gap:24px;background:var(--soft);padding:20px;margin-bottom:24px}
-.strip h2{margin-bottom:8px}
-.temp{font-weight:300;font-size:48px;line-height:1;letter-spacing:-.03em}
-.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.ev:first-of-type{border-top:1px solid var(--ink)}
-.ev .data{color:var(--ink)}
-.msg{border-top:1px solid var(--line);padding:12px 0}
-.msg:first-child{border-top:1px solid var(--ink)}
-.msg b{display:block}
-.msg p{margin:4px 0 0;color:var(--steel)}
-.lock{display:flex;gap:12px;align-items:flex-start;background:var(--soft);padding:16px;margin-top:12px}
-.lock .box{width:14px;height:14px;border:2px solid var(--ink);flex:none;margin-top:4px}
-#login{position:fixed;inset:0;background:var(--soft);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}
-.card{background:var(--bg);width:min(560px,100%);padding:32px;border-top:3px solid var(--orange)}
-.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:24px}
-.who button{text-align:left;border:1px solid var(--line);background:var(--bg);padding:16px;cursor:pointer;min-height:120px}
-.who button:hover{border-color:var(--ink)}
-.who button b{display:block;font-size:16px;margin-bottom:4px}
-.who button span{font-size:13px;color:var(--steel)}
-@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
-@media(max-width:1180px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip>div:last-child{grid-column:1/-1}.flowg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
-.app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-aside.side{order:2;flex-direction:row;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);overflow-x:auto}
-aside.side .mark,.bld,.srv{display:none}
-.navl{flex-direction:row;gap:0}
-.navl a{font-size:12px;padding:8px 12px;border-left:0;border-top:2px solid transparent}
-.navl a[aria-current=page]{border-top-color:var(--orange)}
-main{padding:16px 16px 28px}
-.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flowg,.strip,.who{grid-template-columns:minmax(0,1fr)}
-.item{grid-template-columns:minmax(0,1fr)}
-.room{grid-template-columns:minmax(0,1fr) 56px 56px 64px}
-.cstep{grid-template-columns:24px minmax(0,1fr) 96px}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-wdth.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;unicode-range:U+2030}
+:root{color-scheme:light dark;
+--papel:light-dark(#F8F5F3,#191715);--folha:light-dark(#FEFCFC,#211E1D);--betao:light-dark(#E3DFDC,#2E2B29);--betao-escuro:light-dark(#BCB6B3,#4B4744);--traco:light-dark(#D4D0CD,#3A3735);--tinta:light-dark(#201D1B,#ECE9E6);--aco:light-dark(#4C4B4B,#C4C0BD);--cota:light-dark(#67625E,#9F9A97);--laranja:light-dark(#CD500E,#E0661F);--laranja-texto:light-dark(#A8410B,#EE8A4E);--laranja-escuro:light-dark(#8E370A,#F4A270);--realce:light-dark(#F3D2BE,#5A2E14);--critico:light-dark(#B3261E,#F08A7E);--aviso:light-dark(#8A6A00,#D9B34A);--ok:light-dark(#3D6B4F,#86B596);--sobre-primario:light-dark(#FEFCFC,#191715);
+--ease:cubic-bezier(.23,1,.32,1);--sans:Archivo,Arial,sans-serif}
+@supports not (color:light-dark(#000,#fff)){
+:root{--papel:#F8F5F3;--folha:#FEFCFC;--betao:#E3DFDC;--betao-escuro:#BCB6B3;--traco:#D4D0CD;--tinta:#201D1B;--aco:#4C4B4B;--cota:#67625E;--laranja:#CD500E;--laranja-texto:#A8410B;--laranja-escuro:#8E370A;--realce:#F3D2BE;--critico:#B3261E;--aviso:#8A6A00;--ok:#3D6B4F;--sobre-primario:#FEFCFC}
+@media (prefers-color-scheme:dark){:root{--papel:#191715;--folha:#211E1D;--betao:#2E2B29;--betao-escuro:#4B4744;--traco:#3A3735;--tinta:#ECE9E6;--aco:#C4C0BD;--cota:#9F9A97;--laranja:#E0661F;--laranja-texto:#EE8A4E;--laranja-escuro:#F4A270;--realce:#5A2E14;--critico:#F08A7E;--aviso:#D9B34A;--ok:#86B596;--sobre-primario:#191715}}
 }
-.btn:active,.chip:active,.seg button:active{transform:translateY(1px)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.5 var(--sans);font-stretch:100%;font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{font-weight:600;font-stretch:87.5%;margin:0;text-wrap:balance;color:var(--tinta)}
+h1{font-size:28px;line-height:1.15}
+h1:focus{outline:none}
+h2{font-size:19px;line-height:1.3;margin:48px 0 16px}
+h3{font-size:16px;line-height:1.35}
+p{margin:0}
+strong{font-weight:600}
+a{color:var(--tinta);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--laranja-texto);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--folha);color:var(--tinta);padding:12px 16px;border:1px solid var(--tinta);border-radius:2px}
+.skip:focus{top:16px}
+
+/* botões e controlos */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:500 16px/1.2 var(--sans);font-stretch:100%;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease),transform 150ms var(--ease)}
+.btn:hover{background:var(--betao)}
+.btn.primary{background:var(--laranja-texto);border-color:var(--laranja-texto);color:var(--sobre-primario)}
+.btn.primary:hover{background:var(--laranja-escuro);border-color:var(--laranja-escuro)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--betao);border-color:var(--betao);color:var(--cota);cursor:not-allowed;transform:none}
+.tbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-right:16px;border:0;background:none;color:var(--tinta);font:500 16px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left}
+.tbtn:hover{text-decoration-thickness:2px}
+.tbtn:last-child{margin-right:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--tinta);border-radius:2px}
+.seg button{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--tinta);font:500 16px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms var(--ease)}
+.seg button+button{border-left:1px solid var(--tinta)}
+.seg button:hover{background:var(--betao)}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.fld{margin:0 0 20px}
+.fld label{display:block;font-weight:500;margin:0 0 8px}
+input[type=text],select,textarea{display:block;width:100%;min-height:44px;padding:0 12px;background:var(--folha);color:var(--tinta);border:1px solid var(--cota);border-radius:2px;font:400 16px/1.4 var(--sans)}
+textarea{padding:12px;min-height:140px;resize:vertical;line-height:1.5}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--critico)}
+.err{color:var(--critico);font-size:14px;margin:8px 0 0}
+.ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:0 24px;margin-top:24px}
+
+/* estrutura */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--traco);padding:24px 16px;display:flex;flex-direction:column}
+.wm{font-weight:700;font-stretch:87.5%;font-size:20px;line-height:1.2;color:var(--tinta);text-decoration:none;padding:0 12px}
+.whoami{font-size:14px;color:var(--aco);margin:8px 0 0;padding:0 12px}
+.nav .gh{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);margin:24px 0 4px;padding:0 12px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;border-radius:2px;color:var(--tinta);text-decoration:none;font-weight:500;transition:background-color 150ms var(--ease)}
+.nav a:hover{background:var(--betao)}
+.nav a[aria-current=page]{background:var(--betao);font-weight:600}
+.cnt{font-size:14px;color:var(--aco);font-weight:500}
+.side-foot{margin-top:auto;padding:24px 12px 0}
+.top{display:none}
+.bnav,.more{display:none}
+main{display:block;padding:24px 48px 96px;max-width:1200px;width:100%}
+.sim{font-size:14px;color:var(--aco);margin:0 0 24px}
+.vhead{margin:0 0 48px}
+.lede{font-size:19px;line-height:1.45;margin:8px 0 24px;max-width:62ch}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.c15{grid-column:1/6}.c612{grid-column:6/13}.c112{grid-column:1/-1}.c14{grid-column:1/5}.c58{grid-column:5/9}.c912{grid-column:9/13}.c18{grid-column:1/9}.c17{grid-column:1/8}.c812{grid-column:8/13}.c16{grid-column:1/7}.c712{grid-column:7/13}
+.h2top{margin-top:0}
+.note{font-size:14px;color:var(--aco);margin:12px 0 0;max-width:72ch}
+.hero{font-size:33px;font-weight:600;font-stretch:87.5%;line-height:1.1}
+.cap{font-size:14px;color:var(--aco);margin:4px 0 0}
+.lbl{font-weight:500}
+.meta{font-size:14px;color:var(--aco);margin-top:4px}
+.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+/* marcas de prioridade */
+.mk{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+.tri{width:14px;height:14px;flex:none}
+.mk.alta .tri{color:var(--critico)}
+.mk.media .tri{color:var(--tinta)}
+
+/* tabelas */
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-stretch:87.5%}
+.tbl th{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);text-align:left;vertical-align:bottom;padding:8px 16px 8px 0;border-bottom:1px solid var(--tinta)}
+.tbl td{height:44px;padding:8px 16px 8px 0;border-bottom:1px solid var(--traco);vertical-align:middle}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl tr.sel td{background:var(--realce)}
+.tbl tr.total td{font-weight:600;border-top:1px solid var(--tinta);border-bottom:0}
+.tbl .sub{display:block;color:var(--aco)}
+.tbl .tbtn{font-size:15px;font-stretch:100%;min-height:40px}
+
+/* listas */
+.todo,.dated,.ladder,.cl{list-style:none;margin:0;padding:0}
+.todo{border-top:1px solid var(--tinta)}
+.todo li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 16px;padding:12px 0 4px;border-bottom:1px solid var(--traco)}
+.todo .pl{font-weight:600}
+.dated{border-top:1px solid var(--tinta)}
+.dated li{display:grid;grid-template-columns:168px minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--traco)}
+.dated time{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);padding-top:2px}
+.dated p{margin:4px 0 0;max-width:66ch}
+.dated .new{font-size:14px;font-weight:600}
+.dated.compact li{grid-template-columns:minmax(0,1fr);gap:0;padding:12px 0}
+.ladder{border-top:1px solid var(--tinta)}
+.ladder li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--traco)}
+.ladder .bx{width:16px;height:16px;border:1.5px solid var(--tinta)}
+.ladder .on .bx{background:var(--tinta)}
+.ladder .lk .bx{border-style:dashed;border-color:var(--cota)}
+.ladder .st{font-size:14px;color:var(--aco)}
+
+/* corte esquemático */
+.corte{margin-top:24px}
+.corte .fl{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr))}
+.corte .fl>span{font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota);align-self:center}
+.cell{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;margin:0 0 0 -1px;padding:6px 10px;border:1px solid var(--tinta);border-radius:0;background:var(--folha);color:var(--tinta);font:500 15px/1.2 var(--sans);font-stretch:87.5%;text-align:left;cursor:pointer;transition:background-color 150ms var(--ease)}
+.cell:first-of-type{margin-left:0}
+.cell:hover{background:var(--betao)}
+.cell[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.cell[aria-pressed=true] .tri{color:var(--papel)}
+.cell:focus-visible{z-index:2}
+.cell .cs{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-stretch:75%}
+.cell.common{grid-column:span 2;background:var(--betao);cursor:default}
+.slab{height:7px;margin-left:56px;background:var(--betao-escuro);border:1px solid var(--tinta);border-width:1px}
+.pvrow{height:6px;margin:0 8% 2px calc(56px + 8%);background:var(--laranja)}
+.ground{margin:0 0 0 40px;border-top:2px solid var(--tinta)}
+
+/* 3D */
+.three{position:relative;aspect-ratio:4/3;width:100%}
+.three canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.three canvas:active{cursor:grabbing}
+.legend3d{font-size:14px;color:var(--aco);margin:8px 0 0}
+.fallback{padding:24px 0;color:var(--aco)}
+
+/* gráficos */
+.spark{display:block;width:100%;height:56px;margin:8px 0}
+.bullet{position:relative;height:16px;background:var(--betao);margin:12px 0 8px}
+.bullet i{position:absolute;left:0;top:4px;bottom:4px;background:var(--tinta)}
+.bullet.sun i{background:var(--laranja)}
+.bullet b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--tinta)}
+.ruler{margin:0 0 8px}
+.rdl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 8px}
+.readout{font-size:23px;font-weight:600;font-stretch:87.5%}
+.track{display:block;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.track svg{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--aco);margin:4px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.ln{display:inline-block;width:20px;border-top:2px solid var(--laranja)}
+.ln.con{border-top:1.5px solid var(--tinta)}
+.t14{font:500 14px var(--sans);font-stretch:75%;fill:var(--cota)}
+.t15{font:500 15px var(--sans);font-stretch:87.5%;fill:var(--tinta)}
+.t15b{font:600 15px var(--sans);font-stretch:87.5%;fill:var(--tinta)}
+.tcr{font:600 14px var(--sans);font-stretch:75%;fill:var(--critico)}
+.cseg{cursor:pointer}
+.cseg:focus{outline:none}
+.cseg:focus-visible .hit{stroke:var(--laranja-texto);stroke-width:2}
+.chain{margin-top:8px}
+.casc{display:flex;height:32px;border:1px solid var(--tinta);background:var(--folha)}
+.casc i{display:block;height:100%;border-right:1px solid var(--tinta)}
+.casc i:last-child{border-right:0}
+.sw{display:inline-block;flex:none;width:16px;height:16px;border:1px solid var(--tinta)}
+.k1{background:var(--laranja)}
+.k2{background:repeating-linear-gradient(135deg,var(--laranja) 0 2px,var(--folha) 2px 6px)}
+.k3{background:var(--betao-escuro)}
+.k4{background:var(--betao)}
+.k5{background:repeating-linear-gradient(45deg,var(--cota) 0 1px,var(--folha) 1px 5px)}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 24px;margin-top:16px}
+.cl li{display:grid;grid-template-columns:auto 16px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--traco)}
+.cl .k{font-size:14px;font-stretch:75%;color:var(--cota)}
+.cl .v{white-space:nowrap;font-stretch:87.5%;font-size:15px}
+.gantt{overflow-x:auto}
+.gantt svg{display:block}
+.plan svg{display:block}
+.alert-line{display:flex;gap:12px;align-items:baseline;margin:16px 0 0;max-width:66ch}
+
+/* folha A4 e ecrã */
+.a4{display:flex;flex-direction:column;width:100%;max-width:560px;aspect-ratio:210/297;padding:48px;background:var(--folha);border:1px solid var(--traco)}
+.a4h{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--aco);padding-bottom:12px;border-bottom:1px solid var(--tinta)}
+.a4h b{font-weight:700;font-stretch:87.5%;color:var(--tinta)}
+.a4 h3{font-size:22px;margin:32px 0 16px}
+.a4 p{margin:0 0 12px;max-width:60ch}
+.a4 footer{margin-top:auto;padding-top:12px;font-size:14px;color:var(--aco);border-top:1px solid var(--traco)}
+.screen{background:var(--folha);border:1px solid var(--traco);padding:24px;min-height:260px}
+.screen .meta{margin:0 0 16px}
+.screen h3{font-size:22px;margin:0 0 12px}
+.okmsg{margin:16px 0 0;font-weight:500}
+
+/* entrada */
+#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;background:var(--papel)}
+.card{width:min(640px,100%);padding:48px;background:var(--folha);border:1px solid var(--traco)}
+.card .wm{padding:0}
+.card h1{margin:24px 0 8px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 24px}
+.who button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;min-height:44px;border:1px solid var(--tinta);border-radius:2px;background:transparent;color:var(--tinta);font:400 16px/1.45 var(--sans);text-align:left;cursor:pointer;transition:background-color 150ms var(--ease)}
+.who button:hover{background:var(--betao)}
+.who-t{font-size:19px;font-weight:600;font-stretch:87.5%}
+.who-d{color:var(--aco)}
+
+@media (max-width:1099px){
+.shell{display:block}
+.top{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;height:56px;padding:0 24px;background:var(--papel);border-bottom:1px solid var(--traco)}
+.top .wm{padding:0;margin-right:auto}
+.side{display:none;position:fixed;top:56px;left:0;right:0;z-index:29;height:auto;max-height:calc(100vh - 56px);padding:8px 24px 24px;background:var(--papel);border-right:0;border-bottom:1px solid var(--tinta)}
+.side.open{display:block}
+.side>.wm,.side>.whoami,.side-foot{display:none}
+.side.open .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+main{padding:24px 24px 96px}
+}
+@media (max-width:899px){
+.g>*{grid-column:1/-1!important}
+.g>section+section,.g>aside{margin-top:48px}
+}
+@media (max-width:767px){
+.menu-btn{display:none}
+.side.open{display:none}
+.top{padding:0 16px}
+.bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--papel);border-top:1px solid var(--traco);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 2px;border:0;background:none;color:var(--tinta);font:500 14px/1.1 var(--sans);font-stretch:87.5%;text-decoration:none;cursor:pointer;text-align:center}
+.bnav svg{width:20px;height:20px;flex:none}
+.bnav [aria-current=page],.bnav .on,.bnav [aria-expanded=true]{background:var(--betao);font-weight:600}
+.more{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:31;padding:8px 16px 16px;background:var(--folha);border-top:1px solid var(--tinta)}
+.more.open{display:block}
+.more a,.more button{display:flex;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--traco);background:none;color:var(--tinta);font:500 16px var(--sans);text-decoration:none;text-align:left;cursor:pointer;padding:0}
+.more [aria-current=page]{font-weight:600}
+main{padding:16px 16px calc(112px + env(safe-area-inset-bottom,0px))}
+h1{font-size:24px}
+.vhead{margin-bottom:32px}
+.lede{font-size:19px}
+.a4{padding:24px}
+.card{padding:24px}
+.who{grid-template-columns:minmax(0,1fr)}
+.three{aspect-ratio:1/1}
+.dated li{grid-template-columns:minmax(0,1fr)}
+.ctrls{grid-template-columns:minmax(0,1fr)}
+.corte .fl{grid-template-columns:44px repeat(4,minmax(0,1fr))}
+.slab{margin-left:44px}
+.pvrow{margin-left:calc(44px + 8%)}
+.ground{margin-left:28px}
+.cell{padding:6px;font-size:14px}
+}
+@media (max-width:639px){
+.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+.tbl tr{padding:8px 0;border-bottom:1px solid var(--traco)}
+.tbl tr:first-child{border-top:1px solid var(--tinta)}
+.tbl td{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:baseline;height:auto;min-height:32px;padding:4px 0;border:0;text-align:left}
+.tbl td::before{content:attr(data-label);font-size:14px;font-stretch:75%;font-weight:500;color:var(--cota)}
+.tbl .n{text-align:left;white-space:normal}
+.tbl tr.total td{border-top:0}
+.tbl td:empty{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important}
+.btn:active{transform:none}
+}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
-<div id="login" role="dialog" aria-modal="true" aria-labelledby="lt">
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lt" aria-describedby="ld">
   <div class="card">
-    <a class="mark" href="index.html"><i></i><b>Poli</b><span>Living</span></a>
-    <h1 id="lt" style="font-size:30px;margin:24px 0 4px">Entrar na plataforma</h1>
-    <p class="note" style="margin:0">Renda Acessível, Pombal. Ambiente de demonstração com dados simulados.</p>
+    <p class="sim">Simulação. Dados fictícios.</p>
+    <a class="wm" href="index.html">PoliLiving</a>
+    <h1 id="lt">Entrar na demonstração</h1>
+    <p id="ld">Escolha um perfil para ver a plataforma do edifício de renda acessível em Pombal.</p>
     <div class="who">
-      <button type="button" data-role="admin"><b>Administrador do edifício</b><span>Edifício, partilha solar, fundo, manutenção, frações e comunicações. Sem acesso ao interior das casas.</span></button>
-      <button type="button" data-role="tenant"><b>Inquilino, fogo 2.1</b><span>A sua casa, a sua quota solar, o edifício, avisos e a agenda de Pombal. O ecrã da casa mostra esta vista.</span></button>
+      <button type="button" data-role="admin"><span class="who-t">Administrador do edifício</span><span class="who-d">Estado do edifício, partilha solar, fundo, alertas, manutenção, frações e relatórios. Sem acesso ao interior das casas.</span></button>
+      <button type="button" data-role="tenant"><span class="who-t">Inquilino da fração 2.1</span><span class="who-d">A sua casa, a sua energia solar, o edifício, os avisos e o relatório mensal.</span></button>
     </div>
-    <p class="note" style="margin:24px 0 0"><a href="index.html">Voltar ao site</a></p>
+    <p><a href="index.html">Voltar ao site</a></p>
   </div>
 </div>
 
-<div class="app">
-  <aside class="side">
-    <a class="mark" href="index.html"><i></i><b>Poli</b><span>Living</span></a>
-    <div class="bld"><b>Renda Acessível</b><span id="bldsub">Pombal</span><br><span class="role" id="rolechip"></span></div>
-    <nav class="navl" aria-label="Secções" id="nav"></nav>
-    <div class="srv"><span class="live">Servidor local</span><span class="data">sem internet desde 06:00</span><span class="data" id="clock"></span><button type="button" id="switch">Mudar de perfil</button></div>
+<div class="shell" id="shell" inert>
+  <header class="top">
+    <a class="wm" href="index.html">PoliLiving</a>
+    <button type="button" class="tbtn" data-switch>Mudar de perfil</button>
+    <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="side">Menu</button>
+  </header>
+  <aside class="side" id="side">
+    <a class="wm" href="index.html">PoliLiving</a>
+    <p class="whoami" id="whoami"></p>
+    <nav class="nav" id="nav" aria-label="Secções"></nav>
+    <div class="side-foot"><button type="button" class="tbtn" data-switch>Mudar de perfil</button></div>
   </aside>
-  <main id="main"></main>
+  <main id="main" tabindex="-1"></main>
+  <nav class="bnav" id="bnav" aria-label="Secções principais"></nav>
+  <div class="more" id="more"></div>
 </div>
 
 <script>
 {
-const $ = s => document.querySelector(s);
-const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-const fmt = (n, d = 0) => n.toLocaleString('pt-PT', {minimumFractionDigits: d, maximumFractionDigits: d});
-const eur = (n, d = 2) => fmt(n, d) + ' €';
-const hhmm = h => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.round(h % 1 * 60)).padStart(2, '0');
-const TODAY = new Date();
-const dstr = d => d.toLocaleDateString('pt-PT', {day: 'numeric', month: 'short'});
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const NB = ' ';
+const NF = {};
+function nf(d) {
+  if (!NF[d]) {
+    const o = {minimumFractionDigits: d, maximumFractionDigits: d};
+    try { NF[d] = new Intl.NumberFormat('pt-PT', Object.assign({useGrouping: 'always'}, o)); } catch (_) { NF[d] = new Intl.NumberFormat('pt-PT', o); }
+  }
+  return NF[d];
+}
+const fmt = (n, d = 0) => { const k = Math.pow(10, d); return nf(d).format(Math.round(n * k) / k + 0); };
+const un = (n, d, u) => fmt(n, d) + NB + u;
+const kw = (n, d = 1) => un(n, d, 'kW');
+const kwh = (n, d = 1) => un(n, d, 'kWh');
+const pct = (n, d = 0) => un(n, d, '%');
+const pml = n => un(n, 1, '‰');
+const eur = (n, d = 2) => un(n, d, '€');
+const IVA = 'Acresce IVA à taxa em vigor.';
+const hhmm = h => { const m = Math.round(h * 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const MESC = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const SEM = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const dLong = d => `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`;
+const dDay = d => `${SEM[d.getDay()]}, ${d.getDate()} ${MESC[d.getMonth()]}`;
+const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
-/* ---------- edifício e frações (valores ilustrativos) ---------- */
-const QUAD = [[0.5, 0.5, 9.3, 8.2], [10.7, 0.5, 19.5, 8.2], [0.5, 9.8, 9.3, 17.5], [10.7, 9.8, 19.5, 17.5]];
+/* Relógio da simulação: a última leitura é às 14:15 de 1 de dezembro de 2026 */
+const SIMLINE = 'Simulação. Dados fictícios. Última leitura às 14:15 de 1 de dezembro de 2026.';
+const NOW_H = 14.25;
+let simMin = 14 * 60 + 15;
+const simNow = () => { simMin += 1; return '1 dez 2026, ' + hhmm(simMin / 60); };
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+/* Edifício e frações (valores ilustrativos) */
 const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
 const AREA = {T1: 65, T2: 87};
 const units = [];
@@ -209,43 +348,44 @@ for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
   if (f === 0 && q < 2) continue;
   const id = `${f}.${f === 0 ? q - 1 : q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
   const rooms = ROOMS.filter(r => tipo === 'T2' || r !== 'Quarto 2').map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null}));
-  units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), consent: null, req: false, occupied: true, since: `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun'][Math.floor(rnd() * 6)]} 2026`});
+  units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), consent: null, req: false, occupied: true, since: `${MESC[Math.floor(rnd() * 6)]} 2026`, access: []});
 }
 const AREA_T = units.reduce((a, u) => a + u.area, 0);
 units.forEach(u => { u.pm = u.area / AREA_T * 1000; });
 const U = id => units.find(u => u.id === id);
 const ME = '2.1';
 U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380; U('2.1').consent = {until: '31 dez 2026', purpose: 'manutenção da ventilação'};
+U('2.1').access = [
+  {when: '28 nov 2026, 10:12', who: 'Administrador do edifício', what: 'Consulta das leituras do quarto, ao abrigo do consentimento para manutenção da ventilação.'},
+  {when: '14 nov 2026, 09:40', who: 'Inquilino', what: 'Pedido de acesso aceite, válido até 31 dez 2026.'}
+];
 U('3.2').vmc = 12;
 U('0.2').occupied = false; U('0.2').since = '';
 const envelope = {sensors: 23, online: 23};
 let alerts = [
-  {id: 1, pr: 'Alta', cls: 'warn', unit: '2.1', where: 'Fogo 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', done: false},
-  {id: 2, pr: 'Média', cls: 'neutral', unit: '3.2', where: 'Fogo 3.2', what: 'Filtro da VMC a 12 % da vida útil', task: 'Trocar o filtro nos próximos 12 dias.', done: false},
-  {id: 3, pr: 'Baixa', cls: 'info', unit: null, where: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal após chuva', task: 'Rever na próxima visita se voltar a acontecer.', done: false},
-  {id: 4, pr: 'Resolvido', cls: 'ok', unit: '1.4', where: 'Fogo 1.4', what: 'Fuga de água no banho detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', done: true}
+  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false},
+  {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Filtro da VMC a 12${NB}% da vida útil`, task: 'Trocar o filtro nos próximos 12 dias.', since: '29 nov 2026', done: false},
+  {id: 3, pr: 'Média', unit: null, where: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal depois da chuva', task: 'Rever na próxima visita se voltar a acontecer.', since: '30 nov 2026', done: false},
+  {id: 4, pr: 'Alta', unit: '1.4', where: 'Fração 1.4', what: 'Fuga de água no banho, detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', since: '12 nov 2026', done: true, doneAt: '12 nov 2026, 16:40'}
 ];
+const alertRead = new Set();
 let comms = [
-  {id: 1, to: 'todos', title: 'Limpeza dos painéis solares', body: 'Quinta-feira, das 9h às 12h, a cobertura estará em manutenção. Não há corte de energia.', date: 'hoje'},
-  {id: 2, to: 'piso 2', title: 'Verificação da ventilação', body: 'Na próxima semana serão verificadas as unidades de VMC do piso 2. A visita é combinada com cada fração.', date: 'ontem'}
-];
-let access = [
-  {when: '28 nov, 10:12', who: 'Administrador do edifício', what: 'Leituras do quarto, ao abrigo do consentimento para manutenção da ventilação'},
-  {when: '14 nov, 09:40', who: 'Administrador do edifício', what: 'Pedido de acesso aceite pelo inquilino, válido até 31 dez 2026'}
+  {id: 1, to: 'todos', title: 'Limpeza dos painéis solares', body: 'Na quinta-feira, 3 de dezembro, das 9h às 12h, a cobertura estará em manutenção. Não há corte de energia.', date: '1 dez 2026, 09:05', read: false},
+  {id: 2, to: 'piso 2', title: 'Verificação da ventilação', body: 'Na próxima semana serão verificadas as unidades de VMC do piso 2. A visita é combinada com cada fração.', date: '30 nov 2026, 17:20', read: false}
 ];
 const runs = [
-  ['03:10', 'Relatórios mensais, 14 frações, 4 línguas', '61 mil', 'OK'],
-  ['03:02', 'Resumo de alarmes em ordens de trabalho', '4,2 mil', 'OK'],
-  ['02:55', 'Textos do ecrã da entrada e dos ecrãs das casas', '1,1 mil', 'OK'],
-  ['00:00', 'Partilha solar: fecho do dia anterior, 96 intervalos', '0,0 mil', 'OK']
+  {t: '03:10', what: 'Relatórios mensais de 13 frações, em 4 línguas', st: 'Concluída', night: true},
+  {t: '03:02', what: 'Resumo dos alarmes em ordens de trabalho', st: 'Concluída', night: true},
+  {t: '02:55', what: 'Textos do ecrã da entrada e dos ecrãs das casas', st: 'Concluída', night: true},
+  {t: '00:00', what: 'Partilha solar: fecho do dia anterior, 96 intervalos', st: 'Concluída', night: true}
 ];
 const maint = [
-  {what: 'Limpeza dos painéis fotovoltaicos', freq: 'Semestral', next: 'quinta-feira', st: 'Agendada', cls: 'sun'},
-  {what: 'Inspeção do elevador', freq: 'Obrigatória, anual', next: 'fev 2027', st: 'Em dia', cls: 'ok'},
-  {what: 'Revisão das bombas de calor de AQS', freq: 'Anual', next: 'mar 2027', st: 'Em dia', cls: 'ok'},
-  {what: 'Filtros da VMC', freq: 'Conforme sensor de cada fração', next: 'fogo 3.2 em 12 dias', st: 'Pendente', cls: 'neutral'},
-  {what: 'Verificação da impermeabilização da cobertura', freq: 'Anual, antes do inverno', next: 'feita em out 2026', st: 'Em dia', cls: 'ok'},
-  {what: 'Extintores e iluminação de emergência', freq: 'Anual', next: 'mai 2027', st: 'Em dia', cls: 'ok'}
+  {what: 'Limpeza dos painéis fotovoltaicos', short: 'Painéis fotovoltaicos', freq: 'Semestral', runs: [[2026, 11, 3, 1], [2027, 5, 3, 1]], st: 'Agendada'},
+  {what: 'Inspeção do elevador', short: 'Elevador', freq: 'Anual, obrigatória', runs: [[2027, 1, 15, 2]], st: 'Em dia'},
+  {what: 'Revisão das bombas de calor de AQS', short: 'Bombas de calor de AQS', freq: 'Anual', runs: [[2027, 2, 8, 5]], st: 'Em dia'},
+  {what: 'Troca dos filtros da VMC', short: 'Filtros da VMC', freq: 'Conforme o sensor de cada fração', runs: [[2026, 11, 13, 1]], st: 'Pendente', note: 'fração 3.2'},
+  {what: 'Verificação da impermeabilização da cobertura', short: 'Impermeabilização', freq: 'Anual, antes do inverno', runs: [[2026, 9, 5, 3], [2027, 9, 4, 5]], st: 'Em dia'},
+  {what: 'Extintores e iluminação de emergência', short: 'Extintores e emergência', freq: 'Anual', runs: [[2027, 4, 10, 2]], st: 'Em dia'}
 ];
 const fundLedger = [
   {m: 'nov 2026', what: 'Venda de excedente à rede', v: 96.40},
@@ -256,10 +396,12 @@ const fundLedger = [
   {m: 'out 2026', what: 'Verificação da impermeabilização', v: -240.00},
   {m: 'set 2026', what: 'Saldo transitado', v: 1870.00}
 ];
+const works = [[2027, 'Revisão das juntas de fachada mais expostas', 1200], [2029, 'Pintura das partes comuns', 4500], [2031, 'Renovação da impermeabilização da cobertura', 9000]];
+const FUND_GOAL = 3000;
 
-/* ---------- sol e energia ---------- */
+/* Sol e energia */
 const RAD = Math.PI / 180, LAT = 39.916, LON = -8.628, DAY = Date.UTC(2026, 11, 1), KWP = 38;
-/* Posição do sol: aproximação de ano fracionário (NOAA). Lisboa está em UTC em dezembro. */
+/* Posição do sol: aproximação de ano fracionário (NOAA). Portugal continental está em UTC em dezembro. */
 function sunPosition(t, lat, lon) {
   const d = new Date(t), y0 = Date.UTC(d.getUTCFullYear(), 0, 1), doy = Math.floor((t - y0) / 864e5) + 1;
   const hrs = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600, g = 2 * Math.PI / 365 * (doy - 1 + (hrs - 12) / 24);
@@ -278,7 +420,7 @@ const commonLoad = h => 0.5 + 0.45 * Math.exp(-((h - 8) ** 2) / 3) + 0.45 * Math
 const aqsFlex = (u, h) => u.occupied && h >= 10 && h <= 16.5 ? 1.1 * (u.area / 76) : 0;
 const PRICE = {grid: 0.18, sell: 0.05, solar: 0.09};
 let scenario = 'B';
-/* Partilha em cascata: quota por permilagem, sobra redistribuída, partes comuns, AQS, venda. */
+/* Partilha em cascata: quota por permilagem, sobra redistribuída, partes comuns, água quente, venda à rede. */
 function waterfill(P, need, w) {
   const give = need.map(() => 0); let rem = P, active = need.map((n, i) => i).filter(i => need[i] > 1e-9);
   while (rem > 1e-9 && active.length) {
@@ -306,446 +448,898 @@ function dayTotals() {
   }
   t.inside = t.P - t.exp; return t;
 }
-const DT = dayTotals();
-let hour = 13;
+let DT, CURVE;
+function recalc() {
+  DT = dayTotals();
+  CURVE = [];
+  for (let q = 0; q <= 96; q++) { const s = share(q / 4); CURVE.push({p: s.P, load: s.load}); }
+}
+recalc();
+let hour = NOW_H;
+const fundRows = () => fundLedger.filter(x => scenario === 'B' || !x.what.startsWith('Tarifa'));
+const fundBalance = () => fundRows().reduce((a, x) => a + x.v, 0);
+const sunShare = i => { const t = DT.units[i]; return t.solar + t.grid > 0 ? t.solar / (t.solar + t.grid) * 100 : 0; };
+const avgSun = () => { const occ = units.map((u, i) => [u, i]).filter(([u]) => u.occupied); return occ.reduce((a, [, i]) => a + sunShare(i), 0) / occ.length; };
 
-/* ---------- Pombal: tempo, feriados, agenda ---------- */
-let wx = {t: 13, max: 15, min: 7, code: 2, live: false};
+/* Pombal: tempo, feriados e agenda */
 const WXT = c => c === 0 ? 'Céu limpo' : c <= 2 ? 'Pouco nublado' : c === 3 ? 'Nublado' : c <= 48 ? 'Nevoeiro' : c <= 67 ? 'Chuva fraca' : c <= 82 ? 'Aguaceiros' : 'Trovoada';
+const CLOUD = c => c === 0 ? 1 : c <= 2 ? 0.8 : c === 3 ? 0.45 : c <= 48 ? 0.35 : c <= 67 ? 0.25 : c <= 82 ? 0.35 : 0.2;
 function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
 function holidays(y) {
   const E = easter(y), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  return [[new Date(y, 0, 1), 'Ano Novo', 'nacional'], [add(E, -2), 'Sexta-feira Santa', 'nacional'], [E, 'Páscoa', 'nacional'], [new Date(y, 3, 25), 'Dia da Liberdade', 'nacional'], [new Date(y, 4, 1), 'Dia do Trabalhador', 'nacional'], [add(E, 60), 'Corpo de Deus', 'nacional'], [new Date(y, 5, 10), 'Dia de Portugal', 'nacional'], [new Date(y, 7, 15), 'Assunção de Nossa Senhora', 'nacional'], [new Date(y, 9, 5), 'Implantação da República', 'nacional'], [new Date(y, 10, 1), 'Dia de Todos os Santos', 'nacional'], [new Date(y, 10, 11), 'Dia do Município de Pombal, São Martinho', 'municipal'], [new Date(y, 11, 1), 'Restauração da Independência', 'nacional'], [new Date(y, 11, 8), 'Imaculada Conceição', 'nacional'], [new Date(y, 11, 25), 'Natal', 'nacional']];
+  return [[new Date(y, 0, 1), 'Ano Novo', 'nacional'], [add(E, -2), 'Sexta-feira Santa', 'nacional'], [E, 'Páscoa', 'nacional'], [new Date(y, 3, 25), 'Dia da Liberdade', 'nacional'], [new Date(y, 4, 1), 'Dia do Trabalhador', 'nacional'], [add(E, 60), 'Corpo de Deus', 'nacional'], [new Date(y, 5, 10), 'Dia de Portugal', 'nacional'], [new Date(y, 7, 15), 'Assunção de Nossa Senhora', 'nacional'], [new Date(y, 9, 5), 'Implantação da República', 'nacional'], [new Date(y, 10, 1), 'Dia de Todos os Santos', 'nacional'], [new Date(y, 10, 11), 'São Martinho, feriado municipal de Pombal', 'municipal'], [new Date(y, 11, 1), 'Restauração da Independência', 'nacional'], [new Date(y, 11, 8), 'Imaculada Conceição', 'nacional'], [new Date(y, 11, 25), 'Natal', 'nacional']];
 }
+const TODAY = new Date();
 const t0 = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
-const nextHol = [...holidays(t0.getFullYear()), ...holidays(t0.getFullYear() + 1)].filter(x => x[0] >= t0).slice(0, 4);
 const inDays = n => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n);
-const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro-Cine de Pombal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao Celeiro do Marquês', 'Museu Municipal'], [inDays(9), 'Sessão do Cineclube de Pombal', 'Auditório Municipal']];
-function pombal(full) {
-  const hol = nextHol.map(([d, n, k]) => `<div class="ev"><span class="data">${d.getTime() === t0.getTime() ? 'hoje' : dstr(d)}</span><span>${esc(n)}${k === 'municipal' ? ' <span class="quiet">(municipal)</span>' : ''}</span></div>`).join('');
-  const ag = agenda.slice(0, full ? 4 : 3).map(([d, n, w]) => `<div class="ev"><span class="data">${dstr(d)}</span><span>${esc(n)}<br><span class="quiet">${esc(w)}</span></span></div>`).join('');
-  return `<section class="strip" aria-label="Pombal hoje">
-    <div><h2>Pombal agora</h2><div class="temp">${fmt(wx.t)}<small style="font-size:20px"> °C</small></div><p style="margin:8px 0 0">${WXT(wx.code)} · máx. ${fmt(wx.max)} °C, mín. ${fmt(wx.min)} °C</p><p class="note" style="margin:8px 0 0">${wx.live ? 'Previsão Open-Meteo para Pombal; na instalação, IPMA.' : 'Valor simulado: sem ligação à previsão. Na instalação, IPMA.'}</p></div>
-    <div><h2>Próximos feriados</h2>${hol}</div>
-    <div><h2>Agenda de Pombal</h2>${ag}<p class="note" style="margin:8px 0 0">Exemplos. Na instalação, importados da <a href="https://www.cm-pombal.pt" rel="noopener">Agenda Pombal da Câmara Municipal</a>.</p></div>
-  </section>`;
-}
+const HOL = [...holidays(t0.getFullYear()), ...holidays(t0.getFullYear() + 1)].filter(x => x[0] >= t0);
+const holidayOn = d => HOL.find(h => sameDay(h[0], d));
+const nextMunicipal = () => HOL.find(h => h[2] === 'municipal');
+const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro-Cine de Pombal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao Celeiro do Marquês', 'Museu Municipal'], [inDays(9), 'Sessão do cineclube', 'Auditório Municipal']];
+const AGENDA_URL = 'https://www.cm-pombal.pt';
+const SIMWX = [[2, 15, 7], [3, 14, 8], [61, 12, 9], [1, 15, 6], [0, 16, 5], [2, 15, 6], [80, 13, 8]];
+let wx = {live: false, now: 13, days: SIMWX.map(([code, max, min], i) => ({d: inDays(i), code, max, min, rad: null}))};
+const prodDay = x => x.rad != null ? Math.min(DT.P * 1.1, x.rad / 3.6 * KWP * 0.8 * 1.3) : DT.P * CLOUD(x.code);
+const wxCredit = () => `Dados meteorológicos: Open-Meteo.${wx.live ? '' : ' Sem ligação ao serviço: valores simulados.'}`;
 function loadWeather() {
-  if (!window.fetch) return;
-  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLisbon&forecast_days=1`, {signal: ctl.signal})
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(j => { wx = {t: j.current.temperature_2m, code: j.current.weather_code, max: j.daily.temperature_2m_max[0], min: j.daily.temperature_2m_min[0], live: true}; if (document.querySelector('.strip')) render(); })
-    .catch(() => {});
+  /* Navegadores automatizados não consultam o serviço de previsão e ficam com os valores simulados. */
+  if (!window.fetch || !window.AbortController || navigator.webdriver) return;
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,shortwave_radiation_sum&timezone=Europe%2FLisbon&forecast_days=7`, {signal: ctl.signal})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('previsão indisponível')))
+    .then(j => {
+      clearTimeout(to);
+      const dd = j && j.daily; if (!dd || !Array.isArray(dd.time)) return;
+      const ok = v => typeof v === 'number' && isFinite(v);
+      const days = dd.time.slice(0, 7).map((t, i) => {
+        const [y, m, d] = String(t).split('-').map(Number), sim = wx.days[i] || wx.days[0];
+        return {d: new Date(y, m - 1, d), code: ok(dd.weather_code[i]) ? dd.weather_code[i] : sim.code, max: ok(dd.temperature_2m_max[i]) ? dd.temperature_2m_max[i] : sim.max, min: ok(dd.temperature_2m_min[i]) ? dd.temperature_2m_min[i] : sim.min, rad: dd.shortwave_radiation_sum && ok(dd.shortwave_radiation_sum[i]) ? dd.shortwave_radiation_sum[i] : null};
+      });
+      if (days.length < 7) return;
+      wx = {live: true, now: j.current && ok(j.current.temperature_2m) ? j.current.temperature_2m : days[0].max, days};
+      if (role && (view() === 'edificio' || view() === 'casa')) render(false);
+    })
+    .catch(() => { clearTimeout(to); });
 }
 
-/* ---------- desenho em planta ---------- */
-const W = 20, D = 18;
-const unitState = u => u.rooms.some(r => r.h > 75) ? 'warn' : u.vmc < 20 ? 'neutral' : 'ok';
-let state = {floor: 2, unit: '2.1', lang: 'pt', repUnit: '2.1'};
-function plan() {
-  const f = state.floor, S = 24;
-  let s = `<rect x="2" y="2" width="${W * S}" height="${D * S}" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
-  s += `<rect x="${8.4 * S}" y="${7.4 * S}" width="${3.2 * S}" height="${3.2 * S}" fill="var(--plane)"/>`;
-  if (f === 0) s += `<text x="${5 * S}" y="${4.6 * S}" text-anchor="middle" class="pl">Entrada e áreas comuns</text>`;
-  units.filter(u => u.f === f).forEach(u => {
-    const q = QUAD[u.q], x = q[0] * S + 2, y = q[1] * S + 2, w = (q[2] - q[0]) * S, h = (q[3] - q[1]) * S, sel = u.id === state.unit, st = unitState(u);
-    s += `<g class="unit" data-unit="${u.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="Fogo ${u.id}">`;
-    s += `<rect class="uf" x="${x}" y="${y}" width="${w}" height="${h}" fill="${sel ? 'var(--sel)' : 'var(--bg)'}" stroke="${sel ? 'var(--orange)' : 'var(--ink)'}" stroke-width="${sel ? 3 : 1.5}"/>`;
-    s += `<line x1="${x + w * .48}" y1="${y}" x2="${x + w * .48}" y2="${y + h * .5}" stroke="var(--draft)"/><line x1="${x}" y1="${y + h * .5}" x2="${x + w}" y2="${y + h * .5}" stroke="var(--draft)" stroke-dasharray="${w * .35} 30"/>`;
-    s += `<text x="${x + 12}" y="${y + 24}" class="pl b">Fogo ${u.id} · ${u.tipo}</text>`;
-    if (!u.occupied) s += `<text x="${x + 12}" y="${y + 44}" class="pl">Vago</text>`;
-    else if (st !== 'ok') { const cx = x + w * .78, cy = y + h * .7; s += `<rect x="${cx - 7}" y="${cy - 7}" width="14" height="14" fill="${st === 'warn' ? 'var(--red)' : 'none'}" stroke="var(--${st === 'warn' ? 'red' : 'ink'})" stroke-width="3"/>`; if (st === 'warn') s += `<rect class="pulse" x="${cx - 7}" y="${cy - 7}" width="14" height="14" fill="none" stroke="var(--red)" stroke-width="2"/>`; }
-    s += `</g>`;
-  });
-  return `<svg viewBox="0 0 ${W * S + 4} ${D * S + 4}" aria-label="Planta do piso ${f}"><style>.pl{font:13px Aileron,sans-serif;fill:var(--steel)}.pl.b{font-weight:700;fill:var(--ink)}</style>${s}</svg>`;
-}
-function roomsTable(u) {
-  return `<div class="rooms"><div class="room h"><span>Divisão</span><span>Temp.</span><span>HR</span><span>CO2</span></div>
-  ${u.rooms.map(r => `<div class="room"><span>${esc(r.r)}</span><span class="data">${fmt(r.t, 1)} °C</span><span class="data ${r.h > 75 ? 'warn' : ''}">${fmt(r.h)} %</span><span class="data ${r.co2 > 1200 ? 'warn' : ''}">${r.co2 ? fmt(r.co2) + ' ppm' : ''}</span></div>`).join('')}</div>`;
-}
-function unitPanel() {
-  const u = U(state.unit); if (!u) return `<p class="note">Selecione um fogo na planta.</p>`;
-  const st = unitState(u), i = units.indexOf(u);
-  const label = !u.occupied ? '<span class="tag quiet">Vago</span>' : st === 'warn' ? '<span class="tag warn">Aviso</span>' : st === 'neutral' ? '<span class="tag neutral">Tarefa</span>' : '<span class="tag ok">Normal</span>';
-  const energy = `<p class="data" style="margin:4px 0 16px">${u.tipo}, ${u.area} m², ${fmt(u.pm, 1)} ‰ · hoje: ${fmt(DT.units[i].solar, 1)} kWh solares, ${fmt(DT.units[i].grid, 1)} kWh da rede · VMC ${u.vmc} %</p>`;
-  const inside = u.consent ? `${roomsTable(u)}<p class="note" style="margin:12px 0 0">Acesso autorizado pelo inquilino até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}. Cada consulta fica registada e é visível para o inquilino.</p>`
-    : `<div class="lock"><span class="box" aria-hidden="true"></span><div><b>Leituras do interior protegidas</b><p class="note" style="margin:4px 0 12px">O administrador vê o estado e os alertas desta fração. As leituras por divisão só ficam visíveis com consentimento do inquilino.</p>${u.occupied ? (u.req ? '<span class="tag info">Pedido enviado ao inquilino</span>' : `<button class="btn ghost sm" data-req="${u.id}">Pedir acesso ao inquilino</button>`) : ''}</div></div>`;
-  return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 style="font-size:22px;font-weight:300;margin:0">Fogo ${esc(u.id)}</h2>${label}</div>${energy}${inside}`;
-}
+/* Estado da interface */
+const state = {unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, commMsg: null, draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
+let role = null, moreOpen = false;
 
-/* ---------- gráficos ---------- */
-function chart(box, series, ymax, unit) {
-  if (!box) return;
-  const draw = () => {
-    const Wd = box.clientWidth, H = Math.max(200, Math.min(280, Wd * .4)), m = {l: 36, r: 12, t: 16, b: 26};
-    const x = h => m.l + h / 24 * (Wd - m.l - m.r), y = v => H - m.b - v / ymax * (H - m.t - m.b);
-    const path = f => { let a = ''; for (let h = 0; h <= 24; h += .25) a += `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(Math.min(ymax, f(h))).toFixed(1)}`; return a; };
-    const steps = [0, ymax / 3, ymax * 2 / 3, ymax];
-    let g = steps.map(v => `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v, ymax < 6 ? 1 : 0)}</text>`).join('');
-    g += [0, 6, 12, 18, 24].map(h => `<text x="${x(h)}" y="${H - 6}" text-anchor="middle">${h}h</text>`).join('');
-    series.forEach(s => { const p = path(s.f); if (s.fill) g += `<path d="${p}L${x(24)} ${y(0)}L${x(0)} ${y(0)}Z" fill="${s.color}" opacity=".16"/>`; g += `<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}"/>`; const lx = s.lx; g += `<text x="${x(lx)}" y="${y(Math.min(ymax, s.f(lx))) - 8}" style="fill:${s.color}" text-anchor="middle">${esc(s.label)}</text>`; });
-    g += `<line x1="${x(hour)}" x2="${x(hour)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
-    box.innerHTML = `<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Curvas ao longo do dia, em ${unit}"><style>text{font:12px var(--mono);fill:var(--muted);paint-order:stroke;stroke:var(--soft);stroke-width:3px}</style>${g}</svg>`;
-  };
-  draw(); const ro = new ResizeObserver(draw); ro.observe(box);
+/* Peças comuns */
+const tri = pr => `<svg class="tri" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.9 12.4H1.1Z" ${pr === 'Alta' ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"'}/></svg>`;
+const mark = pr => `<span class="mk ${pr === 'Alta' ? 'alta' : 'media'}">${tri(pr)}${pr}</span>`;
+const head = (title, sentence, action) => `<header class="vhead"><h1 tabindex="-1">${title}</h1><p class="lede" id="status">${sentence}</p>${action || ''}</header>`;
+const btnP = (label, attrs = '') => `<button type="button" class="btn primary" ${attrs}>${label}</button>`;
+const linkP = (label, href) => `<a class="btn primary" href="${href}">${label}</a>`;
+const strip = s => String(s).replace(/<[^>]+>/g, '');
+function table(cols, rows, label) {
+  const th = cols.map(([l, n]) => `<th scope="col"${n ? ' class="n"' : ''}>${l}</th>`).join('');
+  const tb = rows.map(r => {
+    const cells = Array.isArray(r) ? r : r.cells, cls = Array.isArray(r) ? '' : (r.cls || '');
+    return `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((c, i) => `<td data-label="${esc(strip(cols[i][0]))}"${cols[i][1] ? ' class="n"' : ''}>${c}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="tw"><table class="tbl"${label ? ` aria-label="${esc(label)}"` : ''}><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
 }
+const openAlerts = () => alerts.filter(a => !a.done).sort((a, b) => (a.pr === 'Alta' ? 0 : 1) - (b.pr === 'Alta' ? 0 : 1) || a.id - b.id);
+const plural = (n, one, many) => n === 1 ? one : many;
+const toLabel = to => to === 'todos' ? 'todo o edifício' : to.startsWith('piso') ? 'o ' + to : 'a fração ' + to;
+const recipients = to => units.filter(u => u.occupied && (to === 'todos' || to === `piso ${u.f}` || to === u.id)).length;
+let pidN = 0;
+const hatch = id => `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--folha)"/><rect width="2.5" height="6" fill="var(--laranja)"/></pattern></defs>`;
 
-/* ---------- vistas: administrador ---------- */
-const A = {
-  edificio() {
-    const warn = units.filter(u => u.occupied && unitState(u) === 'warn').length, open = alerts.filter(a => !a.done).length;
-    return `<header class="top"><div><h1>Estado do edifício</h1><p class="sub">${envelope.online} de ${envelope.sensors} sensores da envolvente ativos, ${warn} fração com aviso, ${open} ordens em aberto. Selecione um piso no modelo 3D e um fogo na planta.</p></div></header>
-    ${pombal(false)}
-    <div class="kpis">
-      <div class="kpi"><div class="n">${envelope.online}<small>/ ${envelope.sensors}</small></div><div class="l">Sensores da envolvente ativos</div></div>
-      <div class="kpi"><div class="n">${units.filter(u => u.occupied).length}<small>/ ${units.length}</small></div><div class="l">Frações ocupadas</div></div>
-      <div class="kpi sig"><div class="n">${fmt(DT.P)}<small>kWh</small></div><div class="l">Produção solar hoje (simulação)</div></div>
-      <div class="kpi"><div class="n">${eur(fundBalance(), 0)}</div><div class="l">Saldo do fundo do edifício</div></div>
-    </div>
-    <div class="grid2">
-      <div class="panel"><div class="floorbtns">${[0, 1, 2, 3].map(f => `<button class="chip" data-floor="${f}" aria-pressed="${f === state.floor}">Piso ${f}</button>`).join('')}</div>
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center"><div class="fig" id="three" style="aspect-ratio:1/1.05"></div><div class="fig">${plan()}</div></div>
-        <div class="legend"><span><i style="background:var(--red)"></i>Aviso</span><span><i style="border:2px solid var(--ink)"></i>Tarefa de manutenção</span><span><i style="background:var(--orange);border-radius:50%"></i>Posição solar ${hhmm(hour)}</span></div>
-      </div>
-      <div class="panel plain">${unitPanel()}</div>
-    </div>`;
-  },
-  energia() {
-    const s = share(hour), mine = s.rows, sumQ = s.P;
-    const solarU = mine.reduce((a, r) => a + r.solar, 0), extra = mine.reduce((a, r) => a + r.extra, 0);
-    const step = (k, label, v, color, note) => `<div class="cstep"><b class="k">${k}</b><div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${label}</span><span class="quiet">${note || ''}</span></div><div class="cbar"><i style="width:${sumQ > 0 ? v / sumQ * 100 : 0}%;background:${color}"></i></div></div><span class="data">${fmt(v, 2)} kW</span></div>`;
-    const rows = mine.map(r => `<tr${r.u.id === state.unit ? ' class="me"' : ''}><td>${r.u.id}</td><td>${r.u.tipo}</td><td class="num">${fmt(r.u.pm, 1)} ‰</td><td class="num">${fmt(r.load, 2)}</td><td class="num">${fmt(r.quota, 2)}</td><td class="num">${fmt(r.solar, 2)}</td><td class="num">${fmt(r.grid, 2)}</td><td class="num">${fmt(r.aqs, 2)}</td></tr>`).join('');
-    return `<header class="top"><div><h1>Partilha solar, ${hhmm(hour)}</h1><p class="sub">Simulação para 1 de dezembro em Pombal, céu limpo. A produção é repartida a cada 15 minutos por permilagem; a sobra de uma fração passa às outras, depois às partes comuns, à água quente e por fim à venda.</p></div>
-      <div class="seg" role="group" aria-label="Modelo de preço"><button data-scn="A" aria-pressed="${scenario === 'A'}">A. Solar gratuito</button><button data-scn="B" aria-pressed="${scenario === 'B'}">B. Tarifa solar</button></div></header>
-    <label for="hr" class="note">Hora simulada: <b class="data" style="color:var(--ink)">${hhmm(hour)}</b></label>
-    <input id="hr" class="range" type="range" min="0" max="23.75" step="0.25" value="${hour}">
-    <div class="grid2" style="margin:16px 0 24px">
-      <div class="panel"><h2>Para onde vai a produção agora: ${fmt(s.P, 1)} kW</h2><div class="casc">
-        ${step('1', 'Frações, quota por permilagem', solarU - extra, 'var(--orange)')}
-        ${step('2', 'Frações, sobra redistribuída', extra, 'var(--orange-t)', 'de quem consome menos')}
-        ${step('3', 'Partes comuns', s.common.solar, 'var(--ink)', 'elevador, luz, VMC')}
-        ${step('4', 'Água quente antecipada', s.aqs, 'var(--sky)', 'depósitos das frações')}
-        ${step('5', 'Venda à rede', s.exp, 'var(--turq)', 'receita para o fundo')}
-      </div></div>
-      <div class="panel"><h2>Dia simulado, kW</h2><div class="fig" id="chart"></div>
-        <p class="data" style="margin:8px 0 0">Produzido ${fmt(DT.P)} kWh · usado no edifício ${fmt(DT.inside)} kWh · vendido ${fmt(DT.exp)} kWh · receita do dia ${eur(DT.exp * PRICE.sell + (scenario === 'B' ? (DT.inside - DT.common - DT.aqs) * PRICE.solar + DT.aqs * PRICE.solar : 0))}</p></div>
-    </div>
-    <h2>Frações neste intervalo, kW</h2>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Fração</th><th>Tipo</th><th class="num">Permilagem</th><th class="num">Consumo</th><th class="num">Quota</th><th class="num">Solar recebido</th><th class="num">Rede</th><th class="num">AQS antecipada</th></tr></thead><tbody>${rows}
-    <tr class="total"><td>Total</td><td></td><td class="num">1000 ‰</td><td class="num">${fmt(mine.reduce((a, r) => a + r.load, 0), 2)}</td><td class="num">${fmt(s.P, 2)}</td><td class="num">${fmt(solarU, 2)}</td><td class="num">${fmt(mine.reduce((a, r) => a + r.grid, 0), 2)}</td><td class="num">${fmt(s.aqs, 2)}</td></tr></tbody></table></div>
-    <p class="note">Permilagens ilustrativas: T1 com 65 m² e T2 com 87 m². O administrador vê os totais de energia de cada fração porque são necessários para a partilha e a faturação; não vê leituras do interior das casas.</p>`;
-  },
-  fundo() {
-    const yA = [1000, 1400], yB = [3700, 4100];
-    return `<header class="top"><div><h1>Fundo do edifício</h1><p class="sub">Receita da energia solar destinada a conservação e obras. Cada movimento fica visível para o administrador e para os inquilinos.</p></div>
-      <div class="seg" role="group" aria-label="Modelo de preço"><button data-scn="A" aria-pressed="${scenario === 'A'}">A. Solar gratuito</button><button data-scn="B" aria-pressed="${scenario === 'B'}">B. Tarifa solar</button></div></header>
-    <div class="kpis">
-      <div class="kpi sig"><div class="n">${eur(fundBalance(), 0)}</div><div class="l">Saldo atual (exemplo)</div></div>
-      <div class="kpi"><div class="n">${fmt((scenario === 'A' ? yA : yB)[0] / 1000, 1)} a ${fmt((scenario === 'A' ? yA : yB)[1] / 1000, 1)}<small>mil €/ano</small></div><div class="l">Receita anual estimada, cenário ${scenario}</div></div>
-      <div class="kpi"><div class="n">${fmt(PRICE.sell, 2)}<small>€/kWh</small></div><div class="l">Preço de venda do excedente</div></div>
-      <div class="kpi"><div class="n">${scenario === 'B' ? fmt(PRICE.solar, 2) : '0,00'}<small>€/kWh</small></div><div class="l">Tarifa solar paga pelas frações</div></div>
-    </div>
-    <div class="grid2">
-      <div><h2>Movimentos</h2><div class="scroll"><table class="tbl"><thead><tr><th>Mês</th><th>Movimento</th><th class="num">Valor</th></tr></thead><tbody>${fundLedger.filter(x => scenario === 'B' || !x.what.startsWith('Tarifa')).map(x => `<tr><td>${x.m}</td><td>${esc(x.what)}</td><td class="num ${x.v < 0 ? 'warn' : ''}">${eur(x.v)}</td></tr>`).join('')}</tbody></table></div><p class="note">Valores de exemplo. Sem IVA; acresce IVA à taxa em vigor.</p></div>
-      <div><h2>Obras previstas com o fundo</h2><div class="list">
-        <div class="item" style="grid-template-columns:110px minmax(0,1fr) auto"><span class="data">2027</span><div><b>Revisão das juntas de fachada mais expostas</b><p>Prioridade definida pelos sensores das juntas.</p></div><span class="data">cerca de 1.200 €</span></div>
-        <div class="item" style="grid-template-columns:110px minmax(0,1fr) auto"><span class="data">2029</span><div><b>Pintura das partes comuns</b><p>Escadas, átrio e corredores.</p></div><span class="data">cerca de 4.500 €</span></div>
-        <div class="item" style="grid-template-columns:110px minmax(0,1fr) auto"><span class="data">2031</span><div><b>Renovação da impermeabilização da cobertura</b><p>Antecipada se os sensores sob a membrana o indicarem.</p></div><span class="data">cerca de 9.000 €</span></div>
-      </div><p class="note">Estimativas de exemplo, a orçamentar.</p></div>
-    </div>`;
-  },
-  alertas() {
-    return `<header class="top"><div><h1>Alertas e ordens de trabalho</h1><p class="sub">${alerts.filter(a => !a.done).length} em aberto, ordenados por prioridade.</p></div></header>
-    <div class="list">${alerts.map(a => `<div class="item ${a.done ? 'done' : ''}"><span class="tag ${a.done ? 'ok' : a.cls}">${a.done ? 'Resolvido' : esc(a.pr)}</span><div><b>${esc(a.where)}: ${esc(a.what)}</b><p>${esc(a.task)}</p></div>${a.done ? '<span></span>' : `<button class="btn ghost sm" data-done="${a.id}">Marcar resolvido</button>`}</div>`).join('')}</div>`;
-  },
-  manutencao() {
-    return `<header class="top"><div><h1>Manutenção planeada</h1><p class="sub">Plano anual do edifício. As tarefas condicionadas por sensores aparecem quando o sensor o indica.</p></div></header>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Trabalho</th><th>Periodicidade</th><th>Próxima</th><th>Estado</th><th></th></tr></thead><tbody>${maint.map((m, i) => `<tr><td>${esc(m.what)}</td><td>${esc(m.freq)}</td><td>${esc(m.next)}</td><td><span class="tag ${m.cls}">${esc(m.st)}</span></td><td style="text-align:right">${m.st === 'Em dia' ? '' : `<button class="btn ghost sm" data-order="${i}">Criar ordem</button>`}</td></tr>`).join('')}</tbody></table></div>`;
-  },
-  comunicacoes() {
-    return `<header class="top"><div><h1>Comunicações</h1><p class="sub">Mensagens para os ecrãs das casas e para o ecrã da entrada. O agente local traduz para a língua de cada fração.</p></div></header>
-    <div class="grid2"><form class="panel" id="cf"><h2>Nova comunicação</h2>
-      <div class="ctrls"><label class="note" for="cto">Para</label><select id="cto"><option value="todos">Todas as frações</option>${[0, 1, 2, 3].map(f => `<option value="piso ${f}">Piso ${f}</option>`).join('')}${units.filter(u => u.occupied).map(u => `<option value="${u.id}">Fogo ${u.id}</option>`).join('')}</select>
-      <label class="note" for="ctp">Modelo</label><select id="ctp"><option value="">Livre</option><option>Manutenção programada</option><option>Corte de água</option><option>Reunião de condóminos</option></select></div>
-      <label class="note" for="ctt">Título</label><input id="ctt" type="text" style="width:100%;margin:8px 0 12px" value="Manutenção programada">
-      <label class="note" for="ctb">Mensagem</label><textarea id="ctb" style="margin-top:8px">Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.</textarea>
-      <div style="margin-top:12px"><button class="btn" type="submit">Enviar</button></div></form>
-    <div><h2>Enviadas</h2>${comms.map(c => `<div class="msg"><b>${esc(c.title)}</b><span class="data">${esc(c.to)} · ${esc(c.date)}</span><p>${esc(c.body)}</p></div>`).join('')}</div></div>`;
-  },
-  fracoes() {
-    return `<header class="top"><div><h1>Frações</h1><p class="sub">Ocupação, consentimentos e registos de entrada e saída. Os dados pessoais dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p></div></header>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Fogo</th><th>Tipo</th><th class="num">Área</th><th class="num">Permilagem</th><th>Ocupação</th><th>Acesso ao interior</th><th></th></tr></thead><tbody>${units.map(u => `<tr><td>${u.id}</td><td>${u.tipo}</td><td class="num">${u.area} m²</td><td class="num">${fmt(u.pm, 1)} ‰</td><td>${u.occupied ? 'Ocupado desde ' + u.since : '<span class="tag quiet">Vago</span>'}</td><td>${u.consent ? `<span class="tag ok">Até ${esc(u.consent.until)}</span>` : u.req ? '<span class="tag info">Pedido enviado</span>' : '<span class="quiet">Sem acesso</span>'}</td><td style="text-align:right;white-space:nowrap">${u.occupied ? `<button class="btn ghost sm" data-out="${u.id}">Registar saída</button>` : `<button class="btn ghost sm" data-in="${u.id}">Registar entrada</button>`}</td></tr>`).join('')}</tbody></table></div>
-    <div class="out" id="fout" style="margin-top:24px"><span class="note">O relatório de entrada ou saída aparece aqui.</span></div>`;
-  },
-  agente() {
-    return `<header class="top"><div><h1>Agente local</h1><p class="sub">Modelo de linguagem aberto em execução no servidor do edifício.</p></div><button class="btn" id="run">Executar resumo de alertas</button></header>
-    <div class="kpis">
-      <div class="kpi"><div class="n">0</div><div class="l">Chamadas à internet hoje</div></div>
-      <div class="kpi"><div class="n">8<small>mil M parâm.</small></div><div class="l">Modelo aberto, local</div></div>
-      <div class="kpi"><div class="n">0<small>€</small></div><div class="l">Custo de IA externa</div></div>
-      <div class="kpi sig"><div class="n">${units.filter(u => u.occupied).length}</div><div class="l">Relatórios mensais prontos</div></div>
-    </div>
-    <div class="grid2">
-      <div><h2>Permissões</h2><div class="ladder">
-        <div class="rung on"><span class="box"></span><span>Leitura de sensores e histórico do edifício</span><span class="tag ok">Ativo</span></div>
-        <div class="rung on"><span class="box"></span><span>Relatórios, comunicações e ecrãs</span><span class="tag ok">Ativo</span></div>
-        <div class="rung on"><span class="box"></span><span>Criação de ordens de trabalho</span><span class="tag ok">Ativo</span></div>
-        <div class="rung lock"><span class="box"></span><span>Leituras do interior das casas para o administrador</span><span class="tag">Só com consentimento</span></div>
-        <div class="rung lock"><span class="box"></span><span>Atuação em equipamentos e válvulas</span><span class="tag">Bloqueado</span></div>
-      </div><p class="note">Equipamentos e válvulas de corte operam por regras fixas. O relatório de cada fração só é entregue a essa fração.</p></div>
-      <div><h2>Registo de execuções</h2><div class="log" style="border-top:0;color:var(--muted)"><div><span>Hora</span><span>Tarefa</span><span>Tokens</span><span>Estado</span></div></div><div class="log" id="log">${runs.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span>${esc(r[3])}</span></div>`).join('')}</div>
-      <div class="out" id="aout" style="margin-top:16px;min-height:120px"><span class="note">O resultado da próxima execução aparece aqui.</span></div></div>
-    </div>`;
-  },
-  relatorios() {
-    return `<header class="top"><div><h1>Relatórios</h1><p class="sub">Relatórios mensais por fração, gerados pelo agente local e entregues apenas a cada fração, e o relatório anual agregado para o Município.</p></div></header>
-    <div class="ctrls"><label class="note" for="ru">Fogo</label><select id="ru">${units.filter(u => u.occupied).map(u => `<option ${u.id === state.repUnit ? 'selected' : ''}>${u.id}</option>`).join('')}</select>
-    <label class="note" for="rl">Língua</label><select id="rl">${LANGS.map(([k, n]) => `<option value="${k}" ${k === state.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
-    <button class="btn" id="gen">Gerar relatório da fração</button><button class="btn ghost" id="mun">Relatório anual para o Município</button></div>
-    <div class="out" id="rout"></div><p class="note">Valores simulados.</p>`;
-  }
+/* Desenho dependente da largura: cada elemento redesenha-se quando muda de largura */
+const RO = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => { const el = e.target; if (el._r3) el._r3(); else drawEl(el); })) : null;
+function drawEl(el) { const w = Math.round(el.clientWidth); if (!w || w === el._w) return; el._w = w; el.innerHTML = el._fn(w); }
+function paint(el, fn) { if (!el) return; el._fn = fn; el._w = 0; drawEl(el); if (RO) RO.observe(el); }
+function repaint(el) { if (el && el._fn) { el._w = 0; drawEl(el); } }
+
+/* Ícones da navegação inferior */
+const ICON = {
+  building: '<path d="M4 17.5v-14h8v14M12 7.5h4v10M2.5 17.5h15M6.5 6.5h3M6.5 9.5h3M6.5 12.5h3"/>',
+  sun: '<circle cx="10" cy="10" r="3.5"/><path d="M10 1.5V4M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/>',
+  alert: '<path d="M10 2.5 18 17H2Z"/><path d="M10 8v4.5M10 14.5v.5"/>',
+  fund: '<ellipse cx="10" cy="5" rx="6.5" ry="2.5"/><path d="M3.5 5v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V5M3.5 10v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/>',
+  more: '<path d="M3 5.5h14M3 10h14M3 14.5h14"/>',
+  home: '<path d="M2.5 9 10 2.5 17.5 9"/><path d="M4.5 7.5v10h11v-10M8 17.5v-5h4v5"/>',
+  mail: '<rect x="2.5" y="4.5" width="15" height="11"/><path d="m3 5 7 6 7-6"/>',
+  doc: '<path d="M5 2.5h7l3.5 3.5v11.5H5Z"/><path d="M12 2.5V6h3.5M8 10h5M8 13h5"/>'
 };
-
-/* ---------- vistas: inquilino ---------- */
-const T = {
-  casa() {
-    const u = U(ME), i = units.indexOf(u), mine = alerts.filter(a => a.unit === ME && !a.done);
-    const sav = DT.units[i].solar * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar);
-    return `<header class="top"><div><h1>A sua casa, fogo ${ME}</h1><p class="sub">${u.tipo} com ${u.area} m². Só esta casa e o próprio inquilino veem estes dados.</p></div></header>
-    ${pombal(true)}
-    <div class="kpis">
-      <div class="kpi"><div class="n">${fmt(u.rooms.reduce((a, r) => a + r.t, 0) / u.rooms.length, 1)}<small>°C</small></div><div class="l">Temperatura média em casa</div></div>
-      <div class="kpi"><div class="n">${fmt(DT.units[i].solar, 1)}<small>kWh</small></div><div class="l">Energia solar recebida hoje</div></div>
-      <div class="kpi sig"><div class="n">${eur(sav)}</div><div class="l">Poupança de hoje com o solar</div></div>
-      <div class="kpi"><div class="n">${fmt(u.kwh)}<small>kWh</small></div><div class="l">Consumo deste mês</div></div>
-    </div>
-    <div class="grid2">
-      <div class="panel plain"><h2>Divisões</h2>${roomsTable(u)}${mine.length ? `<p style="margin:12px 0 0;color:var(--steel)"><span class="tag warn">Aviso</span> ${esc(mine[0].tenant || mine[0].what)}</p>` : ''}</div>
-      <div class="panel"><h2>Privacidade</h2>
-        ${u.req ? `<div class="msg"><b>Pedido de acesso do administrador</b><p>Para verificar a ventilação, o administrador pede acesso às leituras desta casa durante 30 dias.</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" data-consent="yes">Autorizar</button><button class="btn ghost sm" data-consent="no">Recusar</button></div></div>` : ''}
-        <div class="msg"><b>Acesso do administrador às leituras desta casa</b>${u.consent ? `<p>Autorizado até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}.</p><button class="btn ghost sm" data-consent="revoke" style="margin-top:12px">Retirar autorização</button>` : '<p>Sem acesso. O administrador vê apenas o estado e os alertas da casa.</p>'}</div>
-        <h2 style="margin-top:20px">Registo de acessos</h2>${access.map(a => `<div class="ev"><span class="data">${esc(a.when.split(',')[0])}</span><span>${esc(a.what)}</span></div>`).join('')}
-      </div>
-    </div>`;
-  },
-  't-energia'() {
-    const u = U(ME), i = units.indexOf(u), s = share(hour), r = s.rows[i];
-    const sav = DT.units[i].solar * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar);
-    return `<header class="top"><div><h1>A sua energia</h1><p class="sub">A produção da cobertura é repartida por permilagem a cada 15 minutos. A sua quota é ${fmt(u.pm, 1)} ‰; quando um vizinho consome menos do que a quota dele, a sobra também lhe chega.</p></div></header>
-    <label for="hr" class="note">Hora simulada: <b class="data" style="color:var(--ink)">${hhmm(hour)}</b></label>
-    <input id="hr" class="range" type="range" min="0" max="23.75" step="0.25" value="${hour}">
-    <div class="flowg" style="margin:16px 0 24px">
-      <div class="fbox"><span class="tag neutral">Consumo da casa</span><div class="n">${fmt(r.load, 2)}<small>kW</small></div></div>
-      <div class="fbox"><span class="tag sun">Solar recebido</span><div class="n">${fmt(r.solar, 2)}<small>kW</small></div><div class="bar"><i style="width:${r.load > 0 ? Math.min(100, r.solar / r.load * 100) : 0}%;background:var(--orange)"></i></div><p class="note" style="margin:8px 0 0">${fmt(r.load > 0 ? r.solar / r.load * 100 : 0)} % do consumo · quota ${fmt(r.quota, 2)} kW</p></div>
-      <div class="fbox"><span class="tag neutral">Da rede</span><div class="n">${fmt(r.grid, 2)}<small>kW</small></div></div>
-      <div class="fbox"><span class="tag info">Água quente</span><div class="n">${fmt(r.aqs, 2)}<small>kW</small></div><p class="note" style="margin:8px 0 0">Aquecida com sobra solar</p></div>
-    </div>
-    <div class="grid2"><div class="panel"><h2>O seu dia, kW</h2><div class="fig" id="chart"></div></div>
-      <div><h2>Extrato de hoje (simulação)</h2><div class="scroll"><table class="tbl"><tbody>
-        <tr><td>Energia solar recebida</td><td class="num">${fmt(DT.units[i].solar, 1)} kWh</td></tr>
-        <tr><td>Energia da rede</td><td class="num">${fmt(DT.units[i].grid, 1)} kWh</td></tr>
-        <tr><td>Água quente aquecida com sobra solar</td><td class="num">${fmt(DT.units[i].aqs, 1)} kWh</td></tr>
-        <tr><td>${scenario === 'B' ? `Tarifa solar (${fmt(PRICE.solar, 2)} €/kWh), para o fundo` : 'Custo da energia solar'}</td><td class="num">${eur(scenario === 'B' ? DT.units[i].solar * PRICE.solar : 0)}</td></tr>
-        <tr class="total"><td>Poupança face à rede</td><td class="num">${eur(sav)}</td></tr></tbody></table></div>
-        <p class="note">Rede a cerca de ${fmt(PRICE.grid, 2)} €/kWh. Valores sem IVA; acresce IVA à taxa em vigor.</p></div></div>`;
-  },
-  't-edificio'() {
-    return `<header class="top"><div><h1>O edifício</h1><p class="sub">Informação comum a todas as frações. Não inclui dados de outras casas.</p></div></header>
-    <div class="kpis">
-      <div class="kpi sig"><div class="n">${fmt(DT.P)}<small>kWh</small></div><div class="l">Produção solar hoje</div></div>
-      <div class="kpi"><div class="n">${fmt(DT.inside / DT.P * 100)}<small>%</small></div><div class="l">Usada dentro do edifício</div></div>
-      <div class="kpi"><div class="n">${eur(fundBalance(), 0)}</div><div class="l">Saldo do fundo do edifício</div></div>
-      <div class="kpi"><div class="n">${envelope.online}<small>/ ${envelope.sensors}</small></div><div class="l">Sensores da envolvente ativos</div></div>
-    </div>
-    <div class="grid2"><div class="panel"><div class="fig" id="three" style="aspect-ratio:1.4/1"></div><p class="note" style="margin:8px 0 0">A sua casa está a laranja. Arraste para rodar.</p></div>
-      <div><h2>Estado geral</h2><div class="list">
-        <div class="item" style="grid-template-columns:minmax(0,1fr) auto"><b>Cobertura e fachadas</b><span class="tag ok">Normal</span></div>
-        <div class="item" style="grid-template-columns:minmax(0,1fr) auto"><b>Elevador</b><span class="tag ok">Em funcionamento</span></div>
-        <div class="item" style="grid-template-columns:minmax(0,1fr) auto"><b>Painéis solares</b><span class="tag sun">Limpeza quinta-feira</span></div>
-        <div class="item" style="grid-template-columns:minmax(0,1fr) auto"><b>Último uso do fundo</b><span class="data">Limpeza de caleiras, 85 €</span></div>
-      </div></div></div>`;
-  },
-  avisos() {
-    const u = U(ME), mine = comms.filter(c => c.to === 'todos' || c.to === `piso ${u.f}` || c.to === ME);
-    return `<header class="top"><div><h1>Avisos</h1><p class="sub">Comunicações do administrador para esta casa, para o piso ${u.f} e para todo o edifício.</p></div></header>
-    <div style="max-width:760px">${mine.map(c => `<div class="msg"><b>${esc(c.title)}</b><span class="data">${c.to === 'todos' ? 'todo o edifício' : esc(c.to)} · ${esc(c.date)}</span><p>${esc(c.body)}</p></div>`).join('')}
-    ${alerts.filter(a => a.unit === ME && !a.done).map(a => `<div class="msg"><b>Sobre a sua casa</b><span class="data">aviso automático</span><p>${esc(a.tenant || a.what)}</p></div>`).join('')}</div>`;
-  },
-  't-relatorio'() {
-    return `<header class="top"><div><h1>O seu relatório mensal</h1><p class="sub">Escrito pelo agente local a partir dos dados desta casa. Escolha a língua.</p></div></header>
-    <div class="ctrls"><label class="note" for="rl">Língua</label><select id="rl">${LANGS.map(([k, n]) => `<option value="${k}" ${k === state.lang ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="btn" id="gen">Atualizar</button></div>
-    <div class="out" id="rout"></div><p class="note">Valores simulados.</p>`;
-  }
-};
+const icon = k => `<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>`;
 const NAV = {
-  admin: [['edificio', 'Edifício'], ['energia', 'Partilha solar'], ['fundo', 'Fundo do edifício'], ['alertas', 'Alertas'], ['manutencao', 'Manutenção'], ['comunicacoes', 'Comunicações'], ['fracoes', 'Frações'], ['agente', 'Agente local'], ['relatorios', 'Relatórios']],
-  tenant: [['casa', 'A minha casa'], ['t-energia', 'A minha energia'], ['t-edificio', 'O edifício'], ['avisos', 'Avisos'], ['t-relatorio', 'Relatório']]
+  admin: [
+    ['Edifício', [['edificio', 'Estado do edifício'], ['energia', 'Partilha solar'], ['fundo', 'Fundo do edifício']]],
+    ['Operação', [['alertas', 'Alertas'], ['manutencao', 'Manutenção'], ['comunicacoes', 'Comunicações']]],
+    ['Frações e relatórios', [['fracoes', 'Frações'], ['agente', 'Assistente local'], ['relatorios', 'Relatórios']]]
+  ],
+  tenant: [[null, [['casa', 'A minha casa'], ['t-energia', 'A minha energia'], ['t-edificio', 'O edifício'], ['avisos', 'Avisos'], ['t-relatorio', 'Relatório']]]]
 };
-const fundBalance = () => fundLedger.filter(x => scenario === 'B' || !x.what.startsWith('Tarifa')).reduce((a, x) => a + x.v, 0);
+const BNAV = {
+  admin: [['edificio', 'Estado', 'building'], ['energia', 'Energia', 'sun'], ['alertas', 'Alertas', 'alert'], ['fundo', 'Fundo', 'fund'], ['more', 'Mais', 'more']],
+  tenant: [['casa', 'Casa', 'home'], ['t-energia', 'Energia', 'sun'], ['t-edificio', 'Edifício', 'building'], ['avisos', 'Avisos', 'mail'], ['t-relatorio', 'Relatório', 'doc']]
+};
+const navKeys = r => NAV[r].flatMap(g => g[1].map(x => x[0]));
+const view = () => { const v = location.hash.slice(1), k = navKeys(role); return k.includes(v) ? v : k[0]; };
 
-/* ---------- relatórios ---------- */
+/* Régua de horas: a curva da produção solar é a pista do cursor */
+function rulerTxt() {
+  if (role === 'tenant') return `produção da cobertura ${kw(pv(hour))}`;
+  const s = share(hour); return `produção ${kw(s.P)}, consumo do edifício ${kw(s.load)}`;
+}
+function rulerHTML() {
+  const tx = rulerTxt(), q = Math.round(hour * 4);
+  return `<section class="ruler" aria-labelledby="h-hr"><h2 id="h-hr" class="h2top">Hora simulada</h2>
+    <p class="rdl"><span class="readout" id="hr-read">${hhmm(hour)}</span><span id="hr-txt">${tx}</span></p>
+    <div id="hr" class="track" role="slider" tabindex="0" aria-labelledby="h-hr" aria-valuemin="0" aria-valuemax="95" aria-valuenow="${q}" aria-valuetext="${hhmm(hour)}, ${tx}"><div id="hr-svg"></div></div>
+    <p class="legend"><span><i class="ln"></i>Produção solar</span>${role === 'tenant' ? '' : '<span><i class="ln con"></i>Consumo do edifício</span>'}<span>Valores em kW, dia simulado de céu limpo</span></p>
+    <div class="btns"><button type="button" class="btn" data-step="-1">Menos 15 min</button><button type="button" class="btn" data-step="1">Mais 15 min</button><button type="button" class="btn" data-step="now">Agora</button></div></section>`;
+}
+const RM = {l: 46, r: 14, t: 16, b: 34};
+function rulerSVG(W) {
+  const H = 150, iw = W - RM.l - RM.r, ih = H - RM.t - RM.b, YM = 30;
+  const x = h => RM.l + h / 24 * iw, y = v => RM.t + ih - Math.min(v, YM) / YM * ih;
+  let g = '';
+  [0, 10, 20, 30].forEach(v => { g += `<line x1="${RM.l}" x2="${W - RM.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--traco)"/><text x="${RM.l - 8}" y="${y(v) + 5}" text-anchor="end" class="t14">${v === 30 ? '30' + NB + 'kW' : v}</text>`; });
+  const step = W < 520 ? 6 : 3;
+  for (let h = 0; h <= 24; h++) {
+    const xx = x(h).toFixed(1);
+    g += `<line x1="${xx}" x2="${xx}" y1="${RM.t + ih}" y2="${RM.t + ih + (h % step ? 4 : 8)}" stroke="var(--tinta)"/>`;
+    if (h % step === 0) g += `<text x="${xx}" y="${H - 8}" text-anchor="${h === 0 ? 'start' : h === 24 ? 'end' : 'middle'}" class="t14">${String(h).padStart(2, '0')}:00</text>`;
+  }
+  g += `<line x1="${RM.l}" x2="${W - RM.r}" y1="${RM.t + ih}" y2="${RM.t + ih}" stroke="var(--tinta)"/>`;
+  let pp = '', lp = '';
+  CURVE.forEach((c, q) => { pp += (q ? 'L' : 'M') + x(q / 4).toFixed(1) + ' ' + y(c.p).toFixed(1); lp += (q ? 'L' : 'M') + x(q / 4).toFixed(1) + ' ' + y(c.load).toFixed(1); });
+  if (role !== 'tenant') g += `<path d="${lp}" fill="none" stroke="var(--tinta)" stroke-width="1.25"/>`;
+  g += `<path d="${pp}" fill="none" stroke="var(--laranja)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const hx = x(hour).toFixed(1), py = y(pv(hour)).toFixed(1);
+  g += `<line x1="${hx}" x2="${hx}" y1="${RM.t - 10}" y2="${RM.t + ih}" stroke="var(--tinta)" stroke-width="2"/><circle cx="${hx}" cy="${py}" r="7" fill="var(--laranja)" stroke="var(--folha)" stroke-width="1.5"/>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+function mountRuler() {
+  const tr = $('#hr'); if (!tr) return;
+  paint($('#hr-svg'), rulerSVG);
+  const toQ = e => { const b = tr.getBoundingClientRect(), f = (e.clientX - b.left - RM.l) / (b.width - RM.l - RM.r); return Math.round(Math.max(0, Math.min(1, f)) * 96); };
+  tr.addEventListener('pointerdown', e => { if (e.button > 0) return; try { tr.setPointerCapture(e.pointerId); } catch (_) {} tr.focus({preventScroll: true}); setQ(toQ(e)); });
+  tr.addEventListener('pointermove', e => { if (tr.hasPointerCapture && tr.hasPointerCapture(e.pointerId)) setQ(toQ(e)); });
+  tr.addEventListener('keydown', e => {
+    const q = Math.round(hour * 4), k = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -4, PageUp: 4}[e.key];
+    if (k) { e.preventDefault(); setQ(q + k); } else if (e.key === 'Home') { e.preventDefault(); setQ(0); } else if (e.key === 'End') { e.preventDefault(); setQ(95); }
+  });
+}
+function updRuler() {
+  const t = $('#hr'); if (!t) return;
+  const tx = rulerTxt();
+  $('#hr-read').textContent = hhmm(hour); $('#hr-txt').textContent = tx;
+  t.setAttribute('aria-valuenow', Math.round(hour * 4)); t.setAttribute('aria-valuetext', `${hhmm(hour)}, ${tx}`);
+  repaint($('#hr-svg'));
+}
+function setQ(q) {
+  q = Math.max(0, Math.min(95, q));
+  if (q === Math.round(hour * 4)) return;
+  hour = q / 4; updRuler();
+  const V = VIEWS[view()]; if (V.upd) V.upd();
+}
+
+/* Cadeia de permilagens: largura de cada segmento igual à permilagem da fração */
+function chainSVG(W, s, sel) {
+  const pid = 'hc' + (++pidN), rows = s.rows;
+  const vmax = Math.max(0.4, ...rows.map(r => Math.max(r.quota + r.extra, r.load))) * 1.08;
+  const lab = r => `Fração ${r.u.id}, ${pml(r.u.pm)}${r.u.occupied ? '' : ', vaga'}: quota ${kw(r.quota, 2)}, sobra recebida ${kw(r.extra, 2)}, consumo ${kw(r.load, 2)}`;
+  let g = '', cum = 0;
+  if (W >= 600) {
+    const top = 14, bh = 140, base = top + bh, lh = 12, H = base + lh + 52, k = bh / vmax;
+    rows.forEach(r => {
+      const u = r.u, x = cum / 1000 * W + 1.5, ww = u.pm / 1000 * W - 3, on = u.id === sel, q = r.quota * k, ex = r.extra * k, ly = base - r.load * k;
+      cum += u.pm;
+      g += `<g class="cseg" data-unit="${u.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(lab(r))}">`;
+      g += `<rect class="hit" x="${x}" y="${top - 8}" width="${ww}" height="${H - top + 6}" fill="transparent"/>`;
+      if (q > 0.4) g += `<rect x="${x + 3}" y="${base - q}" width="${ww - 6}" height="${q}" fill="var(--laranja)"/>`;
+      if (ex > 0.4) g += `<rect x="${x + 3}" y="${base - q - ex}" width="${ww - 6}" height="${ex}" fill="url(#${pid})" stroke="var(--laranja)"/>`;
+      g += `<line x1="${x + 1}" x2="${x + ww - 1}" y1="${ly}" y2="${ly}" stroke="var(--tinta)" stroke-width="2"/>`;
+      g += `<rect x="${x}" y="${base}" width="${ww}" height="${lh}" fill="${on ? 'var(--tinta)' : 'var(--folha)'}" stroke="var(--tinta)"/>`;
+      g += `<text x="${x + ww / 2}" y="${base + lh + 20}" text-anchor="middle" class="t15">${u.id}</text>`;
+      if (!u.occupied || ww >= 44) g += `<text x="${x + ww / 2}" y="${base + lh + 40}" text-anchor="middle" class="t14">${u.occupied ? pml(u.pm) : 'Vaga'}</text>`;
+      if (on) g += `<rect x="${x - 0.5}" y="${top - 8}" width="${ww + 1}" height="${H - top + 6}" fill="none" stroke="var(--tinta)" stroke-width="2.5"/>`;
+      g += '</g>';
+    });
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${hatch(pid)}${g}</svg>`;
+  }
+  const kk = 0.7, lw = 64, H = 1000 * kk + 8, bw = W - lw - 28, k = bw / vmax;
+  rows.forEach(r => {
+    const u = r.u, y = 4 + cum * kk + 1.5, hh = u.pm * kk - 3, on = u.id === sel, q = r.quota * k, ex = r.extra * k, lx = lw + 16 + r.load * k;
+    cum += u.pm;
+    g += `<g class="cseg" data-unit="${u.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(lab(r))}">`;
+    g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${hh}" fill="transparent"/>`;
+    g += `<text x="4" y="${y + hh / 2 - 3}" class="t15">${u.id}</text><text x="4" y="${y + hh / 2 + 15}" class="t14">${u.occupied ? pml(u.pm) : 'Vaga'}</text>`;
+    g += `<rect x="${lw}" y="${y}" width="10" height="${hh}" fill="${on ? 'var(--tinta)' : 'var(--folha)'}" stroke="var(--tinta)"/>`;
+    if (q > 0.4) g += `<rect x="${lw + 16}" y="${y + 5}" width="${q}" height="${hh - 10}" fill="var(--laranja)"/>`;
+    if (ex > 0.4) g += `<rect x="${lw + 16 + q}" y="${y + 5}" width="${ex}" height="${hh - 10}" fill="url(#${pid})" stroke="var(--laranja)"/>`;
+    g += `<line x1="${lx}" x2="${lx}" y1="${y + 2}" y2="${y + hh - 2}" stroke="var(--tinta)" stroke-width="2"/>`;
+    if (on) g += `<rect x="1.25" y="${y - 1}" width="${W - 2.5}" height="${hh + 2}" fill="none" stroke="var(--tinta)" stroke-width="2.5"/>`;
+    g += '</g>';
+  });
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${hatch(pid)}${g}</svg>`;
+}
+/* Na vista do inquilino só o segmento da própria fração tem dados */
+function ownChainSVG(W, s) {
+  const pid = 'ho' + (++pidN), i = units.indexOf(U(ME)), r = s.rows[i];
+  const top = 10, bh = 96, base = top + bh, lh = 14, H = base + lh + 48, vmax = Math.max(0.2, r.quota + r.extra, r.load) * 1.1, k = bh / vmax;
+  let g = '', cum = 0, ox = 0, ow = 0;
+  s.rows.forEach(x => { const xx = cum / 1000 * W + 1, ww = x.u.pm / 1000 * W - 2; if (x.u.id === ME) { ox = xx; ow = ww; } else g += `<rect x="${xx}" y="${base}" width="${ww}" height="${lh}" fill="var(--folha)" stroke="var(--traco)"/>`; cum += x.u.pm; });
+  const q = r.quota * k, ex = r.extra * k;
+  if (q > 0.4) g += `<rect x="${ox + 2}" y="${base - q}" width="${ow - 4}" height="${q}" fill="var(--laranja)"/>`;
+  if (ex > 0.4) g += `<rect x="${ox + 2}" y="${base - q - ex}" width="${ow - 4}" height="${ex}" fill="url(#${pid})" stroke="var(--laranja)"/>`;
+  g += `<line x1="${ox}" x2="${ox + ow}" y1="${base - r.load * k}" y2="${base - r.load * k}" stroke="var(--tinta)" stroke-width="2"/>`;
+  g += `<rect x="${ox}" y="${base}" width="${ow}" height="${lh}" fill="var(--tinta)" stroke="var(--tinta)" stroke-width="2.5"/>`;
+  const cx = ox + ow / 2, anchor = cx < 60 ? 'start' : cx > W - 60 ? 'end' : 'middle', tx = anchor === 'start' ? ox : anchor === 'end' ? ox + ow : cx;
+  g += `<text x="${tx}" y="${base + lh + 20}" text-anchor="${anchor}" class="t15b">${ME}, ${pml(U(ME).pm)}</text>`;
+  g += `<text x="0" y="${base + lh + 42}" class="t14">0${NB}‰</text><text x="${W}" y="${base + lh + 42}" text-anchor="end" class="t14">1${NB}000${NB}‰</text>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cadeia de permilagens de 0 a 1000 ‰ com a sua fração, ${ME}: quota ${kw(r.quota, 2)}, sobra recebida ${kw(r.extra, 2)}, consumo ${kw(r.load, 2)}">${hatch(pid)}${g}</svg>`;
+}
+/* Barra de 100 % da produção, pela ordem da cascata */
+function cascade(s) {
+  const own = s.rows.reduce((a, r) => a + Math.min(r.solar, r.quota), 0), extra = s.rows.reduce((a, r) => a + r.extra, 0);
+  const parts = [['Frações, quota por permilagem', own], ['Frações, sobra redistribuída', extra], ['Partes comuns', s.common.solar], ['Água quente antecipada', s.aqs], ['Venda à rede', s.exp]];
+  const bar = s.P > 0.01 ? parts.map(([n, v], i) => v / s.P > 0.002 ? `<i class="k${i + 1}" style="width:${(v / s.P * 100).toFixed(2)}%"></i>` : '').join('') : '';
+  const li = parts.map(([n, v], i) => `<li><span class="k">${i + 1}</span><span class="sw k${i + 1}"></span><span>${n}</span><span class="v">${kw(v, 1)}${s.P > 0.01 ? ', ' + pct(v / s.P * 100) : ''}</span></li>`).join('');
+  return `<div class="casc" role="img" aria-label="Repartição da produção de ${kw(s.P)} pelos cinco destinos">${bar}</div>${s.P > 0.01 ? '' : '<p class="note">Sem produção solar a esta hora: as frações usam a rede.</p>'}<ol class="cl">${li}</ol>`;
+}
+/* Linha de energia do dia, sem eixos */
+function spark() {
+  const W = 960, H = 120, x = q => q / 96 * W, y = v => H - 4 - v / 30 * (H - 8);
+  let pp = '', lp = '';
+  CURVE.forEach((c, q) => { pp += (q ? 'L' : 'M') + x(q).toFixed(1) + ' ' + y(c.p).toFixed(1); lp += (q ? 'L' : 'M') + x(q).toFixed(1) + ' ' + y(c.load).toFixed(1); });
+  const hx = x(NOW_H * 4);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${lp}" fill="none" stroke="var(--tinta)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><path d="${pp}" fill="none" stroke="var(--laranja)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="${hx}" x2="${hx}" y1="0" y2="${H}" stroke="var(--tinta)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+/* Planta da fração do inquilino: paredes Baupanel a aço, valores por divisão */
+function cloud(x, y, w, h) {
+  const nx = Math.max(3, Math.round(w / 22)), ny = Math.max(2, Math.round(h / 22)), sx = w / nx, sy = h / ny, rx = sx * 0.62, ry = sy * 0.62;
+  let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+  for (let i = 0; i < nx; i++) d += `a${rx.toFixed(1)} ${rx.toFixed(1)} 0 0 1 ${sx.toFixed(1)} 0`;
+  for (let i = 0; i < ny; i++) d += `a${ry.toFixed(1)} ${ry.toFixed(1)} 0 0 1 0 ${sy.toFixed(1)}`;
+  for (let i = 0; i < nx; i++) d += `a${rx.toFixed(1)} ${rx.toFixed(1)} 0 0 1 ${(-sx).toFixed(1)} 0`;
+  for (let i = 0; i < ny; i++) d += `a${ry.toFixed(1)} ${ry.toFixed(1)} 0 0 1 0 ${(-sy).toFixed(1)}`;
+  return d + 'Z';
+}
+function planSVG(W, u) {
+  const pad = 14, te = 0.3, ti = 0.12, PW = 10, PD = 8.7, S = (W - pad * 2) / (PW + te * 2), H = Math.round((PD + te * 2) * S + pad * 2);
+  const X = m => pad + (m + te) * S, Y = m => pad + (m + te) * S, L = m => m * S;
+  const R = u.tipo === 'T2' ? {Sala: [0, 0, 6, 4.6], Cozinha: [6, 0, 10, 4.6], Quarto: [0, 4.6, 3.8, 8.7], Banho: [3.8, 4.6, 6, 8.7], 'Quarto 2': [6, 4.6, 10, 8.7]} : {Sala: [0, 0, 6, 4.6], Cozinha: [6, 0, 10, 4.6], Quarto: [0, 4.6, 6, 8.7], Banho: [6, 4.6, 10, 8.7]};
+  const rect = (x0, y0, x1, y1, fill) => `<rect x="${X(x0).toFixed(1)}" y="${Y(y0).toFixed(1)}" width="${L(x1 - x0).toFixed(1)}" height="${L(y1 - y0).toFixed(1)}" fill="${fill}"/>`;
+  const run = (a0, a1, gaps, mk) => { let o = '', c = a0; gaps.forEach(([a, b]) => { o += mk(c, a); c = b; }); return o + mk(c, a1); };
+  let s = '';
+  for (const k in R) s += rect(...R[k], 'var(--folha)');
+  s += run(0, 10, [[2.6, 3.5], [4.5, 5.3], [6.7, 7.6]], (a, b) => rect(a, 4.6 - ti / 2, b, 4.6 + ti / 2, 'var(--aco)'));
+  s += run(0, 4.6, [[2.6, 3.6]], (a, b) => rect(6 - ti / 2, a, 6 + ti / 2, b, 'var(--aco)'));
+  if (u.tipo === 'T2') { s += rect(3.8 - ti / 2, 4.6, 3.8 + ti / 2, 8.7, 'var(--aco)'); s += rect(6 - ti / 2, 4.6, 6 + ti / 2, 8.7, 'var(--aco)'); } else s += rect(6 - ti / 2, 4.6, 6 + ti / 2, 8.7, 'var(--aco)');
+  const win = (x0, y0, x1, y1, horiz) => rect(x0, y0, x1, y1, 'var(--folha)') + (horiz ? `<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y((y0 + y1) / 2)}" y2="${Y((y0 + y1) / 2)}" stroke="var(--tinta)"/>` : `<line x1="${X((x0 + x1) / 2)}" x2="${X((x0 + x1) / 2)}" y1="${Y(y0)}" y2="${Y(y1)}" stroke="var(--tinta)"/>`);
+  const topW = [[1.5, 4], [7, 9]], botW = [[1, 2.8], [4.4, 5.4], [7.2, 9]], leftW = [[1.2, 3.4], [5.6, 7.6]], rightW = [[1.2, 3.2]];
+  s += run(-te, 10 + te, topW, (a, b) => rect(a, -te, b, 0, 'var(--aco)')) + topW.map(([a, b]) => win(a, -te, b, 0, true)).join('');
+  s += run(-te, 10 + te, botW, (a, b) => rect(a, 8.7, b, 8.7 + te, 'var(--aco)')) + botW.map(([a, b]) => win(a, 8.7, b, 8.7 + te, true)).join('');
+  s += run(0, 8.7, leftW, (a, b) => rect(-te, a, 0, b, 'var(--aco)')) + leftW.map(([a, b]) => win(-te, a, 0, b, false)).join('');
+  s += run(0, 8.7, rightW, (a, b) => rect(10, a, 10 + te, b, 'var(--aco)')) + rightW.map(([a, b]) => win(10, a, 10 + te, b, false)).join('');
+  s += `<rect x="${X(-te)}" y="${Y(-te)}" width="${L(PW + te * 2)}" height="${L(PD + te * 2)}" fill="none" stroke="var(--tinta)" stroke-width="1.5"/>`;
+  const aria = [];
+  for (const k in R) {
+    const d = u.rooms.find(r => r.r === k); if (!d) continue;
+    const [x0, y0] = R[k], bx = X(x0) + 12, by = Y(y0) + 26, wet = d.h > 75;
+    const lines = [[k, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
+    if (d.co2) lines.push([`${un(d.co2, 0, 'ppm')} CO₂`, d.co2 > 1200 ? 'tcr' : 't15']);
+    if (wet) lines.push(['Humidade alta', 'tcr']);
+    if (wet) s += `<path d="${cloud(bx - 8, by - 20, Math.min(L(R[k][2] - x0) - 10, 150), lines.length * 19 + 12)}" fill="none" stroke="var(--critico)" stroke-width="1.5"/>`;
+    lines.forEach(([t, c], i) => { s += `<text x="${bx.toFixed(1)}" y="${(by + i * 19).toFixed(1)}" class="${c}">${t}</text>`; });
+    aria.push(`${k}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${d.co2 ? `, CO₂ ${un(d.co2, 0, 'ppm')}` : ''}${wet ? ', humidade alta' : ''}`);
+  }
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(aria.join('; '))}.">${s}</svg>`;
+}
+/* Diagrama de Gantt do plano anual, em formato horizontal */
+function ganttSVG(w) {
+  const W = Math.max(760, w), L = 196, top = 60, rh = 44, H = top + maint.length * rh + 30;
+  const a0 = new Date(2026, 10, 1), a1 = new Date(2027, 11, 1), x = d => L + (d - a0) / (a1 - a0) * (W - L - 8);
+  let g = '';
+  for (let m = 0; m <= 13; m++) {
+    const d = new Date(2026, 10 + m, 1), xx = x(d).toFixed(1);
+    g += `<line x1="${xx}" x2="${xx}" y1="${top - 14}" y2="${H - 30}" stroke="var(--traco)"/>`;
+    if (m < 13) { g += `<text x="${(+xx + 6).toFixed(1)}" y="${top - 22}" class="t14">${MESC[d.getMonth()]}</text>`; if (m === 0 || d.getMonth() === 0) g += `<text x="${(+xx + 6).toFixed(1)}" y="${top - 42}" class="t14">${d.getFullYear()}</text>`; }
+  }
+  g += `<line x1="0" x2="${W}" y1="${top - 6}" y2="${top - 6}" stroke="var(--tinta)"/>`;
+  maint.forEach((mt, i) => {
+    const y = top + i * rh;
+    g += `<text x="0" y="${y + rh / 2 + 5}" class="t15">${esc(mt.short)}</text><line x1="0" x2="${W}" y1="${y + rh}" y2="${y + rh}" stroke="var(--traco)"/>`;
+    mt.runs.forEach(([yy, mm, dd, n]) => { const xa = x(new Date(yy, mm, dd)), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="var(--betao-escuro)" stroke="var(--tinta)"/>`; });
+  });
+  const xt = x(new Date(2026, 11, 1, 14, 15)).toFixed(1);
+  g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="var(--laranja)" stroke-width="2"/><text x="${(+xt + 6).toFixed(1)}" y="${H - 8}" class="t15">Hoje, 1 de dezembro</text>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+
+/* Relatórios */
 const LANGS = [['pt', 'Português'], ['en', 'English'], ['fr', 'Français'], ['uk', 'Українська']];
 function report(u, lang) {
   const i = units.indexOf(u), occ = units.filter(x => x.occupied), avg = occ.reduce((a, b) => a + b.kwh, 0) / occ.length, diff = Math.round((u.kwh - avg) / avg * 100);
-  const wet = u.rooms.find(r => r.h > 75), sun = Math.round(DT.units[i].solar / (DT.units[i].solar + DT.units[i].grid) * 100), pm = fmt(u.pm, 1);
+  const wet = u.rooms.find(r => r.h > 75), sun = Math.round(sunShare(i)), pm = fmt(u.pm, 1) + NB + '‰', n = fmt(u.kwh), ad = Math.abs(diff);
   const L = {
-    pt: [`Fogo ${u.id}, relatório de novembro`, `Este mês a sua casa gastou ${fmt(u.kwh)} kWh, ${diff <= 0 ? 'menos' : 'mais'} ${Math.abs(diff)} % do que a média do edifício.`, `A sua quota solar é ${pm} ‰. Num dia de sol como hoje, o sol cobre cerca de ${sun} % do seu consumo.`, wet ? `O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.` : `A humidade esteve normal em todas as divisões.`],
-    en: [`Flat ${u.id}, November report`, `This month your home used ${fmt(u.kwh)} kWh, ${Math.abs(diff)} % ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm} ‰. On a sunny day like today, solar covers about ${sun} % of your use.`, wet ? `The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.` : `Humidity was normal in every room.`],
-    fr: [`Logement ${u.id}, rapport de novembre`, `Ce mois-ci, votre logement a consommé ${fmt(u.kwh)} kWh, ${Math.abs(diff)} % de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm} ‰. Par une journée ensoleillée comme aujourd’hui, le solaire couvre environ ${sun} % de votre consommation.`, wet ? `La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.` : `L’humidité était normale dans toutes les pièces.`],
-    uk: [`Квартира ${u.id}, звіт за листопад`, `Цього місяця ваша квартира спожила ${fmt(u.kwh)} кВт·год, на ${Math.abs(diff)} % ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm} ‰. У сонячний день, як сьогодні, сонце покриває близько ${sun} % вашого споживання.`, wet ? `У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.` : `Вологість була в нормі в усіх кімнатах.`]
+    pt: [`Fração ${u.id}, relatório de novembro de 2026`, `Este mês a sua casa gastou ${n}${NB}kWh, ${diff <= 0 ? 'menos' : 'mais'} ${ad}${NB}% do que a média do edifício.`, `A sua quota solar é ${pm}. Num dia de sol como hoje, o sol cobre cerca de ${sun}${NB}% do seu consumo.`, wet ? 'O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.' : 'A humidade esteve normal em todas as divisões.'],
+    en: [`Flat ${u.id}, November 2026 report`, `This month your home used ${n}${NB}kWh, ${ad}${NB}% ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm}. On a sunny day like today, solar covers about ${sun}${NB}% of your use.`, wet ? 'The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.' : 'Humidity was normal in every room.'],
+    fr: [`Logement ${u.id}, rapport de novembre 2026`, `Ce mois-ci, votre logement a consommé ${n}${NB}kWh, ${ad}${NB}% de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm}. Par une journée ensoleillée comme aujourd’hui, le solaire couvre environ ${sun}${NB}% de votre consommation.`, wet ? 'La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.' : 'L’humidité était normale dans toutes les pièces.'],
+    uk: [`Квартира ${u.id}, звіт за листопад 2026`, `Цього місяця ваша квартира спожила ${n}${NB}кВт·год, на ${ad}${NB}% ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm}. У сонячний день, як сьогодні, сонце покриває близько ${sun}${NB}% вашого споживання.`, wet ? 'У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.' : 'Вологість була в нормі в усіх кімнатах.']
   };
-  return L[lang];
+  return L[lang] || L.pt;
 }
 function municipal() {
-  return ['Relatório anual agregado para o Município, 2026 (simulação)', [
+  return ['Relatório anual agregado para o Município, 2026 (simulação)',
     `Frações: ${units.length}, das quais ${units.filter(u => u.occupied).length} ocupadas.`,
-    `Energia solar: cerca de 55 MWh produzidos por ano, cerca de 55 % usados dentro do edifício.`,
-    `Fundo do edifício: saldo de ${eur(fundBalance(), 0)}, aplicado em conservação.`,
+    `Energia solar: cerca de 55${NB}MWh produzidos por ano; cerca de 55${NB}% usados dentro do edifício.`,
+    `Fundo do edifício: saldo de ${eur(fundBalance())}, aplicado em conservação. Valores sem IVA. ${IVA}`,
     `Manutenção: ${maint.filter(m => m.st === 'Em dia').length} de ${maint.length} planos em dia; ${alerts.filter(a => a.done).length} ocorrências resolvidas.`,
-    `Conforto: humidade fora do intervalo recomendado em menos de 2 % das noites, todas tratadas.`,
-    `O relatório não contém dados de nenhuma fração em particular.`].join('\n')];
+    `Conforto: humidade fora do intervalo recomendado em menos de 2${NB}% das noites, todas tratadas.`,
+    'O relatório não contém dados de nenhuma fração em particular.'];
 }
-function typeOut(el, lines) {
-  if (!el) return; el.innerHTML = ''; const head = document.createElement('b'); el.appendChild(head);
-  const body = document.createElement('div'); body.style.marginTop = '12px'; el.appendChild(body);
-  const full = [lines[0], lines.slice(1).join('\n\n')];
-  head.textContent = full[0];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { body.textContent = full[1]; return; }
-  let k = 0; const t = setInterval(() => { k += 3; body.textContent = full[1].slice(0, k); if (k >= full[1].length) clearInterval(t); }, 16);
+const SHEET = {pt: ['Renda Acessível, Pombal', 'Simulação. Dados fictícios.'], en: ['Affordable rent, Pombal', 'Simulation. Fictitious data.'], fr: ['Loyer abordable, Pombal', 'Simulation. Données fictives.'], uk: ['Доступне житло, Помбал', 'Симуляція. Вигадані дані.']};
+function sheet(lines, lang = 'pt') {
+  const S = SHEET[lang] || SHEET.pt;
+  return `<article class="a4" lang="${lang}" aria-label="Pré-visualização em folha A4"><div class="a4h"><b>PoliLiving</b><span>${S[0]}</span></div><h3>${esc(lines[0])}</h3>${lines.slice(1).map(l => `<p>${esc(l)}</p>`).join('')}<footer>${S[1]}</footer></article>`;
+}
+function moveOut(u) {
+  const i = units.indexOf(u);
+  return [`Relatório de saída, fração ${u.id}`, `Contadores e energia: ${kwh(u.kwh, 0)} no último mês; solar recebido no último dia ${kwh(DT.units[i].solar)}.`, `Alertas no período: ${alerts.filter(a => a.unit === u.id).length}, dos quais ${alerts.filter(a => a.unit === u.id && !a.done).length} em aberto.`, `Humidade: ${u.rooms.some(r => r.h > 75) ? 'valores altos no quarto; verificar paredes e teto antes da vistoria.' : 'sem valores anómalos no período.'}`, `VMC: filtro a ${pct(u.vmc)}.`, 'As leituras detalhadas do período são apagadas 30 dias após a saída.'];
+}
+function moveIn(u) {
+  return [`Relatório de entrada, fração ${u.id}`, `Manual da casa gerado na língua do novo inquilino: ventilação, água quente, quota solar de ${pml(u.pm)}, ecrã da casa e contactos.`, 'Pedido de consentimento enviado para o ecrã da casa.', 'Leituras iniciais registadas para comparação na saída.'];
 }
 
-/* ---------- vista 3D ---------- */
+/* Notificações do inquilino */
+function tenantNotices() {
+  const u = U(ME), scope = to => to === 'todos' ? 'Para todo o edifício' : to === ME ? 'Para a sua casa' : `Para o ${to}`;
+  const c = comms.filter(x => x.to === 'todos' || x.to === `piso ${u.f}` || x.to === ME).map(x => ({kind: 'c', ref: x, date: x.date, title: x.title, body: x.body, scope: scope(x.to), read: x.read}));
+  const a = openAlerts().filter(x => x.unit === ME).map(x => ({kind: 'a', ref: x, date: x.since, title: 'Sobre a sua casa', body: x.tenant || x.what, scope: 'Aviso automático do edifício', read: alertRead.has(x.id)}));
+  return c.concat(a);
+}
+const unreadCount = () => tenantNotices().filter(x => !x.read).length;
+
+/* Descargas */
+const csvN = (n, d) => (Math.round(n * Math.pow(10, d)) / Math.pow(10, d) + 0).toFixed(d).replace('.', ',');
+const csv = rows => '﻿' + rows.map(r => r.map(c => { const v = String(c); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(';')).join('\r\n');
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: (type || 'text/plain') + ';charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function fileFor(kind) {
+  if (kind === 'partilha') {
+    const rows = [['Hora', 'Fração', 'Permilagem (‰)', 'Consumo (kW)', 'Quota (kW)', 'Solar recebido (kW)', 'Rede (kW)', 'AQS antecipada (kW)']];
+    for (let q = 0; q < 96; q++) { const s = share(q / 4); s.rows.forEach(r => rows.push([hhmm(q / 4), r.u.id, csvN(r.u.pm, 1), csvN(r.load, 3), csvN(r.quota, 3), csvN(r.solar, 3), csvN(r.grid, 3), csvN(r.aqs, 3)])); }
+    return ['partilha-solar-2026-12-01.csv', csv(rows), 'text/csv'];
+  }
+  if (kind === 'extrato') return ['fundo-do-edificio-extrato.csv', csv([['Mês', 'Movimento', 'Valor sem IVA (€)'], ...fundRows().map(x => [x.m, x.what, csvN(x.v, 2)]), [], ['Saldo', '', csvN(fundBalance(), 2)], [IVA]]), 'text/csv'];
+  if (kind === 'plano') return ['plano-de-manutencao.csv', csv([['Trabalho', 'Periodicidade', 'Próxima', 'Estado'], ...maint.map(m => [m.what, m.freq, dLong(nextOf(m)), m.st])]), 'text/csv'];
+  if (kind === 'fracoes') return ['fracoes.csv', csv([['Fração', 'Tipo', 'Área (m²)', 'Permilagem (‰)', 'Ocupação', 'Consentimento'], ...units.map(u => [u.id, u.tipo, u.area, csvN(u.pm, 1), u.occupied ? 'Ocupada desde ' + u.since : 'Vaga', consentTxt(u)])]), 'text/csv'];
+  if (kind === 'extrato-casa') { const i = units.indexOf(U(ME)), t = DT.units[i]; return ['extrato-energia-fracao-2.1.csv', csv([['Item', 'Energia (kWh)', 'Valor sem IVA (€)'], ['Energia solar recebida', csvN(t.solar, 2), scenario === 'B' ? csvN(t.solar * PRICE.solar, 2) : 'sem custo'], ['Energia da rede', csvN(t.grid, 2), csvN(t.grid * PRICE.grid, 2)], ['Água quente com sobra solar', csvN(t.aqs, 2), ''], ['Poupança face à rede', '', csvN(saving(i), 2)], [IVA]]), 'text/csv']; }
+  if (kind === 'relatorio') {
+    const muni = role === 'admin' && state.repKind === 'muni', lang = muni ? 'pt' : state.lang, u = role === 'tenant' ? U(ME) : U(state.repUnit);
+    const lines = muni ? municipal() : report(u, lang), S = SHEET[lang] || SHEET.pt;
+    return [muni ? 'relatorio-anual-municipio-2026.txt' : `relatorio-${u.id}-novembro-2026-${lang}.txt`, ['PoliLiving, ' + S[0], '', ...lines.flatMap(l => [l, '']), S[1]].join('\n'), 'text/plain'];
+  }
+  return null;
+}
+const saving = i => DT.units[i].solar * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar);
+const nextOf = m => { const now = new Date(2026, 11, 1); const r = m.runs.map(([y, mo, d]) => new Date(y, mo, d)).filter(d => d >= now); return r[0] || new Date(m.runs[0][0], m.runs[0][1], m.runs[0][2]); };
+const consentTxt = u => !u.occupied ? 'Fração vaga' : u.consent ? `Autorizado até ${u.consent.until}` : u.req ? 'Pedido enviado ao inquilino' : 'Sem acesso';
+
+/* Vista 3D: câmara ortográfica a 225° de azimute e 30° de elevação, luz do sol calculada */
 const V3 = {r: null};
-function css(v) { const d = document.createElement('i'); d.style.color = `var(${v})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
+function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
 function build3D() {
-  const T3 = THREE, scene = new T3.Scene(), cam = new T3.PerspectiveCamera(32, 1, 0.5, 400);
-  const r = new T3.WebGLRenderer({antialias: true, alpha: true}); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
-  cam.position.set(46, 34, 52);
-  const ctl = new T3.OrbitControls(cam, r.domElement); ctl.target.set(0, 6, 0); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 30; ctl.maxDistance = 120; ctl.maxPolarAngle = Math.PI * 0.48;
-  const C = {ink: css('--ink'), plane: css('--plane'), soft: css('--soft'), bg: css('--bg'), orange: css('--orange'), red: css('--red')};
-  const amb = new T3.HemisphereLight(0xffffff, 0x888880, 0.55), sun = new T3.DirectionalLight(0xffffff, 0.9);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 200});
-  scene.add(amb, sun, sun.target);
-  const ground = new T3.Mesh(new T3.PlaneGeometry(120, 120), new T3.MeshLambertMaterial({color: C.soft})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const edge = m => { m.add(new T3.LineSegments(new T3.EdgesGeometry(m.geometry), new T3.LineBasicMaterial({color: C.ink, transparent: true, opacity: .55}))); return m; };
-  const box = (w, h, d, mat, x, y, z) => { const m = new T3.Mesh(new T3.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
-  const FH = 3.2, slabs = [], picks = [], marks = [];
-  for (let f = 0; f <= 4; f++) slabs.push(edge(box(20, .3, 18, new T3.MeshLambertMaterial({color: C.plane}), 0, f * FH, 0)));
-  edge(box(3.2, 4 * FH, 3.2, new T3.MeshLambertMaterial({color: C.plane}), 0, 2 * FH, 0));
-  units.forEach(u => {
-    const q = QUAD[u.q], w = q[2] - q[0], d = q[3] - q[1];
-    const m = edge(box(w, FH - .4, d, new T3.MeshLambertMaterial({color: C.bg, transparent: true, opacity: .42}), q[0] + w / 2 - 10, u.f * FH + FH / 2, q[1] + d / 2 - 9));
-    m.castShadow = false; m.userData = {unit: u.id, floor: u.f}; picks.push(m);
-    const mk = new T3.Mesh(new T3.BoxGeometry(.9, .9, .9), new T3.MeshBasicMaterial({color: C.red})); mk.position.copy(m.position); mk.position.y += .6; mk.userData.unit = u.id; scene.add(mk); marks.push(mk);
-  });
-  for (let row = 0; row < 4; row++) for (let c = 0; c < 2; c++) { const p = box(7.4, .12, 2.6, new T3.MeshLambertMaterial({color: C.ink}), -4.75 + c * 9.5, 4 * FH + 1, -6 + row * 4); p.rotation.x = -30 * RAD; }
-  const sunBall = new T3.Mesh(new T3.SphereGeometry(1.6, 24, 16), new T3.MeshBasicMaterial({color: C.orange})); scene.add(sunBall);
-  const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T3.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
-  const arc = []; for (let h = 5; h <= 19; h += .25) { const v = dir(h); if (v.y > 0) arc.push(v.multiplyScalar(60)); }
-  const arcLine = new T3.Line(new T3.BufferGeometry().setFromPoints(arc), new T3.LineDashedMaterial({color: C.orange, dashSize: 1.2, gapSize: 1})); arcLine.computeLineDistances(); scene.add(arcLine);
-  const ray = new T3.Raycaster(), mouse = new T3.Vector2(); let down = null;
+  const T = THREE, scene = new T.Scene();
+  const C = {tinta: tok('--tinta'), betao: tok('--betao'), be: tok('--betao-escuro'), laranja: tok('--laranja'), folha: tok('--folha'), critico: tok('--critico')};
+  const cam = new T.OrthographicCamera(-15, 15, 15, -15, 1, 500);
+  const r = new T.WebGLRenderer({antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+  const TGT = new T.Vector3(0, 6.2, 0), AZ = 225 * RAD, EL = 30 * RAD, DIST = 140;
+  cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ));
+  cam.lookAt(TGT);
+  const ctl = new T.OrbitControls(cam, r.domElement);
+  ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableDamping = false; ctl.autoRotate = false; ctl.minZoom = 0.7; ctl.maxZoom = 2.5; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD; ctl.update();
+  const hemi = new T.HemisphereLight(0xffffff, 0x8f8a86, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 260});
+  scene.add(hemi, sun, sun.target);
+  const ground = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity: 0.14})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const edge = m => { m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({color: C.tinta}))); return m; };
+  const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; scene.add(m); return edge(m); };
+  const FH = 3.2, picks = [];
+  for (let f = 0; f <= 4; f++) box(20.4, 0.3, 18.4, new T.MeshLambertMaterial({color: C.be}), 0, f * FH + 0.15, 0);
+  box(19.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.betao}), 0, 0.3 + (FH - 0.3) / 2, -4.5);
+  units.forEach(u => { const m = box(9.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.betao}), u.q % 2 === 0 ? -5 : 5, u.f * FH + 0.3 + (FH - 0.3) / 2, u.q < 2 ? -4.5 : 4.5); m.userData = {unit: u.id}; picks.push(m); });
+  box(3.4, 2.4, 3.4, new T.MeshLambertMaterial({color: C.betao}), 0, 4 * FH + 0.3 + 1.2, 0);
+  const pvMat = new T.MeshBasicMaterial({color: C.laranja});
+  for (let row = 0; row < 4; row++) for (let c = 0; c < 2; c++) { const p = box(7.2, 0.12, 2.3, pvMat, c ? 5.7 : -5.7, 4 * FH + 1.3, -6.3 + row * 4.2); p.rotation.x = 30 * RAD; }
+  const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
+  const draw = () => r.render(scene, cam);
+  ctl.addEventListener('change', draw);
+  /* Triângulos de alerta fixos, com a identificação da fração */
+  const sprites = [];
+  function makeSprite(id, pr) {
+    const cv = document.createElement('canvas'); cv.width = 240; cv.height = 104; const g = cv.getContext('2d');
+    g.fillStyle = C.folha.getStyle(); g.fillRect(3, 3, 234, 98); g.strokeStyle = C.tinta.getStyle(); g.lineWidth = 4; g.strokeRect(3, 3, 234, 98);
+    g.beginPath(); g.moveTo(54, 20); g.lineTo(92, 86); g.lineTo(16, 86); g.closePath();
+    if (pr === 'Alta') { g.fillStyle = C.critico.getStyle(); g.fill(); } else { g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = C.tinta.getStyle(); g.stroke(); }
+    g.fillStyle = C.tinta.getStyle(); g.font = '600 56px Archivo, Arial, sans-serif'; g.textBaseline = 'middle'; g.fillText(id, 108, 56);
+    const tex = new T.CanvasTexture(cv);
+    const sp = new T.Sprite(new T.SpriteMaterial({map: tex, depthTest: false, transparent: true}));
+    sp.scale.set(4.4, 1.9, 1); sp.renderOrder = 10; return sp;
+  }
+  const ray = new T.Raycaster(), mv = new T.Vector2(); let down = null;
   r.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
   r.domElement.addEventListener('pointerup', e => {
-    if (role !== 'admin' || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-    const b = r.domElement.getBoundingClientRect(); mouse.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
-    ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects(picks)[0];
-    if (hit) { state.floor = hit.object.userData.floor; state.unit = hit.object.userData.unit; render(); }
+    const d = down; down = null;
+    if (role !== 'admin' || !d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 5) return;
+    const b = r.domElement.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+    ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(picks, false)[0];
+    if (hit) selectUnit(hit.object.userData.unit);
   });
   r.domElement.setAttribute('role', 'img');
   function update() {
-    const admin = role === 'admin', sel = admin ? state.unit : ME, selF = admin ? state.floor : U(ME).f;
-    r.domElement.setAttribute('aria-label', admin ? 'Modelo 3D do edifício: arraste para rodar, toque num fogo para o escolher' : 'Modelo 3D do edifício com a sua casa assinalada');
-    slabs.forEach((s, i) => s.material.color.copy(admin && i === selF ? C.orange : C.plane));
-    picks.forEach(m => { const on = m.userData.unit === sel; m.material.opacity = on ? .9 : admin && m.userData.floor === selF ? .55 : .3; m.material.color.copy(on ? C.orange : C.bg); });
-    marks.forEach(m => { m.visible = admin && U(m.userData.unit).occupied && unitState(U(m.userData.unit)) === 'warn'; });
-    const v = dir(hour), up = v.y > 0; sunBall.visible = up; sunBall.position.copy(v.clone().multiplyScalar(60));
-    sun.position.copy(v.clone().multiplyScalar(80)); sun.intensity = up ? .95 : 0; amb.intensity = up ? .55 : .35;
+    const admin = role === 'admin', sel = admin ? state.unit : ME;
+    picks.forEach(m => m.material.color.copy(m.userData.unit === sel ? C.tinta : C.betao));
+    sprites.splice(0).forEach(sp => { scene.remove(sp); sp.material.map.dispose(); sp.material.dispose(); });
+    if (admin) {
+      const seen = new Set();
+      openAlerts().forEach(a => { if (!a.unit || seen.has(a.unit)) return; seen.add(a.unit); const m = picks.find(p => p.userData.unit === a.unit); if (!m) return; const sp = makeSprite(a.unit, a.pr); sp.position.copy(m.position); sp.position.y += 0.3; scene.add(sp); sprites.push(sp); });
+    }
+    const v = dir(hour), up = v.y > 0.02;
+    sun.position.copy(v.clone().multiplyScalar(100)); sun.intensity = up ? 0.5 : 0; hemi.intensity = up ? 0.62 : 0.8;
+    r.domElement.setAttribute('aria-label', admin ? `Modelo 3D do edifício com a fração ${sel} selecionada e triângulos nas frações com alerta. Arraste para rodar; toque numa fração para a escolher. O corte esquemático tem as mesmas frações para o teclado.` : `Modelo 3D do edifício com a sua fração, ${ME}, destacada.`);
+    draw();
   }
-  const loop = t => { requestAnimationFrame(loop); if (!r.domElement.isConnected) return; const k = 1 + .35 * Math.sin(t / 260); marks.forEach(m => m.scale.setScalar(k)); ctl.update(); r.render(scene, cam); };
-  requestAnimationFrame(loop);
-  return {r, cam, update};
+  function size(w, h) {
+    r.setSize(w, h, false);
+    const a = w / h, V = 31; let hw, hh;
+    if (a >= 1) { hh = V / 2; hw = hh * a; } else { hw = V / 2; hh = hw / a; }
+    cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); draw();
+  }
+  return {r, update, size};
 }
 function mount3D() {
-  const box = document.getElementById('three'); if (!box) return;
-  if (!window.THREE || !THREE.OrbitControls) { box.innerHTML = '<p class="note" style="padding:16px">Modelo 3D indisponível sem ligação às bibliotecas.</p>'; return; }
-  try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { return; }
-  box.innerHTML = ''; box.appendChild(V3.r.domElement);
-  const w = box.clientWidth, h = box.clientHeight; V3.r.setSize(w, h); V3.cam.aspect = w / h; V3.cam.updateProjectionMatrix();
-  V3.r.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
-  V3.update();
+  const box = $('#three'); if (!box) return;
+  const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. O corte esquemático mostra as mesmas frações.' : 'Modelo 3D indisponível neste navegador.';
+  if (!window.THREE || !THREE.OrbitControls) { box.innerHTML = `<p class="fallback">${fb}</p>`; return; }
+  try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { V3.r = null; box.innerHTML = `<p class="fallback">${fb}</p>`; return; }
+  box.appendChild(V3.r.domElement);
+  V3.r.domElement.style.cssText = '';
+  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) V3.size(w, h); };
+  box._r3(); V3.update();
+  if (RO) RO.observe(box);
+}
+function reset3D() { if (V3.r) { try { V3.r.dispose(); if (V3.r.forceContextLoss) V3.r.forceContextLoss(); } catch (_) {} V3.r = null; } }
+
+/* Vistas do administrador */
+function todoList(open) {
+  if (!open.length) return '<p>Nada por resolver.</p>';
+  return `<ul class="todo">${open.slice(0, 5).map(a => `<li><span>${mark(a.pr)}</span><div><p class="pl">${esc(a.where)}</p><p>${esc(a.what)}.</p><button type="button" class="tbtn" data-done="${a.id}">Marcar como resolvido</button></div></li>`).join('')}</ul>`;
+}
+function corte() {
+  const cell = u => {
+    if (!u) return '';
+    const a = openAlerts().find(x => x.unit === u.id), on = u.id === state.unit;
+    const st = !u.occupied ? 'Vaga' : a ? `${tri(a.pr)}${a.pr}` : 'Normal';
+    return `<button type="button" class="cell" data-unit="${u.id}" aria-pressed="${on}" aria-label="Fração ${u.id}, ${strip(st)}"><span>${u.id}</span><span class="cs">${st}</span></button>`;
+  };
+  let s = '<div class="pvrow" aria-hidden="true"></div><div class="slab" aria-hidden="true"></div>';
+  for (let f = 3; f >= 0; f--) {
+    const row = [1, 2, 3, 4].map(n => U(`${f}.${n}`));
+    s += `<div class="fl"><span>Piso ${f}</span>${f === 0 ? `<span class="cell common">Entrada e áreas comuns</span>${cell(U('0.1'))}${cell(U('0.2'))}` : row.map(cell).join('')}</div><div class="slab" aria-hidden="true"></div>`;
+  }
+  return `<div class="corte" role="group" aria-label="Corte esquemático: escolha uma fração">${s}<div class="ground" aria-hidden="true"></div></div>`;
+}
+function roomsTable(u) {
+  return table([['Divisão'], ['Temperatura (°C)', 1], ['Humidade (%)', 1], ['CO₂ (ppm)', 1]], u.rooms.map(r => [esc(r.r), fmt(r.t, 1), r.h > 75 ? `${fmt(r.h)}, alta` : fmt(r.h), r.co2 ? (r.co2 > 1200 ? `${fmt(r.co2)}, alto` : fmt(r.co2)) : '']), `Leituras do interior da fração ${u.id}`);
+}
+function selDetail() {
+  const u = U(state.unit); if (!u) return '';
+  const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id);
+  let s = `<h2>Fração ${u.id}</h2><p>${u.tipo} com ${un(u.area, 0, 'm²')} e ${pml(u.pm)}. ${u.occupied ? `Hoje recebe ${kwh(DT.units[i].solar)} solares e ${kwh(DT.units[i].grid)} da rede; filtro da VMC a ${pct(u.vmc)}.` : 'Fração vaga.'}</p>`;
+  if (a) s += `<p class="alert-line">${mark(a.pr)}<span>${esc(a.what)}.</span></p>`;
+  if (!u.occupied) return s;
+  if (u.consent) {
+    s += `<p class="mt16">O inquilino autoriza o acesso às leituras do interior até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}. Cada consulta fica registada e o inquilino vê-a.</p>`;
+    s += state.showRooms === u.id ? `<div class="mt16">${roomsTable(u)}</div>` : `<button type="button" class="tbtn" data-see="${u.id}">Ver leituras do interior</button>`;
+  } else if (u.req) s += '<p class="mt16">Leituras do interior protegidas. O pedido de acesso foi enviado ao inquilino.</p>';
+  else s += `<p class="mt16">Leituras do interior protegidas. O administrador vê o estado e os alertas da fração.</p><button type="button" class="tbtn" data-req="${u.id}">Pedir acesso ao inquilino</button>`;
+  return s;
+}
+function weekBlock() {
+  const rows = wx.days.map(x => { const h = holidayOn(x.d); return [dDay(x.d), WXT(x.code), fmt(x.max), fmt(x.min), fmt(prodDay(x)), h ? esc(h[1]) : '']; });
+  const nm = nextMunicipal();
+  return `<div class="g"><div class="c18">${table([['Dia'], ['Tempo'], ['Máxima (°C)', 1], ['Mínima (°C)', 1], ['Produção prevista (kWh)', 1], ['Feriado']], rows, 'Pombal esta semana')}
+    <p class="note">${wxCredit()} A produção prevista é uma estimativa do modelo do edifício.${nm ? ` Próximo feriado municipal: ${esc(nm[1].split(',')[0])}, ${dLong(nm[0])}.` : ''}</p></div>
+    <section class="c912" aria-labelledby="h-ag"><h3 id="h-ag">Agenda de Pombal</h3><ul class="dated compact mt16">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p><a href="${AGENDA_URL}" rel="noopener">${esc(n)}</a></p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul>
+    <p class="note">Eventos de exemplo. Na instalação, a agenda vem do site da Câmara Municipal de Pombal.</p></section></div>`;
 }
 
-/* ---------- navegação e eventos ---------- */
-let role = null;
+const VIEWS = {
+  edificio: {
+    html() {
+      const open = openAlerts(), withA = new Set(open.filter(a => a.unit).map(a => a.unit)).size, s = share(NOW_H), used = DT.inside / DT.P * 100;
+      return head('Estado do edifício', `<strong>${envelope.online}</strong> de <strong>${envelope.sensors}</strong> sensores da envolvente ativos, <strong>${withA}</strong> ${plural(withA, 'fração', 'frações')} com alerta e <strong>${open.length}</strong> ${plural(open.length, 'assunto', 'assuntos')} por resolver.`, linkP('Rever alertas abertos', '#alertas')) +
+      `<div class="g">
+        <section class="c15" aria-labelledby="h-pr"><h2 id="h-pr" class="h2top">Por resolver</h2>${todoList(open)}<div id="sel" aria-live="polite">${selDetail()}</div></section>
+        <section class="c612" aria-labelledby="h-3d"><h2 id="h-3d" class="h2top">Modelo do edifício</h2><div class="three" id="three"></div>
+          <p class="legend3d">Triângulo cheio: prioridade alta. Triângulo em contorno: prioridade média. Arraste para rodar; toque numa fração para a escolher. Luz do sol às ${hhmm(hour)}.</p>${corte()}</section>
+      </div>
+      <section aria-labelledby="h-en"><h2 id="h-en">Energia hoje</h2><div class="g">
+        <div class="c14"><p class="lbl">Produção solar, ${kwh(DT.P, 0)}</p>${spark()}<p class="cap">Laranja: produção. Linha fina: consumo do edifício. Traço vertical: 14:15.</p></div>
+        <div class="c58"><p class="lbl">Energia solar usada no edifício, ${pct(used)}</p><div class="bullet" role="img" aria-label="${pct(used)} da produção usada no edifício; objetivo de 80${NB}%"><i style="width:${Math.min(100, used).toFixed(1)}%"></i><b style="left:80%"></b></div><p class="cap">O traço marca o objetivo de 80${NB}%.</p></div>
+        <p class="c912">Às 14:15 a cobertura produz <strong>${kw(s.P)}</strong> e o edifício consome <strong>${kw(s.load)}</strong>; a sobra aquece a água das frações e o resto é vendido à rede.</p>
+      </div></section>
+      <section aria-labelledby="h-wk"><h2 id="h-wk">Pombal esta semana</h2>${weekBlock()}</section>`;
+    },
+    mount() { mount3D(); }
+  },
+  energia: {
+    html() {
+      return head('Partilha solar', energiaStatus(), btnP('Transferir partilha do dia', 'data-dl="partilha"')) + rulerHTML() + `<div id="en-dyn">${energiaDyn()}</div>
+      <p class="note">Permilagens ilustrativas: T1 com 65${NB}m² e T2 com 87${NB}m², num total de 1${NB}064${NB}m². No dia simulado a cobertura produz ${kwh(DT.P, 0)}; ${kwh(DT.inside, 0)} ficam no edifício e ${kwh(DT.exp, 0)} vão para a rede. O administrador vê os totais de energia de cada fração porque são necessários para a partilha; não vê leituras do interior das casas.</p>`;
+    },
+    mount() { mountRuler(); paint($('#chain'), w => chainSVG(w, share(hour), state.unit)); },
+    upd() { $('#status').innerHTML = energiaStatus(); $('#en-dyn').innerHTML = energiaDyn(); paint($('#chain'), w => chainSVG(w, share(hour), state.unit)); }
+  },
+  fundo: {
+    html() {
+      const bal = fundBalance(), p = bal / FUND_GOAL * 100, yr = scenario === 'A' ? [1000, 1400] : [3700, 4100];
+      return head('Fundo do edifício', `Saldo de <strong>${eur(bal)}</strong> a 30 de novembro de 2026, <strong>${pct(p)}</strong> do objetivo de <strong>${eur(FUND_GOAL, 0)}</strong> para 2027. Valores sem IVA.`, btnP('Transferir extrato', 'data-dl="extrato"')) +
+      `<div class="g">
+        <section class="c15" aria-labelledby="h-sal"><h2 id="h-sal" class="h2top">Saldo</h2><p class="hero">${eur(bal)}</p><p class="cap">Sem IVA. ${IVA}</p>
+          <div class="bullet" role="img" aria-label="Saldo de ${eur(bal)} face ao objetivo de ${eur(FUND_GOAL, 0)}"><i style="width:${Math.min(100, p / 1.25).toFixed(1)}%"></i><b style="left:80%"></b></div>
+          <p class="cap">O traço marca o objetivo de ${eur(FUND_GOAL, 0)} para 2027.</p>
+          <h2>Modelo de preço</h2>
+          <div class="seg" role="group" aria-label="Modelo de preço"><button type="button" data-scn="A" aria-pressed="${scenario === 'A'}">A: solar gratuito</button><button type="button" data-scn="B" aria-pressed="${scenario === 'B'}">B: tarifa solar</button></div>
+          <p class="mt16">${scenario === 'B' ? `As frações pagam ${eur(PRICE.solar)} por kWh solar ao fundo, metade do preço da rede. Receita estimada de ${eur(yr[0], 0)} a ${eur(yr[1], 0)} por ano.` : `O solar é gratuito para as frações; o fundo recebe só a venda do excedente à rede, a ${eur(PRICE.sell)} por kWh. Receita estimada de ${eur(yr[0], 0)} a ${eur(yr[1], 0)} por ano.`}</p>
+          <p class="note">Valores sem IVA. ${IVA}</p></section>
+        <section class="c612" aria-labelledby="h-mov"><h2 id="h-mov" class="h2top">Movimentos</h2>${table([['Mês'], ['Movimento'], ['Valor (€)', 1]], fundRows().map(x => [x.m, esc(x.what), fmt(x.v, 2)]).concat([{cls: 'total', cells: ['Saldo', '', fmt(bal, 2)]}]), 'Movimentos do fundo')}
+          <p class="note">Valores de exemplo, sem IVA. ${IVA}</p>
+          <h2>Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v, 2)]), 'Obras previstas com o fundo')}
+          <p class="note">Estimativas ilustrativas, a orçamentar. Valores sem IVA. ${IVA}</p></section>
+      </div>`;
+    }
+  },
+  alertas: {
+    html() {
+      const open = openAlerts(), hi = open.filter(a => a.pr === 'Alta').length, done = alerts.filter(a => a.done), showOpen = state.alertFilter === 'open', list = showOpen ? open : done;
+      const sentence = open.length ? `<strong>${open.length}</strong> ${plural(open.length, 'alerta aberto', 'alertas abertos')}: <strong>${hi}</strong> de prioridade alta e <strong>${open.length - hi}</strong> de prioridade média.` : `Nenhum alerta aberto; <strong>${done.length}</strong> ${plural(done.length, 'resolvido', 'resolvidos')}.`;
+      const rows = list.map(a => showOpen ? [mark(a.pr), esc(a.where), `${esc(a.what)}.<span class="sub">${esc(a.task)}</span>`, a.since, `<button type="button" class="tbtn" data-done="${a.id}">Marcar como resolvido</button>`] : [mark(a.pr), esc(a.where), `${esc(a.what)}.`, a.doneAt || '']);
+      const cols = showOpen ? [['Prioridade'], ['Local'], ['Alerta e tarefa'], ['Desde'], ['Ação']] : [['Prioridade'], ['Local'], ['Alerta'], ['Resolvido em']];
+      return head('Alertas', sentence, btnP('Enviar resumo ao técnico', 'id="alert-send"' + (open.length ? '' : ' disabled'))) +
+      `<div class="seg" role="group" aria-label="Filtrar alertas"><button type="button" data-filter="open" aria-pressed="${showOpen}">Abertos (${open.length})</button><button type="button" data-filter="done" aria-pressed="${!showOpen}">Resolvidos (${done.length})</button></div>
+      <div class="mt24">${rows.length ? table(cols, rows, showOpen ? 'Alertas abertos' : 'Alertas resolvidos') : '<p>Sem alertas nesta lista.</p>'}</div>
+      <p class="note">Resolver um alerta atualiza as leituras dos sensores dessa fração.</p>
+      <div aria-live="polite">${state.alertOut ? `<h2>Resumo enviado às ${state.alertOut.t}</h2>${state.alertOut.lines.map(l => `<p class="mt16">${esc(l)}</p>`).join('')}` : ''}</div>`;
+    }
+  },
+  manutencao: {
+    html() {
+      const pend = maint.filter(m => m.st === 'Pendente').length, nx = maint.map(m => [m, nextOf(m)]).sort((a, b) => a[1] - b[1])[0];
+      return head('Manutenção', `<strong>${maint.length}</strong> trabalhos no plano anual, <strong>${pend}</strong> ${plural(pend, 'pendente', 'pendentes')}; o próximo é a ${esc(nx[0].what.charAt(0).toLowerCase() + nx[0].what.slice(1))}, a <strong>${dLong(nx[1])}</strong>.`, btnP('Transferir plano anual', 'data-dl="plano"')) +
+      `<section aria-labelledby="h-gt"><h2 id="h-gt" class="h2top">Plano de novembro de 2026 a novembro de 2027</h2><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual. A mesma informação está na tabela de tarefas."></div></section>
+      <section aria-labelledby="h-tf"><h2 id="h-tf">Tarefas</h2>${table([['Trabalho'], ['Periodicidade'], ['Próxima'], ['Estado'], ['Ação']], maint.map((m, i) => [esc(m.what), esc(m.freq), dLong(nextOf(m)) + (m.note ? `, ${m.note}` : ''), esc(m.st), m.st === 'Pendente' || m.st === 'Agendada' ? `<button type="button" class="tbtn" data-order="${i}">Criar ordem de trabalho</button>` : '']), 'Tarefas de manutenção')}</section>`;
+    },
+    mount() { paint($('#gantt'), ganttSVG); }
+  },
+  comunicacoes: {
+    html() {
+      const d = state.draft, n = recipients(d.to);
+      const opt = (v, t) => `<option value="${v}"${d.to === v ? ' selected' : ''}>${t}</option>`;
+      return head('Comunicações', commStatus(), '') +
+      `<div class="g">
+        <form id="cf" class="c16" novalidate aria-labelledby="h-cf"><h2 id="h-cf" class="h2top">Nova comunicação</h2>
+          <div class="fld"><label for="cto">Para</label><select id="cto">${opt('todos', 'Todas as frações')}${[0, 1, 2, 3].map(f => opt(`piso ${f}`, `Piso ${f}`)).join('')}${units.filter(u => u.occupied).map(u => opt(u.id, `Fração ${u.id}`)).join('')}</select></div>
+          <div class="fld"><label for="ctp">Modelo</label><select id="ctp">${['Livre', 'Manutenção programada', 'Corte de água', 'Reunião de condóminos'].map(t => `<option${d.tpl === t ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div class="fld"><label for="ctt">Título</label><input id="ctt" type="text" autocomplete="off" value="${esc(d.title)}" aria-describedby="ctt-e"><p class="err" id="ctt-e" hidden></p></div>
+          <div class="fld"><label for="ctb">Mensagem</label><textarea id="ctb" aria-describedby="ctb-e">${esc(d.body)}</textarea><p class="err" id="ctb-e" hidden></p></div>
+          <button type="submit" class="btn primary">Enviar comunicação</button>
+          <p class="okmsg" role="status">${state.commMsg || ''}</p>
+        </form>
+        <section class="c712" aria-labelledby="h-pv"><h2 id="h-pv" class="h2top">Pré-visualização no ecrã da casa</h2><div class="screen" id="cprev">${preview()}</div><p class="note">Chega a ${n} ${plural(n, 'fração', 'frações')}, na língua de cada casa.</p></section>
+      </div>
+      <section aria-labelledby="h-env"><h2 id="h-env">Enviadas</h2><ol class="dated">${comms.map(c => `<li><time>${esc(c.date)}</time><div><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><p class="meta">Para ${toLabel(c.to)}</p></div></li>`).join('')}</ol></section>`;
+    }
+  },
+  fracoes: {
+    html() {
+      const occ = units.filter(u => u.occupied).length, cons = units.filter(u => u.consent).length, vac = units.length - occ;
+      const act = u => (u.occupied && !u.consent && !u.req ? `<button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button>` : '') + (u.occupied ? `<button type="button" class="tbtn" data-out="${u.id}">Registar saída</button>` : `<button type="button" class="tbtn" data-in="${u.id}">Registar entrada</button>`);
+      const rows = units.map(u => ({cls: u.id === state.unit ? 'sel' : '', cells: [u.id, u.tipo, fmt(u.area), fmt(u.pm, 1), u.occupied ? `Ocupada desde ${u.since}` : 'Vaga', consentTxt(u), act(u)]}));
+      return head('Frações', `<strong>${units.length}</strong> frações: <strong>${occ}</strong> ${plural(occ, 'ocupada', 'ocupadas')} e <strong>${vac}</strong> ${plural(vac, 'vaga', 'vagas')}; <strong>${cons}</strong> ${plural(cons, 'inquilino autoriza', 'inquilinos autorizam')} o acesso às leituras do interior.`, btnP('Transferir lista de frações', 'data-dl="fracoes"')) +
+      table([['Fração'], ['Tipo'], ['Área (m²)', 1], ['Permilagem (‰)', 1], ['Ocupação'], ['Consentimento'], ['Ações']], rows, 'Frações do edifício') +
+      `<p class="note">Os dados pessoais dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>
+      <section id="fout" aria-live="polite">${state.fout ? `<h2 tabindex="-1" id="fout-h">${esc(state.fout[0])}</h2>${sheet(state.fout)}` : ''}</section>`;
+    }
+  },
+  agente: {
+    html() {
+      const night = runs.filter(r => r.night).length;
+      const rung = (cls, t, st) => `<li class="${cls}"><span class="bx" aria-hidden="true"></span><span>${t}</span><span class="st">${st}</span></li>`;
+      return head('Assistente local', `Esta noite o assistente concluiu <strong>${night}</strong> tarefas no servidor do edifício, sem ligação à internet; tem <strong>3</strong> permissões ativas e <strong>2</strong> bloqueadas.`, btnP('Executar resumo de alertas', 'id="run"')) +
+      `<div class="g">
+        <section class="c16" aria-labelledby="h-pm"><h2 id="h-pm" class="h2top">Permissões</h2><ol class="ladder">
+          ${rung('on', 'Leitura de sensores e histórico do edifício', 'Ativa')}${rung('on', 'Relatórios, comunicações e ecrãs', 'Ativa')}${rung('on', 'Criação de ordens de trabalho', 'Ativa')}${rung('lk', 'Leituras do interior das casas para o administrador', 'Só com consentimento')}${rung('lk', 'Atuação em equipamentos e válvulas', 'Bloqueada')}
+        </ol><p class="note">Equipamentos e válvulas de corte funcionam por regras fixas, fora do assistente. O relatório de cada fração só é entregue a essa fração.</p></section>
+        <section class="c712" aria-labelledby="h-nt"><h2 id="h-nt" class="h2top">Registo da noite</h2>${table([['Hora'], ['Tarefa'], ['Estado']], runs.map(r => [r.t, esc(r.what), r.st]), 'Registo de execuções')}
+          <div aria-live="polite">${state.aout ? `<h2>Resumo das ${state.aout.t}</h2>${state.aout.lines.map(l => `<p class="mt16">${esc(l)}</p>`).join('')}` : ''}</div></section>
+      </div>`;
+    }
+  },
+  relatorios: {
+    html() {
+      const occ = units.filter(u => u.occupied), muni = state.repKind === 'muni';
+      if (!U(state.repUnit) || !U(state.repUnit).occupied) state.repUnit = occ[0].id;
+      return head('Relatórios', `<strong>${occ.length}</strong> relatórios de novembro prontos em <strong>4</strong> línguas; cada um é entregue só à sua fração.`, btnP('Transferir relatório', 'data-dl="relatorio"')) +
+      `<div class="seg" role="group" aria-label="Tipo de relatório"><button type="button" data-rk="fracao" aria-pressed="${!muni}">Por fração</button><button type="button" data-rk="muni" aria-pressed="${muni}">Anual para o Município</button></div>
+      ${muni ? '<p class="note">Agregado do edifício, sem dados de nenhuma fração em particular.</p>' : `<div class="ctrls"><div class="fld"><label for="ru">Fração</label><select id="ru">${occ.map(u => `<option${u.id === state.repUnit ? ' selected' : ''}>${u.id}</option>`).join('')}</select></div><div class="fld"><label for="rl">Língua</label><select id="rl">${LANGS.map(([k, n]) => `<option value="${k}" lang="${k}"${k === state.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>`}
+      <div id="rout" class="mt24">${muni ? sheet(municipal(), 'pt') : sheet(report(U(state.repUnit), state.lang), state.lang)}</div>`;
+    }
+  },
+
+  /* Vistas do inquilino */
+  casa: {
+    html() {
+      const u = U(ME), avgT = u.rooms.reduce((a, r) => a + r.t, 0) / u.rooms.length, wet = u.rooms.find(r => r.h > 75), al = openAlerts().find(a => a.unit === ME);
+      return head('A minha casa', `Fração <strong>${ME}</strong>: <strong>${un(avgT, 1, '°C')}</strong> em média${wet ? `; humidade alta no ${wet.r.toLowerCase()} (<strong>${pct(wet.h)}</strong>)` : '; todas as divisões dentro dos valores recomendados'}.`, linkP('Ver relatório de novembro', '#t-relatorio')) +
+      `<div class="g">
+        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="h2top">Planta da fração ${ME}</h2><div class="plan" id="plan"></div>
+          ${al ? `<p class="alert-line">${mark(al.pr)}<span>${esc(al.tenant || al.what)}</span></p>` : ''}
+          <p class="note">Leituras das 14:15. Só o inquilino vê estes valores${u.consent ? `; o administrador tem acesso autorizado até ${esc(u.consent.until)}` : ''}.</p></section>
+        <aside class="c912" aria-label="Hoje, consentimento e registo de acessos">
+          <section aria-labelledby="h-hj"><h2 id="h-hj" class="h2top">Hoje</h2>${hoje()}</section>
+          <section aria-labelledby="h-cs"><h2 id="h-cs">Consentimento</h2>${consentBlock(u)}</section>
+          <section aria-labelledby="h-ac"><h2 id="h-ac">Registo de acessos</h2>${u.access.length ? `<ol class="dated compact">${u.access.map(a => `<li><time>${esc(a.when)}</time><p>${esc(a.what)}</p><p class="meta">${esc(a.who)}</p></li>`).join('')}</ol>` : '<p>Sem acessos registados.</p>'}</section>
+        </aside>
+      </div>`;
+    },
+    mount() { paint($('#plan'), w => planSVG(w, U(ME))); }
+  },
+  't-energia': {
+    html() {
+      const i = units.indexOf(U(ME)), mine = sunShare(i), avg = avgSun(), t = DT.units[i];
+      const rows = [['Energia solar recebida', fmt(t.solar, 1), scenario === 'B' ? fmt(t.solar * PRICE.solar, 2) : 'Sem custo'], ['Energia da rede', fmt(t.grid, 1), fmt(t.grid * PRICE.grid, 2)], ['Água quente com sobra solar', fmt(t.aqs, 1), ''], {cls: 'total', cells: ['Poupança face à rede', '', fmt(saving(i), 2)]}];
+      return head('A minha energia', `Hoje o sol cobre <strong>${pct(mine)}</strong> do consumo da sua casa; a média do edifício é <strong>${pct(avg)}</strong>.`, btnP('Transferir extrato de hoje', 'data-dl="extrato-casa"')) +
+      `<div class="g">
+        <section class="c15" aria-labelledby="h-sol"><h2 id="h-sol" class="h2top">Energia solar hoje</h2><p class="hero">${pct(mine)}</p><p class="cap">do consumo da fração ${ME} vem do sol, num dia simulado de céu limpo</p>
+          <div class="bullet sun" role="img" aria-label="${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}"><i style="width:${Math.min(100, mine).toFixed(1)}%"></i><b style="left:${Math.min(100, avg).toFixed(1)}%"></b></div>
+          <p class="cap">O traço marca a média do edifício, ${pct(avg)}.</p>
+          <h2>Extrato de hoje</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de hoje')}
+          <p class="note">${scenario === 'B' ? `Tarifa solar de ${eur(PRICE.solar)} por kWh, paga ao fundo do edifício.` : 'No modelo de preço A, o solar não tem custo para a fração.'} Rede a cerca de ${eur(PRICE.grid)} por kWh. Valores sem IVA. ${IVA}</p></section>
+        <section class="c612">${rulerHTML()}<div id="te-dyn">${tEnergiaDyn()}</div></section>
+      </div>`;
+    },
+    mount() { mountRuler(); paint($('#chain-own'), w => ownChainSVG(w, share(hour))); },
+    upd() { $('#te-dyn').innerHTML = tEnergiaDyn(); paint($('#chain-own'), w => ownChainSVG(w, share(hour))); }
+  },
+  't-edificio': {
+    html() {
+      const used = DT.inside / DT.P * 100;
+      return head('O edifício', `Hoje a cobertura produz <strong>${kwh(DT.P, 0)}</strong> e <strong>${pct(used)}</strong> fica no edifício; o fundo do edifício tem <strong>${eur(fundBalance())}</strong>, sem IVA.`, linkP('Ver avisos do edifício', '#avisos')) +
+      `<div class="g">
+        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="h2top">Modelo do edifício</h2><div class="three" id="three"></div><p class="legend3d">A sua fração, ${ME}, está destacada. Arraste para rodar. O modelo não mostra dados de outras frações.</p></section>
+        <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg" class="h2top">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', 'Normal'], ['Elevador', 'Em funcionamento'], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
+          <p class="note">Valores sem IVA. ${IVA}</p></section>
+      </div>`;
+    },
+    mount() { mount3D(); }
+  },
+  avisos: {
+    html() {
+      const items = tenantNotices(), unread = items.filter(x => !x.read).length;
+      return head('Avisos', `<strong>${items.length}</strong> ${plural(items.length, 'aviso', 'avisos')} para a sua casa, <strong>${unread}</strong> por ler.`, btnP('Marcar como lidos', 'id="read-all"' + (unread ? '' : ' disabled'))) +
+      `<ol class="dated">${items.map(x => `<li><time>${esc(x.date)}</time><div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><p class="meta">${x.scope}</p></div><span class="new">${x.read ? '' : 'Por ler'}</span></li>`).join('')}</ol>`;
+    }
+  },
+  't-relatorio': {
+    html() {
+      return head('Relatório', `O relatório de novembro da fração <strong>${ME}</strong> está pronto em <strong>4</strong> línguas; só esta casa o recebe.`, btnP('Transferir relatório', 'data-dl="relatorio"')) +
+      `<div class="ctrls"><div class="fld"><label for="rl">Língua</label><select id="rl">${LANGS.map(([k, n]) => `<option value="${k}" lang="${k}"${k === state.lang ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
+      <div id="rout">${sheet(report(U(ME), state.lang), state.lang)}</div>`;
+    }
+  }
+};
+function energiaStatus() {
+  const s = share(hour);
+  if (s.P < 0.01) return `Às <strong>${hhmm(hour)}</strong> a cobertura não produz; as frações consomem <strong>${kw(s.load - s.common.load)}</strong> da rede.`;
+  const fr = s.rows.reduce((a, r) => a + r.solar, 0);
+  return `Às <strong>${hhmm(hour)}</strong> a cobertura produz <strong>${kw(s.P)}</strong>: <strong>${kw(fr)}</strong> ficam nas frações, <strong>${kw(s.common.solar + s.aqs)}</strong> nas partes comuns e na água quente e <strong>${kw(s.exp)}</strong> vão para a rede.`;
+}
+function energiaDyn() {
+  const s = share(hour), tot = (f) => s.rows.reduce((a, r) => a + f(r), 0);
+  const rows = s.rows.map(r => ({cls: r.u.id === state.unit ? 'sel' : '', cells: [r.u.id, r.u.tipo + (r.u.occupied ? '' : ', vaga'), fmt(r.u.pm, 1), fmt(r.load, 2), fmt(r.quota, 2), fmt(r.solar, 2), fmt(r.grid, 2), fmt(r.aqs, 2), fmt(r.load > 0 ? r.solar / r.load * 100 : 0)]}));
+  rows.push({cls: 'total', cells: ['Total', '', fmt(1000, 0), fmt(tot(r => r.load), 2), fmt(s.P, 2), fmt(tot(r => r.solar), 2), fmt(tot(r => r.grid), 2), fmt(s.aqs, 2), fmt(tot(r => r.load) > 0 ? tot(r => r.solar) / tot(r => r.load) * 100 : 0)]});
+  return `<section aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção às ${hhmm(hour)}</h2>${cascade(s)}</section>
+  <section aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens às ${hhmm(hour)}</h2><p class="note">Cada segmento tem a largura da permilagem da fração, de 0 a 1${NB}000${NB}‰. Barra cheia: quota. Barra riscada: sobra recebida de outras frações. Traço escuro: consumo. Escolha um segmento para o destacar na tabela.</p><div id="chain" class="chain"></div></section>
+  <section aria-labelledby="h-tb"><h2 id="h-tb">Frações às ${hhmm(hour)}</h2>${table([['Fração'], ['Tipo'], ['Permilagem (‰)', 1], ['Consumo (kW)', 1], ['Quota (kW)', 1], ['Solar recebido (kW)', 1], ['Rede (kW)', 1], ['AQS (kW)', 1], ['Cobertura (%)', 1]], rows, 'Partilha por fração')}</section>`;
+}
+function tEnergiaDyn() {
+  const i = units.indexOf(U(ME)), r = share(hour).rows[i];
+  let t;
+  if (r.quota < 0.005) t = `Às ${hhmm(hour)} a cobertura não produz; a casa consome ${kw(r.load, 2)} da rede.`;
+  else if (r.extra > 0.005) t = `Às ${hhmm(hour)} a sua quota é ${kw(r.quota, 2)} e a casa consome ${kw(r.load, 2)}; recebe mais ${kw(r.extra, 2)} da sobra de outras frações.`;
+  else t = `Às ${hhmm(hour)} a sua quota é ${kw(r.quota, 2)} e a casa consome ${kw(r.load, 2)}${r.load < r.quota ? '; a parte da quota que não usa segue para outras frações, partes comuns e água quente' : ''}.`;
+  return `<h2>A sua parte às ${hhmm(hour)}</h2><div id="chain-own" class="chain"></div><p class="mt16">${t}</p><p class="note">Barra cheia: quota. Barra riscada: sobra recebida. Traço escuro: consumo. Os outros segmentos são as restantes frações, sem dados.</p>`;
+}
+function commStatus() { const n = recipients(state.draft.to); return `<strong>${comms.length}</strong> ${plural(comms.length, 'comunicação enviada', 'comunicações enviadas')} esta semana; a próxima chega a <strong>${n}</strong> ${plural(n, 'fração', 'frações')}.`; }
+function preview() {
+  const d = state.draft;
+  return `<p class="meta">Para ${toLabel(d.to)}, ${'1 dez 2026'}</p><h3>${esc(d.title || 'Sem título')}</h3><p>${esc(d.body || 'Sem mensagem.')}</p>`;
+}
+function hoje() {
+  const d0 = wx.days[0], th = holidayOn(t0), nh = HOL.find(h => h[0] > t0), ag = agenda[0];
+  return `<p>${un(wx.now, 0, '°C')} agora, ${WXT(d0.code).toLowerCase()}; máxima de ${un(d0.max, 0, '°C')} e mínima de ${un(d0.min, 0, '°C')}.</p>
+  <p class="mt16">${th ? `Hoje é feriado: ${esc(th[1])}.` : ''}${nh ? ` Próximo feriado: ${esc(nh[1])}, ${dDay(nh[0])}.` : ''}</p>
+  <p class="mt16">Agenda de Pombal, exemplo: <a href="${AGENDA_URL}" rel="noopener">${esc(ag[1])}</a>, ${esc(ag[2])}, ${dDay(ag[0])}.</p>
+  <p class="note">${wxCredit()}</p>`;
+}
+function consentBlock(u) {
+  if (u.req) return `<p><strong>Pedido de acesso do administrador.</strong> Para verificar a ventilação, o administrador pede acesso às leituras desta casa durante 30 dias.</p><div class="btns"><button type="button" class="btn" data-consent="yes">Autorizar acesso</button><button type="button" class="btn" data-consent="no">Recusar pedido</button></div>`;
+  if (u.consent) return `<p>O administrador pode ver as leituras desta casa até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}. Cada consulta fica registada abaixo.</p><button type="button" class="tbtn" data-consent="revoke">Retirar autorização</button>`;
+  return '<p>Sem acesso. O administrador vê apenas o estado e os alertas da casa.</p>';
+}
+
+/* Navegação */
+function renderNav(v) {
+  const cnt = {alertas: openAlerts().length, manutencao: maint.filter(m => m.st === 'Pendente').length, avisos: role === 'tenant' ? unreadCount() : 0};
+  const badge = k => cnt[k] ? `<span class="cnt">${cnt[k]}<span class="vh"> por tratar</span></span>` : '';
+  $('#nav').innerHTML = NAV[role].map(([g, items]) => `<div>${g ? `<p class="gh">${g}</p>` : ''}${items.map(([k, n]) => `<a href="#${k}"${k === v ? ' aria-current="page"' : ''}><span>${n}</span>${badge(k)}</a>`).join('')}</div>`).join('');
+  const inB = BNAV[role].map(x => x[0]), inMore = !inB.includes(v);
+  $('#bnav').innerHTML = BNAV[role].map(([k, n, ic]) => k === 'more'
+    ? `<button type="button" id="more-btn" aria-expanded="${moreOpen}" aria-controls="more"${inMore ? ' class="on"' : ''}>${icon(ic)}<span>${n}</span></button>`
+    : `<a href="#${k}"${k === v ? ' aria-current="page"' : ''}>${icon(ic)}<span>${n}${cnt[k] ? ` ${cnt[k]}<span class="vh"> por tratar</span>` : ''}</span></a>`).join('');
+  const rest = navKeys(role).filter(k => !inB.includes(k)), names = Object.fromEntries(NAV[role].flatMap(g => g[1]));
+  $('#more').innerHTML = rest.map(k => `<a href="#${k}"${k === v ? ' aria-current="page"' : ''}>${names[k]}${cnt[k] ? ` ${cnt[k]}<span class="vh"> por tratar</span>` : ''}</a>`).join('') + '<button type="button" data-switch>Mudar de perfil</button>';
+  $('#more').classList.toggle('open', moreOpen);
+}
+function focusKey() {
+  const a = document.activeElement;
+  if (!a || a === document.body || !$('#main').contains(a)) return null;
+  if (a.id) return '#' + a.id;
+  for (const k of ['unit', 'done', 'req', 'see', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl']) if (a.dataset && a.dataset[k] != null) return `[data-${k}="${a.dataset[k]}"]`;
+  return null;
+}
+function restoreFocus(k) { if (!k) return; let el = null; try { el = $('#main').querySelector(k); } catch (_) {} if (el) el.focus({preventScroll: true}); }
+function render(nav) {
+  if (!role) return;
+  const v = view(), y = window.scrollY, fk = nav ? null : focusKey();
+  renderNav(v);
+  if (RO) RO.disconnect();
+  $('#main').innerHTML = `<p class="sim">${SIMLINE}</p>` + VIEWS[v].html();
+  if (VIEWS[v].mount) VIEWS[v].mount();
+  if (nav) { window.scrollTo(0, 0); const h = $('#main h1'); if (h) h.focus({preventScroll: true}); }
+  else { window.scrollTo(0, y); restoreFocus(fk); }
+}
+function refresh() {
+  const V = VIEWS[view()];
+  if (V.upd) { const fk = focusKey(); renderNav(view()); V.upd(); restoreFocus(fk); } else render(false);
+}
+function selectUnit(id) { if (!U(id)) return; state.unit = id; state.showRooms = null; refresh(); }
+function closeMenus() {
+  moreOpen = false; const m = $('#more'); if (m) m.classList.remove('open');
+  const mb = $('#more-btn'); if (mb) mb.setAttribute('aria-expanded', 'false');
+  $('#side').classList.remove('open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
+}
 function setRole(r) {
   role = r; try { sessionStorage.setItem('plv-role', r); } catch (_) {}
-  $('#login').hidden = true;
-  $('#rolechip').textContent = r === 'admin' ? 'Administrador' : `Inquilino, fogo ${ME}`;
-  $('#rolechip').className = 'role' + (r === 'tenant' ? ' t' : '');
-  $('#bldsub').textContent = r === 'admin' ? `Pombal · ${units.length} frações simuladas` : 'Pombal · ecrã da casa';
-  if (r === 'tenant') { state.repUnit = ME; }
-  if (!NAV[r].some(([k]) => k === location.hash.slice(1))) location.hash = NAV[r][0][0]; else render();
+  $('#login').hidden = true; $('#shell').inert = false;
+  $('#whoami').textContent = r === 'admin' ? 'Administrador do edifício. Renda Acessível, Pombal.' : `Inquilino da fração ${ME}. Renda Acessível, Pombal.`;
+  if (r === 'tenant') state.repUnit = ME;
+  closeMenus(); reset3D();
+  const k = navKeys(r);
+  if (!k.includes(location.hash.slice(1))) location.hash = k[0]; else render(true);
 }
-function render() {
-  if (!role) return;
-  let v = location.hash.slice(1); const list = NAV[role]; if (!list.some(([k]) => k === v)) v = list[0][0];
-  const open = alerts.filter(a => !a.done).length, mineOpen = comms.filter(c => c.to === 'todos' || c.to === `piso ${U(ME).f}` || c.to === ME).length;
-  $('#nav').innerHTML = list.map(([k, n]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ''}>${n}${k === 'alertas' && open ? ` <span class="cnt">${open}</span>` : ''}${k === 'avisos' && mineOpen ? ` <span class="cnt">${mineOpen}</span>` : ''}</a>`).join('');
-  $('#main').innerHTML = (role === 'admin' ? A : T)[v]();
-  if (v === 'edificio' || v === 't-edificio') mount3D();
-  if (v === 'energia') { const c = getComputedStyle(document.body); chart($('#chart'), [{f: pv, color: 'var(--orange)', fill: true, label: 'solar', lx: 12.6, w: 2.5}, {f: h => share(h).load, color: 'var(--ink)', label: 'consumo', lx: 20.4}], 30, 'kW'); }
-  if (v === 't-energia') { const i = units.indexOf(U(ME)); chart($('#chart'), [{f: h => share(h).rows[i].solar + share(h).rows[i].aqs, color: 'var(--orange)', fill: true, label: 'solar recebido', lx: 13, w: 2.5}, {f: h => unitLoad(U(ME), h), color: 'var(--ink)', label: 'consumo', lx: 20.3}], 1.5, 'kW'); }
-  if (v === 'relatorios' || v === 't-relatorio') typeOut($('#rout'), report(U(state.repUnit), state.lang));
-  $('#main').scrollTop = 0;
+function switchProfile() {
+  role = null; try { sessionStorage.removeItem('plv-role'); } catch (_) {}
+  closeMenus(); $('#shell').inert = true; $('#login').hidden = false;
+  const b = $('#login [data-role]'); if (b) b.focus();
 }
+function withLoading(btn, fn) {
+  if (btn.getAttribute('aria-busy') === 'true') return;
+  const label = btn.textContent; btn.style.width = btn.offsetWidth + 'px'; btn.textContent = 'A gerar…'; btn.setAttribute('aria-busy', 'true');
+  setTimeout(() => { try { fn(); } finally { btn.textContent = label; btn.style.width = ''; btn.removeAttribute('aria-busy'); } }, 500);
+}
+function validate() {
+  const t = $('#ctt'), b = $('#ctb'), te = $('#ctt-e'), be = $('#ctb-e'); let ok = true;
+  const set = (el, er, msg) => { if (msg) { el.setAttribute('aria-invalid', 'true'); er.textContent = msg; er.hidden = false; ok = false; } else { el.removeAttribute('aria-invalid'); er.hidden = true; er.textContent = ''; } };
+  set(t, te, t.value.trim().length < 3 ? 'Escreva um título com pelo menos 3 caracteres.' : '');
+  set(b, be, b.value.trim().length < 10 ? 'Escreva uma mensagem com pelo menos 10 caracteres para que o aviso se perceba.' : '');
+  if (!ok) (t.getAttribute('aria-invalid') ? t : b).focus();
+  return ok;
+}
+
+/* Eventos */
 document.addEventListener('click', e => {
   const t = e.target, q = s => t.closest(s);
   const rb = q('[data-role]'); if (rb) { setRole(rb.dataset.role); return; }
-  const un = q('[data-unit]'); if (un) { state.unit = un.dataset.unit; render(); return; }
-  const fl = q('[data-floor]'); if (fl) { state.floor = +fl.dataset.floor; const first = units.find(u => u.f === state.floor); state.unit = first ? first.id : null; render(); return; }
-  const dn = q('[data-done]'); if (dn) { const a = alerts.find(x => x.id === +dn.dataset.done); a.done = true; if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; } if (a.id === 2) U('3.2').vmc = 100; render(); return; }
-  const sc = q('[data-scn]'); if (sc) { scenario = sc.dataset.scn; render(); return; }
-  const rq = q('[data-req]'); if (rq) { U(rq.dataset.req).req = true; render(); return; }
-  const cs = q('[data-consent]'); if (cs) {
-    const u = U(ME), k = cs.dataset.consent, now = new Date().toLocaleString('pt-PT', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
-    if (k === 'yes') { u.consent = {until: '31 jan 2027', purpose: 'verificação da ventilação'}; u.req = false; access.unshift({when: now, who: 'Inquilino', what: 'Autorização dada ao administrador, válida até 31 jan 2027'}); }
-    if (k === 'no') { u.req = false; access.unshift({when: now, who: 'Inquilino', what: 'Pedido de acesso recusado'}); }
-    if (k === 'revoke') { u.consent = null; access.unshift({when: now, who: 'Inquilino', what: 'Autorização retirada; o administrador deixou de ver as leituras'}); }
-    render(); return;
+  if (q('[data-switch]')) { switchProfile(); return; }
+  if (q('#menu-btn')) { const o = !$('#side').classList.contains('open'); $('#side').classList.toggle('open', o); $('#menu-btn').setAttribute('aria-expanded', String(o)); return; }
+  if (q('#more-btn')) { moreOpen = !moreOpen; $('#more').classList.toggle('open', moreOpen); $('#more-btn').setAttribute('aria-expanded', String(moreOpen)); return; }
+  if (moreOpen && !q('#more')) closeMenus();
+  if (!role) return;
+  const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.dataset.unit); return; }
+  const dn = q('[data-done]'); if (dn) {
+    const a = alerts.find(x => x.id === +dn.dataset.done); if (!a) return;
+    a.done = true; a.doneAt = simNow();
+    if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; }
+    if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Filtros da VMC'); if (m) { m.st = 'Em dia'; m.note = 'filtro da fração 3.2 trocado'; } }
+    render(false); return;
   }
-  const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', cls: 'neutral', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano: ${m.next}.`, done: false}); m.st = 'Ordem criada'; m.cls = 'info'; render(); return; }
-  const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out), i = units.indexOf(u); typeOut($('#fout'), [`Relatório de saída, fogo ${u.id}`, `Contadores e energia: ${fmt(u.kwh)} kWh no último mês; solar recebido no último dia ${fmt(DT.units[i].solar, 1)} kWh.\nAlertas no período: ${alerts.filter(a => a.unit === u.id).length}, ${alerts.filter(a => a.unit === u.id && !a.done).length} em aberto.\nHumidade: ${u.rooms.some(r => r.h > 75) ? 'valores altos registados no quarto; verificar paredes e teto antes da vistoria.' : 'sem valores anómalos no período.'}\nVMC: filtro a ${u.vmc} %.\nAs leituras detalhadas do período são apagadas 30 dias após a saída.`]); return; }
-  const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); typeOut($('#fout'), [`Entrada, fogo ${u.id}`, `Manual da casa gerado na língua do novo inquilino: ventilação, água quente, quota solar de ${fmt(u.pm, 1)} ‰, ecrã da casa e contactos.\nPedido de consentimento enviado para o ecrã da casa.\nLeituras iniciais registadas para comparação na saída.`]); return; }
-  if (t.id === 'gen') { if (role === 'admin') state.repUnit = $('#ru').value; state.lang = $('#rl').value; typeOut($('#rout'), report(U(state.repUnit), state.lang)); }
-  if (t.id === 'mun') typeOut($('#rout'), municipal());
-  if (t.id === 'switch') { role = null; try { sessionStorage.removeItem('plv-role'); } catch (_) {} $('#login').hidden = false; }
-  if (t.id === 'run') {
-    const now = new Date(), tm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-    runs.unshift([tm, 'Resumo de alertas, pedido manual', '0,9 mil', 'OK']);
-    $('#log').insertAdjacentHTML('afterbegin', `<div><span>${tm}</span><span>Resumo de alertas, pedido manual</span><span>0,9 mil</span><span>OK</span></div>`);
-    const open = alerts.filter(a => !a.done);
-    typeOut($('#aout'), [`Resumo para o administrador, ${tm}`, open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`).join('\n') : 'Sem ordens em aberto.']);
+  const sc = q('[data-scn]'); if (sc) { scenario = sc.dataset.scn; render(false); return; }
+  const fl = q('[data-filter]'); if (fl) { state.alertFilter = fl.dataset.filter; render(false); return; }
+  const rk = q('[data-rk]'); if (rk) { state.repKind = rk.dataset.rk; render(false); return; }
+  const rq = q('[data-req]'); if (rq) { const u = U(rq.dataset.req); u.req = true; render(false); return; }
+  const see = q('[data-see]'); if (see) { const u = U(see.dataset.see); if (u && u.consent) { state.showRooms = u.id; u.access.unshift({when: simNow(), who: 'Administrador do edifício', what: 'Consulta das leituras do interior, ao abrigo do consentimento.'}); } render(false); return; }
+  const cs = q('[data-consent]'); if (cs) {
+    const u = U(ME), k = cs.dataset.consent, when = simNow();
+    if (k === 'yes') { u.consent = {until: '31 jan 2027', purpose: 'verificação da ventilação'}; u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Autorização dada ao administrador, válida até 31 jan 2027.'}); }
+    if (k === 'no') { u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Pedido de acesso recusado.'}); }
+    if (k === 'revoke') { u.consent = null; u.access.unshift({when, who: 'Inquilino', what: 'Autorização retirada; o administrador deixou de ver as leituras.'}); }
+    render(false); return;
+  }
+  const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano, para ${dLong(nextOf(m))}.`, since: '1 dez 2026', done: false}); m.st = 'Ordem criada'; render(false); return; }
+  const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out); state.fout = moveOut(u); u.occupied = false; u.since = ''; u.consent = null; u.req = false; recalc(); render(false); const h = $('#fout-h'); if (h) { h.focus({preventScroll: true}); h.scrollIntoView({block: 'start'}); } return; }
+  const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); u.occupied = true; u.since = 'dez 2026'; u.req = true; state.fout = moveIn(u); recalc(); render(false); const h = $('#fout-h'); if (h) { h.focus({preventScroll: true}); h.scrollIntoView({block: 'start'}); } return; }
+  const st = q('[data-step]'); if (st) { const s = st.dataset.step; setQ(s === 'now' ? Math.round(NOW_H * 4) : Math.round(hour * 4) + (+s)); return; }
+  const dl = q('[data-dl]'); if (dl) { withLoading(dl, () => { const f = fileFor(dl.dataset.dl); if (f) download(f[0], f[1], f[2]); }); return; }
+  if (q('#read-all')) { tenantNotices().forEach(x => { if (x.kind === 'c') x.ref.read = true; else alertRead.add(x.ref.id); }); render(false); return; }
+  if (q('#alert-send')) {
+    const open = openAlerts(); if (!open.length) return;
+    state.alertOut = {t: simNow().split(', ')[1], lines: open.map(a => `${a.pr}: ${a.where}. ${a.what}. ${a.task}`)};
+    render(false); return;
+  }
+  if (q('#run')) {
+    const tm = simNow().split(', ')[1], open = openAlerts();
+    runs.unshift({t: tm, what: 'Resumo de alertas, pedido manual', st: 'Concluída', night: false});
+    state.aout = {t: tm, lines: open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`) : ['Sem alertas em aberto.']};
+    render(false);
   }
 });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'cf') return; e.preventDefault();
-  const title = $('#ctt').value.trim(), body = $('#ctb').value.trim(); if (!title || !body) return;
-  comms.unshift({id: Date.now(), to: $('#cto').value, title, body, date: 'agora'}); render();
+  if (!validate()) return;
+  const d = state.draft, n = recipients(d.to), when = simNow();
+  comms.unshift({id: Date.now(), to: d.to, title: d.title.trim(), body: d.body.trim(), date: when, read: false});
+  state.commMsg = `Comunicação enviada a ${n} ${plural(n, 'fração', 'frações')} às ${when.split(', ')[1]}.`;
+  render(false);
 });
+const TPL = {'Manutenção programada': ['Manutenção programada', 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'], 'Corte de água': ['Corte de água', 'Na quarta-feira, das 10h às 12h, o abastecimento de água será interrompido para reparação.'], 'Reunião de condóminos': ['Reunião de condóminos', 'Reunião no átrio no dia 15, às 19h. Ordem de trabalhos: fundo do edifício e plano de manutenção.']};
 document.addEventListener('change', e => {
-  if (e.target.id !== 'ctp') return;
-  const T0 = {'Manutenção programada': ['Manutenção programada', 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'], 'Corte de água': ['Corte de água', 'Na quarta-feira, das 10h às 12h, o abastecimento de água será interrompido para reparação.'], 'Reunião de condóminos': ['Reunião de condóminos', 'Reunião no átrio no dia 15, às 19h. Ordem de trabalhos: fundo do edifício e plano de manutenção.']}[e.target.value];
-  if (T0) { $('#ctt').value = T0[0]; $('#ctb').value = T0[1]; }
+  const id = e.target.id, d = state.draft;
+  if (id === 'ctp') { d.tpl = e.target.value; const T0 = TPL[d.tpl]; if (T0) { d.title = T0[0]; d.body = T0[1]; $('#ctt').value = d.title; $('#ctb').value = d.body; } $('#cprev').innerHTML = preview(); }
+  if (id === 'cto') { d.to = e.target.value; $('#cprev').innerHTML = preview(); $('#status').innerHTML = commStatus(); const nt = $('#cprev').nextElementSibling; const n = recipients(d.to); if (nt) nt.textContent = `Chega a ${n} ${plural(n, 'fração', 'frações')}, na língua de cada casa.`; }
+  if (id === 'ru' || id === 'rl') {
+    if (id === 'ru') state.repUnit = e.target.value; else state.lang = e.target.value;
+    const u = role === 'tenant' ? U(ME) : U(state.repUnit);
+    $('#rout').innerHTML = sheet(report(u, state.lang), state.lang);
+  }
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
-document.addEventListener('input', e => { if (e.target.id === 'hr') { hour = +e.target.value; render(); const r = $('#hr'); if (r) r.focus(); } });
-window.addEventListener('hashchange', render);
-const tick = () => { const d = new Date(); $('#clock').textContent = d.toLocaleTimeString('pt-PT', {hour: '2-digit', minute: '2-digit'}) + ' · leitura há 30 s'; };
-tick(); setInterval(tick, 30000);
-loadWeather();
-let saved = null; try { saved = sessionStorage.getItem('plv-role'); } catch (_) {}
-if (saved === 'admin' || saved === 'tenant') setRole(saved);
+document.addEventListener('input', e => {
+  const id = e.target.id; if (id !== 'ctt' && id !== 'ctb') return;
+  state.draft[id === 'ctt' ? 'title' : 'body'] = e.target.value; state.commMsg = null;
+  $('#cprev').innerHTML = preview();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); }
+});
+window.addEventListener('hashchange', () => { closeMenus(); render(true); });
+const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+if (mq) { const onTheme = () => { reset3D(); if (role) render(false); }; if (mq.addEventListener) mq.addEventListener('change', onTheme); else if (mq.addListener) mq.addListener(onTheme); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (V3.r && document.getElementById('three')) V3.update(); });
+function init() {
+  loadWeather();
+  let saved = null; try { saved = sessionStorage.getItem('plv-role'); } catch (_) {}
+  if (saved === 'admin' || saved === 'tenant') setRole(saved);
+  else { const b = $('#login [data-role]'); if (b) b.focus(); }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 }
 </script>
 </body>
