@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PoliLiving, plataforma</title>
+<meta name="description" content="Demonstração da plataforma PoliLiving: estado do edifício, energia, alertas e agente local, com dados simulados.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · genre: modern-minimal · scope: app · theme: custom (design system PoliLiving) · signature: o piso escolhido na axonometria abre a planta com os sensores no sítio · surface: absolute (papel branco do sistema de marca) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, dados simulados; marcado como demonstração no ecrã de entrada e nas notas */
+/* VOICE work: consola de gestão de um edifício, densa e calma
+   IDEA o cartucho e o traço da folha de projeto, agora vivos
+   PICTURE axonometria dos pisos (escolher piso) + planta do piso (escolher fogo), com sensores no sítio
+   COLOUR papel e betão, tinta; laranja = sol e seleção, azul = água, turquesa = normal, vermelho só em aviso
+   TYPE Aileron 300 títulos, Aileron texto, IBM Plex Mono leituras
+   LAYOUT barra lateral + área de trabalho; no telemóvel a navegação passa para baixo */
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-300.woff2) format("woff2");font-weight:300}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--soft:light-dark(#f1efeb,#1c1b1a);--plane:light-dark(#d8d5cf,#3a3836);--ink:light-dark(#141414,#f2f1ee);--steel:light-dark(#4c4b4b,#c9c7c5);--muted:light-dark(#6a6866,#a3a1a0);--line:light-dark(rgba(20,20,20,.12),rgba(242,241,238,.14));--draft:light-dark(rgba(20,20,20,.45),rgba(242,241,238,.4));--orange:light-dark(#cd500e,#e8631f);--orange-t:light-dark(#b4460c,#f07a3a);--sky:light-dark(#0b7a99,#33aacc);--turq:light-dark(#2b816c,#3fa58a);--red:light-dark(#b42318,#f0675c);--sel:light-dark(#fbe6db,#3a2418);--on-ink:light-dark(#fbfaf8,#141414);--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100%}
+aside.side{background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:24px 16px calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mark{display:inline-flex;align-items:center;gap:8px;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.mark i{width:9px;height:9px;background:var(--orange)}
+.mark b{font-weight:700}.mark span{font-weight:400;margin-left:-8px}
+.bld{margin:24px 0 16px;padding-top:12px;border-top:1px solid var(--ink)}
+.bld b{display:block;font-size:15px}.bld span{font-size:13px;color:var(--muted)}
+.navl{display:flex;flex-direction:column;gap:2px}
+.navl a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px;text-decoration:none;color:var(--steel);border-left:2px solid transparent}
+.navl a:hover{color:var(--ink);background:var(--bg)}
+.navl a[aria-current=page]{color:var(--ink);background:var(--bg);border-left-color:var(--orange);font-weight:700}
+.navl .cnt{font-family:var(--mono);font-size:12px;color:var(--red)}
+.srv{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.srv .data{display:block}
+.live{display:inline-flex;align-items:center;gap:8px;color:var(--turq);font-weight:700}
+.live::before{content:"";width:7px;height:7px;background:currentColor}
+main{overflow:auto;padding:24px max(28px,env(safe-area-inset-right,0px)) 40px 32px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h1{text-wrap:balance;font-weight:300;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.025em;margin:0}
+.sub{color:var(--steel);margin:8px 0 0}
+h2{text-wrap:balance;font-size:16px;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.data{font-family:var(--mono);font-size:13px;color:var(--steel)}
+.note{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:24px}
+.kpi{border-top:1px solid var(--ink);padding-top:12px}
+.kpi.sig{border-top:3px solid var(--orange);padding-top:8px}
+.kpi .n{font-weight:300;font-size:40px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.kpi .n small{font-size:14px;color:var(--steel);letter-spacing:0;margin-left:8px}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--soft);padding:20px}
+.panel.plain{background:transparent;border:1px solid var(--line)}
+.fig{position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.unit{cursor:pointer}
+.unit:hover .uf{fill:var(--sel)}
+.unit:focus{outline:none}
+.unit:focus-visible .uf{stroke:var(--orange);stroke-width:3}
+.floorbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{min-height:36px;padding:0 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--orange);border-color:var(--orange);color:var(--on-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.rooms{border-top:1px solid var(--ink)}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px 80px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.room .data{text-align:right;white-space:nowrap}
+.room.h{font-size:12px;color:var(--muted)}
+.room.h span{text-align:right}
+.room.h span:first-child{text-align:left}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag::before{content:"";width:8px;height:8px;background:currentColor}
+.ok{color:var(--turq)}.warn{color:var(--red)}.info{color:var(--sky)}.sun{color:var(--orange-t)}.neutral{color:var(--ink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--steel)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+.list{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.item p{margin:4px 0 0;color:var(--steel)}
+.item.done{opacity:.55}
+.range{width:100%;accent-color:var(--orange);height:32px}
+.flowg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.fbox{border:1px solid var(--line);padding:16px;background:var(--bg)}
+.fbox .n{font-weight:300;font-size:30px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.fbox .n small{font-size:13px;color:var(--steel);margin-left:4px;letter-spacing:0}
+.bar{height:8px;background:var(--plane);margin-top:12px}
+.bar i{display:block;height:100%}
+.ladder{border-top:1px solid var(--ink)}
+.rung{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.rung .box{width:18px;height:18px;border:2px solid var(--ink)}
+.rung.on .box{background:var(--ink)}
+.rung.lock{color:var(--muted)}
+.rung.lock .box{border-color:var(--muted);border-style:dashed}
+.log{font-family:var(--mono);font-size:13px;border-top:1px solid var(--ink)}
+.log div{display:grid;grid-template-columns:52px minmax(0,1fr) 70px 64px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.log span:nth-child(n+3){text-align:right;color:var(--steel)}
+.out{background:var(--bg);border:1px solid var(--line);padding:20px 24px;min-height:180px;white-space:pre-wrap;font-size:16px;line-height:1.55}
+.out b{font-size:19px}
+.ctrls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select{min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--bg);font-size:16px}
+#login{position:fixed;inset:0;background:var(--soft);display:grid;place-items:center;z-index:20;padding:16px}
+.card{background:var(--bg);width:min(420px,100%);padding:32px;border-top:3px solid var(--orange)}
+.card label{display:block;font-size:13px;color:var(--muted);margin:16px 0 8px}
+.card input{width:100%;min-height:44px;border:1px solid var(--line);padding:0 12px;font:16px var(--mono);background:var(--soft);color:var(--ink)}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+@media(max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+aside.side{order:2;flex-direction:row;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line)}
+aside.side .mark,.bld,.srv{display:none}
+.navl{flex-direction:row;width:100%;justify-content:space-between}
+.navl a{flex-direction:column;font-size:12px;padding:8px 4px;border-left:0;border-top:2px solid transparent;gap:0}
+.navl a[aria-current=page]{border-top-color:var(--orange)}
+main{padding:16px 16px 28px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flowg{grid-template-columns:minmax(0,1fr)}
+.item{grid-template-columns:minmax(0,1fr)}
+.room{grid-template-columns:minmax(0,1fr) 56px 56px 64px}
+}
+.btn:active,.chip:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lt">
+  <form class="card" id="lf">
+    <a class="mark" href="index.html"><i></i><b>Poli</b><span>Living</span></a>
+    <h1 id="lt" style="font-size:30px;margin:22px 0 4px">Entrar na plataforma</h1>
+    <p class="note" style="margin:0">Demonstração com dados simulados. Não é preciso palavra-passe.</p>
+    <label for="lu">Utilizador</label><input id="lu" value="demonstracao" readonly>
+    <label for="lb">Edifício</label><input id="lb" value="Renda Acessível, Pombal" readonly>
+    <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn" type="submit">Entrar</button><a class="btn ghost" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Voltar ao site</a></div>
+  </form>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <a class="mark" href="index.html"><i></i><b>Poli</b><span>Living</span></a>
+    <div class="bld"><b>Renda Acessível</b><span>Pombal · 14 fogos simulados</span></div>
+    <nav class="navl" aria-label="Secções">
+      <a href="#edificio" data-v="edificio">Edifício</a>
+      <a href="#energia" data-v="energia">Energia</a>
+      <a href="#alertas" data-v="alertas">Alertas <span class="cnt" id="ac"></span></a>
+      <a href="#agente" data-v="agente">Agente local</a>
+      <a href="#relatorios" data-v="relatorios">Relatórios</a>
+    </nav>
+    <div class="srv"><span class="live">Servidor local</span><span class="data">sem internet desde 06:00</span><span class="data" id="clock"></span></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const fmt = (n, d = 0) => n.toLocaleString('pt-PT', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+/* ---------- dados simulados ---------- */
+const QUAD = [[0.5, 0.5, 9.3, 8.2], [10.7, 0.5, 19.5, 8.2], [0.5, 9.8, 9.3, 17.5], [10.7, 9.8, 19.5, 17.5]];
+const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
+const units = [];
+for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
+  if (f === 0 && q < 2) continue;
+  const id = `${f}.${f === 0 ? q - 1 : q + 1}`;
+  const rooms = ROOMS.map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null}));
+  units.push({id, f, q, rooms, kwh: 170 + rnd() * 90, leak: false, vmc: 40 + Math.round(rnd() * 50)});
+}
+const U = id => units.find(u => u.id === id);
+U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380;
+U('3.2').vmc = 12;
+const envelope = {sensors: 23, online: 23};
+let alerts = [
+  {id: 1, pr: 'Alta', cls: 'warn', where: 'Fogo 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Contactar o inquilino e verificar a VMC do quarto.', done: false},
+  {id: 2, pr: 'Média', cls: 'neutral', where: 'Fogo 3.2', what: 'Filtro da VMC a 12 % da vida útil', task: 'Trocar o filtro nos próximos 12 dias.', done: false},
+  {id: 3, pr: 'Baixa', cls: 'info', where: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal após chuva', task: 'Rever na próxima visita se voltar a acontecer.', done: false},
+  {id: 4, pr: 'Resolvido', cls: 'ok', where: 'Fogo 1.4', what: 'Fuga de água no banho detetada e corrigida', task: 'Válvula de corte atuou; canalizador interveio no mesmo dia.', done: true}
+];
+const runs = [
+  ['03:10', 'Relatórios mensais, 14 fogos, 4 línguas', '61 mil', 'OK'],
+  ['03:02', 'Resumo de alarmes em tarefas', '4,2 mil', 'OK'],
+  ['02:55', 'Textos do ecrã da entrada', '1,1 mil', 'OK'],
+  ['02:40', 'Verificação de sensores sem resposta', '0,3 mil', 'OK']
+];
+const KWP = 38;
+/* Posição do sol: fórmulas NOAA, adaptadas de NeonPlan 3D (frontend/src/sun-path.ts, licença MIT). */
+const RAD = Math.PI / 180, LAT = 39.916, LON = -8.628, DAY = Date.UTC(2026, 11, 1);
+function sunPosition(t, lat, lon) {
+  const T = (t / 86400000 + 2440587.5 - 2451545) / 36525;
+  const L0 = (((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360) + 360) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = Math.sin(M * RAD) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * M * RAD) * (0.019993 - 0.000101 * T) + Math.sin(3 * M * RAD) * 0.000289;
+  const omega = 125.04 - 1934.136 * T, lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * RAD);
+  const eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(omega * RAD);
+  const decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lambda * RAD)), y = Math.tan((eps / 2) * RAD) ** 2;
+  const eot = 4 * (y * Math.sin(2 * L0 * RAD) - 2 * e * Math.sin(M * RAD) + 4 * e * y * Math.sin(M * RAD) * Math.cos(2 * L0 * RAD) - 0.5 * y * y * Math.sin(4 * L0 * RAD) - 1.25 * e * e * Math.sin(2 * M * RAD)) / RAD;
+  const d = new Date(t), utcMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  const ha = ((((utcMin + eot + 4 * lon) % 1440) + 1440) % 1440 / 4 - 180) * RAD, phi = lat * RAD;
+  const cosZ = Math.sin(phi) * Math.sin(decl) + Math.cos(phi) * Math.cos(decl) * Math.cos(ha);
+  return {elevation: 90 - Math.acos(Math.min(1, Math.max(-1, cosZ))) / RAD, azimuth: (Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(phi) - Math.tan(decl) * Math.cos(phi)) / RAD + 540) % 360};
+}
+const sunAt = h => sunPosition(DAY + h * 3600000, LAT, LON);
+const pv = h => { const s = sunAt(h); if (s.elevation <= 0) return 0; const inc = Math.sin(s.elevation * RAD) * Math.cos(30 * RAD) + Math.cos(s.elevation * RAD) * Math.sin(30 * RAD) * Math.cos((s.azimuth - 180) * RAD); return KWP * 0.8 * Math.max(0, inc) * (1 - Math.exp(-s.elevation / 5)); };
+const load = h => 4.2 + 3.2 * Math.exp(-((h - 8) ** 2) / 2) + 4.6 * Math.exp(-((h - 20.5) ** 2) / 3) + 1.2 * Math.exp(-((h - 13) ** 2) / 4);
+let hour = 13;
+let state = {floor: 2, unit: '2.1', lang: 'pt', repUnit: '2.1'};
+
+/* ---------- desenho ---------- */
+const W = 20, D = 18, Gp = 5.4, T = 0.6;
+const P = (x, y, z) => [(x - y) * 0.866, (x + y) * 0.5 - z];
+const pts = a => a.map(p => P(...p).map(v => v.toFixed(2)).join(',')).join(' ');
+const quad = (x0, y0, x1, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+const unitState = u => u.rooms.some(r => r.h > 75) ? 'warn' : u.vmc < 20 ? 'neutral' : 'ok';
+function axo() {
+  let s = '';
+  for (let f = 0; f <= 3; f++) {
+    const z = f * Gp, sel = f === state.floor;
+    s += `<g class="unit" data-floor="${f}" tabindex="0" role="button" aria-label="Piso ${f}">`;
+    s += `<polygon points="${pts([[0, D, z], [W, D, z], [W, D, z - T], [0, D, z - T]])}" fill="${sel ? 'var(--orange)' : 'var(--plane)'}"/>`;
+    s += `<polygon points="${pts([[W, 0, z], [W, D, z], [W, D, z - T], [W, 0, z - T]])}" fill="var(--soft)" stroke="var(--ink)" stroke-width=".05"/>`;
+    s += `<polygon class="uf" points="${pts(quad(0, 0, W, D, z))}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${sel ? .14 : .07}"/>`;
+    units.filter(u => u.f === f).forEach(u => {
+      const q = QUAD[u.q], st = unitState(u);
+      if (st !== 'ok') { const [x, y] = P((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, z); s += `<rect x="${x - .5}" y="${y - .5}" width="1" height="1" fill="var(--${st === 'warn' ? 'red' : 'ink'})"/>`; }
+    });
+    s += `</g>`;
+  }
+  const minX = P(0, D, 0)[0], maxX = P(W, 0, 0)[0], minY = P(0, 0, 3 * Gp)[1] - 1, maxY = P(W, D, -T)[1] + 1;
+  return `<svg viewBox="${minX - 1} ${minY} ${maxX - minX + 2} ${maxY - minY}" aria-label="Axonometria: escolher piso">${s}</svg>`;
+}
+function plan() {
+  const f = state.floor, S = 24;
+  let s = `<rect x="2" y="2" width="${W * S}" height="${D * S}" fill="none" stroke="var(--ink)" stroke-width="5"/>`;
+  s += `<rect x="${8.4 * S}" y="${7.4 * S}" width="${3.2 * S}" height="${3.2 * S}" fill="var(--plane)"/>`;
+  if (f === 0) s += `<text x="${5 * S}" y="${4.6 * S}" text-anchor="middle" class="pl">Entrada e áreas comuns</text>`;
+  units.filter(u => u.f === f).forEach(u => {
+    const q = QUAD[u.q], x = q[0] * S + 2, y = q[1] * S + 2, w = (q[2] - q[0]) * S, h = (q[3] - q[1]) * S, sel = u.id === state.unit, st = unitState(u);
+    s += `<g class="unit" data-unit="${u.id}" tabindex="0" role="button" aria-pressed="${sel}" aria-label="Fogo ${u.id}">`;
+    s += `<rect class="uf" x="${x}" y="${y}" width="${w}" height="${h}" fill="${sel ? 'var(--sel)' : 'var(--bg)'}" stroke="${sel ? 'var(--orange)' : 'var(--ink)'}" stroke-width="${sel ? 3 : 1.5}"/>`;
+    s += `<line x1="${x + w * .48}" y1="${y}" x2="${x + w * .48}" y2="${y + h * .5}" stroke="var(--draft)"/><line x1="${x}" y1="${y + h * .5}" x2="${x + w}" y2="${y + h * .5}" stroke="var(--draft)" stroke-dasharray="${w * .35} 30"/>`;
+    s += `<text x="${x + 12}" y="${y + 24}" class="pl b">Fogo ${u.id}</text>`;
+    const spots = [[.25, .25], [.72, .25], [.6, .75], [.15, .8], [.88, .75]];
+    u.rooms.forEach((r, i) => {
+      const cx = x + w * spots[i][0], cy = y + h * spots[i][1], hot = r.h > 75;
+      s += `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="${hot ? 'var(--red)' : 'var(--sky)'}"/>`;
+      if (hot) s += `<rect class="pulse" x="${cx - 5}" y="${cy - 5}" width="10" height="10" fill="none" stroke="var(--red)" stroke-width="2"/>`;
+    });
+    if (st === 'neutral') s += `<rect x="${x + w - 26}" y="${y + 12}" width="14" height="14" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    s += `</g>`;
+  });
+  return `<svg viewBox="0 0 ${W * S + 4} ${D * S + 4}" aria-label="Planta do piso ${f}"><style>.pl{font:13px Aileron,sans-serif;fill:var(--steel)}.pl.b{font-weight:700;fill:var(--ink)}</style>${s}</svg>`;
+}
+function unitPanel() {
+  const u = U(state.unit);
+  if (!u) return `<p class="note">Escolha um fogo na planta.</p>`;
+  const st = unitState(u);
+  const label = st === 'warn' ? '<span class="tag warn">Aviso</span>' : st === 'neutral' ? '<span class="tag neutral">Tarefa</span>' : '<span class="tag ok">Normal</span>';
+  return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 style="font-size:22px;font-weight:300;margin:0">Fogo ${esc(u.id)}</h2>${label}</div>
+  <p class="data" style="margin:4px 0 14px">${fmt(u.kwh)} kWh este mês · filtro VMC ${u.vmc} % · fugas: nenhuma</p>
+  <div class="rooms"><div class="room h"><span>Divisão</span><span>Temp.</span><span>HR</span><span>CO2</span></div>
+  ${u.rooms.map(r => `<div class="room"><span>${esc(r.r)}</span><span class="data">${fmt(r.t, 1)} °C</span><span class="data ${r.h > 75 ? 'warn' : ''}">${fmt(r.h)} %</span><span class="data ${r.co2 > 1200 ? 'warn' : ''}">${r.co2 ? fmt(r.co2) + ' ppm' : ''}</span></div>`).join('')}</div>
+  ${st === 'warn' ? `<p style="margin:14px 0 0;color:var(--steel)">Humidade acima de 75 % no quarto durante a noite. Provável falta de ventilação: o relatório deste mês já sugere abrir a janela 10 minutos de manhã.</p>` : ''}`;
+}
+
+/* ---------- vistas ---------- */
+const views = {
+  edificio() {
+    const warn = units.filter(u => unitState(u) === 'warn').length;
+    return `<header class="top"><div><h1>O edifício está bem, com um aviso.</h1><p class="sub">Escolha um piso no modelo 3D ou nos botões, depois um fogo na planta. Arraste o modelo para o rodar.</p></div></header>
+    <div class="kpis">
+      <div class="kpi"><div class="n">${envelope.online}<small>/ ${envelope.sensors}</small></div><div class="l">Sensores da envolvente a comunicar</div></div>
+      <div class="kpi"><div class="n">${units.length}</div><div class="l">Fogos monitorizados</div></div>
+      <div class="kpi sig"><div class="n">${warn}</div><div class="l">Fogo com aviso de humidade</div></div>
+      <div class="kpi"><div class="n">0,00<small>°</small></div><div class="l">Variação de inclinação dos painéis</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="floorbtns">${[0, 1, 2, 3].map(f => `<button class="chip" data-floor="${f}" aria-pressed="${f === state.floor}">Piso ${f}</button>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center"><div class="fig" id="three" style="aspect-ratio:1/1.05">${axo()}</div><div class="fig">${plan()}</div></div>
+        <div class="legend"><span><i style="background:var(--sky)"></i>Humidade normal</span><span><i style="background:var(--red)"></i>Humidade alta</span><span><i style="border:2px solid var(--ink)"></i>Tarefa de manutenção</span><span><i style="background:var(--orange);border-radius:50%"></i>Sol às ${String(Math.floor(hour)).padStart(2, "0")}:${String(Math.round(hour % 1 * 60)).padStart(2, "0")}, mude a hora em Energia</span></div>
+      </div>
+      <div class="panel plain" id="up">${unitPanel()}</div>
+    </div>`;
+  },
+  energia() {
+    const p = pv(hour), l = load(hour), self = Math.min(p, l), surplus = Math.max(0, p - l), aqs = Math.min(surplus, 9), exp = surplus - aqs, imp = Math.max(0, l - p);
+    let dayP = 0, dayL = 0, dayS = 0; for (let h = 0; h < 24; h += .25) { dayP += pv(h) * .25; dayL += load(h) * .25; dayS += Math.min(pv(h), load(h) + 9) * .25; }
+    const hh = String(Math.floor(hour)).padStart(2, '0') + ':' + String(Math.round(hour % 1 * 60)).padStart(2, '0');
+    const tank = Math.round(Math.min(100, 38 + Math.max(0, Math.min(hour, 16) - 9) * 9));
+    return `<header class="top"><div><h1>Às ${hh}, o sol ${p > l ? 'chega para o prédio e aquece a água' : p > 0 ? 'cobre parte do consumo' : 'já não produz; a água aquecida de dia está nos depósitos'}.</h1><p class="sub">Simulação de 1 de dezembro em Pombal, com céu limpo e o sol real dessa data. Arraste para mudar a hora.</p></div></header>
+    <label for="hr" class="note">Hora simulada: <b class="data" style="color:var(--ink)">${hh}</b></label>
+    <input id="hr" class="range" type="range" min="0" max="23.75" step="0.25" value="${hour}">
+    <div class="flowg" style="margin:14px 0 24px">
+      <div class="fbox"><span class="tag sun">Produção solar</span><div class="n">${fmt(p, 1)}<small>kW</small></div><div class="bar"><i style="width:${p / KWP * 100}%;background:var(--orange)"></i></div><p class="note" style="margin:8px 0 0">${KWP} kWp na cobertura, estimativa</p></div>
+      <div class="fbox"><span class="tag neutral">Consumo do prédio</span><div class="n">${fmt(l, 1)}<small>kW</small></div><div class="bar"><i style="width:${self / Math.max(l, .1) * 100}%;background:var(--turq)"></i></div><p class="note" style="margin:8px 0 0">${fmt(self / Math.max(l, .1) * 100)} % coberto pelo sol · rede ${fmt(imp, 1)} kW</p></div>
+      <div class="fbox"><span class="tag info">Água quente (AQS)</span><div class="n">${tank}<small>% carga</small></div><div class="bar"><i style="width:${tank}%;background:var(--sky)"></i></div><p class="note" style="margin:8px 0 0">Excedente para os depósitos: ${fmt(aqs, 1)} kW · exportado ${fmt(exp, 1)} kW</p></div>
+    </div>
+    <div class="panel"><h2>Dia simulado: produção e consumo</h2><div class="fig" id="chart"></div>
+      <p class="data" style="margin:10px 0 0">Produzido ${fmt(dayP)} kWh · consumido ${fmt(dayL)} kWh · aproveitado no prédio ${fmt(Math.min(dayS, dayP))} kWh</p></div>`;
+  },
+  alertas() {
+    return `<header class="top"><div><h1>${alerts.filter(a => !a.done).length} assuntos por tratar.</h1><p class="sub">Cada alarme chega já escrito como tarefa, por prioridade.</p></div></header>
+    <div class="list">${alerts.map(a => `<div class="item ${a.done ? 'done' : ''}"><span class="tag ${a.done ? 'ok' : a.cls}">${a.done ? 'Resolvido' : esc(a.pr)}</span><div><b>${esc(a.where)}: ${esc(a.what)}</b><p>${esc(a.task)}</p></div>${a.done ? '<span></span>' : `<button class="btn ghost" data-done="${a.id}">Marcar resolvido</button>`}</div>`).join('')}</div>`;
+  },
+  agente() {
+    return `<header class="top"><div><h1>O agente escreve. Não mexe em nada.</h1><p class="sub">Modelo de linguagem aberto a correr no servidor do prédio.</p></div><button class="btn" id="run">Executar agora: resumo de alertas</button></header>
+    <div class="kpis">
+      <div class="kpi"><div class="n">0</div><div class="l">Chamadas à internet hoje</div></div>
+      <div class="kpi"><div class="n">8<small>mil M parâm.</small></div><div class="l">Modelo aberto, local</div></div>
+      <div class="kpi"><div class="n">0<small>€</small></div><div class="l">Custo de IA: corre no servidor do prédio</div></div>
+      <div class="kpi sig"><div class="n">14</div><div class="l">Relatórios prontos</div></div>
+    </div>
+    <div class="grid2">
+      <div><h2>O que o agente pode fazer</h2><div class="ladder">
+        <div class="rung on"><span class="box"></span><span><b>Ler</b> sensores e histórico</span><span class="tag ok">Ativo</span></div>
+        <div class="rung on"><span class="box"></span><span><b>Escrever</b> relatórios, avisos e textos do ecrã</span><span class="tag ok">Ativo</span></div>
+        <div class="rung on"><span class="box"></span><span><b>Sugerir</b> tarefas de manutenção ao gestor</span><span class="tag ok">Ativo</span></div>
+        <div class="rung lock"><span class="box"></span><span><b>Atuar</b> em equipamentos, portas ou válvulas</span><span class="tag">Bloqueado</span></div>
+      </div><p class="note">A válvula de corte e os equipamentos obedecem a regras fixas, não ao modelo.</p></div>
+      <div><h2>Registo de execuções</h2><div class="log" style="border-top:0;color:var(--muted)"><div><span>Hora</span><span>Tarefa</span><span>Tokens</span><span>Estado</span></div></div><div class="log" id="log">${runs.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span><span>${esc(r[3])}</span></div>`).join('')}</div>
+      <div class="out" id="aout" style="margin-top:16px;min-height:120px"><span class="note">O resultado da próxima execução aparece aqui.</span></div></div>
+    </div>`;
+  },
+  relatorios() {
+    return `<header class="top"><div><h1>O relatório de cada casa, na língua de quem lá vive.</h1><p class="sub">Gerado durante a noite pelo agente local. Aqui pode gerar de novo.</p></div></header>
+    <div class="ctrls"><label class="note" for="ru">Fogo</label><select id="ru">${units.map(u => `<option ${u.id === state.repUnit ? 'selected' : ''}>${u.id}</option>`).join('')}</select>
+    <label class="note" for="rl">Língua</label><select id="rl">${[['pt', 'Português'], ['en', 'English'], ['fr', 'Français'], ['uk', 'Українська']].map(([k, n]) => `<option value="${k}" ${k === state.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <button class="btn" id="gen">Gerar relatório</button></div>
+    <div class="out" id="rout"></div><p class="note">Valores simulados. O texto final é escrito pelo modelo local a partir destes dados.</p>`;
+  }
+};
+
+function report(u, lang) {
+  const avg = units.reduce((a, b) => a + b.kwh, 0) / units.length, diff = Math.round((u.kwh - avg) / avg * 100);
+  const wet = u.rooms.find(r => r.h > 75), sun = 38 + Math.round(rnd() * 8);
+  const T = {
+    pt: [`Fogo ${u.id}, relatório de novembro`, `Este mês a sua casa gastou ${fmt(u.kwh)} kWh, ${diff <= 0 ? 'menos' : 'mais'} ${Math.abs(diff)} % do que a média do prédio.`, `O sol pagou ${sun} % da sua eletricidade e quase toda a água quente.`, wet ? `O ${wet.r.toLowerCase()} teve humidade alta em 6 noites. Abrir a janela 10 minutos de manhã resolve.` : `A humidade esteve normal em todas as divisões. Obrigado por ventilar a casa.`],
+    en: [`Flat ${u.id}, November report`, `This month your home used ${fmt(u.kwh)} kWh, ${Math.abs(diff)} % ${diff <= 0 ? 'less' : 'more'} than the building average.`, `The sun paid for ${sun} % of your electricity and almost all of your hot water.`, wet ? `The bedroom had high humidity on 6 nights. Opening the window for 10 minutes in the morning fixes it.` : `Humidity was normal in every room. Thank you for airing your home.`],
+    fr: [`Logement ${u.id}, rapport de novembre`, `Ce mois-ci, votre logement a consommé ${fmt(u.kwh)} kWh, ${Math.abs(diff)} % de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Le soleil a payé ${sun} % de votre électricité et presque toute votre eau chaude.`, wet ? `La chambre a été très humide pendant 6 nuits. Ouvrir la fenêtre 10 minutes le matin suffit.` : `L’humidité était normale dans toutes les pièces. Merci d’aérer votre logement.`],
+    uk: [`Квартира ${u.id}, звіт за листопад`, `Цього місяця ваша квартира спожила ${fmt(u.kwh)} кВт·год, на ${Math.abs(diff)} % ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Сонце оплатило ${sun} % вашої електроенергії та майже всю гарячу воду.`, wet ? `У спальні 6 ночей була висока вологість. Провітрюйте 10 хвилин зранку.` : `Вологість була в нормі в усіх кімнатах. Дякуємо, що провітрюєте.`]
+  };
+  return T[lang];
+}
+function typeOut(el, lines) {
+  el.innerHTML = ''; const head = document.createElement('b'); el.appendChild(head);
+  const body = document.createElement('div'); body.style.marginTop = '10px'; el.appendChild(body);
+  const full = [lines[0], lines.slice(1).join('\n\n')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { head.textContent = full[0]; body.textContent = full[1]; return; }
+  let i = 0; head.textContent = full[0];
+  const t = setInterval(() => { i += 3; body.textContent = full[1].slice(0, i); if (i >= full[1].length) clearInterval(t); }, 16);
+}
+function chart() {
+  const box = $('#chart'); if (!box) return;
+  const draw = () => {
+    const Wd = box.clientWidth, H = Math.max(200, Math.min(280, Wd * .4)), m = {l: 36, r: 12, t: 12, b: 26};
+    const x = h => m.l + h / 24 * (Wd - m.l - m.r), y = v => H - m.b - v / 30 * (H - m.t - m.b);
+    let a = '', b = ''; for (let h = 0; h <= 24; h += .25) { a += `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(pv(h)).toFixed(1)}`; b += `${h ? 'L' : 'M'}${x(h).toFixed(1)} ${y(load(h)).toFixed(1)}`; }
+    const ticks = [0, 6, 12, 18, 24].map(h => `<text x="${x(h)}" y="${H - 6}" text-anchor="middle">${h}h</text>`).join('');
+    const yt = [0, 10, 20, 30].map(v => `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+    box.innerHTML = `<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Curvas de produção solar e consumo ao longo do dia"><style>text{font:12px var(--mono);fill:var(--muted)}</style>${yt}
+      <path d="${a}L${x(24)} ${y(0)}L${x(0)} ${y(0)}Z" fill="var(--orange)" opacity=".18"/><path d="${a}" fill="none" stroke="var(--orange)" stroke-width="2.5"/>
+      <path d="${b}" fill="none" stroke="var(--ink)" stroke-width="2"/>${ticks}
+      <line x1="${x(hour)}" x2="${x(hour)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--ink)" stroke-dasharray="3 3"/>
+      <text x="${x(12.6)}" y="${y(pv(12.6)) - 8}" style="fill:var(--orange-t)">solar, kW</text><text x="${x(21.2)}" y="${y(load(21.2)) - 8}" text-anchor="end" style="fill:var(--ink)">consumo</text></svg>`;
+  };
+  draw(); const ro = new ResizeObserver(draw); ro.observe(box);
+}
+
+
+/* ---------- vista 3D (inspirada no NeonPlan 3D) ---------- */
+const V3 = {r: null};
+function css(v) { const d = document.createElement('i'); d.style.color = `var(${v})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
+function build3D() {
+  const T3 = THREE, scene = new T3.Scene(), cam = new T3.PerspectiveCamera(32, 1, 0.5, 400);
+  const r = new T3.WebGLRenderer({antialias: true, alpha: true}); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+  cam.position.set(46, 34, 52);
+  const ctl = new T3.OrbitControls(cam, r.domElement); ctl.target.set(0, 6, 0); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 30; ctl.maxDistance = 120; ctl.maxPolarAngle = Math.PI * 0.48;
+  const C = {ink: css('--ink'), plane: css('--plane'), soft: css('--soft'), bg: css('--bg'), orange: css('--orange'), red: css('--red'), sky: css('--sky')};
+  const amb = new T3.HemisphereLight(0xffffff, 0x888880, 0.55), sun = new T3.DirectionalLight(0xffffff, 0.9);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, {left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 200});
+  scene.add(amb, sun, sun.target);
+  const ground = new T3.Mesh(new T3.PlaneGeometry(120, 120), new T3.MeshLambertMaterial({color: C.soft})); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const edge = m => { const l = new T3.LineSegments(new T3.EdgesGeometry(m.geometry), new T3.LineBasicMaterial({color: C.ink, transparent: true, opacity: .55})); m.add(l); return m; };
+  const box = (w, h, d, mat, x, y, z) => { const m = new T3.Mesh(new T3.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
+  const FH = 3.2, slabs = [], picks = [], marks = [];
+  for (let f = 0; f <= 4; f++) slabs.push(edge(box(20, .3, 18, new T3.MeshLambertMaterial({color: C.plane}), 0, f * FH, 0)));
+  edge(box(3.2, 4 * FH, 3.2, new T3.MeshLambertMaterial({color: C.plane}), 0, 2 * FH, 0));
+  units.forEach(u => {
+    const q = QUAD[u.q], w = q[2] - q[0], d = q[3] - q[1];
+    const m = edge(box(w, FH - .4, d, new T3.MeshLambertMaterial({color: C.bg, transparent: true, opacity: .42}), q[0] + w / 2 - 10, u.f * FH + FH / 2, q[1] + d / 2 - 9));
+    m.castShadow = false; m.userData = {unit: u.id, floor: u.f}; picks.push(m);
+    const mk = new T3.Mesh(new T3.BoxGeometry(.9, .9, .9), new T3.MeshBasicMaterial({color: C.red})); mk.position.copy(m.position); mk.position.y += .6; mk.userData.unit = u.id; scene.add(mk); marks.push(mk);
+  });
+  for (let row = 0; row < 4; row++) for (let c = 0; c < 2; c++) {
+    const p = box(7.4, .12, 2.6, new T3.MeshLambertMaterial({color: C.ink}), -4.75 + c * 9.5, 4 * FH + 1, -6 + row * 4); p.rotation.x = -30 * RAD;
+  }
+  const sunBall = new T3.Mesh(new T3.SphereGeometry(1.6, 24, 16), new T3.MeshBasicMaterial({color: C.orange})); scene.add(sunBall);
+  const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T3.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
+  const arc = []; for (let h = 5; h <= 19; h += .25) { const v = dir(h); if (v.y > 0) arc.push(v.multiplyScalar(60)); }
+  const arcLine = new T3.Line(new T3.BufferGeometry().setFromPoints(arc), new T3.LineDashedMaterial({color: C.orange, dashSize: 1.2, gapSize: 1})); arcLine.computeLineDistances(); scene.add(arcLine);
+  const ray = new T3.Raycaster(), mouse = new T3.Vector2(); let down = null;
+  r.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  r.domElement.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const b = r.domElement.getBoundingClientRect(); mouse.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+    ray.setFromCamera(mouse, cam); const hit = ray.intersectObjects(picks)[0];
+    if (hit) { state.floor = hit.object.userData.floor; state.unit = hit.object.userData.unit; render(); }
+  });
+  r.domElement.setAttribute('aria-label', 'Modelo 3D do edifício: arraste para rodar, toque num fogo para o escolher');
+  r.domElement.setAttribute('role', 'img');
+  function update() {
+    slabs.forEach((s, i) => s.material.color.copy(i === state.floor ? C.orange : C.plane));
+    picks.forEach(m => { const sel = m.userData.unit === state.unit; m.material.opacity = sel ? .9 : m.userData.floor === state.floor ? .55 : .3; m.material.color.copy(sel ? C.orange : C.bg); });
+    marks.forEach(m => { m.visible = unitState(U(m.userData.unit)) === 'warn'; });
+    const v = dir(hour), up = v.y > 0; sunBall.visible = up; sunBall.position.copy(v.clone().multiplyScalar(60));
+    sun.position.copy(v.clone().multiplyScalar(80)); sun.intensity = up ? .95 : 0; amb.intensity = up ? .55 : .35;
+  }
+  const loop = t => { requestAnimationFrame(loop); if (!r.domElement.isConnected) return; const k = 1 + .35 * Math.sin(t / 260); marks.forEach(m => m.scale.setScalar(k)); ctl.update(); r.render(scene, cam); };
+  requestAnimationFrame(loop);
+  return {r, cam, update};
+}
+function mount3D() {
+  const box = document.getElementById('three'); if (!box || !window.THREE || !THREE.OrbitControls) return;
+  try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { return; }
+  box.innerHTML = ''; box.appendChild(V3.r.domElement);
+  const w = box.clientWidth, h = box.clientHeight; V3.r.setSize(w, h); V3.cam.aspect = w / h; V3.cam.updateProjectionMatrix();
+  V3.r.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
+  V3.update();
+}
+
+/* ---------- navegação ---------- */
+function render() {
+  let v = location.hash.slice(1); if (!views[v]) v = 'edificio';
+  document.querySelectorAll('.navl a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const open = alerts.filter(a => !a.done).length; $('#ac').textContent = open ? open : '';
+  $('#main').innerHTML = views[v]();
+  if (v === 'energia') chart();
+  if (v === 'edificio') mount3D();
+  if (v === 'relatorios') typeOut($('#rout'), report(U(state.repUnit), state.lang));
+  $('#main').scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const fl = e.target.closest('[data-floor]'), un = e.target.closest('[data-unit]'), dn = e.target.closest('[data-done]');
+  if (un) { state.unit = un.dataset.unit; render(); return; }
+  if (fl) { state.floor = +fl.dataset.floor; const first = units.find(u => u.f === state.floor); state.unit = first ? first.id : null; render(); return; }
+  if (dn) { const a = alerts.find(x => x.id === +dn.dataset.done); a.done = true; if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; } if (a.id === 2) U('3.2').vmc = 100; render(); return; }
+  if (e.target.id === 'gen') { state.repUnit = $('#ru').value; state.lang = $('#rl').value; typeOut($('#rout'), report(U(state.repUnit), state.lang)); }
+  if (e.target.id === 'run') {
+    const now = new Date(), t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    runs.unshift([t, 'Resumo de alertas, pedido manual', '0,9 mil', 'OK']);
+    const log = $('#log'); log.insertAdjacentHTML('afterbegin', `<div><span>${t}</span><span>Resumo de alertas, pedido manual</span><span>0,9 mil</span><span>OK</span></div>`);
+    const open = alerts.filter(a => !a.done);
+    typeOut($('#aout'), [`Resumo para o gestor, ${t}`, open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`).join('\n') : 'Nada por tratar. O edifício está normal.']);
+  }
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); } });
+document.addEventListener('input', e => { if (e.target.id === 'hr') { hour = +e.target.value; const pos = e.target.value; render(); const r = $('#hr'); r.value = pos; r.focus(); } });
+window.addEventListener('hashchange', render);
+$('#lf').addEventListener('submit', e => { e.preventDefault(); $('#login').hidden = true; try { sessionStorage.setItem('plv-in', '1'); } catch (_) {} });
+try { if (sessionStorage.getItem('plv-in')) $('#login').hidden = true; } catch (_) {}
+const tick = () => { const d = new Date(); $('#clock').textContent = d.toLocaleTimeString('pt-PT', {hour: '2-digit', minute: '2-digit'}) + ' · leitura há 30 s'; };
+tick(); setInterval(tick, 30000);
+render();
+}
+</script>
+</body>
+</html>
