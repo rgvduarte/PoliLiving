@@ -104,7 +104,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .nav .gh{font-size:14px;font-weight:600;color:var(--muted);margin:24px 12px 4px}
 .nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:400;transition:background-color 150ms var(--ease)}
 .nav a:hover{background:var(--line)}
-.nav a[aria-current=page]{background:var(--surface);font-weight:600;border-left:3px solid var(--ink);padding-left:9px}
+.nav a{position:relative}
+.nav a[aria-current=page]{background:var(--surface);font-weight:600}
+.nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--ink)}
 .cnt{font-size:14px;font-weight:600;color:var(--ink);min-width:24px;text-align:right}
 .side-foot{margin-top:auto;padding:32px 12px 0}
 .side-foot .sim{margin:0 0 8px}
@@ -159,12 +161,12 @@ main>.sim{display:none;margin:0 0 24px}
 .tbl th:last-child,.tbl td:last-child{padding-right:0}
 .tbl .n{text-align:right;white-space:nowrap}
 .tbl tr.sel td{background:var(--concrete-100);font-weight:600}
-.tbl tr.sel td:first-child{border-left:3px solid var(--orange);padding-left:5px}
+@media (min-width:640px){.tbl tr.sel td:first-child{position:relative}.tbl tr.sel td:first-child::before{content:"";position:absolute;left:0;top:50%;width:3px;height:20px;margin-top:-10px;background:var(--orange)}}
 .tbl th:first-child,.tbl td:first-child{padding-left:8px}
 .tbl tr.total td{font-weight:600;border-top:1px solid var(--line-strong);border-bottom:0}
 .tbl .sub{display:block;color:var(--steel);font-size:14px;margin-top:2px}
 .tbl .tbtn{font-size:15px;min-height:44px}
-@media (min-width:640px){.tbl td>.tbtn,.tbl td>.rowbtn{margin-top:-10px;margin-bottom:-10px}}
+@media (min-width:640px){.tbl tr:not(.det) td>.tbtn,.tbl td>.rowbtn{margin-top:-10px;margin-bottom:-10px}}
 .rowbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 .rowbtn[aria-pressed=true]{text-decoration:none}
 .tbl tr.det td{background:var(--concrete-100);padding:12px 8px 16px;height:auto}
@@ -199,9 +201,10 @@ main>.sim{display:none;margin:0 0 24px}
 .flhead span:last-child{text-align:right}
 .fr .fl{font-size:14px;font-weight:400;color:var(--muted)}
 .flh{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
-.fr{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:44px;padding:0 8px 0 5px;border-bottom:1px solid var(--line);border-left:3px solid transparent;color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
+.fr{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:44px;padding:0 8px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
 .fr:hover{background:var(--concrete-100)}
-.fr[aria-selected=true]{background:var(--concrete-100);border-left-color:var(--orange)}
+.fr[aria-selected=true]{background:var(--concrete-100)}
+.fr[aria-selected=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--orange)}
 .fr:focus-visible{outline-offset:-2px}
 .fr .id{font-weight:600}
 .fr .ty{color:var(--steel)}
@@ -365,8 +368,8 @@ h1{font-size:28px}
 .tbl:not(.keep) td[colspan]{display:block;padding:16px 0}
 .tbl:not(.keep) td[colspan]::before{content:none}
 .tbl:not(.keep) th:first-child,.tbl:not(.keep) td:first-child{padding-left:0}
-.tbl:not(.keep) tr.sel{background:var(--concrete-100);border-left:3px solid var(--orange);padding-left:8px}
-.tbl:not(.keep) tr.sel td:first-child{border-left:0;padding-left:0}
+.tbl:not(.keep) tr.sel{position:relative;background:var(--concrete-100);padding-left:12px}
+.tbl:not(.keep) tr.sel::before{content:"";position:absolute;left:0;top:14px;width:3px;height:20px;background:var(--orange)}
 .tbl:not(.keep) tr.det{padding:8px}
 .tbl:not(.keep) .n{text-align:left;white-space:normal}
 .tbl:not(.keep) tr.total td{border-top:0}
@@ -858,15 +861,6 @@ function spark() {
 }
 
 /* Planta da fração do inquilino: paredes Baupanel a aço, valores por divisão */
-function cloud(x, y, w, h) {
-  const nx = Math.max(3, Math.round(w / 22)), ny = Math.max(2, Math.round(h / 22)), sx = w / nx, sy = h / ny, rx = sx * 0.62, ry = sy * 0.62;
-  let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
-  for (let i = 0; i < nx; i++) d += `a${rx.toFixed(1)} ${rx.toFixed(1)} 0 0 1 ${sx.toFixed(1)} 0`;
-  for (let i = 0; i < ny; i++) d += `a${ry.toFixed(1)} ${ry.toFixed(1)} 0 0 1 0 ${sy.toFixed(1)}`;
-  for (let i = 0; i < nx; i++) d += `a${rx.toFixed(1)} ${rx.toFixed(1)} 0 0 1 ${(-sx).toFixed(1)} 0`;
-  for (let i = 0; i < ny; i++) d += `a${ry.toFixed(1)} ${ry.toFixed(1)} 0 0 1 0 ${(-sy).toFixed(1)}`;
-  return d + 'Z';
-}
 function planSVG(W, u) {
   const sm = W < 480, lh = sm ? 16 : 19, pad = 14, te = 0.3, ti = 0.12, PW = 10, PD = 8.7, S = (W - pad * 2) / (PW + te * 2), H = Math.round((PD + te * 2) * S + pad * 2);
   const X = m => pad + (m + te) * S, Y = m => pad + (m + te) * S, L = m => m * S;
@@ -890,7 +884,11 @@ function planSVG(W, u) {
     const d = u.rooms.find(r => r.r === k); if (!d) continue;
     const [x0, y0] = R[k], bx = X(x0) + (sm ? 7 : 12), by = Y(y0) + (sm ? 20 : 26), wet = d.h > 75;
     const lines = [[k, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
-    if (wet) s += `<path d="${cloud(bx - (sm ? 5 : 8), by - (sm ? 16 : 20), Math.min(L(R[k][2] - x0) - 10, 150), lines.length * lh + 12)}" fill="none" stroke="var(--danger)" stroke-width="1.5"/>`;
+    if (wet) {
+      const [, , x1, y1] = R[k], ix = X(x0) + 1, iy = Y(y0) + 1, iw = L(x1 - x0) - 2, ih = L(y1 - y0) - 2;
+      s += `<rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" fill="var(--danger)" fill-opacity="0.1" stroke="var(--danger)" stroke-width="2"/>`;
+      lines.push(['Humidade alta', 'tcr']);
+    }
     lines.forEach(([t, c], i) => { s += `<text x="${bx.toFixed(1)}" y="${(by + i * lh).toFixed(1)}" class="${c}">${t}</text>`; });
     aria.push(`${k}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${wet ? ', alta' : ''}`);
   }
@@ -997,7 +995,7 @@ const nextOf = m => { const now = new Date(2026, 11, 1); const r = m.runs.map(([
 const consentTxt = u => !u.occupied ? 'Fração vaga' : u.consent ? `Autorizado até ${u.consent.until}` : u.req ? 'Pedido enviado ao inquilino' : 'Sem acesso';
 
 /* Vista 3D: câmara ortográfica a 225° de azimute e 30° de elevação, luz do sol calculada.
-   O modelo é construído uma vez e roda devagar (uma volta em cerca de 45 s); escolher uma fração só muda as cores. */
+   O modelo é construído uma vez e roda devagar (uma volta em 45 s); escolher uma fração só muda as cores. */
 const V3 = {r: null};
 let rotOn = true;
 function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
@@ -1022,7 +1020,7 @@ function build3D() {
   box(19.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), 0, 0.3 + (FH - 0.3) / 2, -4.5);
   units.forEach(u => { const m = box(9.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), u.q % 2 === 0 ? -5 : 5, u.f * FH + 0.3 + (FH - 0.3) / 2, u.q < 2 ? -4.5 : 4.5); m.userData = {unit: u.id}; picks.push(m); });
   box(3.4, 2.4, 3.4, new T.MeshLambertMaterial({color: C.c100}), 0, 4 * FH + 0.3 + 1.2, 0);
-  const pvMat = new T.MeshBasicMaterial({color: C.orange});
+  const pvMat = new T.MeshLambertMaterial({color: C.c600});
   for (let row = 0; row < 4; row++) for (let c = 0; c < 2; c++) { const p = box(7.2, 0.12, 2.3, pvMat, c ? 5.7 : -5.7, 4 * FH + 1.3, -6.3 + row * 4.2); p.rotation.x = 30 * RAD; }
   const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
   const draw = () => r.render(scene, cam);
