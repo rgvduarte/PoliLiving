@@ -321,8 +321,8 @@ main>.sim{display:block}
 .est{display:flex;flex-direction:column}
 .est-r{display:contents}
 .est{align-items:stretch}
-.est .v3{order:-1;position:sticky;top:64px;z-index:5;margin:0 -24px 16px;padding:0 24px 8px;background:var(--surface);border-bottom:1px solid var(--line)}
-.est .three{aspect-ratio:auto;height:40vh}
+.est .v3{order:-1;margin:0 0 16px}
+.est .three{aspect-ratio:auto;height:min(36vh,320px)}
 .est #sel{order:2;margin-top:32px}
 .est #rooms{order:3}
 }
@@ -352,7 +352,7 @@ h1{font-size:28px}
 .three{aspect-ratio:1/1}
 .dated li{grid-template-columns:minmax(0,1fr)}
 .ctrls{grid-template-columns:minmax(0,1fr)}
-.est .v3{top:56px;margin:0 -16px 16px;padding:0 16px 8px}
+.est .v3{margin:0 0 16px}
 .est .btn.rot{right:16px;bottom:8px}
 .figs dd{font-size:20px}
 .steps{margin-left:0}
@@ -1008,6 +1008,9 @@ function build3D() {
   const home = () => { cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ)); cam.lookAt(TGT); };
   home();
   const ctl = new T.OrbitControls(cam, r.domElement);
+  /* Em ecrãs tácteis o modelo não se arrasta: roda sozinho e a lista é o comando. Assim o dedo continua a deslizar a página. */
+  const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  ctl.enabled = !COARSE;
   ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableZoom = false; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD;
   ctl.autoRotateSpeed = 1.33; ctl.enableDamping = false;
   const hemi = new T.HemisphereLight(0xffffff, C.c600, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5);
@@ -1101,6 +1104,7 @@ function mount3D() {
   try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { V3.r = null; off(); return; }
   box.appendChild(V3.r.domElement);
   V3.r.domElement.style.cssText = '';
+  V3.r.domElement.style.touchAction = 'pan-y';
   box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) V3.size(w, h); };
   box._r3(); V3.update();
   if (RO) RO.observe(box);
