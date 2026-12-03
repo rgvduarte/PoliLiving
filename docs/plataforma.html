@@ -601,7 +601,7 @@ function loadWeather() {
   if (!window.fetch || !window.AbortController || navigator.webdriver) return;
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
   /* O dia pedido é o dia da simulação, para que tempo, feriados e agenda sigam o mesmo relógio */
-  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLisbon&start_date=2026-12-01&end_date=2026-12-01`, {signal: ctl.signal})
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FLisbon&forecast_days=1`, {signal: ctl.signal})
     .then(r => r.ok ? r.json() : Promise.reject(new Error('previsão indisponível')))
     .then(j => {
       clearTimeout(to);
