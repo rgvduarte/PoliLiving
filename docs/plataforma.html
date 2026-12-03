@@ -211,6 +211,10 @@ main>.sim{display:none;margin:0 0 24px}
 .fr .st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .fr .fg{text-align:right;white-space:nowrap}
 .fr.alerta .tri{color:var(--danger)}
+.fr.hov{background:var(--concrete-100)}
+/* estado da leitura: hora ao lado do valor; uma leitura em atraso mantém o último valor bom, a cinzento */
+.rd{display:inline-block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.figs dd.stale,.fr .fg.stale{color:var(--muted)}
 #sel{min-height:236px}
 .facts{font-size:18px;color:var(--ink);margin:8px 0 0}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
@@ -376,8 +380,11 @@ h1{font-size:28px}
 .tbl:not(.keep) td:empty{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-*,*::before,*::after{transition:none!important;animation:none!important}
-::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+/* Rede de segurança: tudo quase instantâneo e sem repetições. Fica, curto, o que não desloca nada: cores de botões e linhas, foco e o desvanecer da troca de vista */
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.btn,.seg button,.nav a,.who button,.fr{transition-duration:150ms!important}
+::view-transition-group(*){animation-duration:.01ms!important}
+::view-transition-image-pair(*),::view-transition-old(*),::view-transition-new(*){animation-duration:150ms!important}
 }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -457,6 +464,12 @@ const NOW_H = 14.25;
 let simMin = 14 * 60 + 15;
 const simNow = () => { simMin += 1; return '1 dez 2026, ' + hhmm(simMin / 60); };
 let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+/* Estado das leituras: a energia fecha de 15 em 15 minutos, os sensores de hora a hora. Uma origem com hora fixa não recebeu leitura nova: o último valor bom fica à vista, marcado em atraso.
+   As horas das leituras ficam presas ao relógio da simulação; só os registos das ações avançam com simNow. */
+const CAD = {energy: 15, sensor: 60}, CLK = NOW_H * 60;
+const readAt = (u, kind) => u && u.read && u.read[kind] != null ? u.read[kind] : Math.floor(CLK / CAD[kind]) * CAD[kind];
+function readState(u, kind) { const at = readAt(u, kind), stale = CLK - at > CAD[kind]; return {at, stale, txt: hhmm(at / 60) + (stale ? ', em atraso' : '')}; }
+const stamp = (u, kind) => { const s = readState(u, kind); return `<span class="rd${s.stale ? ' stale' : ''}">${s.txt}</span>`; };
 
 /* Edifício e frações (valores ilustrativos) */
 const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
@@ -478,6 +491,8 @@ U('2.1').access = [
 ];
 U('3.2').vmc = 12;
 U('0.2').occupied = false; U('0.2').since = '';
+/* O contador da fração 1.3 não comunica desde as 13:30 */
+U('1.3').read = {energy: 13 * 60 + 30};
 const envelope = {sensors: 23, online: 23};
 let alerts = [
   {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
@@ -620,6 +635,7 @@ function loadWeather() {
 const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
 let role = null, moreOpen = false;
 const RMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
+const FINE = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
 const EASE = 'cubic-bezier(.23,1,.32,1)';
 
 /* Peças comuns */
@@ -668,7 +684,8 @@ function swap(jobs, fx, after) {
     if (jobs.length && m) { const top = m.getBoundingClientRect().top + window.scrollY; m.style.minHeight = Math.max(0, Math.ceil(window.scrollY + window.innerHeight - top)) + 'px'; }
     jobs.forEach(j => j[1]()); if (after) after();
   };
-  if (!jobs.length || !fx || RMQ.matches) { run(); return; }
+  if (!jobs.length || !fx) { run(); return; }
+  /* Com movimento reduzido a troca fica só no desvanecer, mais curto (ver o CSS) */
   if (document.startViewTransition) {
     const els = jobs.map(j => j[0]), clear = () => els.forEach(el => { el.style.viewTransitionName = ''; });
     els.forEach(el => { el.style.viewTransitionName = 'pt' + (++vtN); });
@@ -676,7 +693,7 @@ function swap(jobs, fx, after) {
     return;
   }
   run();
-  jobs.forEach(([el]) => { if (el.animate) el.animate([{opacity: 0.35}, {opacity: 1}], {duration: 200, easing: EASE}); });
+  jobs.forEach(([el]) => { if (el.animate) el.animate([{opacity: 0.35}, {opacity: 1}], {duration: RMQ.matches ? 150 : 200, easing: EASE}); });
 }
 function refresh(ids, fx, after) {
   const fk = focusKey(), jobs = [];
@@ -893,7 +910,8 @@ function planSVG(W, u) {
   }
   return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(aria.join('; '))}.">${s}</svg>`;
 }
-/* Diagrama de Gantt do plano anual, em formato horizontal */
+/* Diagrama de Gantt do plano anual, em formato horizontal: cada barra ocupa o tempo que cobre, com dias de largura igual; a cor é o estado e o rótulo é o trabalho */
+const LEG_GANTT = `<span>${swatch(3)}Em dia, agendada ou com ordem criada</span><span>${swatch(2)}Pendente</span>`;
 function ganttSVG(w) {
   const W = Math.max(760, w), L = 196, top = 60, rh = 44, H = top + maint.length * rh + 30;
   const a0 = new Date(2026, 10, 1), a1 = new Date(2027, 11, 1), x = d => L + (d - a0) / (a1 - a0) * (W - L - 8);
@@ -907,7 +925,7 @@ function ganttSVG(w) {
   maint.forEach((mt, i) => {
     const y = top + i * rh;
     g += `<text x="0" y="${y + rh / 2 + 5}" class="t15">${esc(mt.short)}</text><line x1="0" x2="${W}" y1="${y + rh}" y2="${y + rh}" stroke="var(--line)"/>`;
-    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="var(--concrete-300)" stroke="var(--ink)"/>`; });
+    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="${mt.st === 'Pendente' ? 'url(#hz-or)' : 'var(--concrete-300)'}" stroke="var(--ink)"/>`; });
   });
   const xt = x(new Date(2026, 11, 1, 14, 15)).toFixed(1);
   g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="var(--orange)" stroke-width="2"/><text x="${(+xt + 6).toFixed(1)}" y="${H - 8}" class="t15">Hoje, 1 de dezembro</text>`;
@@ -1002,14 +1020,15 @@ function build3D() {
   const T = THREE, scene = new T.Scene();
   const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), orange: tok('--orange'), surface: tok('--surface'), danger: tok('--danger'), black: new T.Color(0)};
   const cam = new T.OrthographicCamera(-15, 15, 15, -15, 1, 500);
+  /* Em ecrãs tácteis o modelo não se arrasta: roda sozinho e a lista é o comando. Assim o dedo continua a deslizar a página. */
+  const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   const r = new T.WebGLRenderer({antialias: true, alpha: true});
-  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  /* Resolução limitada a 1,5 em ecrãs tácteis e a 2 nos outros: as arestas ficam nítidas e poupa-se bateria nos telemóveis */
+  r.setPixelRatio(Math.min(COARSE ? 1.5 : 2, window.devicePixelRatio || 1));
   const TGT = new T.Vector3(0, 6.2, 0), AZ = 225 * RAD, EL = 30 * RAD, DIST = 140;
   const home = () => { cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ)); cam.lookAt(TGT); };
   home();
   const ctl = new T.OrbitControls(cam, r.domElement);
-  /* Em ecrãs tácteis o modelo não se arrasta: roda sozinho e a lista é o comando. Assim o dedo continua a deslizar a página. */
-  const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   ctl.enabled = !COARSE;
   ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableZoom = false; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD;
   ctl.autoRotateSpeed = 1.33; ctl.enableDamping = false;
@@ -1026,9 +1045,10 @@ function build3D() {
   const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
   const draw = () => r.render(scene, cam);
   ctl.addEventListener('change', draw);
-  /* Rotação: pára com o ponteiro ou o dedo sobre o modelo, com o separador escondido, fora do ecrã e com movimento reduzido */
-  let hover = false, touch = false, inView = true, raf = 0;
-  const canRun = () => !RMQ.matches && !document.hidden && inView && r.domElement.isConnected;
+  /* Rotação: pára com o ponteiro ou o dedo sobre o modelo, com o separador escondido, fora do ecrã e com movimento reduzido.
+     O movimento reduzido lê-se de uma variável que só o ouvinte muda: ler a consulta a cada quadro fazia o navegador engolir o evento. */
+  let hover = false, touch = false, inView = true, raf = 0, reduced = RMQ.matches;
+  const canRun = () => !reduced && !document.hidden && inView && r.domElement.isConnected;
   const loop = () => {
     raf = 0; if (!canRun()) return;
     ctl.autoRotate = rotOn && !hover && !touch;
@@ -1041,9 +1061,10 @@ function build3D() {
   el.addEventListener('pointerleave', () => { hover = false; });
   el.addEventListener('touchstart', () => { touch = true; }, {passive: true});
   ['touchend', 'touchcancel'].forEach(k => el.addEventListener(k, () => { touch = false; }, {passive: true}));
-  if (window.IntersectionObserver) new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) start(); }).observe(el);
+  const io = window.IntersectionObserver ? new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) start(); }) : null;
+  if (io) io.observe(el);
   document.addEventListener('visibilitychange', start);
-  const onRM = () => { if (RMQ.matches) { cancelAnimationFrame(raf); raf = 0; if (!el.isConnected) return; home(); ctl.update(); draw(); syncRot(); } else { syncRot(); start(); } };
+  const onRM = () => { reduced = RMQ.matches; if (reduced) { cancelAnimationFrame(raf); raf = 0; if (!el.isConnected) return; home(); ctl.update(); draw(); syncRot(); } else { syncRot(); start(); } };
   if (RMQ.addEventListener) RMQ.addEventListener('change', onRM); else if (RMQ.addListener) RMQ.addListener(onRM);
   /* Triângulos de alerta fixos, com a identificação da fração */
   const sprites = []; let sig = null;
@@ -1057,20 +1078,29 @@ function build3D() {
     const sp = new T.Sprite(new T.SpriteMaterial({map: tex, depthTest: false, transparent: true}));
     sp.scale.set(4.4, 1.9, 1); sp.renderOrder = 10; return sp;
   }
-  /* Tocar numa fração também a escolhe, mas nenhuma tarefa depende disso: a lista faz o mesmo */
+  /* Tocar numa fração também a escolhe, mas nenhuma tarefa depende disso: a lista faz o mesmo. A página não se mexe; a linha escolhida fica marcada na lista. */
   const ray = new T.Raycaster(), mv = new T.Vector2(); let down = null;
+  const pick = e => { const b = el.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(picks, false)[0]; return hit ? hit.object.userData.unit : null; };
   el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
   el.addEventListener('pointerup', e => {
     const d = down; down = null;
     if (role !== 'admin' || !d || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 5) return;
-    const b = el.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
-    ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(picks, false)[0];
-    if (hit) selectUnit(hit.object.userData.unit);
+    const id = pick(e); if (!id) return;
+    selectUnit(id);
   });
+  /* Realce de passagem, só com rato: a fração sob o ponteiro realça a linha da lista e vice-versa, uma vez por quadro; a escolha continua a laranja */
+  let hov = null, hovRow = null, mvE = null, mvRaf = 0;
+  const paintPicks = () => { const sel = role === 'admin' ? state.unit : ME; picks.forEach(m => { const id = m.userData.unit, on = id === sel, hv = !on && role === 'admin' && id === hov; m.material.color.copy(on ? C.orange : hv ? C.c300 : C.c100); m.material.emissive.copy(on ? C.orange : C.black).multiplyScalar(on ? 0.45 : 0); }); };
+  function hoverUnit(id) { if (id === hov) return; hov = id; paintPicks(); draw(); }
+  const hoverRow = id => { if (hovRow) hovRow.classList.remove('hov'); hovRow = id ? $(`#flist [data-unit="${id}"]`) : null; if (hovRow) hovRow.classList.add('hov'); };
+  if (FINE) {
+    el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || role !== 'admin') return; mvE = e; if (!mvRaf) mvRaf = requestAnimationFrame(() => { mvRaf = 0; const id = pick(mvE); hoverUnit(id); hoverRow(id); }); });
+    el.addEventListener('pointerleave', () => { hoverUnit(null); hoverRow(null); });
+  }
   el.setAttribute('role', 'img');
   function update() {
     const admin = role === 'admin', sel = admin ? state.unit : ME;
-    picks.forEach(m => { const on = m.userData.unit === sel; m.material.color.copy(on ? C.orange : C.c100); m.material.emissive.copy(on ? C.orange : C.black).multiplyScalar(on ? 0.45 : 0); });
+    paintPicks();
     const s2 = admin ? openAlerts().filter(a => a.unit).map(a => a.unit + a.pr).join() : '';
     if (s2 !== sig) {
       sig = s2;
@@ -1082,7 +1112,7 @@ function build3D() {
     }
     const v = dir(hour), up = v.y > 0.02;
     sun.position.copy(v.clone().multiplyScalar(100)); sun.intensity = up ? 0.5 : 0; hemi.intensity = up ? 0.62 : 0.8;
-    el.setAttribute('aria-label', admin ? `Modelo 3D do edifício com a fração ${sel} a laranja e triângulos nas frações com alerta. A lista de frações tem a mesma informação.` : `Modelo 3D do edifício com a sua fração, ${ME}, a laranja.`);
+    el.setAttribute('aria-label', admin ? (sel ? `Modelo 3D do edifício com a fração ${sel} a laranja e triângulos nas frações com alerta. A lista de frações tem a mesma informação.` : 'Modelo 3D do edifício com triângulos nas frações com alerta. A lista de frações tem a mesma informação.') : `Modelo 3D do edifício com a sua fração, ${ME}, a laranja.`);
     draw(); start();
   }
   function size(w, h) {
@@ -1092,7 +1122,17 @@ function build3D() {
     cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); draw();
   }
   const refont = () => { sig = null; update(); };
-  return {r, update, size, refont, start};
+  /* Desmontar: pára o ciclo, retira os ouvintes e liberta geometrias, materiais, texturas e o contexto */
+  function dispose() {
+    cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(mvRaf); mvRaf = 0;
+    document.removeEventListener('visibilitychange', start);
+    if (RMQ.removeEventListener) RMQ.removeEventListener('change', onRM); else if (RMQ.removeListener) RMQ.removeListener(onRM);
+    if (io) io.disconnect();
+    ctl.dispose();
+    scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
+    r.dispose(); if (r.forceContextLoss) r.forceContextLoss();
+  }
+  return {r, update, size, refont, start, hover: hoverUnit, dispose};
 }
 const rotBtn = () => `<button type="button" class="btn rot" id="rot" aria-pressed="${!rotOn}"${RMQ.matches ? ' hidden' : ''}>${rotOn ? 'Pausar rotação' : 'Retomar rotação'}</button>`;
 function syncRot() { const b = $('#rot'); if (!b) return; b.hidden = RMQ.matches; b.textContent = rotOn ? 'Pausar rotação' : 'Retomar rotação'; b.setAttribute('aria-pressed', String(!rotOn)); }
@@ -1109,7 +1149,7 @@ function mount3D() {
   box._r3(); V3.update();
   if (RO) RO.observe(box);
 }
-function reset3D() { if (V3.r) { try { V3.r.dispose(); if (V3.r.forceContextLoss) V3.r.forceContextLoss(); } catch (_) {} V3.r = null; } }
+function reset3D() { if (V3.r) { try { V3.dispose(); } catch (_) {} V3.r = null; } }
 const live3D = () => V3.r && document.getElementById('three') && document.getElementById('three').contains(V3.r.domElement);
 
 /* Vistas do administrador */
@@ -1129,11 +1169,14 @@ function unitFig(u) {
 }
 const FIGW = {'Humidade no quarto': 'humidade', 'Filtro da VMC': 'filtro'};
 function flatList() {
-  let s = '';
+  let s = '', first = !U(state.unit);
   for (let f = 3; f >= 0; f--) {
     const row = u => {
-      const st = unitState(u), fg = unitFig(u), on = u.id === state.unit;
-      return `<div class="fr${st === 'Alerta' ? ' alerta' : ''}" role="option" data-unit="${u.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}" aria-label="Fração ${u.id}, ${u.tipo}, ${st}${fg ? `, ${fg[0].toLowerCase()} ${fg[1]}` : ''}"><span class="id">${u.id}</span><span class="ty">${u.tipo}</span><span class="st">${stMark(st)}${st}</span><span class="fg">${fg && FIGW[fg[0]] ? `<span class="fl">${FIGW[fg[0]]}</span> ` : ''}${fg ? fg[1] : ''}</span></div>`;
+      const st = unitState(u), fg = unitFig(u), on = u.id === state.unit, tab = on || first ? 0 : -1; first = false;
+      /* Leitura em atraso: o valor fica, a cinzento, com a nota "em atraso" no lugar do rótulo; a hora da última leitura vai no aria-label */
+      const rs = fg ? readState(u, FIGW[fg[0]] ? 'sensor' : 'energy') : null, late = !!(rs && rs.stale);
+      const fl = fg && FIGW[fg[0]] ? FIGW[fg[0]] : late ? 'em atraso' : '';
+      return `<div class="fr${st === 'Alerta' ? ' alerta' : ''}" role="option" data-unit="${u.id}" aria-selected="${on}" tabindex="${tab}" aria-label="Fração ${u.id}, ${u.tipo}, ${st}${fg ? `, ${fg[0].toLowerCase()} ${fg[1]}` : ''}${late ? `, leitura das ${hhmm(rs.at / 60)} em atraso` : ''}"><span class="id">${u.id}</span><span class="ty">${u.tipo}</span><span class="st">${stMark(st)}${st}</span><span class="fg${late ? ' stale' : ''}">${fl ? `<span class="fl">${fl}</span> ` : ''}${fg ? fg[1] : ''}</span></div>`;
     };
     s += `<div role="group" aria-label="Piso ${f}"><p class="flh" aria-hidden="true">Piso ${f}</p>${units.filter(u => u.f === f).map(row).join('')}</div>`;
   }
@@ -1142,12 +1185,17 @@ function flatList() {
 function roomsTable(u) {
   return table([['Divisão'], ['Temperatura (°C)', 1], ['Humidade (%)', 1], ['CO₂ (ppm)', 1]], u.rooms.map(r => [esc(r.r), fmt(r.t, 1), r.h > 75 ? `${fmt(r.h)}, alta` : fmt(r.h), r.co2 ? (r.co2 > 1200 ? `${fmt(r.co2)}, alto` : fmt(r.co2)) : '']), `Leituras do interior da fração ${u.id}`);
 }
-/* Detalhe da fração escolhida: uma linha, até 3 números e uma ação */
+/* Detalhe da fração escolhida: uma linha, até 3 números com a hora da leitura e uma ação. Sem escolha, o resumo do edifício no mesmo lugar. */
+const figsHTML = (u, figs) => `<dl class="figs">${figs.slice(0, 3).map(([k, v, kind]) => { const s = kind ? readState(u, kind) : null; return `<div><dt>${k}</dt><dd${s && s.stale ? ' class="stale"' : ''}>${v}${s ? ` <span class="rd">${s.txt}</span>` : ''}</dd></div>`; }).join('')}</dl>`;
 function selDetail() {
-  const u = U(state.unit); if (!u) return '';
+  const u = U(state.unit);
+  if (!u) {
+    const occ = units.filter(x => x.occupied).length;
+    return `<h2 id="h-sel">Edifício</h2><p class="facts">${units.length} frações, ${occ} ocupadas</p>${figsHTML(null, [['Solar hoje', kwh(DT.P), 'energy'], ['Rede hoje', kwh(DT.load - DT.inside + DT.aqs), 'energy'], ['Sensores ativos', `${envelope.online} de ${envelope.sensors}`, 'sensor']])}<div class="sel-act"></div>`;
+  }
   const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id), st = unitState(u), t = DT.units[i], figs = [];
-  if (a && a.read) figs.push(a.read(u));
-  if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar)], ['Rede hoje', kwh(t.grid)]); if (figs.length < 3) figs.push(['Filtro da VMC', pct(u.vmc)]); }
+  if (a && a.read) figs.push(a.read(u).concat('sensor'));
+  if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar), 'energy'], ['Rede hoje', kwh(t.grid), 'energy']); if (figs.length < 3) figs.push(['Filtro da VMC', pct(u.vmc), 'sensor']); }
   else figs.push(['Permilagem', pml(u.pm)]);
   const open = state.showRooms === u.id;
   const act = a ? `<button type="button" class="btn primary" data-done="${a.id}">Marcar resolvido</button>`
@@ -1155,7 +1203,7 @@ function selDetail() {
     : u.consent ? `<button type="button" class="btn" data-see="${u.id}" aria-expanded="${open}" aria-controls="rooms">${open ? 'Ocultar leituras' : 'Ver leituras'}</button>`
     : u.req ? '<p class="meta">Pedido de acesso enviado ao inquilino.</p>'
     : `<button type="button" class="btn" data-req="${u.id}">Pedir acesso</button>`;
-  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p><dl class="figs">${figs.slice(0, 3).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="sel-act">${act}</div>`;
+  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>`;
 }
 const roomsPart = () => { const u = U(state.unit); return u && u.consent && state.showRooms === u.id ? `<div class="mt24">${roomsTable(u)}<p class="cap">Cada consulta fica registada e o inquilino vê-a.</p></div>` : ''; };
 function wxLine() {
@@ -1165,7 +1213,7 @@ function wxLine() {
 function estMais() {
   const used = DT.inside / DT.P * 100;
   return `<section aria-labelledby="h-en"><h2 id="h-en">Energia hoje</h2><div class="g">
-      <div class="c17"><p class="lbl">Produção solar, ${kwh(DT.P)}</p>${spark()}<p class="legend"><span><i class="ln"></i>Produção</span><span><i class="ln con"></i>Consumo do edifício</span></p></div>
+      <div class="c17"><p class="lbl">Produção agora ${kw(pv(readAt(null, 'energy') / 60))} ${stamp(null, 'energy')}</p><p class="cap">Hoje ${kwh(DT.P)}, em intervalos de 15 minutos</p>${spark()}<p class="legend"><span><i class="ln"></i>Produção</span><span><i class="ln con"></i>Consumo do edifício</span></p></div>
       <div class="c812"><p class="lbl">Usada no edifício, ${pct(used)}</p>${bullet(used, 80, `objetivo 80${NB}%`, `${pct(used)} da produção usada no edifício; objetivo de 80${NB}%`)}<p><a href="#energia">Ver a partilha solar</a></p></div>
     </div></section>
     <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Pombal hoje</h2>${part('wx-line', wxLine)}</section>
@@ -1183,7 +1231,8 @@ function energiaTable() {
   return table([['Fração'], ['Consumo (kW)', 1], ['Solar (kW)', 1], ['Cobertura (%)', 1]], cut(all, 'en-table', x => x.row === state.unit), `Partilha por fração às ${hhmm(hour)}`) + moreRows('en-table', all.length);
 }
 function enPick() {
-  const u = U(state.unit), r = share(hour).rows[units.indexOf(u)];
+  const u = U(state.unit); if (!u) return '';
+  const r = share(hour).rows[units.indexOf(u)];
   return `<strong>Fração ${u.id}</strong> às ${hhmm(hour)}: quota ${kw(r.quota)}${r.extra >= 0.05 ? `, sobra recebida ${kw(r.extra)}` : ''}, consumo ${kw(r.load)}${u.occupied ? '' : '; fração vaga'}.`;
 }
 function fdSaldo() {
@@ -1350,7 +1399,7 @@ const VIEWS = {
     dl: ['plano', 'Transferir CSV'],
     body() {
       return `<section aria-labelledby="h-tf"><h2 id="h-tf" class="vh">Tarefas</h2>${part('mt-table', mtTable)}</section>
-      ${mais(`<section aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual, com as datas da tabela de tarefas."></div></section>`)}`;
+      ${mais(`<section aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><p class="legend">${LEG_GANTT}</p><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual, com as datas da tabela de tarefas."></div></section>`)}`;
     },
     mount() { paint($('#gantt'), ganttSVG); }
   },
@@ -1421,9 +1470,9 @@ const VIEWS = {
     body() {
       const i = units.indexOf(U(ME));
       return `<div class="g">
-        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div></section>
+        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div><p class="cap">Leituras das ${readState(U(ME), 'sensor').txt}.</p></section>
         <div class="c912">
-          <p class="big">Hoje o sol deu <strong>${kwh(DT.units[i].solar)}</strong> à sua casa.</p>
+          <p class="big">Hoje o sol deu <strong>${kwh(DT.units[i].solar)}</strong> à sua casa. ${stamp(U(ME), 'energy')}</p>
           ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
       </div>
@@ -1440,7 +1489,7 @@ const VIEWS = {
       const i = units.indexOf(U(ME)), mine = sunShare(i), avg = avgSun(), m = month(i);
       const rows = [['Energia solar', fmt(m.sun), scenario === 'B' ? fmt(m.cSun) : 'Sem custo'], ['Energia da rede', fmt(m.grid), fmt(m.cGrid)], ['Água quente com sobra solar', fmt(m.aqs), ''], {cls: 'total', cells: ['Poupança face à rede', '', `<span class="ok">${fmt(m.save)}</span>`]}];
       return `<div class="g">
-        <section class="c15" aria-labelledby="h-sol"><h2 id="h-sol">Sol hoje</h2><p class="hero">${kwh(DT.units[i].solar)}</p>${bullet(mine, Math.min(100, avg), `média ${pct(avg)}`, `${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}`, 'sun')}</section>
+        <section class="c15" aria-labelledby="h-sol"><h2 id="h-sol">Sol hoje</h2><p class="hero">${kwh(DT.units[i].solar)} ${stamp(U(ME), 'energy')}</p>${bullet(mine, Math.min(100, avg), `média ${pct(avg)}`, `${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}`, 'sun')}</section>
         <section class="c612" aria-labelledby="h-ex"><h2 id="h-ex">Extrato de novembro</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de novembro')}
           <p class="cap">${scenario === 'B' ? `Tarifa solar: ${eur(PRICE.solar, 2)} por kWh. ` : ''}Valores sem IVA. ${IVA}</p></section>
       </div>
@@ -1455,7 +1504,7 @@ const VIEWS = {
     body() {
       return `<div class="g">
         <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações.</p></section>
-        <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', '<span class="ok">Normal</span>'], ['Elevador', 'Em funcionamento'], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
+        <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', `<span><span class="ok">Normal</span> ${stamp(null, 'sensor')}</span>`], ['Elevador', `<span>Em funcionamento ${stamp(null, 'sensor')}</span>`], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
           <p class="cap">Valores sem IVA. ${IVA}</p></section>
       </div>`;
     },
@@ -1518,12 +1567,15 @@ function render(nav, backY) {
     /* Voltar atrás repõe a posição de leitura; os outros caminhos começam no topo */
     window.scrollTo(0, backY || 0);
     const h = main.querySelector('h1'); if (h) h.focus({preventScroll: true});
-    if (!RMQ.matches && main.animate) main.animate([{opacity: 0}, {opacity: 1}], {duration: 200, easing: EASE});
+    if (main.animate) main.animate([{opacity: 0}, {opacity: 1}], {duration: RMQ.matches ? 150 : 200, easing: EASE});
   } else { window.scrollTo(0, y); restoreFocus(fk); }
 }
 function navBadges() { renderNav(view()); }
 function markSel(id) {
-  document.querySelectorAll('#flist [role=option]').forEach(o => { const on = o.dataset.unit === id; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+  const opts = [...document.querySelectorAll('#flist [role=option]')];
+  opts.forEach(o => { const on = o.dataset.unit === id; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+  /* Sem escolha, a lista continua a receber o foco: pela linha com foco ou pela primeira */
+  if (opts.length && !opts.some(o => o.tabIndex === 0)) (opts.find(o => o === document.activeElement) || opts[0]).tabIndex = 0;
 }
 /* Escolher uma fração atualiza só o detalhe, a linha escolhida e as cores do modelo; a câmara continua a rodar */
 function selectUnit(id, fromList) {
@@ -1532,6 +1584,15 @@ function selectUnit(id, fromList) {
   markSel(id);
   refresh(['sel', 'rooms', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'), u = U(id); if (say && !fromList) say.textContent = `Fração ${id}, ${u.tipo}, ${unitState(u)}`;
+  if (live3D()) V3.update();
+}
+/* Escape desfaz a escolha: o detalhe volta ao resumo do edifício */
+function clearUnit() {
+  if (role !== 'admin' || !state.unit) return;
+  state.unit = null; state.showRooms = null; state.fout = null;
+  markSel(null);
+  refresh(['sel', 'rooms', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  const say = $('#sel-say'); if (say) say.textContent = 'Edifício';
   if (live3D()) V3.update();
 }
 /* Mantém à vista a linha com foco, abaixo do modelo fixo e acima da navegação inferior */
@@ -1639,7 +1700,7 @@ document.addEventListener('click', e => {
     if (k === 'revoke') { u.consent = null; u.access.unshift({when, who: 'Inquilino', what: 'Autorização retirada; o administrador deixou de ver as leituras.'}); }
     refresh(['cs-block', 'acc-log', 'cs-line'], true); return;
   }
-  const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano, para ${dLong(nextOf(m))}.`, since: '1 dez 2026', done: false}); m.st = 'Ordem criada'; refresh(['mt-table', 'status'], true); navBadges(); return; }
+  const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano, para ${dLong(nextOf(m))}.`, since: '1 dez 2026', done: false}); m.st = 'Ordem criada'; refresh(['mt-table', 'status', 'gantt'], true); navBadges(); return; }
   const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out); state.fout = {id: u.id, lines: moveOut(u)}; u.occupied = false; u.since = ''; u.consent = null; u.req = false; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
   const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); u.occupied = true; u.since = 'dez 2026'; u.req = true; state.fout = {id: u.id, lines: moveIn(u)}; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
   const co = q('[data-close-out]'); if (co) { const id = state.fout && state.fout.id; state.fout = null; refresh(['fr-table'], true, () => { const b = id && $(`#main [data-out="${id}"], #main [data-in="${id}"]`); if (b) b.focus({preventScroll: true}); }); return; }
@@ -1684,6 +1745,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
+  if (e.key === 'Escape' && role === 'admin' && state.unit && ['edificio', 'energia', 'fracoes'].includes(view()) && !(e.target.matches && e.target.matches('input,textarea,select'))) { clearUnit(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); return; }
   /* Lista de frações: setas para cima e para baixo mudam a escolha; Enter e Espaço escolhem */
   const opt = e.target.closest && e.target.closest('#flist [role=option]');
@@ -1694,6 +1756,13 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectUnit(opt.dataset.unit, true); }
   }
 });
+/* Passar o rato pela lista realça a fração no modelo, com uma pequena pausa; só com rato, e nunca por cima do próprio modelo */
+if (FINE) {
+  let hovT = 0;
+  const hoverModel = id => { clearTimeout(hovT); hovT = setTimeout(() => { if (role === 'admin' && live3D()) V3.hover(id); }, 40); };
+  document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || role !== 'admin' || !e.target.closest || e.target.closest('#three')) return; const o = e.target.closest('#flist [role=option]'); hoverModel(o ? o.dataset.unit : null); });
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) hoverModel(null); });
+}
 window.addEventListener('hashchange', () => {
   if (!role) return;
   const h = location.hash.slice(1);
