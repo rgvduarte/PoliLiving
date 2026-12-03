@@ -1,0 +1,130 @@
+POLILIVING FINAL ROUND BRIEF (overrides spec.txt where they differ)
+
+CLIENT DECISIONS (binding)
+1. Keep the PoliLiving design system and logo. Do not invent another palette or font.
+2. Font: Aileron only (self-hosted). Titles weight 600 (large display may use 500), text 400, labels/UI 600, logo 700 + 400. Never weight 300 except nowhere. No monospace anywhere: numbers use Aileron with font-variant-numeric: tabular-nums lining-nums.
+   @font-face: Aileron 400 fonts/Aileron-400.woff2, 600 fonts/Aileron-600.woff2, 700 fonts/Aileron-700.woff2 (300 exists but do not use). Permille glyph: @font-face{font-family:"Aileron";src:url(fonts/archivo-permil.woff2) format("woff2");font-weight:400 700;unicode-range:U+2030} (Aileron lacks it). Do not load archivo-wdth.woff2 or any Google font.
+3. Logo (exact, as the client's approved image): a solid orange square, then "Poli" in Aileron 700 and "Living" in Aileron 400, both in ink, no space between Poli and Living, square height about 0.55 of the cap height, gap between square and text about 0.35em. Tagline under or beside it where a tagline is used: "Casas que duram." Use the logo in the site header, the platform sidebar/top bar and the footer. Share image: img/poliliving.png (1080x1080) as og:image, twitter:image and apple-touch-icon.
+4. Too dense: keep it simple and easy to catch. One idea per screen, short sentences, big type, lots of space. Landing page visible text at most about 220 words in total.
+5. Motion like the references the client sent (scroll-driven product pages): the page stays put and the content changes in place. Landing uses a pinned 3D building scene driven by scroll. Platform: clicking a flat (fração) or changing the hour must never jump the page to the top; only the affected parts update, with a short transition.
+
+DESIGN SYSTEM TOKENS (light / dark) - use these names and values exactly
+surface #ffffff / #121211 (page)
+concrete-100 #f1efeb / #1c1b1a (bands, sidebar, table header ground)
+concrete-300 #d8d5cf / #3a3836 (planes in drawings, 3D slabs; never text ground for small text)
+concrete-600 #8e8a84 / #77736d (comparison marks only, not text)
+ink #141414 / #f2f1ee (titles, numbers, main lines)
+steel #4c4b4b / #c9c7c5 (body text)
+muted #6a6866 / #a3a1a0 (captions, labels)
+draft rgba(20,20,20,0.55) / rgba(242,241,238,0.5) (thin drawing lines)
+orange #cd500e / #e8631f (the signal: logo square, sun/solar series, one key mark per screen; text only 18px+ or bold 14px+)
+orange-text #b4460c / #f07a3a (small orange text, links on hover, primary button fill with white text: check 4.5:1)
+turquoise #2b816c / #3fa58a (energy saved, normal state)
+sky #0b7a99 / #33aacc (water, humidity)
+danger #b42318 / #f0675c (alerts, always with a word)
+line rgba(20,20,20,0.12) / rgba(242,241,238,0.14); line-strong #141414 / #f2f1ee
+Radius 0 everywhere except buttons (999px pill is allowed by the system for buttons) and small 2px marks. No shadows, no gradients.
+Spacing 4 8 12 16 24 32 48 64 96 128.
+
+LANDING (index.html) - simple, five screens
+Header: logo left; right: one link "Ver a plataforma" (to plataforma.html). Not sticky or a thin sticky bar.
+Screen 1 Hero: the logo-style statement "Casas que duram." as the big title, one sentence under it (max 20 words: affordable rental housing in Pombal, factory-built, a building that measures itself), one primary button "Ver a plataforma". The 3D building visible to the right (desktop) or below (mobile).
+Screens 2 to 5: ONE pinned scroll scene (GSAP 3.12.5 + ScrollTrigger from cdnjs: https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js and .../ScrollTrigger.min.js, three.js r128 from cdnjs). The 3D building stays pinned on one side while 4 short captions scroll past on the other; scroll scrubs the camera and the model:
+  a) "Feito em fábrica." Floors separate (exploded view): precast slabs and structural panels (never name the manufacturer), Baupanel boundary walls. One sentence.
+  b) "O edifício mede-se a si próprio." Sensor dots appear on roof, joints and in the flats. One sentence.
+  c) "O sol é de todos." Roof PV panels light orange; the flats fill in proportion to their permilage (T2 more, T1 less). One sentence plus the 5-step cascade as a tiny numbered line list (max 5 x 6 words).
+  d) "Os dados ficam em casa." The building outline gets a boundary line; one flat highlighted; one sentence on the two views (administrator sees building and alerts, tenant sees own home; interior readings only with consent).
+Screen 6: closing: "Veja o edifício a funcionar." plus button "Ver a plataforma", then footer: logo, "Uma marca Poliune Solid Works, Lda.", info@poliune.pt, +351 261 856 984, "Conceito em desenvolvimento. Valores ilustrativos."
+Facts: 4 floors (piso 0 + 3), 16 flats, 4 per floor on 4 floors (2 T1 + 2 T2 per floor) (T1 65 m2, T2 87 m2), PV about 38 kWp, Pombal. Lajes e painéis estruturais pré-fabricados (never write "Vigobloco" anywhere); paredes de limite Baupanel.
+Reduced motion or no WebGL: no pin, no scrub; show the four steps stacked, each with a static view of the model (or the SVG axonometric) and its caption.
+Mobile 390px: model on top (about 45vh, pinned), captions scroll below it.
+
+PLATFORM (plataforma.html) - keep the current file's structure, data, logic, views and hash routes; change:
+- Restore the design system: Aileron (weights above), the tokens above, the logo in the sidebar and in the mobile top bar, primary button = pill (999px) ink or orange-text fill per system.
+- No monospace; numbers tabular in Aileron.
+- In-place updates: replace any full re-render triggered by selecting a flat, a floor, the hour slider, the scenario A/B toggle, consent buttons, resolving an alert or filters with targeted updates of only the affected containers. Preserve the scroll position always (never set scrollTop to 0 except on route change). Use document.startViewTransition when available for a 200ms crossfade of the changed container, falling back to an opacity transition; disable under prefers-reduced-motion. The 3D view must not be rebuilt on selection: only its materials/selection update, and the camera eases to the selected flat.
+- Route changes (nav) may scroll to top of main, with a short fade.
+- Less dense: one short status sentence per view (max 18 words), remove explanatory notes that repeat what the UI shows, move secondary explanations into a <details> "Como funciona" where needed, keep tables but drop columns nobody needs to see first. Keep all features.
+- Keep: login with data-role="admin" / data-role="tenant", "Mudar de perfil", privacy rules, Open-Meteo credit line "Dados meteorológicos: Open-Meteo".
+
+GENERAL RULES
+- European Portuguese, no em dashes, no double hyphens in text, Baupanel spelling, values without VAT with "Acresce IVA à taxa em vigor." where money appears.
+- Never mention in pages, comments or meta any tool, skill, AI assistant, design guideline source or GitHub repository used to build it.
+- Accessibility: 4.5:1 text contrast, visible focus (2px orange-text outline), keyboard paths, 44px targets, works at 390 and 1440, light and dark.
+
+INFORMATION DIET (client, 1 Dec, binding; overrides the sections above where stricter)
+The client says the pages are dense even in information. Cut information, not only decoration.
+LANDING
+- At most 120 visible words in total (header, captions, footer included). One sentence per step, at most 14 words. No tables, no lists except the 5-step cascade reduced to 5 labels of at most 3 words each ("1 Frações", "2 Sobra", "3 Comuns", "4 Água quente", "5 Rede") or dropped entirely if the 3D scene shows it.
+- No numbers on the landing except: "Pombal", "14 casas". No kWp, no m2, no permilage values, no prices.
+- Footer: logo, "Uma marca Poliune", email, phone. Nothing else.
+PLATFORM
+- Every view opens with: a title (2 to 4 words) and ONE sentence of at most 12 words with at most 2 figures. No second paragraph above the fold.
+- Per view, show at most ONE primary object (a drawing, a table or a chart) and at most ONE secondary list. Everything else goes into a collapsed <details> labelled "Mais" or is removed.
+- Tables: at most 4 columns visible; the rest removed. Rows beyond 6 are collapsed behind "Mostrar tudo".
+- Remove all explanatory captions that describe what is visible (e.g. "Triângulo cheio: prioridade alta"). Keep only captions that give a source or a legal note (Open-Meteo credit, VAT note).
+- Status/weather/agenda block: in the admin Estado view keep only today's temperature, today's condition and the next holiday in ONE line; agenda moves into "Mais".
+- Numbers: round to what a person can hold (kWh whole, kW one decimal, money whole euros, percentages whole). No "cerca de" repeated; say it once in the status line "Simulação".
+- Tenant home: the plan with room temperatures and humidity, one sentence about solar energy today, one line for privacy with a link "Gerir acessos". That is all above the fold.
+
+ADMIN "ESTADO DO EDIFÍCIO" VIEW (client, 1 Dec, binding)
+Keep it simple, highly functional, data-productive. Nobody should have to rotate or click inside the 3D model to work.
+- Layout at 1440: left column (about 40%) = the list of flats; right column = the 3D model with the selected flat's detail under it. At 390: list first, 3D collapsed to about 40vh above it, detail under the list.
+- The list of flats is the control: grouped by floor from Piso 3 down to Piso 0. One row per flat, 44px tall: id (2.1), type (T2), state as a mark plus one word (Normal / Alerta / Tarefa / Vaga), and ONE figure that matters today (the alert reading if any, else solar kWh today). Clicking or pressing Enter/Space on a row selects it; Up/Down arrows move the selection. The selected row is highlighted (realce/sel token) and the page does not scroll.
+- The 3D model rotates by itself, slowly (one full turn in about 45 s), with the selected flat in orange and alert flats marked with a static triangle and id. Rotation pauses while the pointer is over the canvas or while a touch is active, and stops completely under prefers-reduced-motion (then a fixed view at azimuth 225°, elevation 30°). Dragging is allowed but never required; no picking inside the canvas is required for any task.
+- Selecting a flat never rebuilds the 3D scene; only the highlight changes and the camera keeps rotating.
+- Detail of the selected flat: title "Fração 2.1", one line (type, area, state), up to 3 figures with units, and ONE action button (e.g. "Marcar resolvido", "Pedir acesso" or "Ver leituras"). Interior readings only when consent exists. Nothing else.
+- Everything else of this view (energy today, Pombal weather line, agenda) goes under a collapsed <details> "Mais" below the two columns.
+- Same simplicity rule for every other admin view: the primary object is a list or a table the administrator acts on; drawings and charts support it, never replace it.
+
+APPLE-LIKE LANDING (client, 1 Dec, binding)
+The landing must feel like a premium product page: scroll drives a continuous story, each screen is one idea, big type, few words, nothing else on screen.
+- Structure: a 72px header (logo + "Ver a plataforma"), then ONE pinned stage the height of the viewport that holds the 3D building (three.js r128) for the whole story, then a closing screen with the CTA and a minimal footer. The page's scroll length is about 6 viewports; GSAP ScrollTrigger scrubs a master timeline (scrub: 0.6 for smoothing) through 5 beats:
+  0 Hero: "Casas que duram." (display 96-120px at 1440, 48px at 390), one sentence, button. Building seen from the front-top, still.
+  1 "Feito em fábrica." The camera orbits about 60° while the floors lift apart (exploded view) and settle. Caption fades in from below, stays, fades out before the next beat.
+  2 "O edifício mede-se a si próprio." Sensor dots (sky for water/humidity, ink for structure) pop in on the roof, joints and inside flats; floors re-stack; camera comes closer to the roof.
+  3 "O sol é de todos." The PV panels turn orange, a light sweeps across the roof, the flats fill with a soft orange tint in proportion to their size; camera pulls back to see the whole building.
+  4 "Os dados ficam em casa." One flat glows, a thin boundary line draws around the building; caption with one sentence on the two views.
+  5 Closing: "Veja o edifício a funcionar." + button "Ver a plataforma", building dims behind. Footer: logo, "Uma marca Poliune", email, phone.
+- Captions: max 14 words each, positioned alternately left and right of the stage at 1440 (max-width 34ch), bottom-centred over the stage at 390 (model fills the top 55vh). Each caption uses opacity + 24px translate, eased power2.out, driven by the same scrub so it never lags the model.
+- Camera and model motion use lerp-like easing in the timeline (power2.inOut); no hard cuts; 60 fps target: reuse geometries/materials, one renderer, render only on scroll change or when the timeline is active (no continuous RAF when idle).
+- Every beat must still read with reduced motion: ScrollTrigger disabled, the stage unpinned, the 5 beats become 5 stacked static frames (the model rendered once per beat into a canvas or the SVG axonometric) with their captions.
+- No other sections, tables, numbers or lists on the landing. Visible words at most 120.
+- Loading: show the hero text immediately; the 3D appears when ready (fade 300ms); no spinner, no layout shift (stage has fixed height).
+- Platform flows must match: route change = 200ms fade of main, interactions in place with 200ms crossfade, list-driven admin view, 3D auto-rotating slowly.
+
+
+NAMING (client, 1 Dec, binding): never mention Vigobloco anywhere; write "pré-fabricado" / "pré-fabricados". Baupanel stays.
+
+PLAN ALERT MARK (client, 1 Dec, binding): the scalloped "revision cloud" around a room's readings on the flat plan is ugly. Remove the cloud() path. Mark a room with an alert by filling the whole room rectangle with the danger colour at 10% opacity and a 2px danger inset outline on the room, and keep the readings text with the offending value and the word (e.g. "Humidade alta") in the danger colour. Nothing else around the text. Same treatment in admin (interior readings with consent) and tenant views.
+
+
+BUILDING FACTS (client, 1 Dec, binding): 16 flats, 4 per floor on 4 floors (piso 0 to 3), 2 T1 and 2 T2 per floor. Never "14".
+
+
+LANDING v3: RICHER, ALIVE, STILL SIMPLE (client, 2 Dec, binding; overrides the word caps above)
+The client finds the landing too sterile on mobile and the closing "PoliLiving + contactos" empty and dead. Add life with data on rollover/tap, not with more paragraphs. Word budget at rest: at most 180 visible words (expanded data cards and tooltips do not count).
+1. HOTSPOTS WITH DATA on the 3D model, per beat, hover on desktop and tap on touch, all keyboard reachable (they are <button>s, focus visible):
+   - Each hotspot = a 12px orange square (design-system marker) with a short Aileron 600 14px label beside it; on hover/tap/focus it expands into a small data card on paper (surface) with a 1px line border, no shadow, max 3 lines: a value in ink 20px/600 and one sentence in steel 15px. Only one card open at a time; Escape or tapping elsewhere closes it.
+   - Hotspot positions follow the model: project 3D anchor points with the camera every frame the beat is active (Vector3.project), hide when the anchor is behind the camera or outside the stage. Max 3 hotspots per beat, 2 on 390px.
+   - Hero (before scroll): "16 casas" (card: 4 pisos, 2 T1 e 2 T2 por piso), "Cobertura solar" (card: cerca de 38 kWp, partilhados por todas as casas), "Pombal" (card: Renda Acessível, projeto de execução).
+   - Beat 1 Feito em fábrica: "Laje pré-fabricada" (card: Feita em fábrica, montada em obra), "Parede Baupanel" (card: Paredes de limite leves e isoladas), "Núcleo" (card: Elevador e escada no centro).
+   - Beat 2 O edifício mede-se: "Cobertura" (card: Humidade sob a membrana, 8 pontos), "Junta de fachada" (card: Humidade na junta, 6 pontos), "Casa 2.3" (card: 20,1 °C, 58 % HR, valores de exemplo).
+   - Beat 3 O sol é de todos: "38 kWp" (card: Produção partilhada a cada 15 minutos), "T2" (card: Recebe 71,5 ‰ do sol), "T1" (card: Recebe 53,5 ‰ do sol).
+   - Beat 4 Os dados ficam em casa: "Servidor local" (card: Dentro do edifício, sem depender da internet), "Casa 2.3" (card: Só o inquilino vê as leituras do interior), "Administrador" (card: Vê estados e alertas, não o interior).
+   - Reduced motion / no WebGL: each static frame gets its hotspots as a plain list of the same labels and values under the caption.
+2. MOBILE (390): keep the pinned model on the top 55vh; under each caption add the beat's hotspot labels as a row of tappable chips (same data cards) so the screen is not empty; add a 5-dot beat indicator at the right edge of the stage (current dot orange). Hero on mobile: the three hero chips under the sentence. Do not add paragraphs.
+3. CLOSING + FOOTER, alive:
+   - Closing screen: keep "Veja o edifício a funcionar." + button over the dimmed model. Under the button, a row of four fact chips with hover/tap cards: "16 casas", "4 pisos", "Solar partilhado", "Pombal".
+   - Footer becomes a full-width concrete-100 band in three columns at 1440 (stacked at 390): (a) the logo at 32px + "Casas que duram." + "Uma marca Poliune"; (b) "Contactos": Poliune Solid Works, Lda., Rua Luís Vaz de Camões 2, 2560-684 Torres Vedras, +351 261 856 984 (tel: link), info@poliune.pt (mailto), www.poliune.pt; (c) "Projeto": Renda Acessível, Pombal; Conceito em desenvolvimento, dezembro de 2026; link "Ver a plataforma"; a "Copiar ligação" button that copies the page URL (shows "Ligação copiada" for 2 s; fails silently). Links: ink, 1px underline that thickens on hover, orange-text on hover; min 44px targets. Last line, 14px muted: "Valores ilustrativos."
+4. Micro-interactions, all 150 to 200 ms, none under reduced motion: chips and hotspot labels change to orange-text on hover; the hero button fills orange-text on hover; the closing fact chips lift their underline. No shadows, no gradients, no scale effects on text.
+5. Everything else of the landing stays as it is (story, beats, captions, fonts, tokens, logo). Test with the harness steps hover:<selector> and tap:<selector> on 1440 and 390 (the harness emulates touch under 700px).
+
+LANDING v4: PLEASANT, BEAUTIFUL, INFORMATIVE, MOBILE FIRST (client, 3 Dec, binding; overrides v3 where they differ)
+The client: the site must be more pleasant, beautiful and informative; the ending on mobile is horrible: a long left-aligned column of contacts. Word budget at rest rises to 240 visible words.
+1. CLOSING SCREEN (both sizes): centred composition. Title "Veja o edifício a funcionar." centred, button centred, and under it an "Em números" row/grid of four figures with value and label, Aileron 600 32px value + 14px muted label: "16" casas, "4" pisos, "38 kWp" solar na cobertura, "15 min" partilha da energia. On mobile a 2x2 grid with 24px gaps, centred text, each cell separated by hairlines (no boxes, no shadows). The dimmed model stays behind on desktop; on mobile the model is NOT behind the text (stage ends before the closing) so the closing is clean paper.
+2. "COMO FUNCIONA" STRIP (new, between the story and the closing): three steps on a concrete-100 full-width band: "Mede" (sensores na cobertura, nas juntas e em cada casa), "Partilha" (o sol reparte-se por permilagem a cada 15 minutos), "Avisa" (alertas e relatórios, dentro do edifício). Each: an orange 12px square, a 20px/600 title, one 15px line. Desktop: three columns; mobile: a horizontal scroll-snap row of three cards each 78vw wide with the band's padding, or stacked if simpler and clean. No emoji, no icons beyond the orange square.
+3. FOOTER, redesigned for mobile: centred. Order: logo 36px, "Casas que duram.", "Uma marca Poliune"; then two full-width pill buttons (secondary style: 1px ink border, transparent) "Ligar +351 261 856 984" (tel:) and "Escrever para info@poliune.pt" (mailto:); then the address in two centred lines 14px muted; then one row of two text links "www.poliune.pt" and "Ver a plataforma"; then "Copiar ligação" as a text button; last line "Renda Acessível, Pombal. Conceito em desenvolvimento, dezembro de 2026. Valores ilustrativos." 13px muted centred. Hairlines between groups, 32px rhythm. Desktop keeps three columns but the first column gets the two pill buttons under the tagline and the Contactos column loses the phone/email duplicates (address + www only); Projeto column unchanged.
+4. STORY ON MOBILE: keep; fix the hard crop of beat 2 (milder zoom on narrow screens so the roof edge is not cut by the stage bottom); make caption areas breathe: 24px top padding, chips row centred, 44px tall chips with 8px gap; the five-dot indicator stays.
+5. HERO ON MOBILE: title 56px, sentence 18px, chips centred, button centred, model band 52vh. Everything centred on mobile; desktop stays left title + right model.
+6. Reduced motion and no-WebGL fallbacks keep working. Dark theme checked. No em dashes, no supplier or tool names.

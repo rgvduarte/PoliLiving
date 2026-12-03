@@ -1,0 +1,153 @@
+FINAL SPEC: "Peças desenhadas" won with all three judges (scores 40, 37 and 40). Token names below leave out the CSS prefix; declare them as custom properties.
+
+1 FONTS
+Use Archivo only: https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap (returns 200). Preconnect fonts.googleapis.com and fonts.gstatic.com crossorigin.
+- Titles: 87.5% width, 600.
+- Reading: 100%, 400.
+- UI: 100%, 500.
+- Annotations, table headers, axes: 75%, 500.
+- Figures: tabular-nums lining-nums.
+- 700 is for the wordmark only. No 300, no mono. Delete IBM Plex Mono and Aileron.
+‰ fix: save the TTF from https://fonts.googleapis.com/css2?family=Archivo:wght@500&text=%E2%80%B0 as docs/fonts/archivo-permil.ttf. Declare @font-face "Archivo Permil" with unicode-range U+2030. Stack: Archivo, "Archivo Permil", Arial, sans-serif.
+
+2 COLOUR (light / dark)
+papel #F8F5F3 / #191715: the only ground.
+folha #FEFCFC / #211E1D: A4 sheet, inputs, dialog.
+betao #E3DFDC / #2E2B29: lit 3D faces, active nav, hover. Only tinta, aco or cota text on it.
+betao-escuro #BCB6B3 / #4B4744: slabs, shade hatch, Gantt bars. It is 1.85:1, so always add a 1px tinta outline.
+traco #D4D0CD / #3A3735: rules.
+tinta #201D1B / #ECE9E6: text (15.4:1), outlines, selection, consumption.
+aco #4C4B4B / #C4C0BD: secondary text (8.0:1), Baupanel poché.
+cota #67625E / #9F9A97: labels, axes, input borders (5.55:1). The lightest text colour allowed.
+laranja #CD500E / #E0661F: the sun only (PV roof, solar series, hour thumb, Gantt today line). It is 4.07:1, so never use it for text under 24px.
+laranja-texto #A8410B / #EE8A4E: primary fill (folha text 6.0:1; in dark, papel text 7.13:1), focus ring.
+laranja-escuro #8E370A / #F4A270: primary hover.
+realce #F3D2BE / #5A2E14: selection, selected row.
+Platform only, always paired with a word: critico #B3261E / #F08A7E; aviso #8A6A00 / #D9B34A (fails on betao); ok #3D6B4F / #86B596.
+
+3 TYPE SCALE (px, desktop / mobile)
+Landing, fluid clamp from 390 to 1440:
+- h1 84 / 42, lh 1.0, -0.025em, max 15ch.
+- h2 48 / 30, lh 1.05.
+- h3 24 / 20.
+- Lead 21 / 18, lh 1.45.
+- Body 17 / 16, lh 1.6, max 66ch.
+- Caption 14.
+Platform, fixed:
+- Hero metric 33, at most one per view.
+- h1 28 / 24.
+- Hour readout 23.
+- Status sentence and h2 19.
+- Body, nav, buttons, inputs 16.
+- Table cells 15 at 87.5%.
+- Headers, axes, plan labels 14 at 75%.
+Minimum size 14px. No caps, no letter-spaced labels.
+
+4 SPACING AND GRID
+- Spacing steps: 4 8 12 16 24 32 48 64 96 128 160.
+- Landing grid: 12 cols, max 1360, margin clamp(16px, 4vw, 64px), gutter 24 (16 under 768).
+- Columns: 1-3 captions, 4-9 text, 4-12 figures.
+- Section gaps are uneven: 160, 128, 96.
+- Space above a heading is twice the space below it.
+- Radius 0 on drawings, 2px on controls. No shadows.
+
+5 LANDING
+Status line, 14px aco: "Conceito em desenvolvimento. Valores ilustrativos. Atualizado a 1 de dezembro de 2026."
+Header: 72px, not sticky. Wordmark, plus the links "Contactos" and "Abrir a demonstração".
+Capa:
+- h1 in cols 1-6: "Habitação de renda acessível em Pombal, com lajes e paredes feitas em fábrica". Then the lead and the primary button.
+- SIGNATURE: Fig. 1 is the existing axonometric, enlarged to cols 5-12, about 640px. 1.5px tinta silhouette, betao walls, aco Baupanel cuts, PV roof in solid laranja.
+- Shadow hatch precomputed for 14:15 on 1 December and hard-coded. The caption says so.
+- Below it, the carimbo "Ficha do edifício": 6 cells, values written as words at 16px.
+Sistema construtivo: text plus a table Elemento | Sistema | Feito em fábrica. Add drawings only when Poliune supplies the details. Never show placeholders.
+O que o edifício mede: table Camada | Onde | O que mede | Quantidade.
+"Os dados das casas não saem do prédio": a single-line schematic inside a dash-dot "Limite do edifício" line. Only "4G: só atualizações e alertas" crosses it.
+Partilha solar:
+- Permilage chain from 0 to 1000 ‰ with 14 segments (T2 81,8 ‰, T1 61,1 ‰, of 1 064 m²).
+- Each segment has a static solar bar (quota in solid laranja, surplus hatched) and a consumption tick. 0.2 reads "Vaga".
+- The cascade follows as an ordered list 1 to 5. The chain turns vertical under 600px.
+Relatório: A4 sheet of fogo 2.1 plus its plan with room names, for warmth. Copy: "Também em inglês, francês e ucraniano."
+Quem vê o quê: table with cells written in words. It holds the second and last CTA.
+Custos and Calendário: only with real figures. Values sem IVA, the line "Acresce IVA à taxa em vigor.", and a landscape Gantt.
+Colofão: carimbo frame, "Uma marca Poliune Solid Works, Lda.", contacts.
+No motion on the landing.
+
+6 PLATFORM
+Shell:
+- From 1100px: 240px text nav with a 1px traco rule.
+- 768 to 1099px: top bar plus a "Menu" button.
+- Under 768px: bottom nav with a 20px icon plus a label. Admin: Estado, Energia, Alertas, Fundo, Mais. Tenant: Casa, Energia, Edifício, Avisos, Relatório.
+Status line above the content: "Simulação. Dados fictícios. Última leitura às 14:15 de 1 de dezembro de 2026."
+Nav groups:
+- Edifício: Estado do edifício, Partilha solar, Fundo do edifício.
+- Operação: Alertas, Manutenção, Comunicações.
+- Frações e relatórios: Frações, Assistente local (renamed from Agente local), Relatórios.
+- Tenant: A minha casa, A minha energia, O edifício, Avisos, Relatório.
+- Active item: betao fill, 600. Counts only for pending work.
+Every view: h1, one status sentence with figures in 600, one primary button. No KPI rows. Intl pt-PT with useGrouping "always", and a non-breaking space before units.
+3D:
+- OrthographicCamera, azimuth 225°, elevation 30°. Tinta edges, light from the NOAA sun position.
+- Selected fração in tinta. Static alert triangles with the fração id.
+- Rotates only on user input. No north arrow or scale bar.
+Screens:
+- Estado do edifício: the focal point is "Por resolver" in cols 1-5, first in source order. Up to 5 rows, each with a mark plus a word, the place and one action. 3D in cols 6-12. Corte esquemático as the keyboard twin. Then a sparkline, a bullet bar and a sentence. Then "Pombal esta semana", a 7-day table: tempo, produção prevista, feriados (São Martinho).
+- Partilha solar: the régua de horas. The PV curve is the slider track. Thumb: a 2px tinta line plus a laranja disc. 15-minute steps, with "Menos 15 min", "Mais 15 min" and "Agora". Then the 100% cascade bar, the live permilage chain (selection is a 2.5px tinta outline) and a table with Cobertura (%).
+- Fundo: saldo, bullet bar against the objective, A | B control, ledger sem IVA.
+- Alertas: Abertos | Resolvidos filter and a table. Resolving updates the sensors. Priority words are "Alta" and "Média", never "Urgente".
+- Manutenção: landscape Gantt plus a task table.
+- Comunicações: opens on the form, with a preview on folha.
+- Frações: consent column, text actions.
+- Assistente local: permissions ladder and night log.
+- Relatórios: fração and language (pt, en, fr, uk), with an A4 preview.
+- A minha casa: the focal point is the tenant's own plan, with aco walls and room values. Alerts get a revision cloud plus words. Side column: "Hoje", consent, access log.
+- A minha energia: sun %, a building-average tick, the tenant's own chain segment.
+- O edifício: 3D with the tenant's own fração only.
+- Avisos: dated list.
+- Relatório: A4 sheet, "Transferir relatório".
+
+7 COMPONENTS
+Buttons: 2px radius, min-height 44px, padding 0 20px, 16/500, verb plus object.
+- Primary, one per view: laranja-texto fill, folha text, hover laranja-escuro, active scale 0.98. Disabled: betao fill with cota text. Loading: "A gerar…" at a fixed width.
+- Secondary: transparent, 1px tinta border, betao on hover.
+- Text buttons for row actions. Icon buttons 44px with an aria-label.
+Links: tinta, 1px underline, offset 3px, 2px on hover. Never orange.
+Inputs: label above, 44px, folha fill, 1px cota border. Errors go below and say how to fix it.
+Tags: no tinted badges. Alta is a filled triangle, Média an outline triangle, each plus the word.
+Tables: 14px cota headers, 1px tinta rule under the header, 44px rows, traco rules, numbers right-aligned, units in the headers. Reflow under 640px.
+Tabs: segmented, 1px tinta border, selected segment filled tinta.
+Panels: none. Group by space.
+Focus: 2px laranja-texto outline, offset 2px. Skip link.
+Motion: 150ms, cubic-bezier(0.23, 1, 0.32, 1), zero under reduced motion. light-dark() tokens with a prefers-color-scheme fallback.
+
+8 DO NOT
+- Mono, weight 300, serif display over sans.
+- KPI tiles.
+- Eyebrows, "01" numbering, "·" meta lines.
+- Short slogans ending in a full stop.
+- Alternating bands, tinted boxes, shadows.
+- Pills, appended arrows.
+- Orange as a warning colour.
+- Pulsing, auto-rotate, typewriter.
+- Tokens column, "0 €".
+- Placeholders.
+- Symbols that carry no information.
+- Donuts.
+- Vendor names (except the required Open-Meteo data credit).
+- Em dashes.
+
+9 CHECKLIST
+- 81,8 ‰ and 61,1 ‰ are correct; 0.2 is the vacant T1.
+- ‰ renders in Archivo.
+- Check 390 and 1440 in both themes.
+- Keyboard paths work.
+- Reduced motion works.
+- The sem IVA note is present.
+- One focal point per view.
+
+OTHER DESIGN SKILLS: (lista retirada)
+
+Notes for the main session:
+- Checked in /home/user/PoliLiving/docs/plataforma.html: 0.1 is an occupied T2, 0.2 is a vacant T1, and LANGS is pt, en, fr, uk only. /home/user/PoliLiving/docs/index.html line 139 still claims hindi and nepali.
+- The Archivo URL returns 200.
+- I could not check the skill repo URLs: the proxy returns 403 for api.github.com. The URLs come from the workflow's search results.
+- The no em dashes rule, values sem IVA and the "Baupanel" spelling come from the user's saved preferences.
