@@ -128,3 +128,18 @@ The client: the site must be more pleasant, beautiful and informative; the endin
 4. STORY ON MOBILE: keep; fix the hard crop of beat 2 (milder zoom on narrow screens so the roof edge is not cut by the stage bottom); make caption areas breathe: 24px top padding, chips row centred, 44px tall chips with 8px gap; the five-dot indicator stays.
 5. HERO ON MOBILE: title 56px, sentence 18px, chips centred, button centred, model band 52vh. Everything centred on mobile; desktop stays left title + right model.
 6. Reduced motion and no-WebGL fallbacks keep working. Dark theme checked. No em dashes, no supplier or tool names.
+
+=== LANDING v5: EDIFICIO TIPO E PLANTA TIPO (client, 3 Dec 2026, last section wins) ===
+Client words (translated): be a bit more assertive about what the site shows; KISS stays, but show something interesting to the viewer. The 16 flats are the "edificio tipo" / "modelo tipo": per floor 2 T2 and 2 T1. Present it like a real estate brochure, not a boring list, with the sizes from the project PDFs and plans, to give the project more definition, without making the site dense again. The current roll-up (3D rotating and advancing with scroll) is good, keep it. Add a scene showing a "planta tipo" with the 2 T1 and the 2 T2. Think of a way and apply.
+Client question: "15 min partilha da energia" in the closing figures is not understood. Replace it; never show a bare number that needs the strategy document to be understood.
+
+Facts from the execution project (arquitetura, folhas 1 a 16, 12.11.2026, planta 1:100) and the business plan:
+- Footprint about 19.6 m by 17.7 m, about 340 m2 gross per floor, 4 floors (piso 0 to 3), flat roof with PV.
+- Central core: lift and stair side by side in the middle of the plan; kitchens line up along the central axis, top and bottom of the core.
+- Per floor: two T1 on one side (left in the drawing), two T2 on the other (right), mirrored top/bottom. T1 useful area about 66 m2 (65,71), one bedroom. T2 about 87 m2 (87,45), two bedrooms. Useful area total per floor about 306 m2.
+- Every flat: living room, kitchen, accessible bathroom (wheelchair turning circle drawn), bedroom(s), balcony. Continuous balconies on the two long facades (the elevation shows a band on every floor).
+- Piso 0: same four flats plus the entrance hall and the technical room; a small projecting entrance volume on the main facade.
+- Systems already defined: PV about 38 kWp on the roof, solar thermal, heat pump for domestic hot water, mechanical ventilation (VMC), air conditioning.
+- "Edificio tipo": the same block repeats on other plots; this is the model, Pombal is the first.
+Do not reproduce the architect's drawing: redraw a schematic plan in the design-system line style (ink lines, concrete fills, one orange accent), no dimensions text except the areas.
+Word budget raised to 300 visible words at 390 px (was 240). One idea per screen stays.
