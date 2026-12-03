@@ -49,4 +49,4 @@ O GitHub Pages serve a pasta `docs/` deste ramo. Cada push publica. Endereço: h
 - Confirmar com a E-REDES se aceita coeficientes de partilha dinâmicos a cada 15 minutos; caso contrário a sobra de uma fração é vendida em vez de passar às outras.
 - Decidir o cenário da energia solar: A (solar gratuito para as frações, só o excedente para o fundo) ou B (tarifa solar a metade do preço da rede, a favor do fundo).
 - Modelo de gestão do edifício por definir; a plataforma foi desenhada para servir qualquer um.
-- Apresentação e documento de estratégia ainda nomeiam a Vigobloco; o cliente ainda não disse se também os quer sem o nome.
+- Apresentação e documento de estratégia já não nomeiam a Vigobloco (decisão do cliente a 3 de dezembro de 2026).
