@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:title" content="PoliLiving. Casas que duram.">
-<meta property="og:description" content="Renda acessível em Pombal, num edifício que se mede, feito em fábrica.">
+<meta property="og:description" content="Renda acessível em Pombal, num edifício que se mede a si próprio.">
 <meta property="og:image" content="img/poliliving.png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -76,7 +76,7 @@ a{color:var(--ink)}
 
 /* Logótipo: quadrado laranja a 0,55 da altura das maiúsculas, Poli em 700 e Living em 400 */
 .marca{display:inline-block;padding:var(--space-12) 0;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.26em;vertical-align:.155em;background:var(--orange)}
+.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
 .marca b{font-weight:700}
 .marca span{font-weight:400}
 
@@ -95,20 +95,18 @@ a{color:var(--ink)}
   .topo-link:hover{color:var(--orange-text);text-decoration-thickness:2px}
   .botao:hover{background:var(--orange-text);color:var(--surface)}
   .pilula:hover{color:var(--orange-text);border-color:var(--orange-text)}
-  .ponto-b:hover .ponto-l,.ficha:hover,.numero:hover .valor,.copiar:hover{color:var(--orange-text)}
+  .ponto-b:hover .ponto-l,.ficha:hover,.copiar:hover{color:var(--orange-text)}
   .ficha:hover,.copiar:hover{border-color:var(--orange-text)}
   .rodape a:hover{color:var(--orange-text);text-decoration-thickness:2px}
 }
 
 /* Texto: uma ideia por ecrã */
 .capa h1{font-size:var(--fs-display);line-height:.96;letter-spacing:-.025em;word-spacing:.04em;max-width:9ch}
-.capa .lead{margin-top:var(--space-24);font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
 .capa .botao{margin-top:var(--space-32)}
 .passo h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.015em;word-spacing:.03em}
-.passo p{margin-top:var(--space-24);font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
-.cascata{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-24);margin:var(--space-24) 0 0;padding:0;list-style:none;counter-reset:passo;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
-.cascata li{counter-increment:passo;white-space:nowrap}
-.cascata li::before{content:counter(passo);margin-right:var(--space-8);color:var(--muted)}
+/* A frase de cada passo; no telemóvel, a ficha tocada escreve-se no lugar dela */
+.frase{position:relative;margin-top:var(--space-24)}
+.passo .lead{font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
 
 /* Sem guião: os passos empilhados, cada um com o seu desenho quando existe */
 .passo{padding:var(--space-96) var(--margem)}
@@ -137,7 +135,7 @@ a{color:var(--ink)}
 .axo .sv-e{fill:var(--ink)}
 
 /* Guião: um palco preso da capa ao quarto passo, só o conteúdo muda */
-.vivo .historia{position:relative;height:500svh}
+.vivo .historia{position:relative;height:525svh}
 .vivo .palco{position:sticky;top:0;height:100svh;overflow:hidden}
 .vivo .modelo{display:block;position:absolute;inset:0}
 .modelo > *{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -162,11 +160,11 @@ a{color:var(--ink)}
   :root{--faixa:52svh;--fs-display:56px;--fs-h2:34px;--fs-lead:18px}
   .vivo .modelo{bottom:auto;height:var(--faixa)}
   .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-24)) var(--margem) max(var(--space-24),env(safe-area-inset-bottom));text-align:center}
+  .vivo .passo:not(.capa){align-items:center}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
-  .vivo .passo p{margin-top:var(--space-16)}
-  .vivo .capa .lead{margin-top:var(--space-16)}
+  .vivo .frase{width:100%;margin-top:var(--space-16)}
+  .vivo .passo .lead{margin-inline:auto}
   .vivo .capa .botao{margin-top:var(--space-24)}
-  .vivo .cascata{justify-content:center;gap:var(--space-4) var(--space-16);margin-top:var(--space-16);font-size:15px}
   .vivo .fichas{display:flex}
   .vivo .marcador{display:flex}
 }
@@ -194,16 +192,15 @@ a{color:var(--ink)}
 .ponto .cartao.esq{left:auto;right:calc(-14px - var(--dx,0px))}
 /* Fichas: os mesmos dados em fila, para o telemóvel */
 .fichas{display:none;flex-wrap:wrap;justify-content:center;gap:var(--space-8);margin-top:var(--space-16)}
-.ficha-w{position:relative}
-.ficha{position:relative;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;margin:0;padding:0 var(--space-16);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font-sans);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
+.ficha{display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;margin:0;padding:0 var(--space-16);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font-sans);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
 .ficha::before{width:8px;height:8px}
 .ficha[aria-expanded="true"]{color:var(--orange-text);border-color:var(--orange-text)}
-.ficha-w .cartao,.numeros li .cartao{left:50%;bottom:calc(100% + var(--space-8));transform:translate(calc(-50% + var(--dx,0px)),0)}
-.ficha-w .cartao.abaixo,.numeros li .cartao.abaixo{bottom:auto;top:calc(100% + var(--space-8))}
-/* No telemóvel o número tocado escreve-se por baixo da grelha, em vez de um cartão a tapar o botão */
-.cartao-fila{display:none;margin:var(--space-24) 0 0;font-size:15px;line-height:1.4;color:var(--steel);text-align:center;text-wrap:pretty}
+/* A ficha tocada escreve o seu valor no lugar da frase do passo, sem tapar nada nem mexer no resto */
+.cartao-fila{display:none;position:absolute;inset:0 0 auto;margin:0;font-size:15px;line-height:1.4;color:var(--steel);text-align:center;text-wrap:pretty;opacity:0;transition:opacity 150ms var(--ease)}
+.cartao-fila.aberto{opacity:1}
 .cartao-fila .valor{margin-bottom:0}
-@media (max-width:899px){.cartao-fila:not(:empty){display:block}}
+.frase.dados > .lead{visibility:hidden}
+.frase.dados > .cartao-fila{display:block}
 /* Marcador de passos, só no telemóvel, a meio da faixa do modelo */
 .marcador{display:none;position:absolute;right:max(var(--space-12),env(safe-area-inset-right));top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-12);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
 .marcador li{width:8px;height:8px;background:var(--concrete-600);outline:2px solid var(--surface);transition:background-color 200ms var(--ease)}
@@ -220,7 +217,7 @@ a{color:var(--ink)}
 @media (max-height:560px) and (orientation:landscape){
   :root{--fs-display:44px;--fs-h2:30px;--fs-fecho:34px;--fs-lead:16px}
   .vivo .passo{padding-top:56px;padding-bottom:var(--space-16)}
-  .vivo .passo p,.vivo .capa .lead,.vivo .cascata{margin-top:var(--space-12)}
+  .vivo .frase{margin-top:var(--space-12)}
   .vivo .capa .botao{margin-top:var(--space-16)}
 }
 
@@ -229,13 +226,13 @@ a{color:var(--ink)}
 .como ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-32) var(--space-64);max-width:76rem;margin:0 auto;padding:0;list-style:none}
 .como h3{display:flex;align-items:center;gap:var(--space-12);font-size:20px;line-height:1.3}
 .como h3::before{width:12px;height:12px}
-.como p{margin-top:var(--space-8);max-width:30ch;font-size:15px;line-height:1.5}
+.como p{margin-top:var(--space-8);max-width:30ch;font-size:15px;line-height:1.5;text-wrap:balance}
 @media (max-width:899px){
-  .como{padding-block:var(--space-32)}
+  .como{padding-block:var(--space-48)}
   .como ul{grid-template-columns:minmax(0,1fr);gap:0}
   .como li{padding:var(--space-24) 0;border-top:1px solid var(--line);text-align:center}
-  .como li:first-child{padding-top:var(--space-8);border-top:0}
-  .como li:last-child{padding-bottom:var(--space-8)}
+  .como li:first-child{padding-top:0;border-top:0}
+  .como li:last-child{padding-bottom:0}
   .como h3{justify-content:center}
   .como p{margin-inline:auto}
 }
@@ -249,12 +246,10 @@ a{color:var(--ink)}
 .fecho .botao{margin-top:var(--space-32)}
 .numeros-t{margin-top:var(--space-96);font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
 .numeros{display:grid;grid-template-columns:repeat(4,auto);margin:var(--space-16) 0 0;padding:0;list-style:none}
-.numeros li{position:relative;padding:0 var(--space-48);border-left:1px solid var(--line)}
+.numeros li{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:0 var(--space-48);border-left:1px solid var(--line);color:var(--muted)}
 .numeros li:first-child{border-left:0}
-.numero{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--muted);font-family:inherit;cursor:pointer;touch-action:manipulation}
-.numero .valor{display:block;color:var(--ink);font-size:32px;font-weight:600;line-height:1.1;white-space:nowrap;transition:color 150ms var(--ease)}
-.numero .rotulo{display:block;max-width:12ch;font-size:14px;font-weight:400;line-height:1.3;text-wrap:balance}
-.numero[aria-expanded="true"] .valor{color:var(--orange-text)}
+.numeros .valor{display:block;color:var(--ink);font-size:32px;font-weight:600;line-height:1.1;white-space:nowrap}
+.numeros .rotulo{display:block;max-width:12ch;font-size:14px;line-height:1.3;text-wrap:balance}
 @media (max-width:899px){
   .fecho{padding-block:var(--space-64)}
   .numeros-t{margin-top:var(--space-48)}
@@ -262,7 +257,6 @@ a{color:var(--ink)}
   .numeros li{padding:var(--space-24) var(--space-12);border-left:0}
   .numeros li:nth-child(odd){border-right:1px solid var(--line)}
   .numeros li:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .numero{width:100%}
 }
 
 /* Rodapé: faixa em betão; três colunas ao largo, uma coluna centrada no telemóvel */
@@ -270,12 +264,12 @@ a{color:var(--ink)}
 .rodape-grelha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-48) var(--space-64)}
 .rodape .coluna{display:flex;flex-direction:column;align-items:flex-start}
 .rodape .marca{padding:0;font-size:32px}
+.rodape p,.rodape address{margin:0 0 var(--space-4)}
 .rodape .assinatura{margin-top:var(--space-16);font-size:20px;font-weight:600;line-height:1.3;color:var(--ink)}
 .rodape .origem{margin-top:var(--space-4)}
 .acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12);margin-top:var(--space-24)}
 .rodape .rotulo{margin:0 0 var(--space-8);font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
 .rodape address{font-style:normal}
-.rodape .coluna p,.rodape address{margin:0 0 var(--space-4)}
 .rodape a:not(.pilula){display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color 150ms var(--ease),text-decoration-thickness 150ms var(--ease)}
 .copiar{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:11em;margin-top:var(--space-8);padding:0 var(--space-16);border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 var(--font-sans);cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
 .copiar.feito{color:var(--orange-text);border-color:var(--orange-text)}
@@ -292,14 +286,14 @@ a{color:var(--ink)}
   .acoes{order:4;align-items:stretch;margin-top:var(--space-32);padding-top:var(--space-32);border-top:1px solid var(--line)}
   .rodape address{order:5;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
   .rodape .www,.rodape .plat{order:6;flex:0 0 auto;margin:var(--space-8) var(--space-12) 0}
-  .copiar{order:7;min-width:0;margin:var(--space-4) auto 0;padding:0 var(--space-4);border:0;border-radius:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .copiar{order:7;min-width:0;margin:var(--space-16) auto 0;padding:0 var(--space-4);border:0;border-radius:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
   .copiar.feito{color:var(--orange-text)}
   .rodape .projeto{order:8;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   .rodape .projeto + .projeto{margin-top:0;padding-top:0;border-top:0}
   .rodape .nota{margin-top:0;padding-top:0;border-top:0;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
-  .botao,.pilula,.topo-link,.rodape a,.modelo canvas,.pontos,.ponto-l,.cartao,.ficha,.numero .valor,.copiar,.marcador,.marcador li{transition:none}
+  .botao,.pilula,.topo-link,.rodape a,.modelo canvas,.pontos,.ponto-l,.cartao,.cartao-fila,.ficha,.copiar,.marcador,.marcador li{transition:none}
 }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -323,7 +317,7 @@ a{color:var(--ink)}
       <section class="passo capa ativo" aria-labelledby="t-capa">
         <div class="texto">
           <h1 id="t-capa">Casas que duram.</h1>
-          <p class="lead">Renda acessível em Pombal, num edifício que se mede, feito em fábrica.</p>
+          <div class="frase"><p class="lead">Renda acessível em Pombal, num edifício que se mede a si próprio.</p><p class="cartao-fila" id="fila-0" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="0"></div>
           <a class="botao" href="plataforma.html">Ver a plataforma</a>
         </div>
@@ -333,7 +327,7 @@ a{color:var(--ink)}
       <section class="passo dir" aria-labelledby="t-fabrica">
         <div class="texto">
           <h2 id="t-fabrica">Feito em fábrica.</h2>
-          <p>Lajes e painéis pré-fabricados, paredes Baupanel: tudo chega pronto à obra.</p>
+          <div class="frase"><p class="lead">Lajes e painéis pré-fabricados, paredes Baupanel: tudo chega pronto à obra.</p><p class="cartao-fila" id="fila-1" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="1"></div>
         </div>
         <figure class="vista" data-estado="1"></figure>
@@ -342,7 +336,7 @@ a{color:var(--ink)}
       <section class="passo" aria-labelledby="t-mede">
         <div class="texto">
           <h2 id="t-mede">O edifício <span class="inteira">mede-se</span> <span class="inteira">a si próprio.</span></h2>
-          <p>Sensores avisam antes de a humidade ou uma fissura aparecerem.</p>
+          <div class="frase"><p class="lead">Sensores avisam antes de a humidade ou uma fissura aparecerem.</p><p class="cartao-fila" id="fila-2" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="2"></div>
         </div>
         <figure class="vista" data-estado="2"></figure>
@@ -351,14 +345,7 @@ a{color:var(--ink)}
       <section class="passo dir" aria-labelledby="t-sol">
         <div class="texto">
           <h2 id="t-sol">O sol é de todos.</h2>
-          <p>A energia da cobertura reparte-se pelas 16 casas, à medida de cada uma.</p>
-          <ol class="cascata" role="list" aria-label="Ordem da energia">
-            <li>Frações</li>
-            <li>Sobra</li>
-            <li>Comuns</li>
-            <li>Água quente</li>
-            <li>Rede</li>
-          </ol>
+          <div class="frase"><p class="lead">Cada casa recebe a sua parte do sol; a&nbsp;sobra alimenta as zonas comuns.</p><p class="cartao-fila" id="fila-3" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="3"></div>
         </div>
         <figure class="vista" data-estado="3"></figure>
@@ -367,7 +354,7 @@ a{color:var(--ink)}
       <section class="passo" aria-labelledby="t-dados">
         <div class="texto">
           <h2 id="t-dados">Os dados ficam em casa.</h2>
-          <p>O administrador vê o edifício; dentro de cada casa, só o inquilino decide.</p>
+          <div class="frase"><p class="lead">O administrador vê o edifício; dentro de cada casa, só o inquilino decide.</p><p class="cartao-fila" id="fila-4" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="4"></div>
         </div>
         <figure class="vista" data-estado="4"></figure>
@@ -391,12 +378,11 @@ a{color:var(--ink)}
       <a class="botao" href="plataforma.html">Ver a plataforma</a>
       <h3 class="numeros-t" id="t-numeros">Em números</h3>
       <ul class="numeros" role="list" aria-labelledby="t-numeros">
-        <li><button class="numero" type="button" data-fact aria-expanded="false" aria-controls="facto-casas"><span class="valor">16</span><span class="rotulo">casas</span></button><div class="cartao" id="facto-casas" hidden><strong class="valor">8 T1 e 8 T2</strong>Quatro casas por piso.</div></li>
-        <li><button class="numero" type="button" data-fact aria-expanded="false" aria-controls="facto-pisos"><span class="valor">4</span><span class="rotulo">pisos</span></button><div class="cartao" id="facto-pisos" hidden><strong class="valor">Piso 0 a piso 3</strong>Lajes e painéis pré-fabricados.</div></li>
-        <li><button class="numero" type="button" data-fact aria-expanded="false" aria-controls="facto-solar"><span class="valor">38 kWp</span><span class="rotulo">solar na cobertura</span></button><div class="cartao" id="facto-solar" hidden><strong class="valor">Cerca de 38 kWp</strong>Repartidos pelas 16 casas.</div></li>
-        <li><button class="numero" type="button" data-fact aria-expanded="false" aria-controls="facto-partilha"><span class="valor">15 min</span><span class="rotulo">partilha da energia</span></button><div class="cartao" id="facto-partilha" hidden><strong class="valor">A cada 15 minutos</strong>A produção reparte-se por permilagem.</div></li>
+        <li><span class="valor">16</span><span class="rotulo">casas</span></li>
+        <li><span class="valor">4</span><span class="rotulo">pisos</span></li>
+        <li><span class="valor">38 kWp</span><span class="rotulo">solar na cobertura</span></li>
+        <li><span class="valor">15 min</span><span class="rotulo">partilha da energia</span></li>
       </ul>
-      <p class="cartao-fila" id="facto-fila" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
@@ -494,15 +480,15 @@ a{color:var(--ink)}
     [{l: 'Laje pré-fabricada', v: 'Feita em fábrica', s: 'Montada em obra, piso a piso.', f: 3, parte: 'laje', p: [5.5, LJ / 2, 9.15]},
      {l: 'Parede Baupanel', v: 'Parede de limite', s: 'Leve e isolada.', f: 1, parte: 'empena', lado: 1, p: [10, LJ + 1.4, -2]},
      {l: 'Núcleo', v: 'Elevador e escada', s: 'No centro do edifício.', f: 2, parte: 'paredes', p: [1.3, LJ + 1.4, 9.1]}],
-    [{l: 'Cobertura', v: '8 pontos', s: 'Humidade sob a membrana.', f: 4, parte: 'paredes', p: [-9.1, LJ + 0.25, 6.4]},
-     {l: 'Junta de fachada', v: '6 pontos', s: 'Humidade na junta.', f: 3, parte: 'laje', p: [-8.6, LJ / 2, 9.15]},
+    [{l: 'Cobertura', v: '8 pontos', s: 'Humidade sob a membrana.', f: 4, parte: 'paredes', p: [9.1, LJ + 0.25, 6.4]},
+     {l: 'Junta de fachada', v: '6 pontos', s: 'Humidade na junta.', f: 3, parte: 'laje', p: [8.6, LJ / 2, 9.15]},
      {l: 'Casa 2.3', v: '20,1 °C, 58 % HR', s: 'Valores de exemplo.', f: 2, parte: 'paredes', p: [-2, LJ + 2.4, 9.2]}],
     [{l: '38 kWp', v: 'Produção partilhada', s: 'Repartida a cada 15 minutos.', f: 4, parte: 'paredes', p: [-4.9, LJ + 0.95, 2.2]},
      {l: 'T2', v: '71,5 \u2030', s: 'A parte do sol de um T2.', f: 1, parte: 'paredes', p: [-4.8, LJ + 1, 9.2]},
      {l: 'T1', v: '53,5 \u2030', s: 'A parte do sol de um T1.', f: 1, parte: 'paredes', p: [6.1, LJ + 0.8, 9.2]}],
-    [{l: 'Servidor local', v: 'Dentro do edifício', s: 'Sem depender da internet.', f: 0, parte: 'paredes', p: [1.3, LJ + 1.3, 9.1]},
-     {l: 'Casa 2.3', v: 'Só o inquilino', s: 'Vê as leituras do interior.', f: 2, parte: 'paredes', p: [-4.8, LJ + 1.5, 9.1]},
-     {l: 'Administrador', v: 'Estados e alertas', s: 'Não vê o interior das casas.', f: 0, parte: 'laje', p: [LX, LY, LZ]}]
+    [{l: 'Casa 2.3', v: 'Só o inquilino', s: 'Vê as leituras do interior.', f: 2, parte: 'paredes', p: [-4.8, LJ + 1.5, 9.1]},
+     {l: 'Administrador', v: 'Estados e alertas', s: 'Não vê o interior das casas.', f: 0, parte: 'laje', p: [LX, LY, -LZ]},
+     {l: 'Servidor local', v: 'Dentro do edifício', s: 'Sem depender da internet.', f: 0, parte: 'paredes', p: [1.3, LJ + 1.3, 9.1]}]
   ];
   var DESC = [
     'Edifício de habitação com painéis solares na cobertura.',
@@ -520,8 +506,8 @@ a{color:var(--ink)}
   };
   /* Margens do enquadramento [cima, direita, baixo, esquerda], em fração da altura (cima, baixo) e da largura (lados).
      Ecrã largo: o edifício troca de lado com a legenda. Ecrã estreito: o edifício ocupa a faixa de cima. */
-  var MARG_L = [[0.16, 0.05, 0.08, 0.5], [0.1, 0.5, 0.06, 0.06], [0.1, 0.05, 0.03, 0.5], [0.14, 0.5, 0.1, 0.08], [0.12, 0.06, 0.1, 0.5], [0.3, 0.24, 0.06, 0.24]];
-  var MARG_E = [[0.2, 0.07, 0.04, 0.07], [0.06, 0.07, 0.04, 0.07], [0.06, 0.07, 0.02, 0.07], [0.06, 0.07, 0.04, 0.07], [0.06, 0.07, 0.04, 0.07], [0.08, 0.1, 0.06, 0.1]];
+  var MARG_L = [[0.16, 0.05, 0.08, 0.5], [0.1, 0.5, 0.06, 0.06], [0.1, 0.08, 0.06, 0.5], [0.14, 0.5, 0.1, 0.08], [0.12, 0.06, 0.1, 0.5], [0.3, 0.24, 0.06, 0.24]];
+  var MARG_E = [[0.2, 0.1, 0.04, 0.07], [0.06, 0.1, 0.04, 0.07], [0.05, 0.1, 0.05, 0.07], [0.06, 0.1, 0.04, 0.07], [0.12, 0.1, 0.04, 0.07], [0.12, 0.1, 0.06, 0.1]];
   var MARG_P = [0.05, 0.04, 0.05, 0.04];
   function estado(s, estreito) {
     s = Math.max(0, Math.min(5, s));
@@ -571,7 +557,7 @@ a{color:var(--ink)}
     return [[-fx - 1.65 * m, fx + 1.65 * m], [0, topo + 1.2 * m], [-9.15 - 1.65 * m, 9.15 + 1.65 * m]];
   }
   /* Câmara ortográfica: azimute e elevação do estado, enquadramento ajustado à caixa do modelo.
-     Com foco, a câmara aproxima-se da cobertura: corta a base e o lado de fora do edifício. */
+     Com foco, a câmara aproxima-se da cobertura: corta um pouco da base e, no ecrã largo, o lado de fora. */
   function camara(st, w, h, estreito) {
     var az = st.az * RAD, el = st.el * RAD, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
     var c = [sa * ce, se, -ca * ce], r = [-ca, 0, -sa], u = [-se * sa, ce, se * ca];
@@ -582,9 +568,8 @@ a{color:var(--ink)}
       x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
     }
     if (st.foco > 0.001) {
-      var cx = (x1 - x0) * (estreito ? 0.12 : 0.3) * st.foco;
-      if (estreito) { x0 += cx / 2; x1 -= cx / 2; } else x1 -= cx;
-      y0 += (y1 - y0) * (estreito ? 0.2 : 0.36) * st.foco;
+      if (!estreito) x1 -= (x1 - x0) * 0.12 * st.foco;
+      y0 += (y1 - y0) * (estreito ? 0.06 : 0.3) * st.foco;
     }
     var m = [st.m[0] * h, st.m[1] * w, st.m[2] * h, st.m[3] * w], aw = Math.max(40, w - m[1] - m[3]), ah = Math.max(40, h - m[0] - m[2]);
     var k = Math.max((x1 - x0) / aw, (y1 - y0) / ah);
@@ -685,7 +670,6 @@ a{color:var(--ink)}
   /* Cartões de dados: um só aberto de cada vez, ao passar, ao tocar ou ao focar; Escape ou um toque fora fecha.
      Os pontos de cada passo vivem dentro da secção desse passo, para a ordem de tabulação seguir a história. */
   var marcador = document.getElementById('marcador'), secoes = [].slice.call(document.querySelectorAll('.palco .passo')), PT = [], GRUPOS = [];
-  var fila = document.getElementById('facto-fila'), FACTOS = [].slice.call(document.querySelectorAll('[data-fact]'));
   var aberto = null, fixo = false, focoPendente = null, nId = 0;
   function no(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function cartao(d) {
@@ -697,44 +681,46 @@ a{color:var(--ink)}
     c.appendChild(document.createTextNode(d.s));
     return c;
   }
-  function botaoDados(cls, d, attr) {
+  function preencher(c, d) {
+    var v = no('strong', 'valor');
+    c.textContent = '';
+    v.textContent = d.v;
+    c.appendChild(v);
+    c.appendChild(document.createTextNode(d.s));
+  }
+  function botaoDados(cls, attr, valor) {
     var b = no('button', cls);
     b.type = 'button';
-    b.setAttribute(attr, '');
+    b.setAttribute(attr, valor);
     b.setAttribute('aria-expanded', 'false');
     return b;
   }
   PONTOS.forEach(function (lista, k) {
-    var sec = secoes[k], fichas = sec.querySelector('.fichas'), grupo = no('div', 'pontos');
-    sec.insertBefore(grupo, sec.firstChild);
+    var sec = secoes[k], fichas = sec.querySelector('.fichas'), filaK = sec.querySelector('.cartao-fila'), grupo = no('div', 'pontos');
+    sec.insertBefore(grupo, sec.querySelector('.vista'));
     GRUPOS.push(grupo);
     lista.forEach(function (d, i) {
-      var w = no('div', 'ponto'), b = botaoDados('ponto-b', d, 'data-hotspot'), c = cartao(d), q = no('span', 'ponto-q'), l = no('span', 'ponto-l');
+      var w = no('div', 'ponto'), b = botaoDados('ponto-b', 'data-hotspot', ''), c = cartao(d), q = no('span', 'ponto-q'), l = no('span', 'ponto-l');
       l.textContent = d.l;
       b.appendChild(q); b.appendChild(l);
       b.setAttribute('aria-controls', c.id);
       w.appendChild(b); w.appendChild(c);
       grupo.appendChild(w);
       PT.push({d: d, k: k, i: i, w: w, b: b, c: c});
-      if (!fichas) return;
-      var fw = no('div', 'ficha-w'), fb = botaoDados('ficha', d, 'data-chip'), fc = cartao(d);
+      if (!fichas || !filaK) return;
+      /* A ficha escreve o valor na linha do passo, no lugar da frase */
+      var fb = botaoDados('ficha', 'data-chip', k + ':' + i);
       fb.textContent = d.l;
-      fb.setAttribute('aria-controls', fc.id);
-      fw.appendChild(fb); fw.appendChild(fc);
-      fichas.appendChild(fw);
+      fb.setAttribute('aria-controls', filaK.id);
+      fichas.appendChild(fb);
     });
   });
-  /* Factos do fecho: no telemóvel o cartão é a linha partilhada por baixo da fila */
-  FACTOS.forEach(function (b) { b.setAttribute('data-cartao', b.getAttribute('aria-controls')); });
-  function ligarFactos() {
-    FACTOS.forEach(function (b) { b.setAttribute('aria-controls', mqEstreito.matches ? fila.id : b.getAttribute('data-cartao')); });
-  }
-  ligarFactos();
-  if (mqEstreito.addEventListener) mqEstreito.addEventListener('change', function () { fechar(); ligarFactos(); fundoDepois(); });
+  if (mqEstreito.addEventListener) mqEstreito.addEventListener('change', function () { fechar(); fundoDepois(); });
   function cartaoDe(b) { return document.getElementById(b.getAttribute('aria-controls')); }
+  function dadosDe(b) { var ki = (b.getAttribute('data-chip') || '').split(':'); return PONTOS[+ki[0]] && PONTOS[+ki[0]][+ki[1]]; }
   function botaoDe(t) {
     while (t && t !== document) {
-      if (t.nodeType === 1 && t.hasAttribute('aria-controls') && t.hasAttribute('aria-expanded') && (t.hasAttribute('data-hotspot') || t.hasAttribute('data-chip') || t.hasAttribute('data-fact'))) return t;
+      if (t.nodeType === 1 && t.hasAttribute('aria-controls') && t.hasAttribute('aria-expanded') && (t.hasAttribute('data-hotspot') || t.hasAttribute('data-chip'))) return t;
       t = t.parentNode;
     }
     return null;
@@ -743,36 +729,22 @@ a{color:var(--ink)}
     if (!aberto) return;
     var c = cartaoDe(aberto);
     aberto.setAttribute('aria-expanded', 'false');
-    if (c) { c.classList.remove('aberto'); if (c === fila) fila.innerHTML = ''; else c.hidden = true; }
+    if (c) {
+      c.classList.remove('aberto');
+      if (c.classList.contains('cartao-fila')) { c.textContent = ''; c.parentNode.classList.remove('dados'); } else c.hidden = true;
+    }
     aberto = null; fixo = false;
-  }
-  function tapaBotao(r, w) {
-    var sec = w.closest('.passo, .fecho'), bt = sec && sec.querySelector('.botao');
-    if (!bt) return false;
-    var q = bt.getBoundingClientRect();
-    return r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top;
   }
   function encaixar(c, b) {
     var M = 12, vw = window.innerWidth, vh = window.innerHeight, w = b.parentNode, r;
-    c.classList.remove('acima', 'abaixo', 'esq');
+    c.classList.remove('acima', 'esq');
     c.style.setProperty('--dx', '0px');
-    if (w.classList.contains('ponto')) {
-      if (w.getAttribute('data-lado') === 'esq') c.classList.add('esq');
-      r = c.getBoundingClientRect();
-      if (r.right > vw - M && !c.classList.contains('esq')) { c.classList.add('esq'); r = c.getBoundingClientRect(); }
-      if (r.left < M && c.classList.contains('esq')) { c.classList.remove('esq'); r = c.getBoundingClientRect(); }
-      if (w.getAttribute('data-acima') === '1' || r.bottom > vh - M) { c.classList.add('acima'); r = c.getBoundingClientRect(); }
-      if (r.top < M && c.classList.contains('acima')) c.classList.remove('acima');
-    } else {
-      /* Fichas e factos: por baixo, para não tapar a frase; por cima só se não couber ou se tapasse o botão */
-      c.classList.add('abaixo');
-      r = c.getBoundingClientRect();
-      if (r.bottom > vh - M || tapaBotao(r, w)) {
-        c.classList.remove('abaixo');
-        r = c.getBoundingClientRect();
-        if (r.top < M) c.classList.add('abaixo');
-      }
-    }
+    if (w.getAttribute('data-lado') === 'esq') c.classList.add('esq');
+    r = c.getBoundingClientRect();
+    if (r.right > vw - M && !c.classList.contains('esq')) { c.classList.add('esq'); r = c.getBoundingClientRect(); }
+    if (r.left < M && c.classList.contains('esq')) { c.classList.remove('esq'); r = c.getBoundingClientRect(); }
+    if (w.getAttribute('data-acima') === '1' || r.bottom > vh - M) { c.classList.add('acima'); r = c.getBoundingClientRect(); }
+    if (r.top < M && c.classList.contains('acima')) c.classList.remove('acima');
     r = c.getBoundingClientRect();
     var dx = r.left < M ? M - r.left : r.right > vw - M ? vw - M - r.right : 0;
     if (dx) c.style.setProperty('--dx', dx.toFixed(1) + 'px');
@@ -782,14 +754,16 @@ a{color:var(--ink)}
     if (aberto !== b) {
       var c = cartaoDe(b);
       if (!c) return;
-      if (c === fila) {
-        var origem = document.getElementById(b.getAttribute('data-cartao'));
-        fila.innerHTML = origem ? origem.innerHTML : '';
+      if (c.classList.contains('cartao-fila')) {
+        var d = dadosDe(b);
+        if (!d) return;
+        preencher(c, d);
+        c.parentNode.classList.add('dados');
       } else {
         c.hidden = false;
         encaixar(c, b);
-        void c.offsetWidth;
       }
+      void c.offsetWidth;
       c.classList.add('aberto');
       b.setAttribute('aria-expanded', 'true');
       aberto = b;
@@ -1118,14 +1092,16 @@ a{color:var(--ink)}
         .fromTo(o, {s: k - 1}, {s: k, duration: 0.5, ease: 'power2.inOut'}, t + 0.2)
         .fromTo(textos[k], {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.22, ease: 'power2.out'}, t + 0.58);
     }
-    tl.set({}, {}, caps.length - 1);
+    /* O último passo fica parado tanto tempo como os outros antes de o palco se soltar */
+    var TOTAL = caps.length - 0.75;
+    tl.set({}, {}, TOTAL);
 
     /* Quem chega a uma legenda, a uma ficha ou a um ponto pelo teclado é levado ao passo deles */
     caps.forEach(function (c, i) {
       c.addEventListener('focusin', function () {
         if (c.classList.contains('ativo')) return;
         var gat = tl.scrollTrigger;
-        window.scrollTo(0, gat.start + (gat.end - gat.start) * i / (caps.length - 1));
+        window.scrollTo(0, gat.start + (gat.end - gat.start) * i / TOTAL);
       });
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { remedir(); ScrollTrigger.refresh(); pedir(); });
