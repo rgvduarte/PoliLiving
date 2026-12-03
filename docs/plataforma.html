@@ -97,7 +97,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 /* estrutura */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
 .side{height:100vh;overflow-y:auto;overscroll-behavior:contain;background:var(--concrete-100);padding:32px 16px 24px;display:flex;flex-direction:column}
-.side>.logo{margin:0 12px}
+.side>.logo{margin:-12px 12px;padding:12px 0}
 .whoami{font-size:15px;color:var(--steel);margin:24px 12px 0;line-height:1.4}
 .whoami strong{display:block}
 .nav{margin-top:16px}
@@ -114,7 +114,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .bnav,.more{display:none}
 main{display:block;padding:48px 48px 128px;max-width:1280px;width:100%}
 .sim{font-size:14px;line-height:1.45;color:var(--muted)}
-main>.sim{display:none;margin:0 0 24px}
+main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .vhead{margin:0 0 48px}
 .vtop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 .lede{font-size:20px;line-height:1.45;margin:12px 0 0;max-width:64ch;color:var(--steel);text-wrap:pretty}
@@ -126,7 +126,7 @@ main>.sim{display:none;margin:0 0 24px}
 .sp{margin-top:64px}
 .stack>*+*{margin-top:48px}
 .mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
-.cap{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0;max-width:68ch}
+.cap{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0;max-width:60ch}
 .hero{font-size:48px;line-height:1.05;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .lbl{font-weight:600;color:var(--ink)}
 .big{font-size:20px;line-height:1.45;color:var(--steel);max-width:32ch;text-wrap:pretty}
@@ -141,7 +141,7 @@ main>.sim{display:none;margin:0 0 24px}
 .pm .v{transform-box:fill-box;transform-origin:center;transition:transform 200ms var(--ease)}
 .how[open] .pm .v{transform:scaleY(0)}
 .how-b{padding:8px 0 32px}
-.how-b>p,.how-b .txt{max-width:68ch}
+.how-b>p,.how-b .txt{max-width:60ch}
 .how-b>p+p{margin-top:12px}
 .how-b h2{font-size:18px;margin:0 0 12px}
 
@@ -197,11 +197,11 @@ main>.sim{display:none;margin:0 0 24px}
 .est{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:48px;align-items:start}
 .est-r{position:sticky;top:24px}
 .est .three{aspect-ratio:16/10}
-.flhead{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
+.flhead{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
 .flhead span:last-child{text-align:right}
 .fr .fl{font-size:14px;font-weight:400;color:var(--muted)}
 .flh{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
-.fr{display:grid;grid-template-columns:40px 32px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:44px;padding:0 8px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
+.fr{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:44px;padding:0 8px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
 .fr:hover{background:var(--concrete-100)}
 .fr[aria-selected=true]{background:var(--concrete-100)}
 .fr[aria-selected=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--orange)}
@@ -291,7 +291,7 @@ main>.sim{display:none;margin:0 0 24px}
 /* entrada */
 #login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:var(--concrete-100)}
 .card{width:min(680px,100%);padding:56px;background:var(--surface);color:var(--steel)}
-.card .logo{font-size:30px}
+.card .logo{font-size:30px;padding:12px 0;margin:-12px 0}
 .card h1{margin:48px 0 12px;font-size:32px}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 24px}
 .who button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;min-height:44px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:400 16px/1.45 var(--sans);text-align:left;cursor:pointer;transition:background-color 150ms var(--ease)}
@@ -775,7 +775,7 @@ function rulerSVG(W) {
   if (role !== 'tenant') g += `<path d="${lp}" fill="none" stroke="var(--ink)" stroke-width="1.25"/>`;
   g += `<path d="${pp}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round"/>`;
   const hx = x(hour).toFixed(1), py = y(pv(hour)).toFixed(1);
-  g += `<line x1="${hx}" x2="${hx}" y1="${RM.t - 10}" y2="${RM.t + ih}" stroke="var(--ink)" stroke-width="2"/><circle cx="${hx}" cy="${py}" r="7" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  g += `<line x1="${hx}" x2="${hx}" y1="${RM.t - 10}" y2="${RM.t + ih}" stroke="var(--ink)" stroke-width="2"/><rect x="${(+hx - 6).toFixed(1)}" y="${(+py - 6).toFixed(1)}" width="12" height="12" fill="var(--orange)" stroke="var(--surface)" stroke-width="1.5"/>`;
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
 }
 function mountRuler() {
@@ -911,7 +911,7 @@ function planSVG(W, u) {
   return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(aria.join('; '))}.">${s}</svg>`;
 }
 /* Diagrama de Gantt do plano anual, em formato horizontal: cada barra ocupa o tempo que cobre, com dias de largura igual; a cor é o estado e o rótulo é o trabalho */
-const LEG_GANTT = `<span>${swatch(3)}Em dia, agendada ou com ordem criada</span><span>${swatch(2)}Pendente</span>`;
+const LEG_GANTT = `<span>${swatch(3)}Em dia, agendada ou com ordem criada</span><span>${swatch(5)}Pendente</span>`;
 function ganttSVG(w) {
   const W = Math.max(760, w), L = 196, top = 60, rh = 44, H = top + maint.length * rh + 30;
   const a0 = new Date(2026, 10, 1), a1 = new Date(2027, 11, 1), x = d => L + (d - a0) / (a1 - a0) * (W - L - 8);
@@ -925,10 +925,10 @@ function ganttSVG(w) {
   maint.forEach((mt, i) => {
     const y = top + i * rh;
     g += `<text x="0" y="${y + rh / 2 + 5}" class="t15">${esc(mt.short)}</text><line x1="0" x2="${W}" y1="${y + rh}" y2="${y + rh}" stroke="var(--line)"/>`;
-    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="${mt.st === 'Pendente' ? 'url(#hz-or)' : 'var(--concrete-300)'}" stroke="var(--ink)"/>`; });
+    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="${mt.st === 'Pendente' ? 'url(#hz-mu)' : 'var(--concrete-300)'}" stroke="var(--ink)"/>`; });
   });
   const xt = x(new Date(2026, 11, 1, 14, 15)).toFixed(1);
-  g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="var(--orange)" stroke-width="2"/><text x="${(+xt + 6).toFixed(1)}" y="${H - 8}" class="t15">Hoje, 1 de dezembro</text>`;
+  g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="var(--ink)" stroke-width="2"/><text x="${(+xt + 6).toFixed(1)}" y="${H - 8}" class="t15">Hoje, 1 de dezembro</text>`;
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
 }
 
@@ -1375,7 +1375,7 @@ const VIEWS = {
         <section class="c612" aria-labelledby="h-mov"><h2 id="h-mov">Movimentos</h2>${part('fd-mov', fdMov)}</section>
       </div>
       <p class="cap sp">Valores sem IVA. ${IVA}</p>
-      ${mais(`<section aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16"')}</section>
+      ${mais(`<section aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16 txt"')}</section>
       <section class="sp" aria-labelledby="h-ob"><h2 id="h-ob">Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v)]), 'Obras previstas com o fundo')}<p class="cap">Estimativas ilustrativas, a orçamentar.</p></section>`)}`;
     }
   },
@@ -1476,8 +1476,8 @@ const VIEWS = {
           ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
       </div>
-      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2>${part('cs-block', () => consentBlock(U(ME)))}${part('acc-log', accLog, 'div', 'class="mt24"')}</section>
-      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje)}</section>`, 'acessos')}`;
+      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2>${part('cs-block', () => consentBlock(U(ME)), 'div', 'class="txt"')}${part('acc-log', accLog, 'div', 'class="mt24"')}</section>
+      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
     mount() { paint($('#plan'), w => planSVG(w, U(ME))); }
   },

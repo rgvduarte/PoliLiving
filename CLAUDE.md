@@ -8,7 +8,7 @@ Regras curtas:
 - Português europeu, sem travessões nem duplo hífen. Nunca "Vigobloco": dizer "pré-fabricado". Sempre "Baupanel".
 - Nenhuma ferramenta, skill, assistente ou repositório nomeado nas páginas. Único crédito permitido: "Dados meteorológicos: Open-Meteo".
 - three.js r128 UMD e GSAP 3.12.5 por cdnjs ficam fixos. Não migrar APIs nem acrescentar bundler ou frameworks.
-- Simples: uma ideia por ecrã. A landing tem orçamento de 240 palavras visíveis a 390 px.
+- Simples: uma ideia por ecrã. A landing tem orçamento de 300 palavras visíveis a 390 px.
 - Na plataforma, selecionar uma fração ou mudar a hora atualiza no lugar, sem a página saltar. Em ecrãs tácteis o 3D roda sozinho e a lista é o comando.
 - Privacidade: o administrador vê estados e alertas; leituras do interior de uma casa só com consentimento do inquilino.
 - Verificar com `tools/preview/render.js` (ver `HANDOFF.md`) antes de fazer commit. Cada push publica.
