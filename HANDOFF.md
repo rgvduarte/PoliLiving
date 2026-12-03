@@ -41,7 +41,7 @@ Passos: um nome de rota (captura da página inteira), `yNNNN` (desloca e captura
 
 ## Publicação
 
-O GitHub Pages serve a pasta `docs/` deste ramo. Cada push publica. Endereço: https://rgvduarte.github.io/PoliLiving/
+O GitHub Pages serve a pasta `docs/` deste ramo (Settings, Pages, pasta /docs). Cada push publica. Endereço: https://poli.living. No DNS do domínio só ficam os quatro A e os quatro AAAA do GitHub e o CNAME www; os A 15.197.148.33 e 3.33.130.190 (estacionamento do registador) impedem o certificado HTTPS.
 
 ## Por fazer ou a confirmar
 
