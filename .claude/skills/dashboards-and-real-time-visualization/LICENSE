@@ -1,0 +1,5 @@
+MIT License
+
+Copyright (c) 2026 OpenAI
+
+Source: github.com/openai/plugins, plugin build-web-data-visualization. The plugin manifest declares the MIT license; the repository ships no LICENSE file. Only the dashboards-and-real-time-visualization skill, five foundation references and one checklist template were copied here. Links to other skills of that plugin are not installed.
