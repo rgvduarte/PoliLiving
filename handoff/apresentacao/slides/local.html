@@ -1,0 +1,35 @@
+<section id="local">
+<div class="body">
+<h2 class="t">A inteligência fica dentro do edifício.</h2>
+<div style="display:flex;align-items:center;gap:24px">
+<div class="node" style="flex:1"><p class="lbl">Sensores e equipamentos</p><p class="txt">Sensores a pilha por rádio. Inversor, bomba de calor e VMC por cabo.</p><p class="data">LoRaWAN · Zigbee · Modbus</p></div>
+<x-shape kind="arrow-right" style="background:#141414;width:56px;height:28px;flex:none"></x-shape>
+<div class="node hub" style="flex:1.2"><p class="lbl">Servidor local</p><p class="txt">Um mini PC na zona técnica. Recolhe, guarda e analisa. Um modelo de linguagem aberto escreve os textos, durante a noite.</p><p class="data">Home Assistant · modelo aberto</p></div>
+<x-shape kind="arrow-right" style="background:#141414;width:56px;height:28px;flex:none"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="node"><p class="lbl">Relatório de cada casa</p></div>
+<div class="node"><p class="lbl">Painel de gestão</p></div>
+<div class="node"><p class="lbl">Ecrã da entrada</p></div>
+</div>
+</div>
+<div class="grow"></div>
+<div class="cols">
+<div class="col"><p class="lbl">Funciona sem internet</p><p class="txt">Uma ligação 4G dedicada serve só para atualizações e para enviar alertas.</p></div>
+<div class="col"><p class="lbl">Os dados não saem do prédio</p><p class="txt">O que se passa dentro de cada casa fica no servidor. Quem gere recebe alertas, não leituras.</p></div>
+<div class="col sigc"><p class="lbl">Custa pouco a operar</p><p class="txt">Cerca de 25 € de eletricidade e 120 € de dados por ano, sem IVA.</p></div>
+</div>
+</div>
+<div class="cart">
+<div class="mark"><div class="sq"></div><div class="mw"><p class="mk-b">Poli</p><p class="mk-l">Living</p></div></div>
+<p class="cart-k">Folha</p>
+<p class="cart-n">09</p>
+<div class="cart-sp"></div>
+<div class="fields">
+<div class="f"><p class="k">Projeto</p><p class="v">Renda Acessível</p></div>
+<div class="f"><p class="k">Tema</p><p class="v">Sistema local</p></div>
+<div class="f"><p class="k">Data · Versão</p><p class="vm">30.11.2026 · V1</p></div>
+</div>
+<div class="by"><p class="k">Uma marca</p><img src="/_blob/be1d0a895237290b1fa398e27df0cfb4" alt="Poliune Solid Works"></div>
+</div>
+<aside>Arquitetura: Home Assistant como núcleo, ChirpStack para os sensores LoRaWAN, e um modelo de linguagem de pesos abertos (Qwen, Llama, Gemma ou Mistral, de 7 a 14 mil milhões de parâmetros) a correr em lote durante a noite. Não é preciso placa gráfica: um mini PC de 500 a 800 euros chega. O Claude não corre localmente; por isso o modelo é aberto. Rede própria do edifício, separada da internet dos moradores.</aside>
+</section>

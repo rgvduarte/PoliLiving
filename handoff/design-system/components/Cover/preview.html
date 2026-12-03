@@ -1,0 +1,38 @@
+<!-- @dsCard height=300 -->
+<div class="cv">
+  <svg class="art" viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+    <!--
+      blocks: concrete-300 slabs 480x48 (space-12 tall) stacked as four floors, ink core 96x300 (space-24 wide), orange 96x96 (the core block, space-24), concrete-100 ground slab; radius-none.
+      arrangement: a section through the building: four floor slabs separated by space-8 storeys, the dark core crossing them, orange the lift core at the top; bleeds off the right edge.
+      pattern: hairline drafting grid (precise, technical: the plans' floor grid, README "a folha de desenho") as plus marks at space-8 pitch over the storeys, in draft.
+      steps and radii: space-8 (32px) grid pitch, space-12 slab height, space-24 core width, radius-none.
+    -->
+    <rect class="c100" x="480" y="276" width="480" height="24"/>
+    <rect class="c300" x="480" y="0" width="480" height="24"/>
+    <rect class="c300" x="480" y="84" width="480" height="24"/>
+    <rect class="c300" x="480" y="168" width="480" height="24"/>
+    <rect class="c300" x="480" y="252" width="480" height="24"/>
+    <rect class="ink" x="736" y="0" width="96" height="300"/>
+    <rect class="orange" x="736" y="0" width="96" height="96"/>
+    <g class="grid">
+      <path d="M512 54h8M516 50v8 M576 54h8M580 50v8 M640 54h8M644 50v8 M704 54h8M708 50v8 M864 54h8M868 50v8 M928 54h8M932 50v8"/>
+      <path d="M512 138h8M516 134v8 M576 138h8M580 134v8 M640 138h8M644 134v8 M704 138h8M708 134v8 M864 138h8M868 134v8 M928 138h8M932 134v8"/>
+      <path d="M512 222h8M516 218v8 M576 222h8M580 218v8 M640 222h8M644 218v8 M704 222h8M708 218v8 M864 222h8M868 218v8 M928 222h8M932 218v8"/>
+    </g>
+  </svg>
+  <div class="txt">
+    <div class="name">PoliLiving</div>
+    <div class="tag">Casas que duram. Uma marca Poliune.</div>
+  </div>
+</div>
+<style>
+  html,body{margin:0;background:var(--surface)}
+  .cv{position:relative;width:960px;height:300px;background:var(--surface);overflow:hidden;font-family:var(--font-sans)}
+  .art{position:absolute;inset:0}
+  .c100{fill:var(--concrete-100)} .c300{fill:var(--concrete-300)} .ink{fill:var(--ink)} .orange{fill:var(--orange)}
+  rect{rx:var(--radius-none)}
+  .grid path{stroke:var(--draft);stroke-width:1;fill:none}
+  .txt{position:absolute;left:40px;bottom:36px;max-width:420px}
+  .name{font-weight:300;font-size:72px;line-height:.95;letter-spacing:-.035em;color:var(--ink)}
+  .tag{margin-top:14px;font-size:14px;line-height:1.4;color:var(--muted)}
+</style>
