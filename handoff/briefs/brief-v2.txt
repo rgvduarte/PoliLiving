@@ -143,3 +143,13 @@ Facts from the execution project (arquitetura, folhas 1 a 16, 12.11.2026, planta
 - "Edificio tipo": the same block repeats on other plots; this is the model, Pombal is the first.
 Do not reproduce the architect's drawing: redraw a schematic plan in the design-system line style (ink lines, concrete fills, one orange accent), no dimensions text except the areas.
 Word budget raised to 300 visible words at 390 px (was 240). One idea per screen stays.
+
+
+=== LANDING v6: APRESENTACAO DO PRODUTO COMPLETO (client, 4 Dec 2026, last section wins) ===
+Client words (translated): the landing must present the whole product, not only the technology. PoliLiving is a full offer for municipalities: fast factory-made construction with good thermal insulation, fully equipped kitchens, durable and good-looking finishes, building systems for efficiency and sustainability, and the management technology as an add-on. Affordable housing for rent or for sale, depending on each municipality. Pombal is the pilot; the aim is to present it municipality by municipality. Blocks are replicable and can be joined side by side and one behind the other, at controlled cost. Commercial tone, not cringe.
+Applied:
+- Story beats: 0 hero "Casas que duram." (habitação acessível para municípios, projeto-piloto em Pombal; chips Edifício-tipo, Renda ou venda, Chave na mão; button "Pedir apresentação" by email), 1 Feito em fábrica (menos tempo em obra, custo controlado, Baupanel com isolamento), 2 Quatro casas por piso (prontas a habitar, cozinha equipada, acabamentos duráveis), 3 O edifício mede-se a si próprio (sensores e plataforma incluídos, privacidade), 4 Eficiente de raiz (isolamento, VMC, bomba de calor, solar), 5 Repete-se onde for preciso (3D: one block joined at the gable and a row behind rise floor by floor).
+- "Chave na mão." band: Construção, Casa pronta, Gestão.
+- "Custos por casa." section: T1, T2, Piso (2 T1 + 2 T2), Edifício (16 casas), each "Em estudo" until costs are closed. Values, when published, without VAT plus "Acresce IVA à taxa em vigor."
+- Closing: "Um edifício-tipo para o seu município." with "Pedir apresentação" and "Ver a plataforma".
+- No invented figures (no energy class, no build time in months, no prices). Word budget stays 300 visible words at 390 px.
