@@ -199,7 +199,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .est .three{aspect-ratio:16/10}
 .flhead{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
 .flhead span:last-child{text-align:right}
-.fr .fl{font-size:14px;font-weight:400;color:var(--muted)}
+.fr .fl{display:block;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
 .flh{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
 .fr{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:44px;padding:0 8px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
 .fr:hover{background:var(--concrete-100)}
@@ -222,6 +222,30 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .figs dt{font-size:14px;color:var(--muted)}
 .figs dd{margin:4px 0 0;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink)}
 .sel-act{margin-top:24px;min-height:44px}
+/* Causa provável: o que o assistente local verificou e o que propõe, no lugar da fração */
+.dx{margin-top:32px;padding-top:16px;border-top:1px solid var(--line-strong)}
+.dx h3{font-size:14px;font-weight:600;color:var(--muted)}
+.dx .dx-c{margin:4px 0 0;font-size:20px;line-height:1.35;font-weight:600;color:var(--ink);max-width:36ch;text-wrap:pretty}
+.dx .meta{max-width:60ch}
+.dx .how{margin-top:16px}
+.dx .how summary{min-height:44px}
+.dx .how-b{padding:0 0 8px}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.ck b{font-weight:600;color:var(--ink)}
+.ck .v{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.ck .v.x{font-weight:400;color:var(--muted)}
+.ck .v.q{font-weight:400;color:var(--steel)}
+.ck p{grid-column:1 / -1;margin:0;font-size:14px;line-height:1.45;color:var(--steel);max-width:60ch}
+.acts{list-style:none;margin:8px 0 0;padding:0}
+.acts>li{padding:16px 0;border-top:1px solid var(--line)}
+.acts>li>p{margin:0;max-width:60ch}
+.acts b{font-weight:600;color:var(--ink)}
+.acts .tbtn{margin-top:4px}
+.msg{margin:12px 0 0;padding:16px;background:var(--concrete-100);color:var(--steel);max-width:60ch}
+.msg h4{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--ink)}
+.msg p{margin:0}
+.acts .btns{margin-top:12px}
 
 /* 3D */
 .v3{position:relative}
@@ -274,6 +298,16 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .cl .v{white-space:nowrap;font-size:15px}
 .gantt{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
 .gantt svg,.plan svg{display:block}
+/* Corte 3D da casa: o modelo por baixo, as leituras de cada divisão por cima, em texto */
+.plan.p3{position:relative;aspect-ratio:4/3}
+.plan.p3 canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.plan.p3.rodar canvas{cursor:grab}
+.plan.p3.rodar canvas:active{cursor:grabbing}
+.rls{position:absolute;inset:0;pointer-events:none}
+.rl{position:absolute;left:0;top:0;margin:0;padding:4px 8px;background:var(--surface);font-size:14px;line-height:1.3;color:var(--steel);text-align:center;white-space:nowrap}
+.rl b{display:block;font-weight:600;color:var(--ink)}
+.rl .w{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;color:var(--danger)}
+.rls.sm .rl .t{display:none}
 .plan svg.sm .t14,.plan svg.sm .t15,.plan svg.sm .tcr{font-size:12.5px}
 
 /* folha A4 e ecrã */
@@ -359,6 +393,7 @@ h1{font-size:28px}
 .est .v3{margin:0 0 16px}
 .est .btn.rot{right:16px;bottom:8px}
 .figs dd{font-size:20px}
+.rl{padding:2px 6px;font-size:13px}
 .steps{margin-left:0}
 .screen{padding:24px}
 }
@@ -473,7 +508,7 @@ const stamp = (u, kind) => { const s = readState(u, kind); return `<span class="
 
 /* Edifício e frações (valores ilustrativos) */
 const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
-const AREA = {T1: 65, T2: 87};
+const AREA = {T1: 66, T2: 87};
 const units = [];
 for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
   const id = `${f}.${q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
@@ -507,7 +542,7 @@ let comms = [
 ];
 const runs = [
   {t: '03:10', what: 'Relatórios mensais de 13 frações, em 4 línguas', st: 'Concluída', night: true},
-  {t: '03:02', what: 'Resumo dos alarmes em ordens de trabalho', st: 'Concluída', night: true},
+  {t: '03:02', what: 'Causas prováveis dos alertas e propostas de ordens de trabalho', st: 'Concluída', night: true},
   {t: '02:55', what: 'Textos do ecrã da entrada e dos ecrãs das casas', st: 'Concluída', night: true},
   {t: '00:00', what: 'Partilha solar: fecho do dia anterior, 96 intervalos', st: 'Concluída', night: true}
 ];
@@ -632,7 +667,7 @@ function loadWeather() {
 
 
 /* Estado da interface */
-const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
+const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, dx: {orders: {}, sent: {}, open: false}, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
 let role = null, moreOpen = false;
 const RMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
 const FINE = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
@@ -876,39 +911,174 @@ function spark() {
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${lp}" fill="none" stroke="var(--ink)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><path d="${pp}" fill="none" stroke="var(--orange)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="${hx}" x2="${hx}" y1="0" y2="${H}" stroke="var(--draft)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
-/* Planta da fração do inquilino: paredes Baupanel a aço, valores por divisão */
+/* Planta do T2 em metros: x ao longo da fachada da varanda, y para o interior; paredes exteriores com 0,3 m e interiores com 0,12 m.
+   Cada parede é um troço [x0, y0, x1, y1, vãos]; o lado maior dá a direção. Vão: [de, até, tipo], com p porta, j janela com peitoril a 0,9 m e v porta de varanda.
+   O mesmo desenho serve o corte 3D e a planta plana de recurso. */
+const T2P = {
+  W: 10, D: 8.7, CUT: 1.35,
+  rooms: [['Quarto', 0, 0, 4, 4.6], ['Quarto 2', 4, 0, 7.4, 4.6], ['Banho', 7.4, 0, 10, 2.6], ['Entrada', 7.4, 2.6, 10, 4.6], ['Sala', 0, 4.6, 6.2, 8.7], ['Cozinha', 6.2, 4.6, 10, 8.7]],
+  walls: [
+    [-0.3, -0.3, 10.3, 0, [[0.9, 2.9, 'v'], [4.7, 6.7, 'v'], [8.2, 9.2, 'j']]],
+    [-0.3, 8.7, 10.3, 9, []],
+    [-0.3, 0, 0, 8.7, [[1.2, 3.2, 'j'], [5.4, 7.8, 'j']]],
+    [10, 0, 10.3, 8.7, [[3.1, 4.1, 'p']]],
+    [0, 4.54, 7.46, 4.66, [[2.9, 3.7, 'p'], [5, 5.8, 'p']]],
+    [3.94, 0, 4.06, 4.54, []],
+    [7.34, 0, 7.46, 4.54, []],
+    [7.46, 2.54, 10, 2.66, [[8.1, 8.9, 'p']]]
+  ],
+  /* Mobiliário: [x0, y0, x1, y1, altura] */
+  furn: [
+    [1.9, 1.5, 3.94, 3.1, 0.5], [3.45, 1, 3.94, 1.45, 0.5], [3.45, 3.15, 3.94, 3.6, 0.5],
+    [6.4, 2.3, 7.34, 4.3, 0.5], [4.06, 2, 4.66, 3.3, 0.75],
+    [9, 1.2, 10, 2.54, 0.06], [7.46, 0.35, 7.96, 0.9, 0.85], [7.46, 1.3, 7.86, 1.95, 0.4],
+    [1.2, 7.75, 3.8, 8.7, 0.8], [1.9, 6.6, 3.1, 7.2, 0.4], [4.2, 5.3, 5.8, 6.2, 0.75],
+    [6.5, 8.1, 10, 8.7, 0.9], [6.9, 6.2, 8.9, 6.9, 0.9]
+  ]
+};
+/* Troços de uma parede cortada: [x0, y0, x1, y1, h0, h1, tipo], com s parede e g vidro */
+function wallParts([x0, y0, x1, y1, gaps]) {
+  const hz = x1 - x0 >= y1 - y0, a1 = hz ? x1 : y1, out = [], C = T2P.CUT;
+  const seg = (a, b, h0, h1, k) => out.push(hz ? [a, y0, b, y1, h0, h1, k] : [x0, a, x1, b, h0, h1, k]);
+  let c = hz ? x0 : y0;
+  gaps.forEach(([a, b, t]) => { if (a > c) seg(c, a, 0, C, 's'); if (t === 'j') { seg(a, b, 0, 0.9, 's'); seg(a, b, 0.9, C, 'g'); } else if (t === 'v') seg(a, b, 0, C, 'g'); c = b; });
+  if (a1 > c) seg(c, a1, 0, C, 's');
+  return out;
+}
+const roomRead = (u, n) => u.rooms.find(r => r.r === n);
+const roomAria = u => T2P.rooms.map(([n]) => { const d = roomRead(u, n); return d ? `${n}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${d.h > 75 ? ', alta' : ''}` : ''; }).filter(Boolean).join('; ');
+/* Planta plana, de recurso quando o navegador não desenha 3D: paredes a aço, janelas em traço, varanda a betão claro */
 function planSVG(W, u) {
-  const sm = W < 480, lh = sm ? 16 : 19, pad = 14, te = 0.3, ti = 0.12, PW = 10, PD = 8.7, S = (W - pad * 2) / (PW + te * 2), H = Math.round((PD + te * 2) * S + pad * 2);
-  const X = m => pad + (m + te) * S, Y = m => pad + (m + te) * S, L = m => m * S;
-  const R = u.tipo === 'T2' ? {Sala: [0, 0, 6, 4.6], Cozinha: [6, 0, 10, 4.6], Quarto: [0, 4.6, 3.8, 8.7], Banho: [3.8, 4.6, 6, 8.7], 'Quarto 2': [6, 4.6, 10, 8.7]} : {Sala: [0, 0, 6, 4.6], Cozinha: [6, 0, 10, 4.6], Quarto: [0, 4.6, 6, 8.7], Banho: [6, 4.6, 10, 8.7]};
-  const rect = (x0, y0, x1, y1, fill) => `<rect x="${X(x0).toFixed(1)}" y="${Y(y0).toFixed(1)}" width="${L(x1 - x0).toFixed(1)}" height="${L(y1 - y0).toFixed(1)}" fill="${fill}"/>`;
-  const run = (a0, a1, gaps, mk) => { let o = '', c = a0; gaps.forEach(([a, b]) => { o += mk(c, a); c = b; }); return o + mk(c, a1); };
-  let s = '';
-  for (const k in R) s += rect(...R[k], 'var(--surface)');
-  s += run(0, 10, [[2.6, 3.5], [4.5, 5.3], [6.7, 7.6]], (a, b) => rect(a, 4.6 - ti / 2, b, 4.6 + ti / 2, 'var(--steel)'));
-  s += run(0, 4.6, [[2.6, 3.6]], (a, b) => rect(6 - ti / 2, a, 6 + ti / 2, b, 'var(--steel)'));
-  if (u.tipo === 'T2') { s += rect(3.8 - ti / 2, 4.6, 3.8 + ti / 2, 8.7, 'var(--steel)'); s += rect(6 - ti / 2, 4.6, 6 + ti / 2, 8.7, 'var(--steel)'); } else s += rect(6 - ti / 2, 4.6, 6 + ti / 2, 8.7, 'var(--steel)');
-  const win = (x0, y0, x1, y1, horiz) => rect(x0, y0, x1, y1, 'var(--surface)') + (horiz ? `<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y((y0 + y1) / 2)}" y2="${Y((y0 + y1) / 2)}" stroke="var(--ink)"/>` : `<line x1="${X((x0 + x1) / 2)}" x2="${X((x0 + x1) / 2)}" y1="${Y(y0)}" y2="${Y(y1)}" stroke="var(--ink)"/>`);
-  const topW = [[1.5, 4], [7, 9]], botW = [[1, 2.8], [4.4, 5.4], [7.2, 9]], leftW = [[1.2, 3.4], [5.6, 7.6]], rightW = [[1.2, 3.2]];
-  s += run(-te, 10 + te, topW, (a, b) => rect(a, -te, b, 0, 'var(--steel)')) + topW.map(([a, b]) => win(a, -te, b, 0, true)).join('');
-  s += run(-te, 10 + te, botW, (a, b) => rect(a, 8.7, b, 8.7 + te, 'var(--steel)')) + botW.map(([a, b]) => win(a, 8.7, b, 8.7 + te, true)).join('');
-  s += run(0, 8.7, leftW, (a, b) => rect(-te, a, 0, b, 'var(--steel)')) + leftW.map(([a, b]) => win(-te, a, 0, b, false)).join('');
-  s += run(0, 8.7, rightW, (a, b) => rect(10, a, 10 + te, b, 'var(--steel)')) + rightW.map(([a, b]) => win(10, a, 10 + te, b, false)).join('');
-  s += `<rect x="${X(-te)}" y="${Y(-te)}" width="${L(PW + te * 2)}" height="${L(PD + te * 2)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
-  const aria = [];
-  for (const k in R) {
-    const d = u.rooms.find(r => r.r === k); if (!d) continue;
-    const [x0, y0] = R[k], bx = X(x0) + (sm ? 7 : 12), by = Y(y0) + (sm ? 20 : 26), wet = d.h > 75;
-    const lines = [[k, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
-    if (wet) {
-      const [, , x1, y1] = R[k], ix = X(x0) + 1, iy = Y(y0) + 1, iw = L(x1 - x0) - 2, ih = L(y1 - y0) - 2;
-      s += `<rect x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" fill="var(--danger)" fill-opacity="0.1" stroke="var(--danger)" stroke-width="2"/>`;
-      lines.push(['Humidade alta', 'tcr']);
-    }
+  const P = T2P, sm = W < 480, lh = sm ? 16 : 19, pad = 14, S = (W - pad * 2) / (P.W + 0.6), H = Math.round((P.D + 1.9) * S + pad * 2);
+  const X = m => pad + (m + 0.3) * S, Y = m => pad + (m + 1.6) * S, L = m => m * S;
+  const rect = (a, b, c, d, fill, x = '') => `<rect x="${X(a).toFixed(1)}" y="${Y(b).toFixed(1)}" width="${L(c - a).toFixed(1)}" height="${L(d - b).toFixed(1)}" fill="${fill}"${x}/>`;
+  let s = rect(-0.3, -1.6, P.W + 0.3, -0.3, 'var(--concrete-100)') + `<line x1="${X(-0.3).toFixed(1)}" x2="${X(P.W + 0.3).toFixed(1)}" y1="${Y(-1.6).toFixed(1)}" y2="${Y(-1.6).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/>`;
+  P.rooms.forEach(([n, a, b, c, d]) => { const r = roomRead(u, n); s += rect(a, b, c, d, 'var(--surface)'); if (r && r.h > 75) s += rect(a, b, c, d, 'var(--danger)', ' fill-opacity="0.1"'); });
+  P.furn.forEach(([a, b, c, d]) => { s += rect(a, b, c, d, 'none', ' stroke="var(--concrete-600)"'); });
+  P.walls.forEach(w => {
+    const [a, b, c, d, gaps] = w, hz = c - a >= d - b, mid = hz ? (b + d) / 2 : (a + c) / 2;
+    wallParts(w).forEach(([x0, y0, x1, y1, h0, h1, k]) => { if (k === 's' && h1 >= P.CUT) s += rect(x0, y0, x1, y1, 'var(--steel)'); });
+    gaps.filter(g => g[2] !== 'p').forEach(([p, q]) => { s += hz ? `<line x1="${X(p).toFixed(1)}" x2="${X(q).toFixed(1)}" y1="${Y(mid).toFixed(1)}" y2="${Y(mid).toFixed(1)}" stroke="var(--ink)"/>` : `<line x1="${X(mid).toFixed(1)}" x2="${X(mid).toFixed(1)}" y1="${Y(p).toFixed(1)}" y2="${Y(q).toFixed(1)}" stroke="var(--ink)"/>`; });
+  });
+  s += rect(-0.3, -0.3, P.W + 0.3, P.D + 0.3, 'none', ' stroke="var(--ink)" stroke-width="1.5"');
+  P.rooms.forEach(([n, a, b]) => {
+    const d = roomRead(u, n); if (!d) return;
+    const bx = X(a) + (sm ? 7 : 12), by = Y(b) + (sm ? 20 : 26), wet = d.h > 75;
+    const lines = [[n, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
+    if (wet) lines.push(['Humidade alta', 'tcr']);
     lines.forEach(([t, c], i) => { s += `<text x="${bx.toFixed(1)}" y="${(by + i * lh).toFixed(1)}" class="${c}">${t}</text>`; });
-    aria.push(`${k}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${wet ? ', alta' : ''}`);
+  });
+  return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(roomAria(u))}.">${s}</svg>`;
+}
+/* Corte 3D da casa do inquilino: o T2 cortado a 1,35 m do chão e visto de cima, com o corte das paredes a cheio,
+   vãos de janela e de varanda em vidro e o mobiliário em volume baixo. As leituras ficam por cima em texto, presas ao centro de cada divisão.
+   Com rato, arrastar roda o corte dentro de limites; em ecrãs tácteis fica parado e o dedo desliza a página. Desenha-se só quando muda. */
+const P3 = {r: null};
+function buildFlat() {
+  const T = THREE, P = T2P, scene = new T.Scene(), OX = P.W / 2, OZ = P.D / 2;
+  const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), steel: tok('--steel'), sky: tok('--sky'), surface: tok('--surface'), danger: tok('--danger')};
+  const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, DRAG = FINE && !COARSE;
+  const r = new T.WebGLRenderer({antialias: true, alpha: true});
+  r.setPixelRatio(Math.min(COARSE ? 1.5 : 2, window.devicePixelRatio || 1));
+  const cam = new T.OrthographicCamera(-8, 8, 8, -8, 0.1, 400);
+  const hemi = new T.HemisphereLight(0xffffff, C.c600, 0.72), sun = new T.DirectionalLight(0xffffff, 0.42);
+  sun.position.set(-30, 60, -40); scene.add(hemi, sun);
+  const L = c => new T.MeshLambertMaterial({color: c});
+  const add = (x0, y0, x1, y1, h0, h1, mat, ec) => {
+    const g = new T.BoxGeometry(x1 - x0, h1 - h0, y1 - y0), m = new T.Mesh(g, mat);
+    m.position.set((x0 + x1) / 2 - OX, (h0 + h1) / 2, (y0 + y1) / 2 - OZ);
+    if (ec) m.add(new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: ec})));
+    scene.add(m); return m;
+  };
+  /* Laje, varanda e guarda de vidro com corrimão */
+  add(-0.3, -0.3, P.W + 0.3, P.D + 0.3, -0.25, 0, L(C.c300), C.ink);
+  add(-0.3, -1.6, P.W + 0.3, -0.3, -0.2, 0, L(C.c300), C.ink);
+  const glass = new T.MeshBasicMaterial({color: C.sky, transparent: true, opacity: 0.28, depthWrite: false});
+  add(-0.3, -1.6, P.W + 0.3, -1.56, 0, 0.96, glass, C.c600);
+  add(-0.3, -1.62, P.W + 0.3, -1.54, 0.96, 1.02, L(C.c600), C.ink);
+  /* Pavimento de cada divisão; a divisão com alerta fica com um véu da cor de perigo */
+  const floors = {};
+  P.rooms.forEach(([n, x0, y0, x1, y1]) => { floors[n] = add(x0, y0, x1, y1, 0, 0.02, L(C.surface), C.c600); });
+  /* Paredes: faces a betão claro e a face de corte a cheio, como numa planta */
+  const side = L(C.c100), cut = new T.MeshBasicMaterial({color: C.steel}), wm = [side, side, cut, side, side, side];
+  P.walls.forEach(w => wallParts(w).forEach(([x0, y0, x1, y1, h0, h1, k]) => {
+    if (k === 'g') { const hz = x1 - x0 > y1 - y0, c = hz ? (y0 + y1) / 2 : (x0 + x1) / 2; if (hz) add(x0, c - 0.015, x1, c + 0.015, h0, h1, glass, C.c600); else add(c - 0.015, y0, c + 0.015, y1, h0, h1, glass, C.c600); return; }
+    add(x0, y0, x1, y1, h0, h1, h1 >= P.CUT ? wm : side, C.ink);
+  }));
+  const fm = L(C.c100);
+  P.furn.forEach(([x0, y0, x1, y1, h]) => add(x0, y0, x1, y1, 0.02, h, fm, C.c600));
+  /* Câmara ortográfica da frente da varanda, à esquerda e de cima; o enquadramento cobre todos os ângulos permitidos, para nada sair do quadro ao rodar */
+  const TGT = new T.Vector3(0, 0.55, -0.65), AZ = -18 * RAD, EL = 60 * RAD, DIST = 60, SPAN = 30 * RAD;
+  const at = (az, el) => { cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az), TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az)); cam.lookAt(TGT); cam.updateMatrixWorld(); };
+  const corners = [];
+  [-0.3, P.W + 0.3].forEach(x => [-1.6, P.D + 0.3].forEach(y => [-0.25, P.CUT].forEach(h => corners.push(new T.Vector3(x - OX, h, y - OZ)))));
+  const rgt = new T.Vector3(), upv = new T.Vector3(), tmp = new T.Vector3();
+  let ex = 0, ey = 0;
+  (DRAG ? [-SPAN, 0, SPAN] : [0]).forEach(da => (DRAG ? [EL, EL - 10 * RAD] : [EL]).forEach(el => {
+    at(AZ + da, el); rgt.setFromMatrixColumn(cam.matrixWorld, 0); upv.setFromMatrixColumn(cam.matrixWorld, 1);
+    corners.forEach(p => { tmp.copy(p).sub(TGT); ex = Math.max(ex, Math.abs(tmp.dot(rgt))); ey = Math.max(ey, Math.abs(tmp.dot(upv))); });
+  }));
+  at(AZ, EL);
+  const ctl = new T.OrbitControls(cam, r.domElement);
+  ctl.target.copy(TGT); ctl.enabled = DRAG; ctl.enablePan = false; ctl.enableZoom = false; ctl.enableDamping = false; ctl.rotateSpeed = 0.5;
+  const th = Math.atan2(Math.sin(AZ), -Math.cos(AZ)), ph = Math.PI / 2 - EL;
+  ctl.minAzimuthAngle = th - SPAN; ctl.maxAzimuthAngle = th + SPAN; ctl.minPolarAngle = ph; ctl.maxPolarAngle = ph + 10 * RAD;
+  ctl.update();
+  let lay = null, items = [];
+  const v = new T.Vector3();
+  const draw = () => r.render(scene, cam);
+  /* Cada etiqueta fica no centro da sua divisão, dentro do quadro; se duas se tocam, a de baixo desce o necessário */
+  function place() {
+    if (!lay) return;
+    const w = lay.clientWidth, h = lay.clientHeight, bx = items.map(([el, p]) => { v.copy(p).project(cam); const ew = el.offsetWidth, eh = el.offsetHeight; return {el, ew, eh, x: Math.min(w - ew / 2, Math.max(ew / 2, (v.x + 1) / 2 * w)), y: (1 - v.y) / 2 * h}; });
+    bx.sort((a, b) => a.y - b.y);
+    for (let k = 0; k < 2; k++) for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {
+      const a = bx[i], b = bx[j], ox = (a.ew + b.ew) / 2 + 4 - Math.abs(a.x - b.x), oy = (a.eh + b.eh) / 2 + 4 - (b.y - a.y);
+      if (ox > 0 && oy > 0) b.y += oy;
+    }
+    bx.forEach(b => { b.el.style.transform = `translate(${(b.x - b.ew / 2).toFixed(1)}px,${(b.y - b.eh / 2).toFixed(1)}px)`; });
   }
-  return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(aria.join('; '))}.">${s}</svg>`;
+  ctl.addEventListener('change', () => { draw(); place(); });
+  const wetC = C.surface.clone().lerp(C.danger, 0.22);
+  function attach(layer, u) {
+    lay = layer; items = [];
+    const rows = [];
+    P.rooms.forEach(([n, x0, y0, x1, y1]) => { const d = roomRead(u, n), wet = !!(d && d.h > 75); floors[n].material.color.copy(wet ? wetC : C.surface); if (d) rows.push([n, (x0 + x1) / 2, (y0 + y1) / 2, d, wet]); });
+    layer.innerHTML = rows.map(([n, , , d, wet]) => `<p class="rl"><b>${n}</b><span class="t">${un(d.t, 1, '°C')}, </span>${pct(d.h)} HR${wet ? `<span class="w">${tri('Alta')}Humidade alta</span>` : ''}</p>`).join('');
+    [...layer.children].forEach((el, i) => items.push([el, new T.Vector3(rows[i][1] - OX, 0.05, rows[i][2] - OZ)]));
+    place(); draw();
+  }
+  function size(w, h) {
+    r.setSize(w, h, false);
+    const a = w / h, m = 1.06; let hw = ex * m, hh = ey * m;
+    if (hw / hh < a) hw = hh * a; else hh = hw / a;
+    cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
+    if (lay) lay.classList.toggle('sm', w < 560);
+    draw(); place();
+  }
+  function dispose() {
+    ctl.dispose();
+    scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(mt => mt.dispose()); });
+    r.dispose(); if (r.forceContextLoss) r.forceContextLoss();
+  }
+  r.domElement.setAttribute('aria-hidden', 'true');
+  return {r, attach, size, dispose, drag: DRAG, aspect: ex / ey};
+}
+function mountPlan() {
+  const box = $('#plan'); if (!box) return;
+  const u = U(ME), flat = () => paint(box, w => planSVG(w, u));
+  if (!window.THREE || !THREE.OrbitControls) { flat(); return; }
+  try { if (!P3.r) Object.assign(P3, buildFlat()); } catch (_) { P3.r = null; flat(); return; }
+  box.classList.add('p3'); box.classList.toggle('rodar', P3.drag);
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', `Corte 3D da fração ${u.id}, com as leituras de cada divisão`);
+  box.innerHTML = '';
+  box.appendChild(P3.r.domElement);
+  box.style.aspectRatio = P3.aspect.toFixed(3);
+  const lay = document.createElement('div'); lay.className = 'rls'; box.appendChild(lay);
+  P3.attach(lay, u);
+  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) P3.size(w, h); };
+  box._r3();
+  if (RO) RO.observe(box);
 }
 /* Diagrama de Gantt do plano anual, em formato horizontal: cada barra ocupa o tempo que cobre, com dias de largura igual; a cor é o estado e o rótulo é o trabalho */
 const LEG_GANTT = `<span>${swatch(3)}Em dia, agendada ou com ordem criada</span><span>${swatch(5)}Pendente</span>`;
@@ -1149,7 +1319,7 @@ function mount3D() {
   box._r3(); V3.update();
   if (RO) RO.observe(box);
 }
-function reset3D() { if (V3.r) { try { V3.dispose(); } catch (_) {} V3.r = null; } }
+function reset3D() { if (V3.r) { try { V3.dispose(); } catch (_) {} V3.r = null; } if (P3.r) { try { P3.dispose(); } catch (_) {} P3.r = null; } }
 const live3D = () => V3.r && document.getElementById('three') && document.getElementById('three').contains(V3.r.domElement);
 
 /* Vistas do administrador */
@@ -1203,7 +1373,84 @@ function selDetail() {
     : u.consent ? `<button type="button" class="btn" data-see="${u.id}" aria-expanded="${open}" aria-controls="rooms">${open ? 'Ocultar leituras' : 'Ver leituras'}</button>`
     : u.req ? '<p class="meta">Pedido de acesso enviado ao inquilino.</p>'
     : `<button type="button" class="btn" data-req="${u.id}">Pedir acesso</button>`;
-  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>`;
+  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>${dxHTML(u)}`;
+}
+/* Causa provável. O assistente local corre no servidor do edifício, sem internet: cruza o alerta com os dados que pode ler,
+   afasta as causas que os dados não suportam e propõe a solução e as mensagens às frações envolvidas. Nada é enviado sem o administrador.
+   Sem consentimento do inquilino não usa leituras do interior: as hipóteses que dependem delas ficam por confirmar. */
+const VISITA = 'quarta-feira, 9 de dezembro';
+const MSG = {
+  '2.1': {to: '2.1', title: 'Humidade no quarto', body: `A humidade no quarto esteve alta em 6 noites. Na ${VISITA}, entre as 9h e as 10h, o técnico vai limpar a grelha da ventilação do quarto e medir o caudal. Até lá, deixe a porta do quarto entreaberta à noite e abra a janela 10 minutos de manhã.`},
+  '3.2': {to: '3.2', title: 'Troca do filtro da ventilação', body: `Na ${VISITA}, entre as 10h e as 11h, o técnico vai trocar o filtro da ventilação da sua casa. A troca leva cerca de 20 minutos.`}
+};
+function diag(u) {
+  if (!u || !u.occupied) return null;
+  const a1 = alerts.find(a => a.id === 1 && !a.done), a2 = alerts.find(a => a.id === 2 && !a.done);
+  if (u.id === '2.1' && a1) {
+    const ok = !!u.consent;
+    return {
+      cause: ok ? 'Ventilação fraca no quarto durante a noite.' : 'Provavelmente ventilação fraca no quarto; falta confirmar com as leituras do interior.',
+      used: ok ? `Usou as leituras do quarto, com o consentimento do inquilino até ${u.consent.until}, os dados da VMC e os sensores da fachada.` : 'Usou os dados da VMC e os sensores da fachada. Sem consentimento do inquilino, não usou leituras do interior.',
+      checks: [
+        ['Ventilação fraca no quarto', ok ? `O CO₂ do quarto chega a ${fmt(1380)}${NB}ppm nas mesmas noites e a extração da VMC está a 55${NB}% do caudal de projeto.` : `A extração da VMC está a 55${NB}% do caudal de projeto. O CO₂ do quarto é uma leitura do interior.`, ok ? 'Provável' : 'Por confirmar'],
+        ['Vapor de banhos ou de roupa a secar', ok ? 'O banho e a sala estão em valores normais.' : 'Precisa das leituras do interior.', ok ? 'Pouco provável' : 'Por confirmar'],
+        ['Infiltração pela fachada', 'A junta do painel junto ao quarto ficou seca, mesmo com a chuva de 30 de novembro.', 'Afastada'],
+        ['Fuga de água', 'Não houve alarme de fuga na 2.1 nem na 3.1, por cima.', 'Afastada'],
+        ['Tempo húmido', 'Nenhuma outra fração tem alerta de humidade.', 'Afastada']
+      ],
+      fix: `Limpar a grelha de extração do quarto e medir o caudal da VMC; abaixo de 80${NB}%, trocar o filtro.${a2 ? ' A troca do filtro da 3.2 fica na mesma visita.' : ''}`,
+      order: 'Verificar a VMC do quarto da fração 2.1: limpar a grelha e medir o caudal',
+      ask: !ok && !u.req,
+      msgs: a2 ? [MSG['2.1'], MSG['3.2']] : [MSG['2.1']]
+    };
+  }
+  if (u.id === '3.2' && a2) return {
+    cause: 'Filtro da VMC no fim da vida útil.',
+    used: 'Usou os dados da VMC e o plano de manutenção. Não precisou de leituras do interior.',
+    checks: [
+      ['Filtro gasto', `O filtro tem ${pct(u.vmc)} de vida e o caudal desce cerca de 3${NB}% por semana.`, 'Provável'],
+      ['Pó de obras', 'Não há obras registadas no edifício.', 'Afastada'],
+      ['Sensor com defeito', 'A leitura do filtro acompanha a descida do caudal.', 'Afastada']
+    ],
+    fix: `Trocar o filtro antes de 13 de dezembro.${a1 ? ' A verificação da VMC da 2.1 fica na mesma visita.' : ''}`,
+    order: 'Trocar o filtro da VMC da fração 3.2',
+    msgs: a1 ? [MSG['3.2'], MSG['2.1']] : [MSG['3.2']]
+  };
+  const rs = readState(u, 'energy');
+  if (rs.stale) return {
+    cause: `O contador de energia deixou de comunicar às ${hhmm(rs.at / 60)}.`,
+    used: 'Usou os dados de energia e de comunicação do edifício.',
+    checks: [
+      ['Corte de energia na fração', `O consumo total do piso ${u.f} não caiu às ${hhmm(rs.at / 60)}.`, 'Afastada'],
+      ['Falha da rede de dados do piso', `As outras frações do piso ${u.f} comunicam a cada 15 minutos.`, 'Afastada'],
+      ['Contador ou ligação do contador', 'Só este contador falha.', 'Provável']
+    ],
+    fix: 'Reiniciar a ligação do contador no quadro da fração; se não voltar até às 18:00, verificar o contador no local.',
+    order: `Verificar a ligação do contador de energia da fração ${u.id}`,
+    msgs: [],
+    note: 'Sem mensagem ao inquilino: a casa tem energia e a partilha solar acerta-se quando o contador voltar.'
+  };
+  return null;
+}
+/* Causa provável curta, para a lista de alertas e para os resumos */
+function alCause(a) {
+  const d = a.unit ? diag(U(a.unit)) : null;
+  return d ? d.cause : a.id === 3 && !a.done ? 'Folhas na caleira nascente a travar o escoamento.' : '';
+}
+function dxHTML(u) {
+  const d = diag(u); if (!d) return '';
+  const vc = v => v === 'Provável' ? 'p' : v === 'Afastada' ? 'x' : 'q';
+  const ck = `<ol class="ck">${d.checks.map(([h, ev, v]) => `<li><b>${h}</b><span class="v ${vc(v)}">${v}</span><p>${ev}</p></li>`).join('')}</ol>`;
+  const fold = `<details class="how" id="dx-ck"${state.dx.open ? ' open' : ''}><summary><svg class="pm" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg>Causas verificadas (${d.checks.length})</summary><div class="how-b">${ck}</div></details>`;
+  const ot = state.dx.orders[d.order];
+  const acts = [`<li><p><b>Solução.</b> ${d.fix}</p>${ot ? `<p class="meta">Ordem de trabalho criada às ${ot}.</p>` : `<button type="button" class="tbtn" data-dxo="${u.id}">Criar ordem de trabalho</button>`}</li>`];
+  if (d.ask) acts.push(`<li><p><b>Leituras do interior.</b> Com o consentimento do inquilino, o assistente confirma a causa.</p><button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button></li>`);
+  d.msgs.forEach(m => {
+    const t = state.dx.sent[m.to + '|' + m.title];
+    acts.push(`<li><p><b>Mensagem à fração ${m.to}.</b></p><div class="msg"><h4>${esc(m.title)}</h4><p>${esc(m.body)}</p></div>${t ? `<p class="meta">Enviada às ${t}. Aparece nos avisos da fração ${m.to}.</p>` : `<div class="btns"><button type="button" class="btn" data-dxs="${u.id}|${m.to}">Enviar à fração ${m.to}</button><button type="button" class="tbtn" data-dxe="${u.id}|${m.to}">Editar antes de enviar</button></div>`}</li>`);
+  });
+  if (d.note) acts.push(`<li><p class="meta">${d.note}</p></li>`);
+  return `<div class="dx"><h3>Causa provável</h3><p class="dx-c">${d.cause}</p><p class="meta">Assistente local, no servidor do edifício, sem internet. ${d.used}</p>${fold}<h3 class="mt24">Proposta</h3><ul class="acts">${acts.join('')}</ul></div>`;
 }
 const roomsPart = () => { const u = U(state.unit); return u && u.consent && state.showRooms === u.id ? `<div class="mt24">${roomsTable(u)}<p class="cap">Cada consulta fica registada e o inquilino vê-a.</p></div>` : ''; };
 function wxLine() {
@@ -1255,7 +1502,7 @@ function alList() {
   const showOpen = state.alertFilter === 'open', list = showOpen ? openAlerts() : alerts.filter(a => a.done);
   if (!list.length) return `<p>${showOpen ? 'Nenhum alerta aberto.' : 'Ainda sem alertas resolvidos.'}</p>`;
   const rows = list.map(a => showOpen
-    ? [mark(a.pr), `${esc(a.where)}<span class="sub">desde ${esc(a.since)}</span>`, `${esc(a.what)}.<span class="sub">${esc(a.task)}</span>`, `<button type="button" class="tbtn" data-done="${a.id}">Marcar como resolvido</button>`]
+    ? [mark(a.pr), `${esc(a.where)}<span class="sub">desde ${esc(a.since)}</span>`, `${esc(a.what)}.${alCause(a) ? `<span class="sub">Causa provável: ${esc(alCause(a))}</span>` : ''}<span class="sub">${esc(a.task)}</span>`, `<button type="button" class="tbtn" data-done="${a.id}">Marcar como resolvido</button>`]
     : [mark(a.pr), esc(a.where), `${esc(a.what)}.`, a.doneAt || '']);
   return table(showOpen ? [['Prioridade'], ['Local'], ['Alerta e tarefa'], ['Ação']] : [['Prioridade'], ['Local'], ['Alerta'], ['Resolvido em']], rows, showOpen ? 'Alertas abertos' : 'Alertas resolvidos');
 }
@@ -1479,7 +1726,7 @@ const VIEWS = {
       ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2>${part('cs-block', () => consentBlock(U(ME)), 'div', 'class="txt"')}${part('acc-log', accLog, 'div', 'class="mt24"')}</section>
       <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
-    mount() { paint($('#plan'), w => planSVG(w, U(ME))); }
+    mount() { mountPlan(); }
   },
   't-energia': {
     title: 'A minha energia',
@@ -1541,7 +1788,7 @@ function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body || !$('#main').contains(a)) return null;
   if (a.id) return '#' + a.id;
-  for (const k of ['unit', 'done', 'req', 'see', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl', 'closeOut', 'all', 'open']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
+  for (const k of ['unit', 'done', 'req', 'see', 'dxo', 'dxs', 'dxe', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl', 'closeOut', 'all', 'open']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
   return null;
 }
 function restoreFocus(k, els) {
@@ -1678,6 +1925,26 @@ document.addEventListener('click', e => {
     if (live3D()) V3.update();
     return;
   }
+  const dxo = q('[data-dxo]'); if (dxo) {
+    const u = U(dxo.dataset.dxo), d = diag(u); if (!d) return;
+    state.dx.orders[d.order] = simNow().split(', ')[1];
+    alerts.push({id: Date.now(), pr: 'Média', unit: null, where: `Fração ${u.id}`, what: `Ordem de trabalho: ${d.order.charAt(0).toLowerCase()}${d.order.slice(1)}`, task: 'Criada a partir da causa provável.', since: '1 dez 2026', done: false});
+    refresh(['sel'], true, () => { const s = $('#sel-say'); if (s) s.textContent = 'Ordem de trabalho criada.'; });
+    navBadges(); return;
+  }
+  const dxs = q('[data-dxs]'); if (dxs) {
+    const [uid, to] = dxs.dataset.dxs.split('|'), d = diag(U(uid)), m = d && d.msgs.find(x => x.to === to); if (!m) return;
+    const when = simNow();
+    comms.unshift({id: Date.now(), to, title: m.title, body: m.body, date: when, read: false});
+    state.dx.sent[to + '|' + m.title] = when.split(', ')[1];
+    refresh(['sel'], true, () => { const s = $('#sel-say'); if (s) s.textContent = `Mensagem enviada à fração ${to}.`; });
+    return;
+  }
+  const dxe = q('[data-dxe]'); if (dxe) {
+    const [uid, to] = dxe.dataset.dxe.split('|'), d = diag(U(uid)), m = d && d.msgs.find(x => x.to === to); if (!m) return;
+    state.draft = {to, tpl: 'Livre', title: m.title, body: m.body}; state.commMsg = '';
+    navClick = true; location.hash = 'comunicacoes'; return;
+  }
   const all = q('[data-all]'); if (all) { const id = all.dataset.all; state.all[id] = !state.all[id]; refresh([id], true); return; }
   const sc = q('[data-scn]'); if (sc) {
     if (scenario === sc.dataset.scn) return;
@@ -1709,13 +1976,13 @@ document.addEventListener('click', e => {
   if (q('#read-all')) { tenantNotices().forEach(x => { if (x.kind === 'c') x.ref.read = true; else alertRead.add(x.ref.id); }); refresh(['av-list', 'status', 'vact'], true); navBadges(); return; }
   if (q('#alert-send')) {
     const open = openAlerts(); if (!open.length) return;
-    state.alertOut = {title: `Resumo enviado às ${simNow().split(', ')[1]}`, lines: open.map(a => `${a.pr}: ${a.where}. ${a.what}. ${a.task}`)};
+    state.alertOut = {title: `Resumo enviado às ${simNow().split(', ')[1]}`, lines: open.map(a => `${a.pr}: ${a.where}. ${a.what}.${alCause(a) ? ` Causa provável: ${alCause(a)}` : ''} ${a.task}`)};
     refresh(['al-out'], true); return;
   }
   if (q('#run')) {
     const tm = simNow().split(', ')[1], open = openAlerts();
     runs.unshift({t: tm, what: 'Resumo de alertas, pedido manual', st: 'Concluída', night: false});
-    state.aout = {title: `Resumo das ${tm}`, lines: open.length ? open.map(a => `${a.pr}: ${a.where}. ${a.task}`) : ['Sem alertas em aberto.']};
+    state.aout = {title: `Resumo das ${tm}`, lines: open.length ? open.map(a => `${a.pr}: ${a.where}.${alCause(a) ? ` Causa provável: ${alCause(a)}` : ''} ${a.task}`) : ['Sem alertas em aberto.']};
     refresh(['ag-log', 'ag-out'], true);
   }
 });
@@ -1743,6 +2010,7 @@ document.addEventListener('input', e => {
   if (state.commMsg) { state.commMsg = ''; refresh(['cm-ok'], false); }
   $('#cprev').innerHTML = preview();
 });
+document.addEventListener('toggle', e => { if (e.target && e.target.id === 'dx-ck') state.dx.open = e.target.open; }, true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
   if (e.key === 'Escape' && role === 'admin' && state.unit && ['edificio', 'energia', 'fracoes'].includes(view()) && !(e.target.matches && e.target.matches('input,textarea,select'))) { clearUnit(); return; }
