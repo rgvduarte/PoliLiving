@@ -4,7 +4,7 @@ Estado do projeto a 3 de dezembro de 2026, para quem pegar nele a seguir.
 
 ## O que é
 
-PoliLiving é a linha de habitação de arrendamento acessível da Poliune: edifícios em painéis pré-fabricados (lajes e painéis estruturais pré-fabricados, paredes de limite Baupanel), com monitorização passiva, partilha da energia solar por permilagem e um servidor local de gestão. O primeiro edifício é o projeto "Renda Acessível", em Pombal: 16 fogos, quatro por piso em quatro pisos (piso 0 a 3), dois T1 e dois T2 por piso, cobertura fotovoltaica de cerca de 38 kWp, solar térmico, bomba de calor para AQS, VMC e ar condicionado.
+PoliLiving é a linha de habitação acessível da Poliune para municípios, para arrendamento ou venda, entregue chave na mão: edifícios-tipo replicáveis em painéis pré-fabricados (lajes e painéis estruturais pré-fabricados, paredes de limite Baupanel), com monitorização passiva, partilha da energia solar por permilagem e um servidor local de gestão. O primeiro edifício é o projeto "Renda Acessível", em Pombal: 16 fogos, quatro por piso em quatro pisos (piso 0 a 3), dois T1 e dois T2 por piso, cobertura fotovoltaica de cerca de 38 kWp, solar térmico, bomba de calor para AQS, VMC e ar condicionado.
 
 ## Onde está cada coisa
 
@@ -45,6 +45,7 @@ O GitHub Pages serve a pasta `docs/` deste ramo (Settings, Pages, pasta /docs). 
 
 ## Por fazer ou a confirmar
 
+- Custos por casa (T1, T2), por piso e por edifício: em estudo. A landing mostra "Em estudo" na secção de custos; quando houver valores, mostrar sem IVA com a nota "Acresce IVA à taxa em vigor."
 - A agenda de Pombal na plataforma é de exemplo: a Câmara publica a agenda em PDF mensal; importar exige tratamento ou dados estruturados da Câmara.
 - Confirmar com a E-REDES se aceita coeficientes de partilha dinâmicos a cada 15 minutos; caso contrário a sobra de uma fração é vendida em vez de passar às outras.
 - Decidir o cenário da energia solar: A (solar gratuito para as frações, só o excedente para o fundo) ou B (tarifa solar a metade do preço da rede, a favor do fundo).
