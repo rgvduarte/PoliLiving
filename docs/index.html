@@ -742,6 +742,8 @@ a{color:var(--ink)}
       var d = [b[0][i & 1] - o[0], b[1][(i >> 1) & 1] - o[1], b[2][(i >> 2) & 1] - o[2]], X = pt(d, r), Y = pt(d, u);
       x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
     }
+    /* O modelo inteiro, antes do foco: o anel do chão mede-se a partir dele, e não da parte enquadrada */
+    var X0 = x0, X1 = x1, Y0 = y0;
     if (st.foco > 0.001) {
       if (!estreito) x1 -= (x1 - x0) * 0.12 * st.foco;
       y0 += (y1 - y0) * (estreito ? 0.06 : 0.3) * st.foco;
@@ -749,9 +751,10 @@ a{color:var(--ink)}
     var m = [st.m[0] * h, st.m[1] * w, st.m[2] * h, st.m[3] * w], aw = Math.max(40, w - m[1] - m[3]), ah = Math.max(40, h - m[0] - m[2]);
     var k = Math.max((x1 - x0) / aw, (y1 - y0) / ah);
     var esq = (x0 + x1) / 2 - (m[3] + aw / 2) * k, topo = (y0 + y1) / 2 + (m[0] + ah / 2) * k;
-    /* caixa: a caixa do modelo no ecrã, em píxeis [esquerda, direita, cima, baixo]; serve o anel do chão */
+    /* caixa: a caixa do modelo inteiro no ecrã, em píxeis [esquerda, direita, cima, baixo], mesmo onde o foco a corta (fica então
+       para lá da borda do quadro); serve o anel do chão */
     return {c: c, o: o, k: k, esq: esq, topo: topo, sa: sa, ca: ca, se: se, ce: ce, b: b,
-      caixa: [(x0 - esq) / k, (x1 - esq) / k, (topo - y1) / k, (topo - y0) / k],
+      caixa: [(X0 - esq) / k, (X1 - esq) / k, (topo - y1) / k, (topo - Y0) / k],
       px: function (p) { var q = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [(pt(q, r) - esq) / k, (topo - pt(q, u)) / k]; }};
   }
 
@@ -1345,28 +1348,36 @@ a{color:var(--ink)}
       m.scale.y = t.sy;
       if (m.uv0) esticarUV(m, t.sy);
     }
-    /* Chão: pavimento claro e relva à volta da pegada (e dos blocos que já subiram). Nos lados em que a tela não acaba na borda do ecrã
-       (a faixa do telemóvel, os quadros fixos) o anel desvanece antes da borda do quadro. lados: e, d, c, b (esquerda, direita, cima, baixo) */
+    /* Chão: pavimento claro e relva à volta da pegada (e dos blocos que já subiram). Nos lados medidos do ecrã (a borda de baixo e os
+       lados da faixa do telemóvel, a direita e a de baixo do ecrã largo, as quatro dos quadros fixos) o anel desvanece antes da borda do
+       quadro, só nos dois lados do chão que dão para essa borda: os outros ficam com a faixa inteira. Quando o enquadramento corta o
+       próprio edifício, a relva acaba no lancil desse lado (alcance 0). lados: e, d, c, b (esquerda, direita, cima, baixo).
+       Devolve o alcance em metros de cada lado do chão: [-x, +x, -z, +z] */
     function alcance(cm, w, h, lados) {
-      var t = 6.2, g = (Math.abs(cm.sa) + Math.abs(cm.ca)) / cm.k, cx = cm.caixa, d = [];
-      if (lados.indexOf('e') >= 0) d.push(cx[0] / g);
-      if (lados.indexOf('d') >= 0) d.push((w - cx[1]) / g);
-      if (lados.indexOf('b') >= 0) d.push((h - cx[3]) / (g * Math.max(0.05, cm.se)));
-      if (lados.indexOf('c') >= 0) d.push((cx[2] + cm.b[1][1] * cm.ce / cm.k) / (g * Math.max(0.05, cm.se)));
-      if (d.length) t = Math.max(0.6, Math.min(t, 0.9 * Math.min.apply(null, d)));
+      var t = [6.2, 6.2, 6.2, 6.2], g = (Math.abs(cm.sa) + Math.abs(cm.ca)) / cm.k, cx = cm.caixa, ve = g * Math.max(0.05, cm.se);
+      /* O canto do chão mais à direita no ecrã é o dos lados x e z para onde aponta a direita da câmara (-ca, -sa); o mais abaixo, o
+         dos lados virados para a câmara; os outros dois, os opostos */
+      var xd = cm.ca > 0 ? 0 : 1, zd = cm.sa > 0 ? 2 : 3, xb = cm.sa > 0 ? 1 : 0, zb = cm.ca > 0 ? 2 : 3;
+      function lim(ix, iz, d) { d = Math.max(0, 0.9 * d); t[ix] = Math.min(t[ix], d); t[iz] = Math.min(t[iz], d); }
+      if (lados.indexOf('d') >= 0) lim(xd, zd, (w - cx[1]) / g);
+      if (lados.indexOf('e') >= 0) lim(1 - xd, 5 - zd, cx[0] / g);
+      if (lados.indexOf('b') >= 0) lim(xb, zb, (h - cx[3]) / ve);
+      if (lados.indexOf('c') >= 0) lim(1 - xb, 5 - zb, (cx[2] + cm.b[1][1] * cm.ce / cm.k) / ve);
       return t;
     }
     function anel(st, cm, w, h, lados) {
       var L = G.limites, r = st.rep, lx = [L.x[0], L.x[1] + DX * r], lz = [L.z[0] + DZ * r, L.z[1]], t = alcance(cm, w, h, lados);
       /* Na vista de cima do corte o chão desvanece sempre dentro da tela, como nos quadros fixos: sem isso enchia meio ecrã e acabava às riscas na borda */
-      if (st.corte > 0.001 && lados !== 'edcb') t = mix(t, alcance(cm, w, h, 'edcb'), suave(st.corte));
-      if (tema === 'escuro') t *= 0.8;
-      var pav = Math.min(1.6, 0.35 * t), a = 0.12 * (t - pav), b = t - pav;
-      var f = [lx[0], lx[1], lz[0], lz[1], pav, b].map(function (v) { return v.toFixed(2); }).join();
+      if (st.corte > 0.001 && lados !== 'edcb') { var tq = alcance(cm, w, h, 'edcb'); t = t.map(function (v, i) { return mix(v, tq[i], suave(st.corte)); }); }
+      if (tema === 'escuro') t = t.map(function (v) { return v * 0.8; });
+      /* A relva é a do módulo (a mesma da plataforma): a página só lhe diz quanto cabe no quadro para lá do pavimento, de cada lado.
+         O pavimento é igual à volta e cabe no lado mais curto */
+      var pav = Math.min(1.6, 0.35 * Math.max(0.6, Math.min.apply(null, t))), b = t.map(function (v) { return Math.max(0, v - pav); }), bm = Math.max.apply(null, b);
+      var f = [lx[0], lx[1], lz[0], lz[1], pav].concat(b).map(function (v) { return v.toFixed(2); }).join();
       if (f === anelFirma) return;
       anelFirma = f;
       chao.definirLimites({x: [lx[0] - pav, lx[1] + pav], z: [lz[0] - pav, lz[1] + pav]});
-      chao.definirDesvanecer(a, b);
+      chao.definirAlcance(bm, b.map(function (v) { return bm > 0 ? v / bm : 1; }));
     }
     /* Estado da cena: peças no sítio, corte, painéis, luz, sensores. O mapa de sombras só se refaz quando a disposição das peças que fazem
        sombra muda (o enchimento não faz sombra) */
@@ -1421,7 +1432,7 @@ a{color:var(--ink)}
       apontar(cm, W, H);
       rede();
       sombra(!mov);
-      anel(st, cm, W, H, estreito ? 'b' : '');
+      anel(st, cm, W, H, estreito ? 'edb' : 'db');
       ren.render(cena, cam);
       return st;
     }

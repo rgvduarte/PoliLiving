@@ -9,14 +9,15 @@
 // Decisão: sem escalão de 2048. Num ecrã largo a 2x (1680 CSS ou mais) o cartaz de 1600 fica ampliado 1,13 a 1,31x, mas só se vê
 // sem WebGL ou enquanto o WebGL não desenha os quadros fixos, e o total tem de ficar perto de 2 MB.
 // Captura a deviceScaleFactor 1: a tela tem exatamente a largura do escalão, sem ampliar.
-// uso: node tools/preview/cartazes.js [docsDir] [saida] [larguras, por omissão 1600,1280,720] [qualidade WebP, por omissão 75]
+// Qualidade 73: as fiadas desenhadas na rede custam bytes; com 73 os 44 cartazes ficam abaixo de 2 000 000 bytes (com 75, perto de 2,04 MB).
+// uso: node tools/preview/cartazes.js [docsDir] [saida] [larguras, por omissão 1600,1280,720] [qualidade WebP, por omissão 73]
 // requer: playwright (chromium) e python3 com Pillow
 const {chromium} = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os'), {execFileSync} = require('child_process');
 const RAIZ = path.resolve(process.argv[2] || path.join(__dirname, '../../docs'));
 const SAIDA = path.resolve(process.argv[3] || path.join(RAIZ, 'img/v2'));
 const LARG = (process.argv[4] || '1600,1280,720').split(',').map(Number);
-const QUAL = +(process.argv[5] || 75);
+const QUAL = +(process.argv[5] || 73);
 const VEND = path.join(__dirname, 'vendor');
 const TIPOS = {'.woff2': 'font/woff2', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml'};
 
