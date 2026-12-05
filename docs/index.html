@@ -40,6 +40,7 @@
   --orange:#cd500e;--orange-text:#b4460c;--turquoise:#2b816c;--sky:#0b7a99;--danger:#b42318;
   --line:rgba(20,20,20,.12);--line-strong:#141414;
   --sombra:var(--ink);
+  --enchimento:.32;
   --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;--space-96:96px;--space-128:128px;
   --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
   --margem:max(var(--space-48),env(safe-area-inset-left),env(safe-area-inset-right));
@@ -58,6 +59,7 @@
     --orange:#e8631f;--orange-text:#f07a3a;--turquoise:#3fa58a;--sky:#33aacc;--danger:#f0675c;
     --line:rgba(242,241,238,.14);--line-strong:#f2f1ee;
     --sombra:var(--surface);
+    --enchimento:.6;
   }
 }
 
@@ -116,22 +118,26 @@ a{color:var(--ink)}
 .vivo .vista{display:none}
 .vista svg{display:block;width:100%;height:auto;overflow:visible}
 :root:not(.vivo) .passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-32);align-items:center}
+/* Sem a geometria não há desenhos: os textos ocupam a largura, só a planta fixa fica ao lado do seu passo */
+.sem-geometria .passo:not([aria-labelledby="t-piso"]){display:block}
 
 /* Desenho axonométrico: o mesmo modelo em vetor */
 .axo polygon{fill:var(--c);stroke:var(--ink);stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .axo .sv-x{fill:color-mix(in srgb,var(--c) 92%,var(--sombra))}
 .axo .sv-z{fill:color-mix(in srgb,var(--c) 96.5%,var(--sombra))}
 .axo .sv-janela{stroke:var(--draft)}
-.axo .sv-enchimento{stroke:none;fill-opacity:.32}
+/* O enchimento laranja deixa ver a parede; no tema escuro vai mais cheio, para não ler como uma fachada castanha */
+.axo .sv-enchimento{stroke:none;fill-opacity:var(--enchimento)}
 .sv-parede{--c:var(--surface)}
 .sv-laje,.sv-painel{--c:var(--concrete-300)}
 .sv-janela,.sv-pv{--c:var(--concrete-100)}
 /* Alumínio natural: postes, caixilhos e rede; a rede deixa ver a parede atrás */
-.sv-alu,.sv-rede{--c:color-mix(in srgb,var(--concrete-300) 45%,var(--surface))}
-.axo .sv-rede{fill-opacity:.62;stroke:var(--draft)}
+.sv-alu{--c:color-mix(in srgb,var(--concrete-300) 45%,var(--surface))}
+.sv-rede{--c:var(--concrete-300)}
+.axo .sv-alu{stroke:var(--draft)}
+.axo .sv-rede{fill-opacity:.7;stroke:var(--draft)}
 .sv-pv.on,.sv-enchimento{--c:var(--orange)}
 .axo line{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
-.axo .sv-junta{stroke:var(--draft)}
 .axo .sv-s{stroke:var(--surface);stroke-width:2}
 .axo .sv-h{fill:var(--sky)}
 .axo .sv-e{fill:var(--ink)}
@@ -215,23 +221,35 @@ a{color:var(--ink)}
 :root:not(.vivo) .pontos,:root:not(.vivo) .marcador,:root:not(.vivo) .fichas,.vivo .lista-pontos{display:none}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* Planta-tipo: o traço do desenho axonométrico, tinta nas paredes, betão claro no núcleo, nas zonas húmidas e nas varandas; laranja só na zona do ponto ativo.
-   A letra e os traços são fixos em píxeis no ecrã: --pl-k é a escala (píxeis por unidade do desenho), escrita pelo guião; --pl-v esbate as varandas enquanto a vista ainda não é de cima */
-.planta{--pl-k:3;overflow:visible;font-size:calc(14px / var(--pl-k))}
-.planta .pl-chao{fill:var(--surface)}
-.planta .pl-betao{fill:var(--concrete-100)}
-.planta .pl-parede{fill:none;stroke:var(--ink);stroke-width:calc(1.5px / var(--pl-k));stroke-linecap:square}
-.planta .pl-traco{fill:none;stroke:var(--draft);stroke-width:calc(1px / var(--pl-k))}
-.planta .pl-circulo{stroke-dasharray:calc(3px / var(--pl-k)) calc(3px / var(--pl-k))}
-.planta .pl-varanda,.planta .pl-varanda-linha{opacity:var(--pl-v,1)}
+/* Planta do piso 1, desenhada pela geometria mestre em metros: estrutura em betão com contorno a tinta, parede de fachada em papel com os vãos,
+   betão claro nas zonas húmidas, no núcleo e nas varandas, traço fino nas divisórias e no mobiliário; laranja só na zona do ponto ativo.
+   A letra e os traços são fixos em píxeis no ecrã: --pl-k é a escala (píxeis por metro), escrita pelo guião; --pl-v esbate o que fica
+   abaixo do plano de corte (varandas e malha) enquanto a vista ainda não é de cima */
+.planta{--pl-k:34;overflow:visible;font-size:calc(14px / var(--pl-k))}
+.planta .pl-laje,.planta .pl-area,.planta .pl-patamar{fill:var(--surface)}
+.planta .pl-div{fill:none}
+.planta .pl-varanda,.planta .pl-div[data-div="is"],.planta .pl-div[data-div="arrumo"],.planta .pl-elevador,.planta .pl-lanco{fill:var(--concrete-100)}
+.planta .pl-movel,.planta .pl-elevador,.planta .pl-lanco{stroke:var(--draft);stroke-width:calc(1px / var(--pl-k))}
+.planta .pl-movel{fill:none}
+.planta .pl-divisoria,.planta .pl-degrau{fill:var(--draft)}
+.planta .pl-estrutura{fill:var(--concrete-300);stroke:var(--ink);stroke-width:calc(1px / var(--pl-k))}
+.planta .pl-fachada{fill:var(--surface)}
+.planta .pl-vao{fill:var(--concrete-100);stroke:var(--draft);stroke-width:calc(1px / var(--pl-k))}
+.planta .pl-malha{fill:var(--concrete-600)}
+.planta .pl-poste{fill:var(--steel)}
+.planta .pl-laje,.planta .pl-varanda,.planta .pl-malha{opacity:var(--pl-v,1)}
 .planta text{font-weight:600;fill:var(--ink);text-anchor:middle}
-.planta .pl-area{font-weight:400;fill:var(--steel)}
-.planta[data-ativo="t1"] .pl-t1,.planta[data-ativo="t2"] .pl-t2,.planta[data-ativo="nucleo"] .pl-nucleo,.planta[data-ativo="varanda"] .pl-varanda{fill:color-mix(in srgb,var(--orange) 30%,var(--surface))}
+.planta .pl-m2{font-weight:400;fill:var(--steel)}
+.planta[data-ativo="t1"] [data-tipo="T1"] :is(.pl-area,.pl-div[data-div="is"],.pl-div[data-div="arrumo"]),
+.planta[data-ativo="t2"] [data-tipo="T2"] :is(.pl-area,.pl-div[data-div="is"],.pl-div[data-div="arrumo"]),
+.planta[data-ativo="nucleo"] .pl-nucleo :is(.pl-elevador,.pl-patamar,.pl-lanco),
+.planta[data-ativo="varanda"] .pl-varanda,
+.planta[data-ativo="cozinha"] .pl-cozinha{fill:color-mix(in srgb,var(--orange) 30%,var(--surface))}
 /* Na versão viva a planta vive no palco, deitada sobre o plano de corte por uma transformação afim; na versão parada fica sobre o desenho fixo do passo */
-.modelo .planta{position:absolute;left:0;top:0;width:200px;height:210px;transform-origin:0 0;opacity:0}
+.modelo .planta{position:absolute;left:0;top:0;width:196px;height:177.6px;transform-origin:0 0;opacity:0}
 .vista.com-planta{position:relative}
 .vista.com-planta .planta{position:absolute;width:auto;height:auto}
-@media (max-width:899px){.planta{--pl-k:1.6;font-size:calc(12px / var(--pl-k))}}
+@media (max-width:899px){.planta{--pl-k:18;font-size:calc(12px / var(--pl-k))}}
 
 /* Ecrãs baixos ao largo */
 @media (max-height:560px) and (orientation:landscape){
@@ -352,7 +370,7 @@ a{color:var(--ink)}
           <div class="fichas" data-beat="0"></div>
           <a class="botao" href="mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o">Pedir apresentação</a>
         </div>
-        <figure class="vista" data-estado="0"><noscript><svg class="axo" viewBox="0 0 640 576" width="640" height="576" role="img" aria-label="Edifício de habitação com painéis solares na cobertura."><g><polygon class="sv-laje sv-x" points="39.5,417.1 271.3,547.2 271.3,541.7 39.5,411.6"></polygon><polygon class="sv-laje sv-t" points="39.5,411.6 271.3,541.7 600.5,428.9 368.7,298.8"></polygon><polygon class="sv-laje sv-z" points="271.3,547.2 600.5,434.5 600.5,428.9 271.3,541.7"></polygon><polygon class="sv-painel sv-x" points="364.1,302.1 592.1,430.1 592.1,380.1 364.1,252.2"></polygon><polygon class="sv-painel sv-t" points="364.1,252.2 592.1,380.1 596.2,378.7 368.1,250.8"></polygon><polygon class="sv-painel sv-z" points="592.1,430.1 596.2,428.7 596.2,378.7 592.1,380.1"></polygon><polygon class="sv-parede sv-x" points="202.7,357.4 310.4,417.8 310.4,367.9 202.7,307.4"></polygon><polygon class="sv-parede sv-t" points="202.7,307.4 310.4,367.9 471.8,312.6 364.1,252.2"></polygon><polygon class="sv-parede sv-z" points="310.4,417.8 471.8,362.5 471.8,312.6 310.4,367.9"></polygon><polygon class="sv-parede sv-x" points="310.4,417.8 323.1,424.9 323.1,375.0 310.4,367.9"></polygon><polygon class="sv-parede sv-t" points="310.4,367.9 323.1,375.0 484.4,319.7 471.8,312.6"></polygon><polygon class="sv-parede sv-z" points="323.1,424.9 484.4,369.6 484.4,319.7 323.1,375.0"></polygon><polygon class="sv-parede sv-x" points="323.1,424.9 430.8,485.3 430.8,435.4 323.1,375.0"></polygon><polygon class="sv-parede sv-t" points="323.1,375.0 430.8,435.4 592.1,380.1 484.4,319.7"></polygon><polygon class="sv-parede sv-z" points="430.8,485.3 592.1,430.1 592.1,380.1 430.8,435.4"></polygon><polygon class="sv-painel sv-x" points="167.1,369.6 395.1,497.5 395.1,447.6 167.1,319.7"></polygon><polygon class="sv-painel sv-t" points="167.1,319.7 395.1,447.6 430.8,435.4 202.7,307.4"></polygon><polygon class="sv-painel sv-z" points="395.1,497.5 430.8,485.3 430.8,435.4 395.1,447.6"></polygon><polygon class="sv-parede sv-x" points="47.9,410.4 155.6,470.8 155.6,420.9 47.9,360.5"></polygon><polygon class="sv-parede sv-t" points="47.9,360.5 155.6,420.9 274.7,380.1 167.1,319.7"></polygon><polygon class="sv-parede sv-z" points="155.6,470.8 274.7,430.0 274.7,380.1 155.6,420.9"></polygon><polygon class="sv-janela sv-x" points="549.1,428.1 549.9,428.6 549.9,400.8 549.1,400.4"></polygon><polygon class="sv-janela sv-t" points="549.1,400.4 549.9,400.8 579.1,390.8 578.3,390.4"></polygon><polygon class="sv-janela sv-z" points="549.9,428.6 579.1,418.6 579.1,390.8 549.9,400.8"></polygon><polygon class="sv-parede sv-x" points="155.6,470.8 168.2,477.9 168.2,428.0 155.6,420.9"></polygon><polygon class="sv-parede sv-t" points="155.6,420.9 168.2,428.0 287.4,387.2 274.7,380.1"></polygon><polygon class="sv-parede sv-z" points="168.2,477.9 287.4,437.1 287.4,387.2 168.2,428.0"></polygon><polygon class="sv-janela sv-x" points="494.0,447.0 494.8,447.4 494.8,419.7 494.0,419.3"></polygon><polygon class="sv-janela sv-t" points="494.0,419.3 494.8,419.7 524.0,409.7 523.2,409.3"></polygon><polygon class="sv-janela sv-z" points="494.8,447.4 524.0,437.5 524.0,409.7 494.8,419.7"></polygon><polygon class="sv-janela sv-x" points="448.6,462.6 449.4,463.0 449.4,435.3 448.6,434.8"></polygon><polygon class="sv-janela sv-t" points="448.6,434.8 449.4,435.3 472.1,427.5 471.3,427.1"></polygon><polygon class="sv-janela sv-z" points="449.4,463.0 472.1,455.2 472.1,427.5 449.4,435.3"></polygon><polygon class="sv-parede sv-x" points="168.2,477.9 275.9,538.4 275.9,488.4 168.2,428.0"></polygon><polygon class="sv-parede sv-t" points="168.2,428.0 275.9,488.4 395.1,447.6 287.4,387.2"></polygon><polygon class="sv-parede sv-z" points="275.9,538.4 395.1,497.5 395.1,447.6 275.9,488.4"></polygon><polygon class="sv-painel sv-x" points="43.8,411.8 271.9,539.8 271.9,489.8 43.8,361.9"></polygon><polygon class="sv-painel sv-t" points="43.8,361.9 271.9,489.8 275.9,488.4 47.9,360.5"></polygon><polygon class="sv-painel sv-z" points="271.9,539.8 275.9,538.4 275.9,488.4 271.9,489.8"></polygon><line class="sv-junta" x1="81.5" y1="433.2" x2="81.5" y2="383.3"></line><line class="sv-junta" x1="119.5" y1="454.6" x2="119.5" y2="404.6"></line><line class="sv-junta" x1="157.5" y1="475.9" x2="157.5" y2="426.0"></line><line class="sv-junta" x1="195.5" y1="497.2" x2="195.5" y2="447.3"></line><line class="sv-junta" x1="233.5" y1="518.5" x2="233.5" y2="468.6"></line><polygon class="sv-janela sv-x" points="404.0,488.9 404.8,489.4 404.8,450.5 404.0,450.1"></polygon><polygon class="sv-janela sv-t" points="404.0,450.1 404.8,450.5 422.6,444.4 421.9,444.0"></polygon><polygon class="sv-janela sv-z" points="404.8,489.4 422.6,483.3 422.6,444.4 404.8,450.5"></polygon><polygon class="sv-janela sv-x" points="354.6,494.8 355.3,495.2 355.3,467.5 354.6,467.0"></polygon><polygon class="sv-janela sv-t" points="354.6,467.0 355.3,467.5 382.9,458.0 382.1,457.6"></polygon><polygon class="sv-janela sv-z" points="355.3,495.2 382.9,485.8 382.9,458.0 355.3,467.5"></polygon><polygon class="sv-janela sv-x" points="294.6,515.3 295.3,515.8 295.3,488.0 294.6,487.6"></polygon><polygon class="sv-janela sv-t" points="294.6,487.6 295.3,488.0 319.7,479.7 318.9,479.3"></polygon><polygon class="sv-janela sv-z" points="295.3,515.8 319.7,507.4 319.7,479.7 295.3,488.0"></polygon><polygon class="sv-laje sv-x" points="39.5,361.6 271.3,491.7 271.3,486.2 39.5,356.1"></polygon><polygon class="sv-laje sv-t" points="39.5,356.1 271.3,486.2 600.5,373.4 368.7,243.3"></polygon><polygon class="sv-laje sv-z" points="271.3,491.7 600.5,379.0 600.5,373.4 271.3,486.2"></polygon><polygon class="sv-painel sv-x" points="364.1,246.6 592.1,374.6 592.1,324.6 364.1,196.7"></polygon><polygon class="sv-painel sv-t" points="364.1,196.7 592.1,324.6 596.2,323.3 368.1,195.3"></polygon><polygon class="sv-painel sv-z" points="592.1,374.6 596.2,373.2 596.2,323.3 592.1,324.6"></polygon><polygon class="sv-parede sv-x" points="202.7,301.9 310.4,362.3 310.4,312.4 202.7,252.0"></polygon><polygon class="sv-parede sv-t" points="202.7,252.0 310.4,312.4 471.8,257.1 364.1,196.7"></polygon><polygon class="sv-parede sv-z" points="310.4,362.3 471.8,307.1 471.8,257.1 310.4,312.4"></polygon><polygon class="sv-parede sv-x" points="310.4,362.3 323.1,369.4 323.1,319.5 310.4,312.4"></polygon><polygon class="sv-parede sv-t" points="310.4,312.4 323.1,319.5 484.4,264.2 471.8,257.1"></polygon><polygon class="sv-parede sv-z" points="323.1,369.4 484.4,314.2 484.4,264.2 323.1,319.5"></polygon><polygon class="sv-parede sv-x" points="323.1,369.4 430.8,429.8 430.8,379.9 323.1,319.5"></polygon><polygon class="sv-parede sv-t" points="323.1,319.5 430.8,379.9 592.1,324.6 484.4,264.2"></polygon><polygon class="sv-parede sv-z" points="430.8,429.8 592.1,374.6 592.1,324.6 430.8,379.9"></polygon><polygon class="sv-painel sv-x" points="167.1,314.1 395.1,442.1 395.1,392.1 167.1,264.2"></polygon><polygon class="sv-painel sv-t" points="167.1,264.2 395.1,392.1 430.8,379.9 202.7,252.0"></polygon><polygon class="sv-painel sv-z" points="395.1,442.1 430.8,429.8 430.8,379.9 395.1,392.1"></polygon><polygon class="sv-parede sv-x" points="47.9,354.9 155.6,415.3 155.6,365.4 47.9,305.0"></polygon><polygon class="sv-parede sv-t" points="47.9,305.0 155.6,365.4 274.7,324.6 167.1,264.2"></polygon><polygon class="sv-parede sv-z" points="155.6,415.3 274.7,374.5 274.7,324.6 155.6,365.4"></polygon><polygon class="sv-janela sv-x" points="549.1,372.7 549.9,373.1 549.9,345.3 549.1,344.9"></polygon><polygon class="sv-janela sv-t" points="549.1,344.9 549.9,345.3 579.1,335.3 578.3,334.9"></polygon><polygon class="sv-janela sv-z" points="549.9,373.1 579.1,363.1 579.1,335.3 549.9,345.3"></polygon><polygon class="sv-parede sv-x" points="155.6,415.3 168.2,422.5 168.2,372.5 155.6,365.4"></polygon><polygon class="sv-parede sv-t" points="155.6,365.4 168.2,372.5 287.4,331.7 274.7,324.6"></polygon><polygon class="sv-parede sv-z" points="168.2,422.5 287.4,381.6 287.4,331.7 168.2,372.5"></polygon><polygon class="sv-janela sv-x" points="494.0,391.5 494.8,392.0 494.8,364.2 494.0,363.8"></polygon><polygon class="sv-janela sv-t" points="494.0,363.8 494.8,364.2 524.0,354.2 523.2,353.8"></polygon><polygon class="sv-janela sv-z" points="494.8,392.0 524.0,382.0 524.0,354.2 494.8,364.2"></polygon><polygon class="sv-janela sv-x" points="448.6,407.1 449.4,407.5 449.4,379.8 448.6,379.3"></polygon><polygon class="sv-janela sv-t" points="448.6,379.3 449.4,379.8 472.1,372.0 471.3,371.6"></polygon><polygon class="sv-janela sv-z" points="449.4,407.5 472.1,399.7 472.1,372.0 449.4,379.8"></polygon><polygon class="sv-parede sv-x" points="168.2,422.5 275.9,482.9 275.9,432.9 168.2,372.5"></polygon><polygon class="sv-parede sv-t" points="168.2,372.5 275.9,432.9 395.1,392.1 287.4,331.7"></polygon><polygon class="sv-parede sv-z" points="275.9,482.9 395.1,442.1 395.1,392.1 275.9,432.9"></polygon><polygon class="sv-painel sv-x" points="43.8,356.3 271.9,484.3 271.9,434.3 43.8,306.4"></polygon><polygon class="sv-painel sv-t" points="43.8,306.4 271.9,434.3 275.9,432.9 47.9,305.0"></polygon><polygon class="sv-painel sv-z" points="271.9,484.3 275.9,482.9 275.9,432.9 271.9,434.3"></polygon><line class="sv-junta" x1="81.5" y1="377.8" x2="81.5" y2="327.8"></line><line class="sv-junta" x1="119.5" y1="399.1" x2="119.5" y2="349.1"></line><line class="sv-junta" x1="157.5" y1="420.4" x2="157.5" y2="370.5"></line><line class="sv-junta" x1="195.5" y1="441.7" x2="195.5" y2="391.8"></line><line class="sv-junta" x1="233.5" y1="463.1" x2="233.5" y2="413.1"></line><polygon class="sv-janela sv-x" points="404.0,433.5 404.8,433.9 404.8,395.0 404.0,394.6"></polygon><polygon class="sv-janela sv-t" points="404.0,394.6 404.8,395.0 422.6,388.9 421.9,388.5"></polygon><polygon class="sv-janela sv-z" points="404.8,433.9 422.6,427.8 422.6,388.9 404.8,395.0"></polygon><polygon class="sv-janela sv-x" points="354.6,439.3 355.3,439.7 355.3,412.0 354.6,411.6"></polygon><polygon class="sv-janela sv-t" points="354.6,411.6 355.3,412.0 382.9,402.5 382.1,402.1"></polygon><polygon class="sv-janela sv-z" points="355.3,439.7 382.9,430.3 382.9,402.5 355.3,412.0"></polygon><polygon class="sv-janela sv-x" points="294.6,459.8 295.3,460.3 295.3,432.5 294.6,432.1"></polygon><polygon class="sv-janela sv-t" points="294.6,432.1 295.3,432.5 319.7,424.2 318.9,423.8"></polygon><polygon class="sv-janela sv-z" points="295.3,460.3 319.7,451.9 319.7,424.2 295.3,432.5"></polygon><polygon class="sv-laje sv-x" points="39.5,306.1 271.3,436.2 271.3,430.7 39.5,300.6"></polygon><polygon class="sv-laje sv-t" points="39.5,300.6 271.3,430.7 600.5,317.9 368.7,187.9"></polygon><polygon class="sv-laje sv-z" points="271.3,436.2 600.5,323.5 600.5,317.9 271.3,430.7"></polygon><polygon class="sv-painel sv-x" points="364.1,191.1 592.1,319.1 592.1,269.2 364.1,141.2"></polygon><polygon class="sv-painel sv-t" points="364.1,141.2 592.1,269.2 596.2,267.8 368.1,139.8"></polygon><polygon class="sv-painel sv-z" points="592.1,319.1 596.2,317.7 596.2,267.8 592.1,269.2"></polygon><polygon class="sv-parede sv-x" points="202.7,246.4 310.4,306.8 310.4,256.9 202.7,196.5"></polygon><polygon class="sv-parede sv-t" points="202.7,196.5 310.4,256.9 471.8,201.6 364.1,141.2"></polygon><polygon class="sv-parede sv-z" points="310.4,306.8 471.8,251.6 471.8,201.6 310.4,256.9"></polygon><polygon class="sv-parede sv-x" points="310.4,306.8 323.1,313.9 323.1,264.0 310.4,256.9"></polygon><polygon class="sv-parede sv-t" points="310.4,256.9 323.1,264.0 484.4,208.7 471.8,201.6"></polygon><polygon class="sv-parede sv-z" points="323.1,313.9 484.4,258.7 484.4,208.7 323.1,264.0"></polygon><polygon class="sv-parede sv-x" points="323.1,313.9 430.8,374.4 430.8,324.4 323.1,264.0"></polygon><polygon class="sv-parede sv-t" points="323.1,264.0 430.8,324.4 592.1,269.2 484.4,208.7"></polygon><polygon class="sv-parede sv-z" points="430.8,374.4 592.1,319.1 592.1,269.2 430.8,324.4"></polygon><polygon class="sv-painel sv-x" points="167.1,258.6 395.1,386.6 395.1,336.6 167.1,208.7"></polygon><polygon class="sv-painel sv-t" points="167.1,208.7 395.1,336.6 430.8,324.4 202.7,196.5"></polygon><polygon class="sv-painel sv-z" points="395.1,386.6 430.8,374.4 430.8,324.4 395.1,336.6"></polygon><polygon class="sv-parede sv-x" points="47.9,299.4 155.6,359.9 155.6,309.9 47.9,249.5"></polygon><polygon class="sv-parede sv-t" points="47.9,249.5 155.6,309.9 274.7,269.1 167.1,208.7"></polygon><polygon class="sv-parede sv-z" points="155.6,359.9 274.7,319.0 274.7,269.1 155.6,309.9"></polygon><polygon class="sv-janela sv-x" points="549.1,317.2 549.9,317.6 549.9,289.9 549.1,289.4"></polygon><polygon class="sv-janela sv-t" points="549.1,289.4 549.9,289.9 579.1,279.9 578.3,279.4"></polygon><polygon class="sv-janela sv-z" points="549.9,317.6 579.1,307.6 579.1,279.9 549.9,289.9"></polygon><polygon class="sv-parede sv-x" points="155.6,359.9 168.2,367.0 168.2,317.0 155.6,309.9"></polygon><polygon class="sv-parede sv-t" points="155.6,309.9 168.2,317.0 287.4,276.2 274.7,269.1"></polygon><polygon class="sv-parede sv-z" points="168.2,367.0 287.4,326.2 287.4,276.2 168.2,317.0"></polygon><polygon class="sv-janela sv-x" points="494.0,336.1 494.8,336.5 494.8,308.7 494.0,308.3"></polygon><polygon class="sv-janela sv-t" points="494.0,308.3 494.8,308.7 524.0,298.7 523.2,298.3"></polygon><polygon class="sv-janela sv-z" points="494.8,336.5 524.0,326.5 524.0,298.7 494.8,308.7"></polygon><polygon class="sv-janela sv-x" points="448.6,351.6 449.4,352.0 449.4,324.3 448.6,323.9"></polygon><polygon class="sv-janela sv-t" points="448.6,323.9 449.4,324.3 472.1,316.5 471.3,316.1"></polygon><polygon class="sv-janela sv-z" points="449.4,352.0 472.1,344.3 472.1,316.5 449.4,324.3"></polygon><polygon class="sv-parede sv-x" points="168.2,367.0 275.9,427.4 275.9,377.5 168.2,317.0"></polygon><polygon class="sv-parede sv-t" points="168.2,317.0 275.9,377.5 395.1,336.6 287.4,276.2"></polygon><polygon class="sv-parede sv-z" points="275.9,427.4 395.1,386.6 395.1,336.6 275.9,377.5"></polygon><polygon class="sv-painel sv-x" points="43.8,300.8 271.9,428.8 271.9,378.8 43.8,250.9"></polygon><polygon class="sv-painel sv-t" points="43.8,250.9 271.9,378.8 275.9,377.5 47.9,249.5"></polygon><polygon class="sv-painel sv-z" points="271.9,428.8 275.9,427.4 275.9,377.5 271.9,378.8"></polygon><line class="sv-junta" x1="81.5" y1="322.3" x2="81.5" y2="272.3"></line><line class="sv-junta" x1="119.5" y1="343.6" x2="119.5" y2="293.7"></line><line class="sv-junta" x1="157.5" y1="364.9" x2="157.5" y2="315.0"></line><line class="sv-junta" x1="195.5" y1="386.2" x2="195.5" y2="336.3"></line><line class="sv-junta" x1="233.5" y1="407.6" x2="233.5" y2="357.6"></line><polygon class="sv-janela sv-x" points="404.0,378.0 404.8,378.4 404.8,339.6 404.0,339.1"></polygon><polygon class="sv-janela sv-t" points="404.0,339.1 404.8,339.6 422.6,333.4 421.9,333.0"></polygon><polygon class="sv-janela sv-z" points="404.8,378.4 422.6,372.3 422.6,333.4 404.8,339.6"></polygon><polygon class="sv-janela sv-x" points="354.6,383.8 355.3,384.2 355.3,356.5 354.6,356.1"></polygon><polygon class="sv-janela sv-t" points="354.6,356.1 355.3,356.5 382.9,347.1 382.1,346.6"></polygon><polygon class="sv-janela sv-z" points="355.3,384.2 382.9,374.8 382.9,347.1 355.3,356.5"></polygon><polygon class="sv-janela sv-x" points="294.6,404.4 295.3,404.8 295.3,377.0 294.6,376.6"></polygon><polygon class="sv-janela sv-t" points="294.6,376.6 295.3,377.0 319.7,368.7 318.9,368.3"></polygon><polygon class="sv-janela sv-z" points="295.3,404.8 319.7,396.5 319.7,368.7 295.3,377.0"></polygon><polygon class="sv-laje sv-x" points="39.5,250.7 271.3,380.7 271.3,375.2 39.5,245.1"></polygon><polygon class="sv-laje sv-t" points="39.5,245.1 271.3,375.2 600.5,262.5 368.7,132.4"></polygon><polygon class="sv-laje sv-z" points="271.3,380.7 600.5,268.0 600.5,262.5 271.3,375.2"></polygon><polygon class="sv-painel sv-x" points="364.1,135.7 592.1,263.6 592.1,213.7 364.1,85.7"></polygon><polygon class="sv-painel sv-t" points="364.1,85.7 592.1,213.7 596.2,212.3 368.1,84.3"></polygon><polygon class="sv-painel sv-z" points="592.1,263.6 596.2,262.2 596.2,212.3 592.1,213.7"></polygon><polygon class="sv-parede sv-x" points="202.7,190.9 310.4,251.3 310.4,201.4 202.7,141.0"></polygon><polygon class="sv-parede sv-t" points="202.7,141.0 310.4,201.4 471.8,146.1 364.1,85.7"></polygon><polygon class="sv-parede sv-z" points="310.4,251.3 471.8,196.1 471.8,146.1 310.4,201.4"></polygon><polygon class="sv-parede sv-x" points="310.4,251.3 323.1,258.4 323.1,208.5 310.4,201.4"></polygon><polygon class="sv-parede sv-t" points="310.4,201.4 323.1,208.5 484.4,153.3 471.8,146.1"></polygon><polygon class="sv-parede sv-z" points="323.1,258.4 484.4,203.2 484.4,153.3 323.1,208.5"></polygon><polygon class="sv-parede sv-x" points="323.1,258.4 430.8,318.9 430.8,268.9 323.1,208.5"></polygon><polygon class="sv-parede sv-t" points="323.1,208.5 430.8,268.9 592.1,213.7 484.4,153.3"></polygon><polygon class="sv-parede sv-z" points="430.8,318.9 592.1,263.6 592.1,213.7 430.8,268.9"></polygon><polygon class="sv-painel sv-x" points="167.1,203.1 395.1,331.1 395.1,281.2 167.1,153.2"></polygon><polygon class="sv-painel sv-t" points="167.1,153.2 395.1,281.2 430.8,268.9 202.7,141.0"></polygon><polygon class="sv-painel sv-z" points="395.1,331.1 430.8,318.9 430.8,268.9 395.1,281.2"></polygon><polygon class="sv-parede sv-x" points="47.9,244.0 155.6,304.4 155.6,254.4 47.9,194.0"></polygon><polygon class="sv-parede sv-t" points="47.9,194.0 155.6,254.4 274.7,213.6 167.1,153.2"></polygon><polygon class="sv-parede sv-z" points="155.6,304.4 274.7,263.6 274.7,213.6 155.6,254.4"></polygon><polygon class="sv-janela sv-x" points="549.1,261.7 549.9,262.1 549.9,234.4 549.1,233.9"></polygon><polygon class="sv-janela sv-t" points="549.1,233.9 549.9,234.4 579.1,224.4 578.3,223.9"></polygon><polygon class="sv-janela sv-z" points="549.9,262.1 579.1,252.1 579.1,224.4 549.9,234.4"></polygon><polygon class="sv-parede sv-x" points="155.6,304.4 168.2,311.5 168.2,261.5 155.6,254.4"></polygon><polygon class="sv-parede sv-t" points="155.6,254.4 168.2,261.5 287.4,220.7 274.7,213.6"></polygon><polygon class="sv-parede sv-z" points="168.2,311.5 287.4,270.7 287.4,220.7 168.2,261.5"></polygon><polygon class="sv-janela sv-x" points="494.0,280.6 494.8,281.0 494.8,253.2 494.0,252.8"></polygon><polygon class="sv-janela sv-t" points="494.0,252.8 494.8,253.2 524.0,243.3 523.2,242.8"></polygon><polygon class="sv-janela sv-z" points="494.8,281.0 524.0,271.0 524.0,243.3 494.8,253.2"></polygon><polygon class="sv-janela sv-x" points="448.6,296.1 449.4,296.5 449.4,268.8 448.6,268.4"></polygon><polygon class="sv-janela sv-t" points="448.6,268.4 449.4,268.8 472.1,261.0 471.3,260.6"></polygon><polygon class="sv-janela sv-z" points="449.4,296.5 472.1,288.8 472.1,261.0 449.4,268.8"></polygon><polygon class="sv-parede sv-x" points="168.2,311.5 275.9,371.9 275.9,322.0 168.2,261.5"></polygon><polygon class="sv-parede sv-t" points="168.2,261.5 275.9,322.0 395.1,281.2 287.4,220.7"></polygon><polygon class="sv-parede sv-z" points="275.9,371.9 395.1,331.1 395.1,281.2 275.9,322.0"></polygon><polygon class="sv-painel sv-x" points="43.8,245.3 271.9,373.3 271.9,323.4 43.8,195.4"></polygon><polygon class="sv-painel sv-t" points="43.8,195.4 271.9,323.4 275.9,322.0 47.9,194.0"></polygon><polygon class="sv-painel sv-z" points="271.9,373.3 275.9,371.9 275.9,322.0 271.9,323.4"></polygon><line class="sv-junta" x1="81.5" y1="266.8" x2="81.5" y2="216.8"></line><line class="sv-junta" x1="119.5" y1="288.1" x2="119.5" y2="238.2"></line><line class="sv-junta" x1="157.5" y1="309.4" x2="157.5" y2="259.5"></line><line class="sv-junta" x1="195.5" y1="330.8" x2="195.5" y2="280.8"></line><line class="sv-junta" x1="233.5" y1="352.1" x2="233.5" y2="302.1"></line><polygon class="sv-janela sv-x" points="404.0,322.5 404.8,322.9 404.8,284.1 404.0,283.6"></polygon><polygon class="sv-janela sv-t" points="404.0,283.6 404.8,284.1 422.6,278.0 421.9,277.5"></polygon><polygon class="sv-janela sv-z" points="404.8,322.9 422.6,316.8 422.6,278.0 404.8,284.1"></polygon><polygon class="sv-janela sv-x" points="354.6,328.3 355.3,328.8 355.3,301.0 354.6,300.6"></polygon><polygon class="sv-janela sv-t" points="354.6,300.6 355.3,301.0 382.9,291.6 382.1,291.1"></polygon><polygon class="sv-janela sv-z" points="355.3,328.8 382.9,319.3 382.9,291.6 355.3,301.0"></polygon><polygon class="sv-janela sv-x" points="294.6,348.9 295.3,349.3 295.3,321.6 294.6,321.1"></polygon><polygon class="sv-janela sv-t" points="294.6,321.1 295.3,321.6 319.7,313.2 318.9,312.8"></polygon><polygon class="sv-janela sv-z" points="295.3,349.3 319.7,341.0 319.7,313.2 295.3,321.6"></polygon><polygon class="sv-laje sv-x" points="39.5,195.2 271.3,325.3 271.3,319.7 39.5,189.6"></polygon><polygon class="sv-laje sv-t" points="39.5,189.6 271.3,319.7 600.5,207.0 368.7,76.9"></polygon><polygon class="sv-laje sv-z" points="271.3,325.3 600.5,212.5 600.5,207.0 271.3,319.7"></polygon><polygon class="sv-parede sv-x" points="43.8,189.9 46.4,191.3 46.4,182.0 43.8,180.6"></polygon><polygon class="sv-parede sv-t" points="43.8,180.6 46.4,182.0 370.7,71.0 368.1,69.5"></polygon><polygon class="sv-parede sv-z" points="46.4,191.3 370.7,80.2 370.7,71.0 46.4,182.0"></polygon><polygon class="sv-parede sv-x" points="367.4,81.3 590.4,206.4 590.4,197.2 367.4,72.1"></polygon><polygon class="sv-parede sv-t" points="367.4,72.1 590.4,197.2 593.6,196.1 370.7,71.0"></polygon><polygon class="sv-parede sv-z" points="590.4,206.4 593.6,205.3 593.6,196.1 590.4,197.2"></polygon><polygon class="sv-pv sv-x" points="234.4,119.5 257.4,148.1 257.8,147.0 234.8,118.4"></polygon><polygon class="sv-pv sv-t" points="234.8,118.4 257.8,147.0 397.3,99.2 374.3,70.7"></polygon><polygon class="sv-pv sv-z" points="257.4,148.1 396.8,100.3 397.3,99.2 257.8,147.0"></polygon><polygon class="sv-pv sv-x" points="290.2,150.8 313.1,179.3 313.6,178.2 290.6,149.7"></polygon><polygon class="sv-pv sv-t" points="290.6,149.7 313.6,178.2 453.0,130.5 430.0,102.0"></polygon><polygon class="sv-pv sv-z" points="313.1,179.3 452.6,131.6 453.0,130.5 313.6,178.2"></polygon><polygon class="sv-pv sv-x" points="75.5,174.0 98.5,202.5 98.9,201.4 75.9,172.9"></polygon><polygon class="sv-pv sv-t" points="75.9,172.9 98.9,201.4 199.4,167.0 176.5,138.4"></polygon><polygon class="sv-pv sv-z" points="98.5,202.5 199.0,168.1 199.4,167.0 98.9,201.4"></polygon><polygon class="sv-pv sv-x" points="345.9,182.1 368.9,210.6 369.3,209.5 346.3,181.0"></polygon><polygon class="sv-pv sv-t" points="346.3,181.0 369.3,209.5 508.7,161.8 485.8,133.2"></polygon><polygon class="sv-pv sv-z" points="368.9,210.6 508.3,162.9 508.7,161.8 369.3,209.5"></polygon><polygon class="sv-painel sv-x" points="253.2,196.0 309.0,227.3 309.0,179.2 253.2,147.9"></polygon><polygon class="sv-painel sv-t" points="253.2,147.9 309.0,179.2 344.6,167.0 288.9,135.7"></polygon><polygon class="sv-painel sv-z" points="309.0,227.3 344.6,215.0 344.6,167.0 309.0,179.2"></polygon><polygon class="sv-pv sv-x" points="131.3,205.2 154.2,233.8 154.6,232.7 131.7,204.1"></polygon><polygon class="sv-pv sv-t" points="131.7,204.1 154.6,232.7 255.2,198.2 232.2,169.7"></polygon><polygon class="sv-pv sv-z" points="154.2,233.8 254.7,199.3 255.2,198.2 154.6,232.7"></polygon><polygon class="sv-pv sv-x" points="401.6,213.4 424.6,241.9 425.0,240.8 402.1,212.3"></polygon><polygon class="sv-pv sv-t" points="402.1,212.3 425.0,240.8 564.5,193.0 541.5,164.5"></polygon><polygon class="sv-pv sv-z" points="424.6,241.9 564.1,194.1 564.5,193.0 425.0,240.8"></polygon><polygon class="sv-pv sv-x" points="187.0,236.5 210.0,265.0 210.4,263.9 187.4,235.4"></polygon><polygon class="sv-pv sv-t" points="187.4,235.4 210.4,263.9 310.9,229.5 288.0,201.0"></polygon><polygon class="sv-pv sv-z" points="210.0,265.0 310.5,230.6 310.9,229.5 210.4,263.9"></polygon><polygon class="sv-pv sv-x" points="242.7,267.8 265.7,296.3 266.1,295.2 243.2,266.7"></polygon><polygon class="sv-pv sv-t" points="243.2,266.7 266.1,295.2 366.7,260.8 343.7,232.3"></polygon><polygon class="sv-pv sv-z" points="265.7,296.3 366.2,261.9 366.7,260.8 266.1,295.2"></polygon><polygon class="sv-parede sv-x" points="46.4,191.3 269.3,316.4 269.3,307.1 46.4,182.0"></polygon><polygon class="sv-parede sv-t" points="46.4,182.0 269.3,307.1 272.6,306.0 49.6,180.9"></polygon><polygon class="sv-parede sv-z" points="269.3,316.4 272.6,315.3 272.6,306.0 269.3,307.1"></polygon><polygon class="sv-parede sv-x" points="269.3,316.4 271.9,317.8 271.9,308.6 269.3,307.1"></polygon><polygon class="sv-parede sv-t" points="269.3,307.1 271.9,308.6 596.2,197.5 593.6,196.1"></polygon><polygon class="sv-parede sv-z" points="271.9,317.8 596.2,206.7 596.2,197.5 271.9,308.6"></polygon></g></svg></noscript></figure>
+        <figure class="vista" data-estado="0"><noscript><svg class="axo" viewBox="0 0 640 576" width="640" height="576" role="img" aria-label="Edifício de habitação com painéis solares indicativos na cobertura."><g><polygon class="sv-rede sv-x" points="173.3,363.9 173.7,364.1 173.7,335.9 173.3,335.7"/><polygon class="sv-rede sv-t" points="173.3,335.7 173.7,335.9 355.0,273.8 354.6,273.6"/><polygon class="sv-rede sv-z" points="173.7,364.1 355.0,302.0 355.0,273.8 173.7,335.9"/><polygon class="sv-rede sv-x" points="173.3,303.0 173.7,303.2 173.7,275.0 173.3,274.8"/><polygon class="sv-rede sv-t" points="173.3,274.8 173.7,275.0 355.0,212.9 354.6,212.7"/><polygon class="sv-rede sv-z" points="173.7,303.2 355.0,241.1 355.0,212.9 173.7,275.0"/><polygon class="sv-rede sv-x" points="173.3,242.1 173.7,242.3 173.7,214.1 173.3,213.9"/><polygon class="sv-rede sv-t" points="173.3,213.9 173.7,214.1 355.0,152.0 354.6,151.8"/><polygon class="sv-rede sv-z" points="173.7,242.3 355.0,180.2 355.0,152.0 173.7,214.1"/><polygon class="sv-rede sv-x" points="173.3,181.1 173.7,181.4 173.7,153.2 173.3,152.9"/><polygon class="sv-rede sv-t" points="173.3,152.9 173.7,153.2 355.0,91.1 354.6,90.8"/><polygon class="sv-rede sv-z" points="173.7,181.4 355.0,119.3 355.0,91.1 173.7,153.2"/><polygon class="sv-rede sv-x" points="38.2,410.2 38.5,410.4 38.5,382.2 38.2,382.0"/><polygon class="sv-rede sv-t" points="38.2,382.0 38.5,382.2 170.4,337.0 170.0,336.8"/><polygon class="sv-rede sv-z" points="38.5,410.4 170.4,365.2 170.4,337.0 38.5,382.2"/><polygon class="sv-rede sv-x" points="38.2,349.3 38.5,349.5 38.5,321.3 38.2,321.1"/><polygon class="sv-rede sv-t" points="38.2,321.1 38.5,321.3 170.4,276.1 170.0,275.9"/><polygon class="sv-rede sv-z" points="38.5,349.5 170.4,304.3 170.4,276.1 38.5,321.3"/><polygon class="sv-rede sv-x" points="38.2,166.5 38.5,166.7 38.5,138.5 38.2,138.3"/><polygon class="sv-rede sv-t" points="38.2,138.3 38.5,138.5 355.0,30.1 354.6,29.9"/><polygon class="sv-rede sv-z" points="38.5,166.7 355.0,58.3 355.0,30.1 38.5,138.5"/><polygon class="sv-alu sv-x" points="354.5,297.0 355.3,297.5 355.3,30.8 354.5,30.3"/><polygon class="sv-alu sv-t" points="354.5,30.3 355.3,30.8 356.4,30.4 355.6,30.0"/><polygon class="sv-alu sv-z" points="355.3,297.5 356.4,297.1 356.4,30.4 355.3,30.8"/><polygon class="sv-alu sv-x" points="338.0,302.7 338.8,303.1 338.8,36.4 338.0,36.0"/><polygon class="sv-alu sv-t" points="338.0,36.0 338.8,36.4 339.9,36.1 339.1,35.6"/><polygon class="sv-alu sv-z" points="338.8,303.1 339.9,302.8 339.9,36.1 338.8,36.4"/><polygon class="sv-painel sv-x" points="355.9,299.7 389.3,318.4 389.3,49.4 355.9,30.6"/><polygon class="sv-painel sv-t" points="355.9,30.6 389.3,49.4 392.6,48.3 359.2,29.5"/><polygon class="sv-painel sv-z" points="389.3,318.4 392.6,317.3 392.6,48.3 389.3,49.4"/><polygon class="sv-alu sv-x" points="321.5,308.3 322.4,308.8 322.4,42.1 321.5,41.6"/><polygon class="sv-alu sv-t" points="321.5,41.6 322.4,42.1 323.4,41.7 322.6,41.3"/><polygon class="sv-alu sv-z" points="322.4,308.8 323.4,308.4 323.4,41.7 322.4,42.1"/><polygon class="sv-alu sv-x" points="305.0,314.0 305.9,314.4 305.9,47.7 305.0,47.3"/><polygon class="sv-alu sv-t" points="305.0,47.3 305.9,47.7 307.0,47.4 306.1,46.9"/><polygon class="sv-alu sv-z" points="305.9,314.4 307.0,314.1 307.0,47.4 305.9,47.7"/><polygon class="sv-alu sv-x" points="288.6,319.6 289.4,320.1 289.4,53.4 288.6,52.9"/><polygon class="sv-alu sv-t" points="288.6,52.9 289.4,53.4 290.5,53.0 289.6,52.5"/><polygon class="sv-alu sv-z" points="289.4,320.1 290.5,319.7 290.5,53.0 289.4,53.4"/><polygon class="sv-painel sv-x" points="389.3,318.4 420.3,335.8 420.3,66.7 389.3,49.4"/><polygon class="sv-painel sv-t" points="389.3,49.4 420.3,66.7 423.6,65.6 392.6,48.3"/><polygon class="sv-painel sv-z" points="420.3,335.8 423.6,334.7 423.6,65.6 420.3,66.7"/><polygon class="sv-alu sv-x" points="272.1,325.3 272.9,325.7 272.9,59.0 272.1,58.6"/><polygon class="sv-alu sv-t" points="272.1,58.6 272.9,59.0 274.0,58.7 273.1,58.2"/><polygon class="sv-alu sv-z" points="272.9,325.7 274.0,325.4 274.0,58.7 272.9,59.0"/><polygon class="sv-alu sv-x" points="255.6,330.9 256.4,331.4 256.4,64.7 255.6,64.2"/><polygon class="sv-alu sv-t" points="255.6,64.2 256.4,64.7 257.5,64.3 256.7,63.8"/><polygon class="sv-alu sv-z" points="256.4,331.4 257.5,331.0 257.5,64.3 256.4,64.7"/><polygon class="sv-alu sv-x" points="239.1,336.5 239.9,337.0 239.9,70.3 239.1,69.8"/><polygon class="sv-alu sv-t" points="239.1,69.8 239.9,70.3 241.0,70.0 240.2,69.5"/><polygon class="sv-alu sv-z" points="239.9,337.0 241.0,336.6 241.0,70.0 239.9,70.3"/><polygon class="sv-painel sv-x" points="420.3,335.8 451.2,353.1 451.2,84.1 420.3,66.7"/><polygon class="sv-painel sv-t" points="420.3,66.7 451.2,84.1 454.5,83.0 423.6,65.6"/><polygon class="sv-painel sv-z" points="451.2,353.1 454.5,352.0 454.5,83.0 451.2,84.1"/><polygon class="sv-alu sv-x" points="222.6,342.2 223.5,342.7 223.5,76.0 222.6,75.5"/><polygon class="sv-alu sv-t" points="222.6,75.5 223.5,76.0 224.5,75.6 223.7,75.1"/><polygon class="sv-alu sv-z" points="223.5,342.7 224.5,342.3 224.5,75.6 223.5,76.0"/><polygon class="sv-alu sv-x" points="206.1,347.8 207.0,348.3 207.0,81.6 206.1,81.1"/><polygon class="sv-alu sv-t" points="206.1,81.1 207.0,81.6 208.0,81.2 207.2,80.8"/><polygon class="sv-alu sv-z" points="207.0,348.3 208.0,347.9 208.0,81.2 207.0,81.6"/><polygon class="sv-alu sv-x" points="189.7,353.5 190.5,353.9 190.5,87.3 189.7,86.8"/><polygon class="sv-alu sv-t" points="189.7,86.8 190.5,87.3 191.6,86.9 190.7,86.4"/><polygon class="sv-alu sv-z" points="190.5,353.9 191.6,353.6 191.6,86.9 190.5,87.3"/><polygon class="sv-alu sv-x" points="173.2,359.1 174.0,359.6 174.0,92.9 173.2,92.4"/><polygon class="sv-alu sv-t" points="173.2,92.4 174.0,92.9 175.1,92.5 174.2,92.1"/><polygon class="sv-alu sv-z" points="174.0,359.6 175.1,359.2 175.1,92.5 174.0,92.9"/><polygon class="sv-painel sv-x" points="451.2,353.1 487.2,373.4 487.2,104.3 451.2,84.1"/><polygon class="sv-painel sv-t" points="451.2,84.1 487.2,104.3 490.5,103.2 454.5,83.0"/><polygon class="sv-painel sv-z" points="487.2,373.4 490.5,372.2 490.5,103.2 487.2,104.3"/><polygon class="sv-painel sv-x" points="487.2,373.4 518.1,390.7 518.1,121.7 487.2,104.3"/><polygon class="sv-painel sv-t" points="487.2,104.3 518.1,121.7 521.4,120.5 490.5,103.2"/><polygon class="sv-painel sv-z" points="518.1,390.7 521.4,389.6 521.4,120.5 518.1,121.7"/><polygon class="sv-rede sv-x" points="38.2,288.4 38.5,288.6 38.5,260.4 38.2,260.2"/><polygon class="sv-rede sv-t" points="38.2,260.2 38.5,260.4 170.4,215.2 170.0,215.0"/><polygon class="sv-rede sv-z" points="38.5,288.6 170.4,243.4 170.4,215.2 38.5,260.4"/><polygon class="sv-painel sv-x" points="518.1,390.7 549.0,408.0 549.0,139.0 518.1,121.7"/><polygon class="sv-painel sv-t" points="518.1,121.7 549.0,139.0 552.3,137.9 521.4,120.5"/><polygon class="sv-painel sv-z" points="549.0,408.0 552.3,406.9 552.3,137.9 549.0,139.0"/><polygon class="sv-rede sv-x" points="38.2,227.4 38.5,227.7 38.5,199.5 38.2,199.2"/><polygon class="sv-rede sv-t" points="38.2,199.2 38.5,199.5 170.4,154.3 170.0,154.1"/><polygon class="sv-rede sv-z" points="38.5,227.7 170.4,182.5 170.4,154.3 38.5,199.5"/><polygon class="sv-alu sv-x" points="169.9,360.3 170.7,360.7 170.7,94.0 169.9,93.6"/><polygon class="sv-alu sv-t" points="169.9,93.6 170.7,94.0 171.8,93.7 170.9,93.2"/><polygon class="sv-alu sv-z" points="170.7,360.7 171.8,360.4 171.8,93.7 170.7,94.0"/><polygon class="sv-alu sv-x" points="153.4,365.9 154.2,366.4 154.2,99.7 153.4,99.2"/><polygon class="sv-alu sv-t" points="153.4,99.2 154.2,99.7 155.3,99.3 154.5,98.8"/><polygon class="sv-alu sv-z" points="154.2,366.4 155.3,366.0 155.3,99.3 154.2,99.7"/><polygon class="sv-alu sv-x" points="136.9,371.5 137.7,372.0 137.7,105.3 136.9,104.9"/><polygon class="sv-alu sv-t" points="136.9,104.9 137.7,105.3 138.8,105.0 138.0,104.5"/><polygon class="sv-alu sv-z" points="137.7,372.0 138.8,371.6 138.8,105.0 137.7,105.3"/><polygon class="sv-alu sv-x" points="120.4,377.2 121.3,377.7 121.3,111.0 120.4,110.5"/><polygon class="sv-alu sv-t" points="120.4,110.5 121.3,111.0 122.3,110.6 121.5,110.1"/><polygon class="sv-alu sv-z" points="121.3,377.7 122.3,377.3 122.3,110.6 121.3,111.0"/><polygon class="sv-alu sv-x" points="103.9,382.8 104.8,383.3 104.8,116.6 103.9,116.1"/><polygon class="sv-alu sv-t" points="103.9,116.1 104.8,116.6 105.8,116.2 105.0,115.8"/><polygon class="sv-alu sv-z" points="104.8,383.3 105.8,382.9 105.8,116.2 104.8,116.6"/><polygon class="sv-alu sv-x" points="87.5,388.5 88.3,389.0 88.3,122.3 87.5,121.8"/><polygon class="sv-alu sv-t" points="87.5,121.8 88.3,122.3 89.4,121.9 88.5,121.4"/><polygon class="sv-alu sv-z" points="88.3,389.0 89.4,388.6 89.4,121.9 88.3,122.3"/><polygon class="sv-alu sv-x" points="71.0,394.1 71.8,394.6 71.8,127.9 71.0,127.4"/><polygon class="sv-alu sv-t" points="71.0,127.4 71.8,127.9 72.9,127.5 72.0,127.1"/><polygon class="sv-alu sv-z" points="71.8,394.6 72.9,394.2 72.9,127.5 71.8,127.9"/><polygon class="sv-alu sv-x" points="54.5,399.8 55.3,400.2 55.3,133.5 54.5,133.1"/><polygon class="sv-alu sv-t" points="54.5,133.1 55.3,133.5 56.4,133.2 55.6,132.7"/><polygon class="sv-alu sv-z" points="55.3,400.2 56.4,399.9 56.4,133.2 55.3,133.5"/><polygon class="sv-alu sv-x" points="38.0,405.4 38.8,405.9 38.8,139.2 38.0,138.7"/><polygon class="sv-alu sv-t" points="38.0,138.7 38.8,139.2 39.9,138.8 39.1,138.4"/><polygon class="sv-alu sv-z" points="38.8,405.9 39.9,405.5 39.9,138.8 38.8,139.2"/><polygon class="sv-painel sv-x" points="549.0,408.0 582.5,426.8 582.5,157.8 549.0,139.0"/><polygon class="sv-painel sv-t" points="549.0,139.0 582.5,157.8 585.8,156.7 552.3,137.9"/><polygon class="sv-painel sv-z" points="582.5,426.8 585.8,425.7 585.8,156.7 582.5,157.8"/><polygon class="sv-laje sv-x" points="39.4,408.1 266.0,535.2 266.0,529.0 39.4,401.9"/><polygon class="sv-laje sv-t" points="39.4,401.9 266.0,529.0 582.5,420.6 355.9,293.5"/><polygon class="sv-laje sv-z" points="266.0,535.2 582.5,426.8 582.5,420.6 266.0,529.0"/><polygon class="sv-janela sv-x" points="322.6,318.0 322.9,318.2 322.9,269.3 322.6,269.1"/><polygon class="sv-janela sv-t" points="322.6,269.1 322.9,269.3 337.8,264.2 337.4,264.0"/><polygon class="sv-janela sv-z" points="322.9,318.2 337.8,313.1 337.8,264.2 322.9,269.3"/><polygon class="sv-janela sv-x" points="273.1,334.9 273.5,335.1 273.5,286.2 273.1,286.0"/><polygon class="sv-janela sv-t" points="273.1,286.0 273.5,286.2 288.3,281.1 287.9,280.9"/><polygon class="sv-janela sv-z" points="273.5,335.1 288.3,330.0 288.3,281.1 273.5,286.2"/><polygon class="sv-janela sv-x" points="223.6,351.8 224.0,352.0 224.0,303.2 223.6,302.9"/><polygon class="sv-janela sv-t" points="223.6,302.9 224.0,303.2 238.9,298.1 238.5,297.9"/><polygon class="sv-janela sv-z" points="224.0,352.0 238.9,347.0 238.9,298.1 224.0,303.2"/><polygon class="sv-janela sv-x" points="200.6,359.7 201.0,360.0 201.0,311.1 200.6,310.9"/><polygon class="sv-janela sv-t" points="200.6,310.9 201.0,311.1 215.8,306.0 215.4,305.8"/><polygon class="sv-janela sv-z" points="201.0,360.0 215.8,354.9 215.8,306.0 201.0,311.1"/><polygon class="sv-painel sv-x" points="171.2,356.7 186.1,365.0 186.1,310.3 171.2,302.0"/><polygon class="sv-painel sv-t" points="171.2,302.0 186.1,310.3 189.4,309.2 174.5,300.8"/><polygon class="sv-painel sv-z" points="186.1,365.0 189.4,363.9 189.4,309.2 186.1,310.3"/><polygon class="sv-janela sv-x" points="159.4,373.8 159.7,374.1 159.7,325.2 159.4,325.0"/><polygon class="sv-janela sv-t" points="159.4,325.0 159.7,325.2 174.6,320.1 174.2,319.9"/><polygon class="sv-janela sv-z" points="159.7,374.1 174.6,369.0 174.6,320.1 159.7,325.2"/><polygon class="sv-janela sv-x" points="136.0,381.8 136.4,382.1 136.4,333.2 136.0,333.0"/><polygon class="sv-janela sv-t" points="136.0,333.0 136.4,333.2 151.3,328.1 150.9,327.9"/><polygon class="sv-janela sv-z" points="136.4,382.1 151.3,377.0 151.3,328.1 136.4,333.2"/><polygon class="sv-janela sv-x" points="86.8,398.7 87.2,398.9 87.2,350.0 86.8,349.8"/><polygon class="sv-janela sv-t" points="86.8,349.8 87.2,350.0 102.1,344.9 101.7,344.7"/><polygon class="sv-janela sv-z" points="87.2,398.9 102.1,393.8 102.1,344.9 87.2,350.0"/><polygon class="sv-parede sv-x" points="54.3,410.2 58.5,412.6 58.5,357.9 54.3,355.5"/><polygon class="sv-parede sv-t" points="54.3,355.5 58.5,357.9 375.0,249.5 370.7,247.1"/><polygon class="sv-parede sv-z" points="58.5,412.6 375.0,304.2 375.0,249.5 58.5,357.9"/><polygon class="sv-painel sv-x" points="190.4,367.4 266.5,410.2 266.5,355.4 190.4,312.7"/><polygon class="sv-painel sv-t" points="190.4,312.7 266.5,355.4 269.8,354.3 193.7,311.6"/><polygon class="sv-painel sv-z" points="266.5,410.2 269.8,409.0 269.8,354.3 266.5,355.4"/><polygon class="sv-painel sv-x" points="302.6,430.4 378.8,473.1 378.8,418.4 302.6,375.7"/><polygon class="sv-painel sv-t" points="302.6,375.7 378.8,418.4 382.1,417.3 305.9,374.6"/><polygon class="sv-painel sv-z" points="378.8,473.1 382.1,472.0 382.1,417.3 378.8,418.4"/><polygon class="sv-parede sv-x" points="246.9,518.3 251.2,520.7 251.2,466.0 246.9,463.6"/><polygon class="sv-parede sv-t" points="246.9,463.6 251.2,466.0 567.7,357.6 563.4,355.2"/><polygon class="sv-parede sv-z" points="251.2,520.7 567.7,412.3 567.7,357.6 251.2,466.0"/><polygon class="sv-janela sv-x" points="519.9,428.7 520.2,428.9 520.2,380.0 519.9,379.8"/><polygon class="sv-janela sv-t" points="519.9,379.8 520.2,380.0 535.1,374.9 534.7,374.7"/><polygon class="sv-janela sv-z" points="520.2,428.9 535.1,423.8 535.1,374.9 520.2,380.0"/><polygon class="sv-janela sv-x" points="470.4,445.6 470.8,445.8 470.8,396.9 470.4,396.7"/><polygon class="sv-janela sv-t" points="470.4,396.7 470.8,396.9 485.6,391.8 485.2,391.6"/><polygon class="sv-janela sv-z" points="470.8,445.8 485.6,440.7 485.6,391.8 470.8,396.9"/><polygon class="sv-janela sv-x" points="398.7,470.2 399.1,470.4 399.1,421.5 398.7,421.3"/><polygon class="sv-janela sv-t" points="398.7,421.3 399.1,421.5 418.9,414.7 418.5,414.5"/><polygon class="sv-janela sv-z" points="399.1,470.4 418.9,463.6 418.9,414.7 399.1,421.5"/><polygon class="sv-laje sv-x" points="411.1,485.6 430.4,496.4 430.4,490.7 411.1,479.9"/><polygon class="sv-laje sv-t" points="411.1,479.9 430.4,490.7 455.1,482.3 435.8,471.4"/><polygon class="sv-laje sv-z" points="430.4,496.4 455.1,487.9 455.1,482.3 430.4,490.7"/><polygon class="sv-laje sv-x" points="407.4,488.0 425.5,498.1 425.5,495.6 407.4,485.5"/><polygon class="sv-laje sv-t" points="407.4,485.5 425.5,495.6 430.4,493.9 412.4,483.8"/><polygon class="sv-laje sv-z" points="425.5,498.1 430.4,496.4 430.4,493.9 425.5,495.6"/><polygon class="sv-painel sv-x" points="383.0,475.5 397.9,483.9 397.9,429.2 383.0,420.8"/><polygon class="sv-painel sv-t" points="383.0,420.8 397.9,429.2 401.2,428.0 386.3,419.7"/><polygon class="sv-painel sv-z" points="397.9,483.9 401.2,482.7 401.2,428.0 397.9,429.2"/><polygon class="sv-janela sv-x" points="356.7,484.5 357.0,484.8 357.0,435.9 356.7,435.7"/><polygon class="sv-janela sv-t" points="356.7,435.7 357.0,435.9 371.9,430.8 371.5,430.6"/><polygon class="sv-janela sv-z" points="357.0,484.8 371.9,479.7 371.9,430.8 357.0,435.9"/><polygon class="sv-janela sv-x" points="333.3,492.5 333.7,492.8 333.7,443.9 333.3,443.7"/><polygon class="sv-janela sv-t" points="333.3,443.7 333.7,443.9 348.6,438.8 348.2,438.6"/><polygon class="sv-janela sv-z" points="333.7,492.8 348.6,487.7 348.6,438.8 333.7,443.9"/><polygon class="sv-janela sv-x" points="284.1,509.4 284.5,509.6 284.5,460.7 284.1,460.5"/><polygon class="sv-janela sv-t" points="284.1,460.5 284.5,460.7 299.4,455.6 299.0,455.4"/><polygon class="sv-janela sv-z" points="284.5,509.6 299.4,504.5 299.4,455.6 284.5,460.7"/><polygon class="sv-laje sv-x" points="39.4,347.1 266.0,474.3 266.0,468.1 39.4,340.9"/><polygon class="sv-laje sv-t" points="39.4,340.9 266.0,468.1 582.5,359.7 355.9,232.5"/><polygon class="sv-laje sv-z" points="266.0,474.3 582.5,365.9 582.5,359.7 266.0,468.1"/><polygon class="sv-janela sv-x" points="322.6,257.0 322.9,257.3 322.9,208.4 322.6,208.2"/><polygon class="sv-janela sv-t" points="322.6,208.2 322.9,208.4 337.8,203.3 337.4,203.1"/><polygon class="sv-janela sv-z" points="322.9,257.3 337.8,252.2 337.8,203.3 322.9,208.4"/><polygon class="sv-janela sv-x" points="273.1,274.0 273.5,274.2 273.5,225.3 273.1,225.1"/><polygon class="sv-janela sv-t" points="273.1,225.1 273.5,225.3 288.3,220.2 287.9,220.0"/><polygon class="sv-janela sv-z" points="273.5,274.2 288.3,269.1 288.3,220.2 273.5,225.3"/><polygon class="sv-janela sv-x" points="223.6,290.9 224.0,291.1 224.0,242.2 223.6,242.0"/><polygon class="sv-janela sv-t" points="223.6,242.0 224.0,242.2 238.9,237.2 238.5,237.0"/><polygon class="sv-janela sv-z" points="224.0,291.1 238.9,286.1 238.9,237.2 224.0,242.2"/><polygon class="sv-janela sv-x" points="200.6,298.8 201.0,299.0 201.0,250.2 200.6,249.9"/><polygon class="sv-janela sv-t" points="200.6,249.9 201.0,250.2 215.8,245.1 215.4,244.9"/><polygon class="sv-janela sv-z" points="201.0,299.0 215.8,294.0 215.8,245.1 201.0,250.2"/><polygon class="sv-painel sv-x" points="171.2,295.8 186.1,304.1 186.1,249.4 171.2,241.1"/><polygon class="sv-painel sv-t" points="171.2,241.1 186.1,249.4 189.4,248.3 174.5,239.9"/><polygon class="sv-painel sv-z" points="186.1,304.1 189.4,303.0 189.4,248.3 186.1,249.4"/><polygon class="sv-janela sv-x" points="159.4,312.9 159.7,313.1 159.7,264.3 159.4,264.0"/><polygon class="sv-janela sv-t" points="159.4,264.0 159.7,264.3 174.6,259.2 174.2,259.0"/><polygon class="sv-janela sv-z" points="159.7,313.1 174.6,308.1 174.6,259.2 159.7,264.3"/><polygon class="sv-janela sv-x" points="136.0,320.9 136.4,321.1 136.4,272.3 136.0,272.0"/><polygon class="sv-janela sv-t" points="136.0,272.0 136.4,272.3 151.3,267.2 150.9,267.0"/><polygon class="sv-janela sv-z" points="136.4,321.1 151.3,316.1 151.3,267.2 136.4,272.3"/><polygon class="sv-janela sv-x" points="86.8,337.8 87.2,338.0 87.2,289.1 86.8,288.9"/><polygon class="sv-janela sv-t" points="86.8,288.9 87.2,289.1 102.1,284.0 101.7,283.8"/><polygon class="sv-janela sv-z" points="87.2,338.0 102.1,332.9 102.1,284.0 87.2,289.1"/><polygon class="sv-parede sv-x" points="54.3,349.3 58.5,351.7 58.5,297.0 54.3,294.6"/><polygon class="sv-parede sv-t" points="54.3,294.6 58.5,297.0 375.0,188.6 370.7,186.2"/><polygon class="sv-parede sv-z" points="58.5,351.7 375.0,243.3 375.0,188.6 58.5,297.0"/><polygon class="sv-painel sv-x" points="190.4,306.5 266.5,349.2 266.5,294.5 190.4,251.8"/><polygon class="sv-painel sv-t" points="190.4,251.8 266.5,294.5 269.8,293.4 193.7,250.7"/><polygon class="sv-painel sv-z" points="266.5,349.2 269.8,348.1 269.8,293.4 266.5,294.5"/><polygon class="sv-painel sv-x" points="302.6,369.5 378.8,412.2 378.8,357.5 302.6,314.8"/><polygon class="sv-painel sv-t" points="302.6,314.8 378.8,357.5 382.1,356.4 305.9,313.6"/><polygon class="sv-painel sv-z" points="378.8,412.2 382.1,411.1 382.1,356.4 378.8,357.5"/><polygon class="sv-parede sv-x" points="246.9,457.4 251.2,459.8 251.2,405.1 246.9,402.7"/><polygon class="sv-parede sv-t" points="246.9,402.7 251.2,405.1 567.7,296.7 563.4,294.3"/><polygon class="sv-parede sv-z" points="251.2,459.8 567.7,351.4 567.7,296.7 251.2,405.1"/><polygon class="sv-janela sv-x" points="519.9,367.7 520.2,368.0 520.2,319.1 519.9,318.9"/><polygon class="sv-janela sv-t" points="519.9,318.9 520.2,319.1 535.1,314.0 534.7,313.8"/><polygon class="sv-janela sv-z" points="520.2,368.0 535.1,362.9 535.1,314.0 520.2,319.1"/><polygon class="sv-janela sv-x" points="470.4,384.7 470.8,384.9 470.8,336.0 470.4,335.8"/><polygon class="sv-janela sv-t" points="470.4,335.8 470.8,336.0 485.6,330.9 485.2,330.7"/><polygon class="sv-janela sv-z" points="470.8,384.9 485.6,379.8 485.6,330.9 470.8,336.0"/><polygon class="sv-janela sv-x" points="420.9,401.6 421.3,401.8 421.3,353.0 420.9,352.7"/><polygon class="sv-janela sv-t" points="420.9,352.7 421.3,353.0 436.2,347.9 435.8,347.7"/><polygon class="sv-janela sv-z" points="421.3,401.8 436.2,396.8 436.2,347.9 421.3,353.0"/><polygon class="sv-janela sv-x" points="397.9,409.5 398.3,409.7 398.3,360.9 397.9,360.6"/><polygon class="sv-janela sv-t" points="397.9,360.6 398.3,360.9 413.1,355.8 412.7,355.6"/><polygon class="sv-janela sv-z" points="398.3,409.7 413.1,404.7 413.1,355.8 398.3,360.9"/><polygon class="sv-painel sv-x" points="383.0,414.6 397.9,422.9 397.9,368.2 383.0,359.9"/><polygon class="sv-painel sv-t" points="383.0,359.9 397.9,368.2 401.2,367.1 386.3,358.8"/><polygon class="sv-painel sv-z" points="397.9,422.9 401.2,421.8 401.2,367.1 397.9,368.2"/><polygon class="sv-janela sv-x" points="356.7,423.6 357.0,423.9 357.0,375.0 356.7,374.8"/><polygon class="sv-janela sv-t" points="356.7,374.8 357.0,375.0 371.9,369.9 371.5,369.7"/><polygon class="sv-janela sv-z" points="357.0,423.9 371.9,418.8 371.9,369.9 357.0,375.0"/><polygon class="sv-janela sv-x" points="333.3,431.6 333.7,431.8 333.7,383.0 333.3,382.7"/><polygon class="sv-janela sv-t" points="333.3,382.7 333.7,383.0 348.6,377.9 348.2,377.7"/><polygon class="sv-janela sv-z" points="333.7,431.8 348.6,426.8 348.6,377.9 333.7,383.0"/><polygon class="sv-janela sv-x" points="284.1,448.5 284.5,448.7 284.5,399.8 284.1,399.6"/><polygon class="sv-janela sv-t" points="284.1,399.6 284.5,399.8 299.4,394.7 299.0,394.5"/><polygon class="sv-janela sv-z" points="284.5,448.7 299.4,443.6 299.4,394.7 284.5,399.8"/><polygon class="sv-laje sv-x" points="39.4,286.2 266.0,413.4 266.0,407.2 39.4,280.0"/><polygon class="sv-laje sv-t" points="39.4,280.0 266.0,407.2 582.5,298.8 355.9,171.6"/><polygon class="sv-laje sv-z" points="266.0,413.4 582.5,305.0 582.5,298.8 266.0,407.2"/><polygon class="sv-janela sv-x" points="322.6,196.1 322.9,196.3 322.9,147.5 322.6,147.2"/><polygon class="sv-janela sv-t" points="322.6,147.2 322.9,147.5 337.8,142.4 337.4,142.2"/><polygon class="sv-janela sv-z" points="322.9,196.3 337.8,191.3 337.8,142.4 322.9,147.5"/><polygon class="sv-janela sv-x" points="273.1,213.1 273.5,213.3 273.5,164.4 273.1,164.2"/><polygon class="sv-janela sv-t" points="273.1,164.2 273.5,164.4 288.3,159.3 287.9,159.1"/><polygon class="sv-janela sv-z" points="273.5,213.3 288.3,208.2 288.3,159.3 273.5,164.4"/><polygon class="sv-janela sv-x" points="223.6,230.0 224.0,230.2 224.0,181.3 223.6,181.1"/><polygon class="sv-janela sv-t" points="223.6,181.1 224.0,181.3 238.9,176.3 238.5,176.0"/><polygon class="sv-janela sv-z" points="224.0,230.2 238.9,225.1 238.9,176.3 224.0,181.3"/><polygon class="sv-janela sv-x" points="200.6,237.9 201.0,238.1 201.0,189.2 200.6,189.0"/><polygon class="sv-janela sv-t" points="200.6,189.0 201.0,189.2 215.8,184.2 215.4,183.9"/><polygon class="sv-janela sv-z" points="201.0,238.1 215.8,233.0 215.8,184.2 201.0,189.2"/><polygon class="sv-painel sv-x" points="171.2,234.9 186.1,243.2 186.1,188.5 171.2,180.1"/><polygon class="sv-painel sv-t" points="171.2,180.1 186.1,188.5 189.4,187.4 174.5,179.0"/><polygon class="sv-painel sv-z" points="186.1,243.2 189.4,242.1 189.4,187.4 186.1,188.5"/><polygon class="sv-janela sv-x" points="159.4,252.0 159.7,252.2 159.7,203.4 159.4,203.1"/><polygon class="sv-janela sv-t" points="159.4,203.1 159.7,203.4 174.6,198.3 174.2,198.1"/><polygon class="sv-janela sv-z" points="159.7,252.2 174.6,247.2 174.6,198.3 159.7,203.4"/><polygon class="sv-janela sv-x" points="136.0,260.0 136.4,260.2 136.4,211.3 136.0,211.1"/><polygon class="sv-janela sv-t" points="136.0,211.1 136.4,211.3 151.3,206.3 150.9,206.0"/><polygon class="sv-janela sv-z" points="136.4,260.2 151.3,255.1 151.3,206.3 136.4,211.3"/><polygon class="sv-janela sv-x" points="86.8,276.9 87.2,277.1 87.2,228.2 86.8,228.0"/><polygon class="sv-janela sv-t" points="86.8,228.0 87.2,228.2 102.1,223.1 101.7,222.9"/><polygon class="sv-janela sv-z" points="87.2,277.1 102.1,272.0 102.1,223.1 87.2,228.2"/><polygon class="sv-parede sv-x" points="54.3,288.4 58.5,290.7 58.5,236.0 54.3,233.7"/><polygon class="sv-parede sv-t" points="54.3,233.7 58.5,236.0 375.0,127.6 370.7,125.3"/><polygon class="sv-parede sv-z" points="58.5,290.7 375.0,182.4 375.0,127.6 58.5,236.0"/><polygon class="sv-painel sv-x" points="190.4,245.6 266.5,288.3 266.5,233.6 190.4,190.9"/><polygon class="sv-painel sv-t" points="190.4,190.9 266.5,233.6 269.8,232.5 193.7,189.7"/><polygon class="sv-painel sv-z" points="266.5,288.3 269.8,287.2 269.8,232.5 266.5,233.6"/><polygon class="sv-painel sv-x" points="302.6,308.6 378.8,351.3 378.8,296.6 302.6,253.8"/><polygon class="sv-painel sv-t" points="302.6,253.8 378.8,296.6 382.1,295.5 305.9,252.7"/><polygon class="sv-painel sv-z" points="378.8,351.3 382.1,350.2 382.1,295.5 378.8,296.6"/><polygon class="sv-parede sv-x" points="246.9,396.5 251.2,398.9 251.2,344.1 246.9,341.8"/><polygon class="sv-parede sv-t" points="246.9,341.8 251.2,344.1 567.7,235.7 563.4,233.4"/><polygon class="sv-parede sv-z" points="251.2,398.9 567.7,290.5 567.7,235.7 251.2,344.1"/><polygon class="sv-janela sv-x" points="519.9,306.8 520.2,307.0 520.2,258.2 519.9,257.9"/><polygon class="sv-janela sv-t" points="519.9,257.9 520.2,258.2 535.1,253.1 534.7,252.9"/><polygon class="sv-janela sv-z" points="520.2,307.0 535.1,302.0 535.1,253.1 520.2,258.2"/><polygon class="sv-janela sv-x" points="470.4,323.8 470.8,324.0 470.8,275.1 470.4,274.9"/><polygon class="sv-janela sv-t" points="470.4,274.9 470.8,275.1 485.6,270.0 485.2,269.8"/><polygon class="sv-janela sv-z" points="470.8,324.0 485.6,318.9 485.6,270.0 470.8,275.1"/><polygon class="sv-janela sv-x" points="420.9,340.7 421.3,340.9 421.3,292.0 420.9,291.8"/><polygon class="sv-janela sv-t" points="420.9,291.8 421.3,292.0 436.2,287.0 435.8,286.7"/><polygon class="sv-janela sv-z" points="421.3,340.9 436.2,335.8 436.2,287.0 421.3,292.0"/><polygon class="sv-janela sv-x" points="397.9,348.6 398.3,348.8 398.3,299.9 397.9,299.7"/><polygon class="sv-janela sv-t" points="397.9,299.7 398.3,299.9 413.1,294.9 412.7,294.6"/><polygon class="sv-janela sv-z" points="398.3,348.8 413.1,343.7 413.1,294.9 398.3,299.9"/><polygon class="sv-painel sv-x" points="383.0,353.7 397.9,362.0 397.9,307.3 383.0,299.0"/><polygon class="sv-painel sv-t" points="383.0,299.0 397.9,307.3 401.2,306.2 386.3,297.8"/><polygon class="sv-painel sv-z" points="397.9,362.0 401.2,360.9 401.2,306.2 397.9,307.3"/><polygon class="sv-janela sv-x" points="356.7,362.7 357.0,362.9 357.0,314.1 356.7,313.8"/><polygon class="sv-janela sv-t" points="356.7,313.8 357.0,314.1 371.9,309.0 371.5,308.8"/><polygon class="sv-janela sv-z" points="357.0,362.9 371.9,357.9 371.9,309.0 357.0,314.1"/><polygon class="sv-janela sv-x" points="333.3,370.7 333.7,370.9 333.7,322.0 333.3,321.8"/><polygon class="sv-janela sv-t" points="333.3,321.8 333.7,322.0 348.6,317.0 348.2,316.7"/><polygon class="sv-janela sv-z" points="333.7,370.9 348.6,365.8 348.6,317.0 333.7,322.0"/><polygon class="sv-janela sv-x" points="284.1,387.6 284.5,387.8 284.5,338.9 284.1,338.7"/><polygon class="sv-janela sv-t" points="284.1,338.7 284.5,338.9 299.4,333.8 299.0,333.6"/><polygon class="sv-janela sv-z" points="284.5,387.8 299.4,382.7 299.4,333.8 284.5,338.9"/><polygon class="sv-laje sv-x" points="39.4,225.3 266.0,352.5 266.0,346.3 39.4,219.1"/><polygon class="sv-laje sv-t" points="39.4,219.1 266.0,346.3 582.5,237.9 355.9,110.7"/><polygon class="sv-laje sv-z" points="266.0,352.5 582.5,244.1 582.5,237.9 266.0,346.3"/><polygon class="sv-janela sv-x" points="322.6,135.2 322.9,135.4 322.9,86.5 322.6,86.3"/><polygon class="sv-janela sv-t" points="322.6,86.3 322.9,86.5 337.8,81.5 337.4,81.2"/><polygon class="sv-janela sv-z" points="322.9,135.4 337.8,130.3 337.8,81.5 322.9,86.5"/><polygon class="sv-janela sv-x" points="273.1,152.1 273.5,152.4 273.5,103.5 273.1,103.3"/><polygon class="sv-janela sv-t" points="273.1,103.3 273.5,103.5 288.3,98.4 287.9,98.2"/><polygon class="sv-janela sv-z" points="273.5,152.4 288.3,147.3 288.3,98.4 273.5,103.5"/><polygon class="sv-janela sv-x" points="223.6,169.1 224.0,169.3 224.0,120.4 223.6,120.2"/><polygon class="sv-janela sv-t" points="223.6,120.2 224.0,120.4 238.9,115.3 238.5,115.1"/><polygon class="sv-janela sv-z" points="224.0,169.3 238.9,164.2 238.9,115.3 224.0,120.4"/><polygon class="sv-janela sv-x" points="200.6,177.0 201.0,177.2 201.0,128.3 200.6,128.1"/><polygon class="sv-janela sv-t" points="200.6,128.1 201.0,128.3 215.8,123.2 215.4,123.0"/><polygon class="sv-janela sv-z" points="201.0,177.2 215.8,172.1 215.8,123.2 201.0,128.3"/><polygon class="sv-painel sv-x" points="171.2,173.9 186.1,182.3 186.1,127.6 171.2,119.2"/><polygon class="sv-painel sv-t" points="171.2,119.2 186.1,127.6 189.4,126.4 174.5,118.1"/><polygon class="sv-painel sv-z" points="186.1,182.3 189.4,181.2 189.4,126.4 186.1,127.6"/><polygon class="sv-janela sv-x" points="159.4,191.1 159.7,191.3 159.7,142.4 159.4,142.2"/><polygon class="sv-janela sv-t" points="159.4,142.2 159.7,142.4 174.6,137.4 174.2,137.1"/><polygon class="sv-janela sv-z" points="159.7,191.3 174.6,186.2 174.6,137.4 159.7,142.4"/><polygon class="sv-janela sv-x" points="136.0,199.1 136.4,199.3 136.4,150.4 136.0,150.2"/><polygon class="sv-janela sv-t" points="136.0,150.2 136.4,150.4 151.3,145.3 150.9,145.1"/><polygon class="sv-janela sv-z" points="136.4,199.3 151.3,194.2 151.3,145.3 136.4,150.4"/><polygon class="sv-janela sv-x" points="86.8,215.9 87.2,216.2 87.2,167.3 86.8,167.1"/><polygon class="sv-janela sv-t" points="86.8,167.1 87.2,167.3 102.1,162.2 101.7,162.0"/><polygon class="sv-janela sv-z" points="87.2,216.2 102.1,211.1 102.1,162.2 87.2,167.3"/><polygon class="sv-parede sv-x" points="54.3,227.4 58.5,229.8 58.5,175.1 54.3,172.7"/><polygon class="sv-parede sv-t" points="54.3,172.7 58.5,175.1 375.0,66.7 370.7,64.3"/><polygon class="sv-parede sv-z" points="58.5,229.8 375.0,121.4 375.0,66.7 58.5,175.1"/><polygon class="sv-painel sv-x" points="190.4,184.7 266.5,227.4 266.5,172.7 190.4,130.0"/><polygon class="sv-painel sv-t" points="190.4,130.0 266.5,172.7 269.8,171.6 193.7,128.8"/><polygon class="sv-painel sv-z" points="266.5,227.4 269.8,226.3 269.8,171.6 266.5,172.7"/><polygon class="sv-painel sv-x" points="302.6,247.6 378.8,290.4 378.8,235.7 302.6,192.9"/><polygon class="sv-painel sv-t" points="302.6,192.9 378.8,235.7 382.1,234.5 305.9,191.8"/><polygon class="sv-painel sv-z" points="378.8,290.4 382.1,289.3 382.1,234.5 378.8,235.7"/><polygon class="sv-parede sv-x" points="246.9,335.6 251.2,337.9 251.2,283.2 246.9,280.8"/><polygon class="sv-parede sv-t" points="246.9,280.8 251.2,283.2 567.7,174.8 563.4,172.4"/><polygon class="sv-parede sv-z" points="251.2,337.9 567.7,229.5 567.7,174.8 251.2,283.2"/><polygon class="sv-janela sv-x" points="519.9,245.9 520.2,246.1 520.2,197.2 519.9,197.0"/><polygon class="sv-janela sv-t" points="519.9,197.0 520.2,197.2 535.1,192.2 534.7,191.9"/><polygon class="sv-janela sv-z" points="520.2,246.1 535.1,241.0 535.1,192.2 520.2,197.2"/><polygon class="sv-janela sv-x" points="470.4,262.8 470.8,263.1 470.8,214.2 470.4,214.0"/><polygon class="sv-janela sv-t" points="470.4,214.0 470.8,214.2 485.6,209.1 485.2,208.9"/><polygon class="sv-janela sv-z" points="470.8,263.1 485.6,258.0 485.6,209.1 470.8,214.2"/><polygon class="sv-janela sv-x" points="420.9,279.8 421.3,280.0 421.3,231.1 420.9,230.9"/><polygon class="sv-janela sv-t" points="420.9,230.9 421.3,231.1 436.2,226.0 435.8,225.8"/><polygon class="sv-janela sv-z" points="421.3,280.0 436.2,274.9 436.2,226.0 421.3,231.1"/><polygon class="sv-janela sv-x" points="397.9,287.7 398.3,287.9 398.3,239.0 397.9,238.8"/><polygon class="sv-janela sv-t" points="397.9,238.8 398.3,239.0 413.1,233.9 412.7,233.7"/><polygon class="sv-janela sv-z" points="398.3,287.9 413.1,282.8 413.1,233.9 398.3,239.0"/><polygon class="sv-painel sv-x" points="383.0,292.8 397.9,301.1 397.9,246.4 383.0,238.1"/><polygon class="sv-painel sv-t" points="383.0,238.1 397.9,246.4 401.2,245.3 386.3,236.9"/><polygon class="sv-painel sv-z" points="397.9,301.1 401.2,300.0 401.2,245.3 397.9,246.4"/><polygon class="sv-janela sv-x" points="356.7,301.8 357.0,302.0 357.0,253.1 356.7,252.9"/><polygon class="sv-janela sv-t" points="356.7,252.9 357.0,253.1 371.9,248.1 371.5,247.8"/><polygon class="sv-janela sv-z" points="357.0,302.0 371.9,296.9 371.9,248.1 357.0,253.1"/><polygon class="sv-janela sv-x" points="333.3,309.8 333.7,310.0 333.7,261.1 333.3,260.9"/><polygon class="sv-janela sv-t" points="333.3,260.9 333.7,261.1 348.6,256.0 348.2,255.8"/><polygon class="sv-janela sv-z" points="333.7,310.0 348.6,304.9 348.6,256.0 333.7,261.1"/><polygon class="sv-janela sv-x" points="284.1,326.6 284.5,326.9 284.5,278.0 284.1,277.8"/><polygon class="sv-janela sv-t" points="284.1,277.8 284.5,278.0 299.4,272.9 299.0,272.7"/><polygon class="sv-janela sv-z" points="284.5,326.9 299.4,321.8 299.4,272.9 284.5,278.0"/><polygon class="sv-laje sv-x" points="39.4,164.4 266.0,291.6 266.0,286.9 39.4,159.7"/><polygon class="sv-laje sv-t" points="39.4,159.7 266.0,286.9 582.5,178.5 355.9,51.3"/><polygon class="sv-laje sv-z" points="266.0,291.6 582.5,183.2 582.5,178.5 266.0,286.9"/><polygon class="sv-alu sv-x" points="582.0,424.7 582.8,425.1 582.8,158.4 582.0,158.0"/><polygon class="sv-alu sv-t" points="582.0,158.0 582.8,158.4 583.9,158.1 583.1,157.6"/><polygon class="sv-alu sv-z" points="582.8,425.1 583.9,424.8 583.9,158.1 582.8,158.4"/><polygon class="sv-laje sv-x" points="40.4,160.3 265.0,286.3 265.0,281.2 40.4,155.2"/><polygon class="sv-laje sv-t" points="40.4,155.2 265.0,281.2 581.5,172.8 356.9,46.8"/><polygon class="sv-laje sv-z" points="265.0,286.3 581.5,177.9 581.5,172.8 265.0,281.2"/><polygon class="sv-alu sv-x" points="359.7,59.1 360.2,59.4 360.2,52.6 359.7,52.3"/><polygon class="sv-alu sv-t" points="359.7,52.3 360.2,52.6 360.9,52.4 360.4,52.1"/><polygon class="sv-alu sv-z" points="360.2,59.4 360.9,59.2 360.9,52.4 360.2,52.6"/><polygon class="sv-alu sv-x" points="298.7,80.0 299.2,80.3 299.2,73.5 298.7,73.2"/><polygon class="sv-alu sv-t" points="298.7,73.2 299.2,73.5 299.9,73.2 299.4,73.0"/><polygon class="sv-alu sv-z" points="299.2,80.3 299.9,80.1 299.9,73.2 299.2,73.5"/><polygon class="sv-pv sv-x" points="233.0,95.5 258.4,116.2 258.5,115.4 233.1,94.6"/><polygon class="sv-pv sv-t" points="233.1,94.6 258.5,115.4 390.3,70.2 365.0,49.5"/><polygon class="sv-pv sv-z" points="258.4,116.2 390.2,71.1 390.3,70.2 258.5,115.4"/><polygon class="sv-alu sv-x" points="416.4,90.9 416.9,91.2 416.9,84.4 416.4,84.1"/><polygon class="sv-alu sv-t" points="416.4,84.1 416.9,84.4 417.5,84.1 417.0,83.9"/><polygon class="sv-alu sv-z" points="416.9,91.2 417.5,91.0 417.5,84.1 416.9,84.4"/><polygon class="sv-alu sv-x" points="237.7,100.9 238.2,101.2 238.2,94.4 237.7,94.1"/><polygon class="sv-alu sv-t" points="237.7,94.1 238.2,94.4 238.9,94.1 238.4,93.8"/><polygon class="sv-alu sv-z" points="238.2,101.2 238.9,100.9 238.9,94.1 238.2,94.4"/><polygon class="sv-alu sv-x" points="355.4,111.8 355.9,112.1 355.9,105.3 355.4,105.0"/><polygon class="sv-alu sv-t" points="355.4,105.0 355.9,105.3 356.6,105.0 356.0,104.7"/><polygon class="sv-alu sv-z" points="355.9,112.1 356.6,111.8 356.6,105.0 355.9,105.3"/><polygon class="sv-alu sv-x" points="188.3,117.8 188.8,118.1 188.8,111.3 188.3,111.0"/><polygon class="sv-alu sv-t" points="188.3,111.0 188.8,111.3 189.5,111.1 188.9,110.8"/><polygon class="sv-alu sv-z" points="188.8,118.1 189.5,117.9 189.5,111.1 188.8,111.3"/><polygon class="sv-pv sv-x" points="289.7,127.3 315.0,148.0 315.1,147.2 289.8,126.4"/><polygon class="sv-pv sv-t" points="289.8,126.4 315.1,147.2 447.0,102.0 421.6,81.3"/><polygon class="sv-pv sv-z" points="315.0,148.0 446.9,102.9 447.0,102.0 315.1,147.2"/><polygon class="sv-alu sv-x" points="473.0,122.7 473.6,123.0 473.6,116.2 473.0,115.9"/><polygon class="sv-alu sv-t" points="473.0,115.9 473.6,116.2 474.2,115.9 473.7,115.7"/><polygon class="sv-alu sv-z" points="473.6,123.0 474.2,122.8 474.2,115.9 473.6,116.2"/><polygon class="sv-alu sv-x" points="294.4,132.7 294.9,133.0 294.9,126.2 294.4,125.9"/><polygon class="sv-alu sv-t" points="294.4,125.9 294.9,126.2 295.6,125.9 295.1,125.6"/><polygon class="sv-alu sv-z" points="294.9,133.0 295.6,132.7 295.6,125.9 294.9,126.2"/><polygon class="sv-alu sv-x" points="127.3,138.7 127.8,139.0 127.8,132.2 127.3,131.9"/><polygon class="sv-alu sv-t" points="127.3,131.9 127.8,132.2 128.5,132.0 127.9,131.7"/><polygon class="sv-alu sv-z" points="127.8,139.0 128.5,138.8 128.5,132.0 127.8,132.2"/><polygon class="sv-alu sv-x" points="412.1,143.6 412.6,143.9 412.6,137.1 412.1,136.8"/><polygon class="sv-alu sv-t" points="412.1,136.8 412.6,137.1 413.2,136.8 412.7,136.5"/><polygon class="sv-alu sv-z" points="412.6,143.9 413.2,143.6 413.2,136.8 412.6,137.1"/><polygon class="sv-pv sv-x" points="61.6,154.2 86.9,175.0 87.0,174.1 61.7,153.3"/><polygon class="sv-pv sv-t" points="61.7,153.3 87.0,174.1 218.9,128.9 193.5,108.2"/><polygon class="sv-pv sv-z" points="86.9,175.0 218.8,129.8 218.9,128.9 87.0,174.1"/><polygon class="sv-alu sv-x" points="244.9,149.6 245.5,149.9 245.5,143.1 244.9,142.8"/><polygon class="sv-alu sv-t" points="244.9,142.8 245.5,143.1 246.1,142.9 245.6,142.6"/><polygon class="sv-alu sv-z" points="245.5,149.9 246.1,149.7 246.1,142.9 245.5,143.1"/><polygon class="sv-alu sv-x" points="565.5,430.3 566.3,430.8 566.3,164.1 565.5,163.6"/><polygon class="sv-alu sv-t" points="565.5,163.6 566.3,164.1 567.4,163.7 566.6,163.3"/><polygon class="sv-alu sv-z" points="566.3,430.8 567.4,430.4 567.4,163.7 566.3,164.1"/><polygon class="sv-pv sv-x" points="346.3,159.1 371.7,179.8 371.8,179.0 346.4,158.2"/><polygon class="sv-pv sv-t" points="346.4,158.2 371.8,179.0 503.7,133.8 478.3,113.0"/><polygon class="sv-pv sv-z" points="371.7,179.8 503.6,134.7 503.7,133.8 371.8,179.0"/><polygon class="sv-alu sv-x" points="529.7,154.5 530.2,154.8 530.2,148.0 529.7,147.7"/><polygon class="sv-alu sv-t" points="529.7,147.7 530.2,148.0 530.9,147.7 530.4,147.4"/><polygon class="sv-alu sv-z" points="530.2,154.8 530.9,154.5 530.9,147.7 530.2,148.0"/><polygon class="sv-painel sv-x" points="285.3,156.5 303.4,166.6 303.4,157.2 285.3,147.1"/><polygon class="sv-painel sv-t" points="285.3,147.1 303.4,157.2 326.4,149.3 308.4,139.2"/><polygon class="sv-painel sv-z" points="303.4,166.6 326.4,158.7 326.4,149.3 303.4,157.2"/><polygon class="sv-alu sv-x" points="66.3,159.6 66.8,159.9 66.8,153.1 66.3,152.8"/><polygon class="sv-alu sv-t" points="66.3,152.8 66.8,153.1 67.5,152.8 67.0,152.6"/><polygon class="sv-alu sv-z" points="66.8,159.9 67.5,159.7 67.5,152.8 66.8,153.1"/><polygon class="sv-painel sv-x" points="36.1,409.2 69.6,428.0 69.6,158.9 36.1,140.1"/><polygon class="sv-painel sv-t" points="36.1,140.1 69.6,158.9 72.9,157.8 39.4,139.0"/><polygon class="sv-painel sv-z" points="69.6,428.0 72.9,426.8 72.9,157.8 69.6,158.9"/><polygon class="sv-painel sv-x" points="69.6,428.0 100.5,445.3 100.5,176.3 69.6,158.9"/><polygon class="sv-painel sv-t" points="69.6,158.9 100.5,176.3 103.8,175.1 72.9,157.8"/><polygon class="sv-painel sv-z" points="100.5,445.3 103.8,444.2 103.8,175.1 100.5,176.3"/><polygon class="sv-alu sv-x" points="351.1,164.5 351.6,164.8 351.6,157.9 351.1,157.7"/><polygon class="sv-alu sv-t" points="351.1,157.7 351.6,157.9 352.2,157.7 351.7,157.4"/><polygon class="sv-alu sv-z" points="351.6,164.8 352.2,164.5 352.2,157.7 351.6,157.9"/><polygon class="sv-alu sv-x" points="184.0,170.5 184.5,170.8 184.5,164.0 184.0,163.7"/><polygon class="sv-alu sv-t" points="184.0,163.7 184.5,164.0 185.1,163.8 184.6,163.5"/><polygon class="sv-alu sv-z" points="184.5,170.8 185.1,170.6 185.1,163.8 184.5,164.0"/><polygon class="sv-alu sv-x" points="468.7,175.4 469.2,175.7 469.2,168.9 468.7,168.6"/><polygon class="sv-alu sv-t" points="468.7,168.6 469.2,168.9 469.9,168.6 469.4,168.3"/><polygon class="sv-alu sv-z" points="469.2,175.7 469.9,175.4 469.9,168.6 469.2,168.9"/><polygon class="sv-pv sv-x" points="118.2,186.0 143.6,206.8 143.7,205.9 118.3,185.1"/><polygon class="sv-pv sv-t" points="118.3,185.1 143.7,205.9 275.6,160.7 250.2,140.0"/><polygon class="sv-pv sv-z" points="143.6,206.8 275.5,161.6 275.6,160.7 143.7,205.9"/><polygon class="sv-alu sv-x" points="301.6,181.4 302.1,181.7 302.1,174.9 301.6,174.6"/><polygon class="sv-alu sv-t" points="301.6,174.6 302.1,174.9 302.8,174.7 302.3,174.4"/><polygon class="sv-alu sv-z" points="302.1,181.7 302.8,181.5 302.8,174.7 302.1,174.9"/><polygon class="sv-pv sv-x" points="403.0,190.9 428.4,211.6 428.5,210.8 403.1,190.0"/><polygon class="sv-pv sv-t" points="403.1,190.0 428.5,210.8 560.3,165.6 535.0,144.8"/><polygon class="sv-pv sv-z" points="428.4,211.6 560.2,166.5 560.3,165.6 428.5,210.8"/><polygon class="sv-alu sv-x" points="549.0,436.0 549.9,436.4 549.9,169.7 549.0,169.3"/><polygon class="sv-alu sv-t" points="549.0,169.3 549.9,169.7 550.9,169.4 550.1,168.9"/><polygon class="sv-alu sv-z" points="549.9,436.4 550.9,436.1 550.9,169.4 549.9,169.7"/><polygon class="sv-alu sv-x" points="532.5,441.6 533.4,442.1 533.4,175.4 532.5,174.9"/><polygon class="sv-alu sv-t" points="532.5,174.9 533.4,175.4 534.4,175.0 533.6,174.5"/><polygon class="sv-alu sv-z" points="533.4,442.1 534.4,441.7 534.4,175.0 533.4,175.4"/><polygon class="sv-alu sv-x" points="516.1,447.3 516.9,447.7 516.9,181.0 516.1,180.6"/><polygon class="sv-alu sv-t" points="516.1,180.6 516.9,181.0 518.0,180.7 517.1,180.2"/><polygon class="sv-alu sv-z" points="516.9,447.7 518.0,447.4 518.0,180.7 516.9,181.0"/><polygon class="sv-alu sv-x" points="499.6,452.9 500.4,453.4 500.4,186.7 499.6,186.2"/><polygon class="sv-alu sv-t" points="499.6,186.2 500.4,186.7 501.5,186.3 500.6,185.8"/><polygon class="sv-alu sv-z" points="500.4,453.4 501.5,453.0 501.5,186.3 500.4,186.7"/><polygon class="sv-alu sv-x" points="483.1,458.5 483.9,459.0 483.9,192.3 483.1,191.8"/><polygon class="sv-alu sv-t" points="483.1,191.8 483.9,192.3 485.0,192.0 484.2,191.5"/><polygon class="sv-alu sv-z" points="483.9,459.0 485.0,458.6 485.0,192.0 483.9,192.3"/><polygon class="sv-alu sv-x" points="466.6,464.2 467.4,464.7 467.4,198.0 466.6,197.5"/><polygon class="sv-alu sv-t" points="466.6,197.5 467.4,198.0 468.5,197.6 467.7,197.1"/><polygon class="sv-alu sv-z" points="467.4,464.7 468.5,464.3 468.5,197.6 467.4,198.0"/><polygon class="sv-alu sv-x" points="450.1,469.8 451.0,470.3 451.0,203.6 450.1,203.1"/><polygon class="sv-alu sv-t" points="450.1,203.1 451.0,203.6 452.0,203.2 451.2,202.8"/><polygon class="sv-alu sv-z" points="451.0,470.3 452.0,469.9 452.0,203.2 451.0,203.6"/><polygon class="sv-rede sv-x" points="451.5,475.3 451.9,475.5 451.9,447.3 451.5,447.1"/><polygon class="sv-rede sv-t" points="451.5,447.1 451.9,447.3 583.8,402.1 583.4,401.9"/><polygon class="sv-rede sv-z" points="451.9,475.5 583.8,430.3 583.8,402.1 451.9,447.3"/><polygon class="sv-laje sv-x" points="437.0,476.0 455.0,486.1 455.2,482.3 437.2,472.1"/><polygon class="sv-laje sv-t" points="437.2,472.1 455.2,482.3 554.1,454.8 536.1,444.7"/><polygon class="sv-laje sv-z" points="455.0,486.1 553.9,458.6 554.1,454.8 455.2,482.3"/><polygon class="sv-rede sv-x" points="437.2,459.2 450.1,466.4 450.1,447.2 437.2,440.0"/><polygon class="sv-rede sv-t" points="437.2,440.0 450.1,447.2 450.5,447.0 437.7,439.8"/><polygon class="sv-rede sv-z" points="450.1,466.4 450.5,466.2 450.5,447.0 450.1,447.2"/><polygon class="sv-alu sv-x" points="123.0,191.4 123.5,191.7 123.5,184.9 123.0,184.6"/><polygon class="sv-alu sv-t" points="123.0,184.6 123.5,184.9 124.1,184.6 123.6,184.4"/><polygon class="sv-alu sv-z" points="123.5,191.7 124.1,191.4 124.1,184.6 123.5,184.9"/><polygon class="sv-painel sv-x" points="100.5,445.3 131.4,462.7 131.4,193.6 100.5,176.3"/><polygon class="sv-painel sv-t" points="100.5,176.3 131.4,193.6 134.7,192.5 103.8,175.1"/><polygon class="sv-painel sv-z" points="131.4,462.7 134.7,461.5 134.7,192.5 131.4,193.6"/><polygon class="sv-painel sv-x" points="131.4,462.7 167.4,482.9 167.4,213.8 131.4,193.6"/><polygon class="sv-painel sv-t" points="131.4,193.6 167.4,213.8 170.7,212.7 134.7,192.5"/><polygon class="sv-painel sv-z" points="167.4,482.9 170.7,481.8 170.7,212.7 167.4,213.8"/><polygon class="sv-alu sv-x" points="407.7,196.3 408.2,196.6 408.2,189.7 407.7,189.5"/><polygon class="sv-alu sv-t" points="407.7,189.5 408.2,189.7 408.9,189.5 408.4,189.2"/><polygon class="sv-alu sv-z" points="408.2,196.6 408.9,196.3 408.9,189.5 408.2,189.7"/><polygon class="sv-alu sv-x" points="433.6,419.7 434.5,420.2 434.5,209.3 433.6,208.8"/><polygon class="sv-alu sv-t" points="433.6,208.8 434.5,209.3 435.5,208.9 434.7,208.4"/><polygon class="sv-alu sv-z" points="434.5,420.2 435.5,419.8 435.5,208.9 434.5,209.3"/><polygon class="sv-alu sv-x" points="240.6,202.3 241.1,202.6 241.1,195.8 240.6,195.5"/><polygon class="sv-alu sv-t" points="240.6,195.5 241.1,195.8 241.8,195.5 241.3,195.3"/><polygon class="sv-alu sv-z" points="241.1,202.6 241.8,202.4 241.8,195.5 241.1,195.8"/><polygon class="sv-alu sv-x" points="417.2,425.4 418.0,425.9 418.0,214.9 417.2,214.4"/><polygon class="sv-alu sv-t" points="417.2,214.4 418.0,214.9 419.1,214.5 418.2,214.1"/><polygon class="sv-alu sv-z" points="418.0,425.9 419.1,425.5 419.1,214.5 418.0,214.9"/><polygon class="sv-alu sv-x" points="397.4,487.9 398.2,488.4 398.2,221.7 397.4,221.2"/><polygon class="sv-alu sv-t" points="397.4,221.2 398.2,221.7 399.3,221.3 398.4,220.8"/><polygon class="sv-alu sv-z" points="398.2,488.4 399.3,488.0 399.3,221.3 398.2,221.7"/><polygon class="sv-pv sv-x" points="174.9,217.8 200.3,238.6 200.4,237.7 175.0,216.9"/><polygon class="sv-pv sv-t" points="175.0,216.9 200.4,237.7 332.2,192.5 306.9,171.8"/><polygon class="sv-pv sv-z" points="200.3,238.6 332.1,193.4 332.2,192.5 200.4,237.7"/><polygon class="sv-alu sv-x" points="358.3,213.2 358.8,213.5 358.8,206.7 358.3,206.4"/><polygon class="sv-alu sv-t" points="358.3,206.4 358.8,206.7 359.4,206.5 358.9,206.2"/><polygon class="sv-alu sv-z" points="358.8,213.5 359.4,213.3 359.4,206.5 358.8,206.7"/><polygon class="sv-alu sv-x" points="400.7,431.0 401.5,431.5 401.5,220.5 400.7,220.1"/><polygon class="sv-alu sv-t" points="400.7,220.1 401.5,220.5 402.6,220.2 401.7,219.7"/><polygon class="sv-alu sv-z" points="401.5,431.5 402.6,431.1 402.6,220.2 401.5,220.5"/><polygon class="sv-rede sv-x" points="402.0,431.3 402.4,431.5 402.4,403.3 402.0,403.1"/><polygon class="sv-rede sv-t" points="402.0,403.1 402.4,403.3 583.8,341.2 583.4,341.0"/><polygon class="sv-rede sv-z" points="402.4,431.5 583.8,369.4 583.8,341.2 402.4,403.3"/><polygon class="sv-rede sv-x" points="402.0,370.4 402.4,370.6 402.4,342.4 402.0,342.2"/><polygon class="sv-rede sv-t" points="402.0,342.2 402.4,342.4 583.8,280.3 583.4,280.1"/><polygon class="sv-rede sv-z" points="402.4,370.6 583.8,308.5 583.8,280.3 402.4,342.4"/><polygon class="sv-rede sv-x" points="402.0,309.5 402.4,309.7 402.4,281.5 402.0,281.3"/><polygon class="sv-rede sv-t" points="402.0,281.3 402.4,281.5 583.8,219.4 583.4,219.2"/><polygon class="sv-rede sv-z" points="402.4,309.7 583.8,247.6 583.8,219.4 402.4,281.5"/><polygon class="sv-alu sv-x" points="179.6,223.2 180.1,223.5 180.1,216.7 179.6,216.4"/><polygon class="sv-alu sv-t" points="179.6,216.4 180.1,216.7 180.8,216.4 180.3,216.1"/><polygon class="sv-alu sv-z" points="180.1,223.5 180.8,223.2 180.8,216.4 180.1,216.7"/><polygon class="sv-painel sv-x" points="167.4,482.9 198.4,500.2 198.4,231.2 167.4,213.8"/><polygon class="sv-painel sv-t" points="167.4,213.8 198.4,231.2 201.6,230.1 170.7,212.7"/><polygon class="sv-painel sv-z" points="198.4,500.2 201.6,499.1 201.6,230.1 198.4,231.2"/><polygon class="sv-alu sv-x" points="297.3,234.1 297.8,234.4 297.8,227.6 297.3,227.3"/><polygon class="sv-alu sv-t" points="297.3,227.3 297.8,227.6 298.5,227.3 297.9,227.1"/><polygon class="sv-alu sv-z" points="297.8,234.4 298.5,234.1 298.5,227.3 297.8,227.6"/><polygon class="sv-pv sv-x" points="231.6,249.6 256.9,270.3 257.0,269.5 231.7,248.7"/><polygon class="sv-pv sv-t" points="231.7,248.7 257.0,269.5 388.9,224.3 363.5,203.6"/><polygon class="sv-pv sv-z" points="256.9,270.3 388.8,225.2 388.9,224.3 257.0,269.5"/><polygon class="sv-alu sv-x" points="380.9,493.5 381.7,494.0 381.7,227.3 380.9,226.9"/><polygon class="sv-alu sv-t" points="380.9,226.9 381.7,227.3 382.8,227.0 382.0,226.5"/><polygon class="sv-alu sv-z" points="381.7,494.0 382.8,493.6 382.8,227.0 381.7,227.3"/><polygon class="sv-alu sv-x" points="364.4,499.2 365.2,499.7 365.2,233.0 364.4,232.5"/><polygon class="sv-alu sv-t" points="364.4,232.5 365.2,233.0 366.3,232.6 365.5,232.1"/><polygon class="sv-alu sv-z" points="365.2,499.7 366.3,499.3 366.3,232.6 365.2,233.0"/><polygon class="sv-alu sv-x" points="347.9,504.8 348.8,505.3 348.8,238.6 347.9,238.1"/><polygon class="sv-alu sv-t" points="347.9,238.1 348.8,238.6 349.8,238.2 349.0,237.8"/><polygon class="sv-alu sv-z" points="348.8,505.3 349.8,504.9 349.8,238.2 348.8,238.6"/><polygon class="sv-painel sv-x" points="198.4,500.2 229.3,517.6 229.3,248.5 198.4,231.2"/><polygon class="sv-painel sv-t" points="198.4,231.2 229.3,248.5 232.6,247.4 201.6,230.1"/><polygon class="sv-painel sv-z" points="229.3,517.6 232.6,516.4 232.6,247.4 229.3,248.5"/><polygon class="sv-alu sv-x" points="331.4,510.5 332.3,511.0 332.3,244.3 331.4,243.8"/><polygon class="sv-alu sv-t" points="331.4,243.8 332.3,244.3 333.3,243.9 332.5,243.4"/><polygon class="sv-alu sv-z" points="332.3,511.0 333.3,510.6 333.3,243.9 332.3,244.3"/><polygon class="sv-alu sv-x" points="315.0,516.1 315.8,516.6 315.8,249.9 315.0,249.4"/><polygon class="sv-alu sv-t" points="315.0,249.4 315.8,249.9 316.9,249.5 316.0,249.1"/><polygon class="sv-alu sv-z" points="315.8,516.6 316.9,516.2 316.9,249.5 315.8,249.9"/><polygon class="sv-alu sv-x" points="298.5,521.8 299.3,522.2 299.3,255.5 298.5,255.1"/><polygon class="sv-alu sv-t" points="298.5,255.1 299.3,255.5 300.4,255.2 299.5,254.7"/><polygon class="sv-alu sv-z" points="299.3,522.2 300.4,521.9 300.4,255.2 299.3,255.5"/><polygon class="sv-alu sv-x" points="282.0,527.4 282.8,527.9 282.8,261.2 282.0,260.7"/><polygon class="sv-alu sv-t" points="282.0,260.7 282.8,261.2 283.9,260.8 283.1,260.4"/><polygon class="sv-alu sv-z" points="282.8,527.9 283.9,527.5 283.9,260.8 282.8,261.2"/><polygon class="sv-alu sv-x" points="236.3,255.0 236.8,255.3 236.8,248.5 236.3,248.2"/><polygon class="sv-alu sv-t" points="236.3,248.2 236.8,248.5 237.5,248.2 237.0,247.9"/><polygon class="sv-alu sv-z" points="236.8,255.3 237.5,255.0 237.5,248.2 236.8,248.5"/><polygon class="sv-painel sv-x" points="229.3,517.6 262.7,536.4 262.7,267.3 229.3,248.5"/><polygon class="sv-painel sv-t" points="229.3,248.5 262.7,267.3 266.0,266.2 232.6,247.4"/><polygon class="sv-painel sv-z" points="262.7,536.4 266.0,535.2 266.0,266.2 262.7,267.3"/><polygon class="sv-alu sv-x" points="265.5,533.1 266.3,533.5 266.3,266.8 265.5,266.4"/><polygon class="sv-alu sv-t" points="265.5,266.4 266.3,266.8 267.4,266.5 266.6,266.0"/><polygon class="sv-alu sv-z" points="266.3,533.5 267.4,533.2 267.4,266.5 266.3,266.8"/><polygon class="sv-rede sv-x" points="266.9,538.5 267.3,538.7 267.3,510.5 266.9,510.3"/><polygon class="sv-rede sv-t" points="266.9,510.3 267.3,510.5 399.1,465.4 398.7,465.2"/><polygon class="sv-rede sv-z" points="267.3,538.7 399.1,493.6 399.1,465.4 267.3,510.5"/><polygon class="sv-rede sv-x" points="266.9,477.6 267.3,477.8 267.3,449.6 266.9,449.4"/><polygon class="sv-rede sv-t" points="266.9,449.4 267.3,449.6 399.1,404.5 398.7,404.2"/><polygon class="sv-rede sv-z" points="267.3,477.8 399.1,432.7 399.1,404.5 267.3,449.6"/><polygon class="sv-rede sv-x" points="266.9,294.9 267.3,295.1 267.3,266.9 266.9,266.7"/><polygon class="sv-rede sv-t" points="266.9,266.7 267.3,266.9 583.8,158.5 583.4,158.3"/><polygon class="sv-rede sv-z" points="267.3,295.1 583.8,186.7 583.8,158.5 267.3,266.9"/><polygon class="sv-rede sv-x" points="266.9,416.7 267.3,416.9 267.3,388.7 266.9,388.5"/><polygon class="sv-rede sv-t" points="266.9,388.5 267.3,388.7 399.1,343.5 398.7,343.3"/><polygon class="sv-rede sv-z" points="267.3,416.9 399.1,371.7 399.1,343.5 267.3,388.7"/><polygon class="sv-rede sv-x" points="266.9,355.8 267.3,356.0 267.3,327.8 266.9,327.6"/><polygon class="sv-rede sv-t" points="266.9,327.6 267.3,327.8 399.1,282.6 398.7,282.4"/><polygon class="sv-rede sv-z" points="267.3,356.0 399.1,310.8 399.1,282.6 267.3,327.8"/></g></svg></noscript></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-fabrica">
@@ -370,30 +388,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Dois T1 e dois T2, entregues prontos a habitar.</p><p class="cartao-fila" id="fila-2" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="2"></div>
         </div>
-        <figure class="vista" data-estado="2"><svg class="planta" viewBox="0 0 200 210" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes.">
-<g transform="translate(200 0) scale(-1 1)">
-<rect class="pl-betao pl-varanda" x="0" y="0" width="200" height="15"/><rect class="pl-betao pl-varanda" x="0" y="195" width="200" height="15"/>
-<rect class="pl-chao pl-t2" x="0" y="15" width="100" height="90"/><rect class="pl-chao pl-t2" x="0" y="105" width="100" height="90"/>
-<rect class="pl-chao pl-t1" x="126" y="15" width="74" height="90"/><rect class="pl-chao pl-t1" x="126" y="105" width="74" height="90"/>
-<rect class="pl-betao pl-nucleo" x="100" y="15" width="26" height="180"/>
-<rect class="pl-betao pl-t2" x="78" y="15" width="22" height="33"/><rect class="pl-betao pl-t2" x="78" y="75" width="22" height="30"/>
-<rect class="pl-betao pl-t2" x="78" y="162" width="22" height="33"/><rect class="pl-betao pl-t2" x="78" y="105" width="22" height="30"/>
-<rect class="pl-betao pl-t1" x="126" y="15" width="22" height="33"/><rect class="pl-betao pl-t1" x="126" y="75" width="22" height="30"/>
-<rect class="pl-betao pl-t1" x="126" y="162" width="22" height="33"/><rect class="pl-betao pl-t1" x="126" y="105" width="22" height="30"/>
-<path class="pl-traco" d="M0 65H78M36 15V65M78 15V50M78 62V105M78 48H100M78 75H100M50 65V66M50 74V105M50 75H54M62 75H78M96 18V46"/>
-<path class="pl-traco" d="M0 145H78M36 195V145M78 195V160M78 148V105M78 162H100M78 135H100M50 145V144M50 136V105M50 135H54M62 135H78M96 192V164"/>
-<path class="pl-traco" d="M148 15V50M148 62V66M148 74V105M126 48H148M126 75H148M148 65H200M130 18V46"/>
-<path class="pl-traco" d="M148 195V160M148 148V144M148 136V105M126 162H148M126 135H148M148 145H200M130 192V164"/>
-<circle class="pl-traco pl-circulo" cx="89" cy="90" r="7.5"/><circle class="pl-traco pl-circulo" cx="89" cy="120" r="7.5"/>
-<circle class="pl-traco pl-circulo" cx="137" cy="90" r="7.5"/><circle class="pl-traco pl-circulo" cx="137" cy="120" r="7.5"/>
-<path class="pl-traco" d="M103 78H123V98H103ZM103 78L123 98M123 78L103 98M103 100H123V136H103ZM113 100V136M103 104H123M103 108H123M103 112H123M103 116H123M103 120H123M103 124H123M103 128H123M103 132H123"/>
-<path class="pl-parede" d="M0 15H200V195H0ZM0 105H100M126 105H200M100 15V55M100 65V145M100 155V195M126 15V55M126 65V145M126 155V195"/><path class="pl-parede pl-varanda-linha" d="M0 0H200V15M0 0V15M0 210H200V195M0 210V195"/>
-</g>
-<text class="pl-rot-t2" x="143" y="36">T2<tspan class="pl-area" x="143" dy="1.3em">87 m²</tspan></text>
-<text class="pl-rot-t2" x="143" y="166">T2<tspan class="pl-area" x="143" dy="1.3em">87 m²</tspan></text>
-<text class="pl-rot-t1" x="26" y="36">T1<tspan class="pl-area" x="26" dy="1.3em">66 m²</tspan></text>
-<text class="pl-rot-t1" x="26" y="166">T1<tspan class="pl-area" x="26" dy="1.3em">66 m²</tspan></text>
-</svg></figure>
+        <figure class="vista" data-estado="2"><svg class="planta" viewBox="-9.8 -8.895 19.6 17.79" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes."><rect class="pl-laje" x="-9.6" y="-8.8" width="19.2" height="17.6"></rect><g class="pl-fracao" data-fracao="T1-tras" data-tipo="T1" data-lado="tras"><path class="pl-varanda" d="M-9.6 -8.8L-1.6 -8.8L-1.6 -7.645L-9.6 -7.645Z"></path><path class="pl-area" d="M-9.6 -7.315L-1.6 -7.315L-1.6 -1.4L-5.3 -1.4L-5.3 0L-9.6 0Z"></path><path class="pl-div" d="M-9.6 -7.315L-6.6 -7.315L-6.6 -2.6L-9.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 -2.5L-7.815 -2.5L-7.815 -0.105L-9.6 -0.105Z" data-div="is"></path><path class="pl-div" d="M-6.9 -1.3L-5.3 -1.3L-5.3 -0.105L-6.9 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 -7.315L-1.6 -7.315L-1.6 -1.4L-7.7 -1.4L-7.7 -2.5L-6.5 -2.5Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 -7.315L-1.6 -7.315L-1.6 -6.715L-2.2 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -6.715L-1.6 -6.715L-1.6 -5.515L-2.2 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 -5.515L-1.6 -5.515L-1.6 -4.915L-2.2 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.915L-1.6 -4.915L-1.6 -4.315L-2.2 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.315L-1.6 -4.315L-1.6 -3.715L-2.2 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -3.715L-1.6 -3.715L-1.6 -3.115L-2.2 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 -3.03L-1.6 -3.03L-1.6 -1.4L-1.805 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 -2.5L-9.15 -2.5L-9.15 -1.4L-9.6 -1.4Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 -0.634L-8.951 -0.634L-8.951 -0.12L-9.318 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-tras" data-tipo="T2" data-lado="tras"><path class="pl-varanda" d="M-1.4 -8.8L9.6 -8.8L9.6 -7.645L-1.4 -7.645Z"></path><path class="pl-area" d="M-1.4 -7.315L9.6 -7.315L9.6 0L5.3 0L5.3 -1.4L-1.4 -1.4Z"></path><path class="pl-div" d="M6.6 -7.315L9.6 -7.315L9.6 -2.6L6.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M3.6 -7.315L6.5 -7.315L6.5 -2.6L3.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M7.815 -2.5L9.6 -2.5L9.6 -0.105L7.815 -0.105Z" data-div="is"></path><path class="pl-div" d="M5.3 -1.3L6.9 -1.3L6.9 -0.105L5.3 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 -7.315L3.5 -7.315L3.5 -2.5L7.7 -2.5L7.7 -1.4L-1.4 -1.4Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 -7.315L-0.8 -7.315L-0.8 -6.715L-1.4 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -6.715L-0.8 -6.715L-0.8 -5.515L-1.4 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 -5.515L-0.8 -5.515L-0.8 -4.915L-1.4 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.915L-0.8 -4.915L-0.8 -4.315L-1.4 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.315L-0.8 -4.315L-0.8 -3.715L-1.4 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -3.715L-0.8 -3.715L-0.8 -3.115L-1.4 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 -3.03L-1.195 -3.03L-1.195 -1.4L-1.4 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 -2.485L9.6 -2.485L9.6 -1.385L9.15 -1.385Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 -0.634L9.318 -0.634L9.318 -0.12L8.951 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="-7.315" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="-2.6" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T1-frente" data-tipo="T1" data-lado="frente"><path class="pl-varanda" d="M-9.6 7.645L-1.6 7.645L-1.6 8.8L-9.6 8.8Z"></path><path class="pl-area" d="M-9.6 0L-5.3 0L-5.3 1.4L-1.6 1.4L-1.6 7.315L-9.6 7.315Z"></path><path class="pl-div" d="M-9.6 2.6L-6.6 2.6L-6.6 7.315L-9.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 0.105L-7.815 0.105L-7.815 2.5L-9.6 2.5Z" data-div="is"></path><path class="pl-div" d="M-6.9 0.105L-5.3 0.105L-5.3 1.3L-6.9 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 2.5L-7.7 2.5L-7.7 1.4L-1.6 1.4L-1.6 7.315L-6.5 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 6.715L-1.6 6.715L-1.6 7.315L-2.2 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 5.515L-1.6 5.515L-1.6 6.715L-2.2 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.915L-1.6 4.915L-1.6 5.515L-2.2 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.315L-1.6 4.315L-1.6 4.915L-2.2 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.715L-1.6 3.715L-1.6 4.315L-2.2 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.115L-1.6 3.115L-1.6 3.715L-2.2 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 1.4L-1.6 1.4L-1.6 3.03L-1.805 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 1.4L-9.15 1.4L-9.15 2.5L-9.6 2.5Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 0.12L-8.951 0.12L-8.951 0.634L-9.318 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-frente" data-tipo="T2" data-lado="frente"><path class="pl-varanda" d="M-1.4 7.645L9.6 7.645L9.6 8.8L-1.4 8.8Z"></path><path class="pl-area" d="M-1.4 1.4L5.3 1.4L5.3 0L9.6 0L9.6 7.315L-1.4 7.315Z"></path><path class="pl-div" d="M6.6 2.6L9.6 2.6L9.6 7.315L6.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M3.6 2.6L6.5 2.6L6.5 7.315L3.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M7.815 0.105L9.6 0.105L9.6 2.5L7.815 2.5Z" data-div="is"></path><path class="pl-div" d="M5.3 0.105L6.9 0.105L6.9 1.3L5.3 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 1.4L7.7 1.4L7.7 2.5L3.5 2.5L3.5 7.315L-1.4 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 6.715L-0.8 6.715L-0.8 7.315L-1.4 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 5.515L-0.8 5.515L-0.8 6.715L-1.4 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.915L-0.8 4.915L-0.8 5.515L-1.4 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.315L-0.8 4.315L-0.8 4.915L-1.4 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.715L-0.8 3.715L-0.8 4.315L-1.4 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.115L-0.8 3.115L-0.8 3.715L-1.4 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 1.4L-1.195 1.4L-1.195 3.03L-1.4 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 1.385L9.6 1.385L9.6 2.485L9.15 2.485Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 0.12L9.318 0.12L9.318 0.634L8.951 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="2.6" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="2.5" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-nucleo"><path class="pl-elevador" d="M-5.1 -1.2L-3.1 -1.2L-3.1 1.2L-5.1 1.2Z"></path><path class="pl-patamar" d="M-2.9 -1.19L-0.1 -1.19L-0.1 1.19L-2.9 1.19Z"></path><path class="pl-lanco" d="M1.66 -1.2L3.9 -1.2L3.9 0L1.66 0Z"></path><rect class="pl-degrau" x="1.935" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="-1.2" width="0.01" height="1.2"></rect><path class="pl-lanco" d="M1.66 0L3.9 0L3.9 1.2L1.66 1.2Z"></path><rect class="pl-degrau" x="1.935" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="0" width="0.01" height="1.2"></rect><rect class="pl-estrutura" x="-5.3" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-3.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-5.1" y="-1.4" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-5.1" y="1.2" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-0.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="5.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="0.1" y="-1.4" width="5" height="0.2"></rect><rect class="pl-estrutura" x="0.1" y="1.2" width="5" height="0.2"></rect><rect class="pl-estrutura" x="-2.9" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="-1.4" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-2.9" y="1.19" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="1.19" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="1.19" width="0.125" height="0.21"></rect></g><rect class="pl-estrutura pl-empena" x="-9.8" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura pl-empena" x="9.6" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura" x="-1.6" y="-8.8" width="0.2" height="7.4"></rect><rect class="pl-estrutura" x="-1.6" y="1.4" width="0.2" height="7.4"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="7.315" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="8.865" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="8.865" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="-7.645" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="-8.895" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="-8.895" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="-8.865" width="0.065" height="0.065"></rect><text class="pl-rot" x="-8.1" y="-5.16">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="-5.16">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text><text class="pl-rot" x="-8.1" y="4.76">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="4.76">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text></svg></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-mede">
@@ -485,6 +480,7 @@ a{color:var(--ink)}
   <p class="nota">Valores ilustrativos.</p>
 </footer>
 
+<script src="geometria.js"></script>
 <script>
 (function () {
   'use strict';
@@ -497,80 +493,131 @@ a{color:var(--ink)}
   function mix(a, b, t) { return a + (b - a) * t; }
   function pt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 
-  /* Edifício: piso 0 e três pisos, dezasseis frações (oito T1 e oito T2) e cobertura fotovoltaica.
-     Medidas em metros; x de -10 a 10 ao longo da fachada principal, z de -9 a 9 em profundidade. */
-  var PE = 3, LJ = 0.3, PD = 2.7, GAP = 2.1, SEP = 0.8, FORA = 1.4;
-  var AREA_T = 8 * 66 + 8 * 87, PM = {T1: 66 / AREA_T * 1000, T2: 87 / AREA_T * 1000};
-  var XT1 = [-9.75, -2.4], XNU = [-2.4, -0.2], XT2 = [-0.2, 9.75];
-  var EL = [], SENS = [];
-  function elem(o) { EL.push(o); }
-
-  for (var f = 0; f <= 4; f++) elem({papel: 'laje', f: f, parte: 'laje', x: [-10.15, 10.15], y: [0, LJ], z: [-9.15, 9.15]});
-  for (f = 0; f <= 3; f++) {
-    var alt = [LJ, LJ + PD];
-    elem({papel: 'painel', f: f, parte: 'empena', lado: -1, x: [-10, -9.75], y: alt, z: [-9, 9], juntas: true});
-    elem({papel: 'painel', f: f, parte: 'empena', lado: 1, x: [9.75, 10], y: alt, z: [-9, 9], juntas: true});
-    elem({papel: 'painel', f: f, parte: 'paredes', x: XNU, y: alt, z: [-9, 9]});
-    elem({papel: 'janela', f: f, parte: 'paredes', x: [-1.85, -0.75], y: [LJ + 0.3, LJ + 2.4], z: [9, 9.06]});
-    elem({papel: 'parede', f: f, parte: 'paredes', x: XT2, y: alt, z: [-9, -0.5]});
-    elem({papel: 'parede', f: f, parte: 'paredes', x: XT1, y: alt, z: [-9, -0.5]});
-    elem({papel: 'parede', f: f, parte: 'paredes', x: XT2, y: alt, z: [-0.5, 0.5]});
-    elem({papel: 'parede', f: f, parte: 'paredes', x: XT1, y: alt, z: [-0.5, 0.5]});
-    [['T2', XT2, [[0.9, 2.3], [3.7, 5.5], [7.1, 8.9]], 6.3], ['T1', XT1, [[-8.6, -7.1], [-4.9, -3.2]], -6]].forEach(function (d, i) {
-      var id = f + '.' + (i + 3);
-      elem({papel: 'parede', f: f, parte: 'paredes', x: d[1], y: alt, z: [0.5, 9], id: id});
-      d[2].forEach(function (j) { elem({papel: 'janela', f: f, parte: 'paredes', x: j, y: [LJ + 0.9, LJ + 2.4], z: [9, 9.06]}); });
-      elem({papel: 'enchimento', f: f, parte: 'paredes', x: [d[1][0] + 0.25, d[1][1] - 0.25], y: [LJ, LJ + PD * PM[d[0]] / 100], z: [9.12, 9.16]});
-      SENS.push({tipo: 'h', f: f, parte: 'paredes', p: [d[3], LJ + 1.65, 9.2], d: 0.6});
-    });
-  }
-  var alr = [LJ, LJ + 0.5];
-  elem({papel: 'parede', f: 4, parte: 'paredes', x: [-10, 10], y: alr, z: [8.8, 9]});
-  elem({papel: 'parede', f: 4, parte: 'paredes', x: [-10, 10], y: alr, z: [-9, -8.8]});
-  elem({papel: 'parede', f: 4, parte: 'paredes', x: [-10, -9.8], y: alr, z: [-8.8, 8.8]});
-  elem({papel: 'parede', f: 4, parte: 'paredes', x: [9.8, 10], y: alr, z: [-8.8, 8.8]});
-  elem({papel: 'painel', f: 4, parte: 'paredes', x: XNU, y: [LJ, LJ + 2.6], z: [-2.2, 2.2]});
-  [-6.6, -2.2, 2.2, 6.6].forEach(function (zc) {
-    [[-9.2, -3], [0.6, 9.2]].forEach(function (xs) {
-      elem({papel: 'pv', f: 4, parte: 'paredes', x: xs, y: [LJ + 0.76, LJ + 0.84], z: [zc - 1, zc + 1], rx: 25 * RAD});
-    });
+  /* Copiar a ligação da página; sem área de transferência, nada acontece */
+  var copiar = document.getElementById('copiar'), copiaEstado = document.getElementById('copia-estado'), tCopia;
+  if (copiar) copiar.addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    navigator.clipboard.writeText(location.href.split('#')[0]).then(function () {
+      copiar.textContent = 'Ligação copiada';
+      copiar.classList.add('feito');
+      copiaEstado.textContent = 'Ligação copiada';
+      clearTimeout(tCopia);
+      tCopia = setTimeout(function () { copiar.textContent = 'Copiar ligação'; copiar.classList.remove('feito'); copiaEstado.textContent = ''; }, 2000);
+    }, function () {});
   });
-  SENS.push({tipo: 'h', f: 4, parte: 'paredes', p: [-9.1, LJ + 0.25, 8.1], d: 0}, {tipo: 'h', f: 4, parte: 'paredes', p: [-1.3, LJ + 2.7, 0], d: 0}, {tipo: 'h', f: 4, parte: 'paredes', p: [9.1, LJ + 0.25, -8.1], d: 0});
-  [1, 2, 3, 4].forEach(function (n) { SENS.push({tipo: 'e', f: n, parte: 'laje', p: [-10.15, LJ / 2, 9.15], d: 0.3}); });
-  [2, 3].forEach(function (n) { SENS.push({tipo: 'e', f: n, parte: 'laje', p: [-0.2, LJ / 2, 9.15], d: 0.3}); });
+  /* Sem a geometria (geometria.js não carregou ou não serve): a página fica parada, com os textos empilhados e a planta fixa do documento */
+  function semGeometria() {
+    raiz.classList.remove('vivo');
+    raiz.classList.add('estatico', 'sem-geometria');
+    raiz.setAttribute('data-state', 'fallback');
+  }
+  if (!window.POLI_GEO || typeof POLI_GEO.caixas !== 'function') { semGeometria(); return; }
 
-  /* O edifício-tipo repetido: um bloco encostado pela empena e uma fila atrás, depois de um arruamento.
-     Cópias das mesmas caixas, sem o enchimento das casas, que sobem piso a piso com o canal rep. */
-  var DX = 20.3, DZ = -28.3, BLOCOS = [{dx: DX, dz: 0, i: 0}, {dx: 0, dz: DZ, i: 1}, {dx: DX, dz: DZ, i: 2}], REP = [];
-  BLOCOS.forEach(function (b) { EL.forEach(function (e) { if (e.papel !== 'enchimento') REP.push({e: e, b: b}); }); });
+  /* Edifício: as caixas da geometria mestre (geometria.js, lida do projeto de arquitetura): piso 0 e três pisos,
+     dezasseis frações (oito T1 e oito T2) e a cobertura. Metros; x ao longo das fachadas com varandas (T1 em x negativo),
+     z positivo para a frente da entrada, y para cima.
+     Na landing cada caixa guarda a altura local do seu piso: y local = y do projeto - baseLaje(f), isto é, a contar da face
+     inferior da laje que a suporta. O piso f assenta em base(f, ex) = f * (PE + ex * GAP); montado, y da landing = y do projeto + LJ.
+     Peças altas (empenas e postes, alto): uma só peça do chão à cobertura, sem costuras. Contam a partir da face inferior
+     da laje do piso 0 e, na vista explodida, esticam com a pilha (a base fica no chão, o topo acompanha a cobertura);
+     as empenas afastam-se FORA para os lados, como antes, e os postes FORA_P para a frente e para trás. */
+  /* Se a geometria não servir (outra versão em cache, um campo em falta), a página fica parada como sem ela */
+  try {
+    var G = POLI_GEO, NV = G.niveis, GD = G.dados;
+    var PE = NV.pp, LJ = NV.laje, PD = NV.sobLaje, GAP = 2.1, SEP = 0.8, FORA = 1.4, FORA_P = 0.9;
+    var TOPO = NV.topo - G.baseLaje(0);
+    var AREA_T = 8 * G.areas.T1.cliente + 8 * G.areas.T2.cliente, PM = {T1: G.areas.T1.cliente / AREA_T * 1000, T2: G.areas.T2.cliente / AREA_T * 1000};
+    var EL = [], SENS = [], CX = {};
+    var elem = function (o) { EL.push(o); return o; };
+    var local = function (c, f) { return [c.y[0] - G.baseLaje(f), c.y[1] - G.baseLaje(f)]; };
 
-  /* Pontos de dados por passo: rótulo, valor, frase e o ponto do modelo a que ficam presos (deslocado como o elemento) */
-  var PONTOS = [
-    [{l: 'Edifício-tipo', v: '16 casas em 4 pisos', s: 'Dois T1 e dois T2 por piso.', f: 1, parte: 'paredes', p: [-4.8, LJ + 1.6, 9.2]},
-     {l: 'Renda ou venda', v: 'À escolha do município', s: 'Arrendamento acessível ou venda a custos controlados.', f: 2, parte: 'paredes', p: [5.6, LJ + 1.6, 9.2]},
-     {l: 'Chave na mão', v: 'Do projeto à gestão', s: 'Construção, casas equipadas e gestão do edifício.', f: 4, parte: 'paredes', p: [-4.9, LJ + 0.95, -2.2]}],
-    [{l: 'Laje pré-fabricada', v: 'Feita em fábrica', s: 'Medidas e qualidade controladas antes de chegar à obra.', f: 3, parte: 'laje', p: [5.5, LJ / 2, 9.15]},
-     {l: 'Parede Baupanel', v: 'Isolamento térmico', s: 'Parede de limite leve, com o isolamento incluído.', f: 1, parte: 'empena', lado: 1, p: [10, LJ + 1.4, -2]},
-     {l: 'Montagem', v: 'Piso a piso', s: 'Menos tempo em obra e custo mais previsível.', f: 2, parte: 'paredes', p: [-1.3, LJ + 1.4, 9.1]}],
-    [{l: 'T1', c: '2 T1 \u00b7 66 m\u00b2', v: '66 m\u00b2', s: 'Um quarto, cozinha equipada, casa de banho acessível, varanda.', alvo: 't1', f: 1, parte: 'paredes', p: [-7.5, LJ + 1.3, 2]},
-     {l: 'T2', c: '2 T2 \u00b7 87 m\u00b2', v: '87 m\u00b2', s: 'Dois quartos, cozinha equipada, casa de banho acessível, varanda.', alvo: 't2', f: 1, parte: 'paredes', p: [7.5, LJ + 1.3, 2]},
-     {l: 'Cozinha', c: 'Cozinha equipada', v: 'Equipada', s: 'Móveis e eletrodomésticos entregues com a casa.', f: 1, parte: 'paredes', p: [1.5, LJ + 1.3, -5.5]},
-     {l: 'Acabamentos', v: 'Duráveis', s: 'Materiais de pouca manutenção, que envelhecem bem.', f: 1, parte: 'paredes', p: [-6, LJ + 1.3, 9.75]}],
-    [{l: 'Cobertura', v: '8 pontos', s: 'Humidade sob a membrana.', f: 4, parte: 'paredes', p: [9.1, LJ + 0.25, 6.4]},
-     {l: 'Plataforma', v: 'Servidor local', s: 'Alertas, energia e manutenção, sem depender da internet.', f: 3, parte: 'laje', p: [8.6, LJ / 2, 9.15]},
-     {l: 'Privacidade', v: 'Só o inquilino', s: 'Vê as leituras do interior da sua casa.', f: 2, parte: 'paredes', p: [2, LJ + 2.4, 9.2]}],
-    [{l: 'Cobertura solar', v: 'Cerca de 38 kWp', s: 'A produção reparte-se pelas 16 casas.', f: 4, parte: 'paredes', p: [-4.9, LJ + 0.95, 2.2]},
-     {l: 'Água quente', v: 'Solar térmico', s: 'Com bomba de calor de apoio.', f: 1, parte: 'paredes', p: [4.8, LJ + 1, 9.2]},
-     {l: 'Ventilação', v: 'Mecânica', s: 'Ar renovado em contínuo, em todas as casas.', f: 1, parte: 'paredes', p: [-6.1, LJ + 0.8, 9.2]}],
-    [{l: 'Lado a lado', v: 'Empena comum', s: 'As paredes de limite deixam encostar outro bloco.', f: 0, parte: 'paredes', p: [17, LJ + 7.6, 9.2]},
-     {l: 'Em fila', v: 'Bloco atrás de bloco', s: 'Ajusta-se ao terreno de cada município.', f: 0, parte: 'paredes', p: [-4, 4 * PE + LJ + 0.6, DZ]}]
-  ];
+    /* Todas as caixas da geometria, em todos os pisos: os pisos 1 a 3 são iguais e o corte varre os pisos 3 e 2 antes de parar no 1.
+       Uma caixa que atravessa de lado a lado a parede de fachada do seu piso (a parede central, que segue até ao bordo da varanda)
+       fica partida nas duas faces dessa parede: o troço de dentro da parede não se vê e, partida assim, o desenho vetorial
+       sabe sempre qual das peças fica à frente. */
+    var CAIXAS = G.caixas(), FACH = [];
+    CAIXAS.forEach(function (c) { CX[c.id] = c; if (c.grupo === 'fachada' && c.papel === 'parede') FACH.push(c); });
+    var partir = function (c) {
+      var out = [c];
+      if (c.alto || c.rx || c.rz || c.grupo === 'fachada') return out;
+      FACH.forEach(function (w) {
+        if (w.f !== c.f) return;
+        out = [].concat.apply([], out.map(function (q) {
+          if (!(q.z[0] < w.z[0] && q.z[1] > w.z[1]) || q.x[1] <= w.x[0] || q.x[0] >= w.x[1] || q.y[1] <= w.y[0] || q.y[0] >= w.y[1]) return [q];
+          return [[q.z[0], w.z[0]], [w.z[1], q.z[1]]].map(function (z, i) { return Object.assign({}, q, {id: q.id + ':' + (i + 1), z: z}); });
+        }));
+      });
+      return out;
+    };
+    CAIXAS.forEach(function (c0) {
+      partir(c0).forEach(function (c) {
+        elem({id: c.id, grupo: c.grupo, papel: c.papel, f: c.f, parte: c.parte, alto: !!c.alto, lado: c.lado, sz: c.z[0] > 0 ? 1 : -1,
+          x: c.x, y: local(c, c.alto ? 0 : c.f), z: c.z, rx: c.rx, rz: c.rz});
+      });
+    });
+    var ZW = GD.interior.z, ZL = GD.pegada.z;
+    /* Enchimento: cada casa da frente enche-se à medida do seu tamanho (permilagem), à frente da parede branca */
+    for (var f = 0; f <= 3; f++) {
+      G.fracoes(f).forEach(function (fr) {
+        if (fr.lado !== 'frente') return;
+        var xs = fr.contorno.map(function (q) { return q[0]; }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+        elem({id: 'enchimento-' + fr.id + '-p' + f, grupo: 'enchimento', papel: 'enchimento', f: f, parte: 'paredes',
+          x: [x0 + 0.25, x1 - 0.25], y: [LJ, LJ + PD * PM[fr.tipo] / 100], z: [ZW + 0.045, ZW + 0.085]});
+      });
+    }
+    /* Sensores: humidade na parede branca das casas da frente e na cobertura, juntas no bordo das lajes da frente.
+       p em metros, com y a contar da face inferior da laje do piso (como as caixas). Os sensores não estão no projeto:
+       a disposição é indicativa, e assim o dizem o cartão da cobertura e a descrição do passo. */
+    var ZP = ZW + 0.04, YCAL = NV.caleira - G.baseLaje(4), NC = CX['nucleo-cobertura'];
+    var PNC = [(NC.x[0] + NC.x[1]) / 2, NC.y[1] - G.baseLaje(4), (NC.z[0] + NC.z[1]) / 2];
+    for (f = 0; f <= 3; f++) {
+      SENS.push({tipo: 'h', f: f, parte: 'paredes', p: [6.3, LJ + 1.65, ZP], d: 0.6}, {tipo: 'h', f: f, parte: 'paredes', p: [-6, LJ + 1.65, ZP], d: 0.6});
+    }
+    SENS.push({tipo: 'h', f: 4, parte: 'paredes', p: [-9.1, YCAL, 8.1], d: 0},
+      {tipo: 'h', f: 4, parte: 'paredes', p: PNC, d: 0},
+      {tipo: 'h', f: 4, parte: 'paredes', p: [9.1, YCAL, -8.1], d: 0});
+    [1, 2, 3, 4].forEach(function (n) { SENS.push({tipo: 'e', f: n, parte: 'laje', p: [-GD.interior.x, LJ / 2, ZL], d: 0.3}); });
+    [2, 3].forEach(function (n) { SENS.push({tipo: 'e', f: n, parte: 'laje', p: [-0.2, LJ / 2, ZL], d: 0.3}); });
+
+    /* O edifício-tipo repetido: um bloco encostado pela empena e uma fila atrás, depois de um arruamento.
+       Cópias das mesmas caixas, sem interior, núcleo nem enchimento, que sobem piso a piso com o canal rep. */
+    var DX = 2 * GD.pegada.x, DZ = -28, BLOCOS = [{dx: DX, dz: 0, i: 0}, {dx: 0, dz: DZ, i: 1}, {dx: DX, dz: DZ, i: 2}], REP = [];
+    var ELREP = EL.filter(function (e) { return e.grupo !== 'interior' && e.grupo !== 'nucleo' && e.papel !== 'enchimento'; });
+    BLOCOS.forEach(function (b) { ELREP.forEach(function (e) { REP.push({e: e, b: b}); }); });
+
+    /* Pontos de dados por passo: rótulo, valor, frase e o ponto do modelo a que ficam presos (deslocado como o elemento).
+       p: na parede branca de fachada (ZP), no bordo das lajes (ZL), na cobertura (sobre os painéis, no acabamento ou na saída
+       junto ao núcleo) ou no piso 1 cortado. A empena comum aos dois blocos lado a lado é a face x = DX / 2, lida pelo seu topo da frente.
+       ind: o que não está no projeto (fotovoltaico, sensores). O cartão abre com "Indicativo." e a lista dos quadros fixos junta ", indicativo" ao valor. */
+    var YPV = CX['pv-1'].y[1] - G.baseLaje(4);
+    var PONTOS = [
+      [{l: 'Edifício-tipo', v: '16 casas em 4 pisos', s: 'Dois T1 e dois T2 por piso.', f: 1, parte: 'paredes', p: [-4.9, LJ + 1.6, ZP]},
+       {l: 'Renda ou venda', v: 'À escolha do município', s: 'Arrendamento acessível ou venda a custos controlados.', f: 2, parte: 'paredes', p: [5.6, LJ + 1.6, ZP]},
+       {l: 'Chave na mão', v: 'Do projeto à gestão', s: 'Construção, casas equipadas e gestão do edifício.', f: 4, parte: 'paredes', p: PNC}],
+      [{l: 'Laje pré-fabricada', v: 'Feita em fábrica', s: 'Medidas e qualidade controladas antes de chegar à obra.', f: 3, parte: 'laje', p: [5.5, LJ / 2, ZL]},
+       {l: 'Parede Baupanel', v: 'Isolamento térmico', s: 'Parede de fachada leve, com o isolamento incluído.', f: 1, parte: 'paredes', p: [8.2, LJ + 1.4, ZP]},
+       {l: 'Montagem', v: 'Piso a piso', s: 'Menos tempo em obra e custo mais previsível.', f: 2, parte: 'paredes', p: [-1.5, LJ + 1.4, ZL]}],
+      [{l: 'T1', c: '2 T1 · 66 m²', v: '66 m²', s: 'Um quarto, cozinha equipada, casa de banho acessível, varanda.', alvo: 't1', f: 1, parte: 'paredes', p: [-4.6, LJ + 1.3, 1.9]},
+       {l: 'T2', c: '2 T2 · 87 m²', v: '87 m²', s: 'Dois quartos, cozinha equipada, casa de banho acessível, varanda.', alvo: 't2', f: 1, parte: 'paredes', p: [4.6, LJ + 1.3, 1.9]},
+       {l: 'Cozinha', c: 'Cozinha equipada', v: 'Equipada', s: 'Móveis e eletrodomésticos entregues com a casa.', alvo: 'cozinha', f: 1, parte: 'paredes', p: [-1.1, LJ + 1.3, -5.2]},
+       {l: 'Acabamentos', v: 'Duráveis', s: 'Materiais de pouca manutenção, que envelhecem bem.', f: 1, parte: 'paredes', p: [-6, LJ + 1.3, 8.2]}],
+      [{l: 'Cobertura', v: '8 pontos', s: 'Humidade sob a membrana.', ind: true, f: 4, parte: 'paredes', p: [9.1, YCAL, 6.4]},
+       {l: 'Plataforma', v: 'Servidor local', s: 'Alertas, energia e manutenção, sem depender da internet.', f: 3, parte: 'laje', p: [8.6, LJ / 2, ZL]},
+       {l: 'Privacidade', v: 'Só o inquilino', s: 'Vê as leituras do interior da sua casa.', f: 2, parte: 'paredes', p: [2, LJ + 1.4, ZP]}],
+      [{l: 'Cobertura solar', v: 'Cerca de 38 kWp', s: 'A produção reparte-se pelas 16 casas.', ind: true, f: 4, parte: 'paredes', p: [-5.2, YPV, 2.2]},
+       {l: 'Água quente', v: 'Solar térmico', s: 'Com bomba de calor de apoio.', f: 1, parte: 'paredes', p: [5.1, LJ + 1, ZP]},
+       {l: 'Ventilação', v: 'Mecânica', s: 'Ar renovado em contínuo, em todas as casas.', f: 1, parte: 'paredes', p: [-6.1, LJ + 0.8, ZP]}],
+      [{l: 'Lado a lado', v: 'Empena comum', s: 'As paredes de limite deixam encostar outro bloco.', f: 0, parte: 'paredes', p: [DX / 2, LJ + 7.6, ZL]},
+       {l: 'Em fila', v: 'Bloco atrás de bloco', s: 'Ajusta-se ao terreno de cada município.', f: 0, parte: 'paredes', p: [-4, NV.caleira + LJ + 0.1, DZ]}]
+    ];
+  } catch (erro) { semGeometria(); return; }
+  /* Descrições dos quadros fixos: o fotovoltaico e os sensores não estão no projeto e dizem-se indicativos */
   var DESC = [
-    'Edifício de habitação com painéis solares na cobertura.',
+    'Edifício de habitação com painéis solares indicativos na cobertura.',
     'Vista explodida: lajes e painéis pré-fabricados e paredes Baupanel, piso a piso.',
     'Edifício cortado ao nível do primeiro piso, visto de cima.',
-    'Sensores na cobertura, nas juntas entre lajes e nas fachadas das casas.',
-    'Painéis solares acesos e casas preenchidas à medida do seu tamanho.',
+    'Sensores em disposição indicativa: na cobertura, nas juntas entre lajes e nas fachadas das casas.',
+    'Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho.',
     'O mesmo edifício repetido: um bloco encostado ao lado e uma fila de blocos atrás.'
   ];
 
@@ -601,46 +648,46 @@ a{color:var(--ink)}
     return o;
   }
   function base(n, ex) { return n * (PE + ex * GAP); }
-  function desloc(e, st) {
-    return [e.parte === 'empena' ? e.lado * st.ex * FORA : 0, base(e.f, st.ex) + (e.parte === 'laje' ? 0 : st.ex * SEP)];
-  }
-  /* Altura do plano de corte: acima da cobertura quando não há corte, a meio do primeiro piso com o corte completo */
-  function alturaCorte(st) {
-    return mix(base(4, st.ex) + st.ex * SEP + LJ + 3.4, base(1, st.ex) + st.ex * SEP + LJ + PD * 0.5, st.corte);
-  }
-  function geom(e, st) {
-    var d = desloc(e, st), x0 = e.x[0] + d[0], x1 = e.x[1] + d[0], y0 = e.y[0] + d[1], y1 = e.y[1] + d[1];
-    if (st.corte > 0.001) {
-      var yc = alturaCorte(st);
-      if (y0 >= yc - 0.01) return null;
-      if (y1 > yc) y1 = yc;
+  /* Esticão das peças altas na vista explodida: a altura montada TOPO passa a cobrir os quatro intervalos GAP e a separação SEP */
+  function estica(ex) { return 1 + ex * (4 * GAP + SEP) / TOPO; }
+  /* Transformação de uma caixa no estado st: desvio o = [x, y, z] somado a x, y local * sy e z.
+     Com b, a caixa é a cópia num bloco repetido: cada bloco começa um pouco depois do anterior e sobe piso a piso, da laje para cima;
+     as peças altas do bloco sobem com ele. O enchimento cresce a partir do pavimento do seu piso. */
+  function xf(e, st, b) {
+    var a;
+    if (b) {
+      a = suave((st.rep - b.i * 0.2) / 0.6);
+      return e.alto ? {o: [b.dx, 0, b.dz], sy: a} : {o: [b.dx, base(e.f, 0), b.dz], sy: cl(a * 5 - e.f)};
     }
+    if (e.alto) return {o: e.parte === 'empena' ? [e.lado * st.ex * FORA, 0, 0] : [0, 0, e.sz * st.ex * FORA_P], sy: estica(st.ex)};
+    var y = base(e.f, st.ex) + (e.parte === 'laje' ? 0 : st.ex * SEP);
     if (e.papel === 'enchimento') {
-      var a = suave((st.enc - 0.2 - (3 - e.f) * 0.15) / 0.35);
-      if (a <= 0.003) return null;
-      y1 = y0 + (e.y[1] - e.y[0]) * a;
+      a = suave((st.enc - 0.2 - (3 - e.f) * 0.15) / 0.35);
+      return {o: [0, y + LJ * (1 - a), 0], sy: a};
     }
-    return {c: [(x0 + x1) / 2, (y0 + y1) / 2, (e.z[0] + e.z[1]) / 2], s: [x1 - x0, y1 - y0, e.z[1] - e.z[0]]};
+    return {o: [0, y, 0], sy: 1};
   }
-  /* Caixa de um bloco repetido: cada bloco começa um pouco depois do anterior e sobe piso a piso, da laje para cima */
-  function geomRep(r, st) {
-    var e = r.e, a = suave((st.rep - r.b.i * 0.2) / 0.6), p = cl(a * 5 - e.f);
-    if (p <= 0.003) return null;
-    var y0 = e.y[0] + base(e.f, 0), y1 = y0 + (e.y[1] - e.y[0]) * p;
-    return {c: [(e.x[0] + e.x[1]) / 2 + r.b.dx, (y0 + y1) / 2, (e.z[0] + e.z[1]) / 2 + r.b.dz], s: [e.x[1] - e.x[0], y1 - y0, e.z[1] - e.z[0]]};
+  function desloc(e, st) { return xf(e, st).o; }
+  /* Altura do plano de corte: acima da cobertura quando não há corte, a meio do primeiro piso (do pavimento à face inferior da laje) com o corte completo */
+  function alturaCorte(st) {
+    return mix(base(4, st.ex) + st.ex * SEP + NV.topo - G.baseLaje(4) + 0.4, base(1, st.ex) + st.ex * SEP + LJ + PD * 0.5, st.corte);
   }
+  function corteDe(st) { return st.corte > 0.001 ? alturaCorte(st) : Infinity; }
   /* Os sensores seguem o corte como as caixas: acima do plano de corte não existem, e só se mostram quando o edifício está quase inteiro */
   function sensores(st) {
-    var yc = st.corte > 0.001 ? alturaCorte(st) : Infinity, v = suave((0.35 - st.corte) / 0.35);
+    var yc = corteDe(st), v = suave((0.35 - st.corte) / 0.35);
     return SENS.map(function (s) {
       var d = desloc(s, st), y = s.p[1] + d[1];
-      return {p: [s.p[0] + d[0], y, s.p[2]], a: y > yc ? 0 : v * suave((st.sens - s.d) / 0.4), tipo: s.tipo};
+      return {p: [s.p[0] + d[0], y, s.p[2] + d[2]], a: y > yc ? 0 : v * suave((st.sens - s.d) / 0.4), tipo: s.tipo};
     });
   }
+  /* Caixa do modelo para o enquadramento: a pegada com a malha e a rampa da entrada (limites da geometria), as empenas e os postes
+     afastados na vista explodida, o topo da malha da cobertura esticado com a pilha; com o corte, a altura fica no plano de corte
+     e a rampa da entrada, que se vê por baixo da planta, continua dentro do quadro */
   function caixaModelo(st) {
-    var fx = 10.15 + st.ex * FORA, topo = base(4, st.ex) + st.ex * SEP + LJ + 2.6, r = st.rep, v = 1.5 * st.corte;
+    var L = G.limites, fx = L.x[1] + st.ex * FORA, topo = TOPO * estica(st.ex), r = st.rep;
     if (st.corte > 0.001) topo = Math.min(topo, alturaCorte(st) + 0.3);
-    return [[-fx, fx + DX * r], [0, topo], [-9.15 + DZ * r - v, 9.15 + v]];
+    return [[-fx, fx + DX * r], [0, topo], [L.z[0] - st.ex * FORA_P + DZ * r, L.z[1]]];
   }
   /* Câmara ortográfica: azimute e elevação do estado, enquadramento ajustado à caixa do modelo.
      Com foco, a câmara aproxima-se da cobertura: corta um pouco da base e, no ecrã largo, o lado de fora. */
@@ -675,75 +722,131 @@ a{color:var(--ink)}
     var c = Math.cos(a), s = Math.sin(a);
     return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c];
   }
-  function cantos(g, rx, rz) {
-    var out = [];
+  /* Os oito cantos de uma caixa em coordenadas locais (y a contar da laje do seu piso), rodada em torno do seu centro.
+     No índice i, o bit 1 é x, o bit 2 é y e o bit 4 é z. Guardados na própria caixa: não mudam. */
+  function cantosLocais(e) {
+    if (e.cl) return e.cl;
+    var c = [(e.x[0] + e.x[1]) / 2, (e.y[0] + e.y[1]) / 2, (e.z[0] + e.z[1]) / 2], s = [e.x[1] - e.x[0], e.y[1] - e.y[0], e.z[1] - e.z[0]], out = [];
     for (var i = 0; i < 8; i++) {
-      var v = rodar([(i & 1 ? 0.5 : -0.5) * g.s[0], ((i >> 1) & 1 ? 0.5 : -0.5) * g.s[1], ((i >> 2) & 1 ? 0.5 : -0.5) * g.s[2]], rx, rz);
-      out.push([v[0] + g.c[0], v[1] + g.c[1], v[2] + g.c[2]]);
+      var v = rodar([(i & 1 ? 0.5 : -0.5) * s[0], ((i >> 1) & 1 ? 0.5 : -0.5) * s[1], ((i >> 2) & 1 ? 0.5 : -0.5) * s[2]], e.rx || 0, e.rz || 0);
+      out.push([v[0] + c[0], v[1] + c[1], v[2] + c[2]]);
     }
+    e.cl = out;
+    return out;
+  }
+  /* Os mesmos cantos no estado, pela transformação t: acima do plano de corte yc a caixa não existe, e a que o atravessa fica cortada nele (como no 3D) */
+  function cantos(e, t, yc) {
+    var lo = Infinity, out = cantosLocais(e).map(function (p) { var y = t.o[1] + p[1] * t.sy; if (y < lo) lo = y; return [p[0] + t.o[0], y, p[2] + t.o[2]]; });
+    if (lo >= yc - 0.01) return null;
+    if (yc < Infinity) out.forEach(function (p) { if (p[1] > yc) p[1] = yc; });
     return out;
   }
   function n1(v) { return v.toFixed(1); }
+  /* Contorno de uma caixa no ecrã: o invólucro convexo dos seus cantos projetados (cadeia monótona) */
+  function contorno(ps) {
+    var q = ps.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], hi = [];
+    function vira(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    q.forEach(function (p) { while (lo.length > 1 && vira(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
+    for (var i = q.length - 1; i >= 0; i--) { var p = q[i]; while (hi.length > 1 && vira(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+    lo.pop(); hi.pop();
+    return lo.concat(hi);
+  }
+  /* Dois contornos convexos só se tapam se nenhum lado de um deles os separar (por mais de um centésimo de píxel) */
+  function tapam(P, Q) {
+    for (var k = 0; k < 2; k++) {
+      var A = k ? Q : P;
+      for (var i = 0; i < A.length; i++) {
+        var a = A[i], b = A[(i + 1) % A.length], nx = a[1] - b[1], ny = b[0] - a[0], l = Math.hypot(nx, ny);
+        if (l < 1e-9) continue;
+        var p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;
+        P.forEach(function (v) { var d = (v[0] * nx + v[1] * ny) / l; if (d < p0) p0 = d; if (d > p1) p1 = d; });
+        Q.forEach(function (v) { var d = (v[0] * nx + v[1] * ny) / l; if (d < q0) q0 = d; if (d > q1) q1 = d; });
+        if (p1 <= q0 + 0.01 || q1 <= p0 + 0.01) return false;
+      }
+    }
+    return true;
+  }
   function ordenar(it, c) {
     var e = 1e-3, n = it.length, suc = it.map(function () { return []; }), grau = it.map(function () { return 0; });
-    function antes(a, b) {
-      if (a.y[1] <= b.y[0] + e) return 1; if (b.y[1] <= a.y[0] + e) return -1;
-      if (c[0] < 0) { if (a.x[0] >= b.x[1] - e) return 1; if (b.x[0] >= a.x[1] - e) return -1; }
-      else { if (a.x[1] <= b.x[0] + e) return 1; if (b.x[1] <= a.x[0] + e) return -1; }
-      if (c[2] > 0) { if (a.z[1] <= b.z[0] + e) return 1; if (b.z[1] <= a.z[0] + e) return -1; }
-      else { if (a.z[0] >= b.z[1] - e) return 1; if (b.z[0] >= a.z[1] - e) return -1; }
+    /* Cada eixo que separa as duas caixas diz qual fica atrás (a câmara está do lado c desse eixo). Se dois eixos discordam,
+       as caixas não se tapam no ecrã e não há ordem a impor; impô-la criava ciclos. */
+    function eixo(a0, a1, b0, b1, cv) {
+      if (Math.abs(cv) < 1e-6) return 0;
+      if (a1 <= b0 + e) return cv > 0 ? 1 : -1;
+      if (b1 <= a0 + e) return cv > 0 ? -1 : 1;
       return 0;
+    }
+    /* Peças encostadas por uns milímetros pela face (um poste contra a malha ou contra o bordo de uma laje), que nenhum eixo separa:
+       ordena-as o único eixo em que se sobrepõem só em parte, se aí a sobreposição for de poucos milímetros, pela posição de cada uma.
+       Nos outros eixos uma tem de caber na outra; num canto (duas sobreposições parciais) não há ordem certa e não se impõe nenhuma. */
+    function parcial(a0, a1, b0, b1) { return (a0 < b0 && a1 < b1) || (b0 < a0 && b1 < a1); }
+    function toque(a, b) {
+      var k = -1, ax = ['y', 'x', 'z'];
+      for (var i = 0; i < 3; i++) if (parcial(a[ax[i]][0], a[ax[i]][1], b[ax[i]][0], b[ax[i]][1])) { if (k >= 0) return 0; k = i; }
+      if (k < 0) return 0;
+      var A = a[ax[k]], B = b[ax[k]], cv = c[[1, 0, 2][k]];
+      if (Math.abs(cv) < 1e-6 || Math.min(A[1], B[1]) - Math.max(A[0], B[0]) > 0.02) return 0;
+      return (A[0] < B[0]) === (cv > 0) ? 1 : -1;
+    }
+    function antes(a, b) {
+      var r = 0, v = [eixo(a.y[0], a.y[1], b.y[0], b.y[1], c[1]), eixo(a.x[0], a.x[1], b.x[0], b.x[1], c[0]), eixo(a.z[0], a.z[1], b.z[0], b.z[1], c[2])];
+      if (!v[0] && !v[1] && !v[2]) return toque(a, b);
+      for (var k = 0; k < 3; k++) if (v[k]) { if (r && v[k] !== r) return 0; r = v[k]; }
+      return r;
     }
     for (var i = 0; i < n; i++) for (var j = i + 1; j < n; j++) {
       var A = it[i].sb, B = it[j].sb;
-      if (A[2] <= B[0] || B[2] <= A[0] || A[3] <= B[1] || B[3] <= A[1]) continue;
+      if (A[2] <= B[0] || B[2] <= A[0] || A[3] <= B[1] || B[3] <= A[1] || !tapam(it[i].hu, it[j].hu)) continue;
       var r = antes(it[i], it[j]);
       if (r > 0) { suc[i].push(j); grau[j]++; } else if (r < 0) { suc[j].push(i); grau[i]++; }
     }
     var fila = [], out = [], feito = [];
     for (i = 0; i < n; i++) if (!grau[i]) fila.push(i);
-    while (fila.length) {
+    while (out.length < n) {
+      /* Num ciclo (peças que se cruzam), sai a peça com menos dependências e, entre essas, a mais afastada */
+      if (!fila.length) {
+        var m = -1;
+        for (i = 0; i < n; i++) if (!feito[i] && grau[i] > 0 && (m < 0 || grau[i] < grau[m] || (grau[i] === grau[m] && it[i].dep < it[m].dep))) m = i;
+        grau[m] = 0; fila.push(m);
+      }
       fila.sort(function (a, b) { return it[b].dep - it[a].dep; });
       var v = fila.pop(); out.push(it[v]); feito[v] = 1;
-      suc[v].forEach(function (w) { if (!--grau[w]) fila.push(w); });
+      suc[v].forEach(function (w) { if (!feito[w] && !--grau[w]) fila.push(w); });
     }
-    for (i = 0; i < n; i++) if (!feito[i]) out.push(it[i]);
     return out;
   }
   function svgCena(k, w, h, opc) {
     var st = estado(k, opc.estreito);
     if (opc.parado) { st.m = MARG_P; st.foco = 0; }
     if (opc.m) st.m = opc.m;
-    var cm = camara(st, w, h, opc.estreito), c = cm.c, it = [];
-    function caixa(e, g) {
-      if (!g) return;
-      var rx = e.rx || 0, rz = e.rz || 0, cs = cantos(g, rx, rz), ps = cs.map(cm.px), s = '';
-      var cls = 'sv-' + e.papel + (e.papel === 'pv' && st.pv > 0.5 ? ' on' : '');
+    var cm = camara(st, w, h, opc.estreito), c = cm.c, it = [], yc = corteDe(st);
+    /* Cada caixa com as faces viradas para a câmara; as juntas das empenas são as arestas entre os seus painéis */
+    function caixa(e, b) {
+      var t = xf(e, st, b), cs = t.sy > 0.003 && cantos(e, t, yc);
+      if (!cs) return;
+      var ps = cs.map(cm.px), bb = [[1e9, -1e9], [1e9, -1e9], [1e9, -1e9]], sb = [1e9, 1e9, -1e9, -1e9], cc = [0, 0, 0];
+      cs.forEach(function (p, i) {
+        for (var a = 0; a < 3; a++) { bb[a][0] = Math.min(bb[a][0], p[a]); bb[a][1] = Math.max(bb[a][1], p[a]); cc[a] += p[a] / 8; }
+        sb[0] = Math.min(sb[0], ps[i][0]); sb[1] = Math.min(sb[1], ps[i][1]); sb[2] = Math.max(sb[2], ps[i][0]); sb[3] = Math.max(sb[3], ps[i][1]);
+      });
+      /* Nos blocos repetidos, as peças com menos de um píxel de lado no ecrã não se desenham */
+      if (b && Math.min(sb[2] - sb[0], sb[3] - sb[1]) < 1) return;
+      var rx = e.rx || 0, rz = e.rz || 0, s = '', cls = 'sv-' + e.papel + (e.papel === 'pv' && st.pv > 0.5 ? ' on' : '');
       FACES.forEach(function (fc) {
         if (pt(rodar(fc.n, rx, rz), c) <= 1e-4) return;
         s += '<polygon class="' + cls + ' sv-' + fc.o + '" points="' + fc.v.map(function (i) { return n1(ps[i][0]) + ',' + n1(ps[i][1]); }).join(' ') + '"/>';
       });
-      if (e.juntas && pt([e.lado, 0, 0], c) > 0) {
-        var xj = g.c[0] + e.lado * (g.s[0] / 2 + 0.02);
-        [-6, -3, 0, 3, 6].forEach(function (zj) {
-          var a = cm.px([xj, g.c[1] - g.s[1] / 2, zj]), b = cm.px([xj, g.c[1] + g.s[1] / 2, zj]);
-          s += '<line class="sv-junta" x1="' + n1(a[0]) + '" y1="' + n1(a[1]) + '" x2="' + n1(b[0]) + '" y2="' + n1(b[1]) + '"/>';
-        });
-      }
-      var bb = [[1e9, -1e9], [1e9, -1e9], [1e9, -1e9]], sb = [1e9, 1e9, -1e9, -1e9];
-      cs.forEach(function (p, i) {
-        for (var a = 0; a < 3; a++) { bb[a][0] = Math.min(bb[a][0], p[a]); bb[a][1] = Math.max(bb[a][1], p[a]); }
-        sb[0] = Math.min(sb[0], ps[i][0]); sb[1] = Math.min(sb[1], ps[i][1]); sb[2] = Math.max(sb[2], ps[i][0]); sb[3] = Math.max(sb[3], ps[i][1]);
-      });
-      it.push({x: bb[0], y: bb[1], z: bb[2], sb: sb, dep: pt(g.c, c), svg: s});
+      it.push({x: bb[0], y: bb[1], z: bb[2], sb: sb, hu: contorno(ps), dep: pt(cc, c), svg: s});
     }
-    EL.forEach(function (e) { caixa(e, geom(e, st)); });
-    if (st.rep > 0.001) REP.forEach(function (r) { caixa(r.e, geomRep(r, st)); });
+    /* O interior e o núcleo só se veem com o piso cortado ou afastado: fora disso ficam de fora (menos peças, menos ciclos) */
+    var dentro = st.corte > 0.001 || st.ex > 0.001;
+    EL.forEach(function (e) { if (dentro || (e.grupo !== 'interior' && e.grupo !== 'nucleo')) caixa(e); });
+    if (st.rep > 0.001) REP.forEach(function (r) { caixa(r.e, r.b); });
     var sens = '';
     sensores(st).forEach(function (s) {
       if (s.a < 0.5) return;
       var p = cm.px(s.p);
-      sens += '<rect class="sv-s sv-' + s.tipo + '" x="' + n1(p[0] - 6) + '" y="' + n1(p[1] - 6) + '" width="12" height="12" rx="2"/>';
+      sens += '<rect class="sv-s sv-' + s.tipo + '" x="' + n1(p[0] - 6) + '" y="' + n1(p[1] - 6) + '" width="12" height="12"/>';
     });
     return '<svg class="axo" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '"' + (opc.parado ? ' role="img" aria-label="' + DESC[k] + '"' : '') + '><g>' +
       ordenar(it, c).map(function (x) { return x.svg; }).join('') + sens + '</g></svg>';
@@ -763,13 +866,15 @@ a{color:var(--ink)}
   var T = [], TOTAL = 0;
   secoes.forEach(function (c, k) { T[k] = TOTAL; TOTAL += PASSOS[k].peso; });
   function no(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+  /* A frase do cartão; o que não está no projeto abre com "Indicativo." */
+  function fraseDe(d) { return (d.ind ? 'Indicativo. ' : '') + d.s; }
   function cartao(d) {
     var c = no('div', 'cartao'), v = no('strong', 'valor');
     c.id = 'cartao-' + (++nId);
     c.hidden = true;
     v.textContent = d.v;
     c.appendChild(v);
-    c.appendChild(document.createTextNode(d.s));
+    c.appendChild(document.createTextNode(fraseDe(d)));
     return c;
   }
   function preencher(c, d) {
@@ -777,7 +882,7 @@ a{color:var(--ink)}
     c.textContent = '';
     v.textContent = d.v;
     c.appendChild(v);
-    c.appendChild(document.createTextNode(d.s));
+    c.appendChild(document.createTextNode(fraseDe(d)));
   }
   function botaoDados(cls, attr, valor) {
     var b = no('button', cls);
@@ -893,6 +998,7 @@ a{color:var(--ink)}
   document.addEventListener('focusin', function (e) {
     var b = botaoDe(e.target);
     focoPendente = null;
+    if (b && b === aFechar) return;
     if (b) {
       /* Num passo ainda inativo, o cartão só abre depois de a história chegar lá */
       var sec = b.closest('.passo');
@@ -900,13 +1006,17 @@ a{color:var(--ink)}
       abrir(b, false);
     } else if (aberto && !aberto.parentNode.contains(e.target)) fechar();
   });
+  /* Escape fecha e devolve o foco ao botão; esse foco não volta a abrir o cartão (com o rato por cima, o botão ainda não o tinha) */
+  var aFechar = null;
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' || !aberto) return;
     var b = aberto;
     fechar();
+    aFechar = b;
     b.focus();
+    aFechar = null;
   });
-  /* Sem guião: os mesmos rótulos e valores numa lista por baixo de cada legenda. As fichas, os pontos e o marcador
+  /* Sem guião: os mesmos rótulos e valores numa lista por baixo de cada legenda (o que é indicativo diz-se no valor). As fichas, os pontos e o marcador
      ficam no documento, escondidos pela folha de estilos, para a versão viva poder voltar sem recarregar. */
   var listasFeitas = false;
   function listasParadas() {
@@ -918,7 +1028,7 @@ a{color:var(--ink)}
       lista.forEach(function (d) {
         var li = no('li'), b = no('b'), v = no('span');
         b.textContent = d.l;
-        v.textContent = d.v;
+        v.textContent = d.v + (d.ind ? ', indicativo' : '');
         li.appendChild(b);
         li.appendChild(v);
         ul.appendChild(li);
@@ -926,19 +1036,6 @@ a{color:var(--ink)}
       fichas.parentNode.insertBefore(ul, fichas.nextSibling);
     });
   }
-  /* Copiar a ligação da página; sem área de transferência, nada acontece */
-  var copiar = document.getElementById('copiar'), copiaEstado = document.getElementById('copia-estado'), tCopia;
-  if (copiar) copiar.addEventListener('click', function () {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-    navigator.clipboard.writeText(location.href.split('#')[0]).then(function () {
-      copiar.textContent = 'Ligação copiada';
-      copiar.classList.add('feito');
-      copiaEstado.textContent = 'Ligação copiada';
-      clearTimeout(tCopia);
-      tCopia = setTimeout(function () { copiar.textContent = 'Copiar ligação'; copiar.classList.remove('feito'); copiaEstado.textContent = ''; }, 2000);
-    }, function () {});
-  });
-
   /* Fecho: nos ecrãs largos o mesmo edifício, esbatido, fica por trás do texto; no telemóvel o fecho é papel limpo */
   var tFundo;
   function fundoFecho() {
@@ -961,12 +1058,31 @@ a{color:var(--ink)}
   }
   esbocar();
 
-  /* Caixa da planta no ecrã: os cantos da laje cortada projetados, mais a faixa das varandas de cada lado (15 das 210 unidades do desenho) */
+  /* Planta do piso 1 gerada pela geometria mestre, em metros (x para a direita, z para baixo: a frente fica em baixo),
+     com o mesmo enquadramento da laje cortada: da face exterior das empenas (x) à face exterior da malha das varandas (z).
+     Os rótulos de cada casa ficam no quarto junto à empena; a cozinha linear ganha a classe pl-cozinha para o realce.
+     O documento traz uma cópia fixa deste desenho para quem não corre o guião; aqui volta a ser gerado, para seguir sempre a geometria. */
+  var PL = {x: G.limites.x[0], z: -GD.malha.z, w: G.limites.x[1] - G.limites.x[0], h: 2 * GD.malha.z, u: 10};
+  var COZINHA = ['máquina de lavar roupa', 'lava-loiça', 'bancada', 'placa', 'frigorífico'];
+  function desenharPlanta() {
+    var s = G.plantaSVG(1), m2 = {T1: Math.round(G.areas.T1.cliente), T2: Math.round(G.areas.T2.cliente)};
+    function n2(v) { return (Math.round(v * 100) / 100).toString(); }
+    G.fracoes(1).forEach(function (fr) {
+      var q = fr.divisoes.filter(function (d) { return d.tipo === 'quarto'; })[0], xs = q.p.map(function (v) { return v[0]; }), zs = q.p.map(function (v) { return v[1]; });
+      var x = n2((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2), z = n2((Math.min.apply(null, zs) + Math.max.apply(null, zs)) / 2 - 0.2);
+      s += '<text class="pl-rot" x="' + x + '" y="' + z + '">' + fr.tipo + '<tspan class="pl-m2" x="' + x + '" dy="1.3em">' + m2[fr.tipo] + ' m\u00b2</tspan></text>';
+    });
+    planta.setAttribute('viewBox', [PL.x, PL.z, PL.w, PL.h].join(' '));
+    planta.innerHTML = s;
+    [].forEach.call(planta.querySelectorAll('.pl-movel[data-movel]'), function (m) { if (COZINHA.indexOf(m.getAttribute('data-movel')) >= 0) m.classList.add('pl-cozinha'); });
+  }
+  desenharPlanta();
+  /* Caixa da planta no ecrã: os cantos do enquadramento projetados no plano de corte */
   function caixaPlanta(st, px) {
-    var yc = alturaCorte(st), a = px([-10.15, yc, -9.15]), b = px([10.15, yc, 9.15]);
+    var yc = alturaCorte(st), a = px([PL.x, yc, PL.z]), b = px([PL.x + PL.w, yc, PL.z + PL.h]);
     if (!a || !b) return null;
-    var x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]), v = (y1 - y0) * 15 / 180;
-    return {x: x0, y: y0 - v, w: x1 - x0, h: y1 - y0 + 2 * v};
+    var x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+    return {x: x0, y: y0, w: x1 - x0, h: y1 - y0};
   }
   function vistas() {
     document.querySelectorAll('.vista').forEach(function (fig) {
@@ -980,7 +1096,7 @@ a{color:var(--ink)}
       fig.classList.add('com-planta');
       fig.appendChild(planta);
       if (!c) return;
-      planta.style.cssText = 'left:' + (100 * c.x / w).toFixed(2) + '%;top:' + (100 * c.y / h).toFixed(2) + '%;width:' + (100 * c.w / w).toFixed(2) + '%;height:' + (100 * c.h / h).toFixed(2) + '%;--pl-k:' + (c.w / 200).toFixed(3);
+      planta.style.cssText = 'left:' + (100 * c.x / w).toFixed(2) + '%;top:' + (100 * c.y / h).toFixed(2) + '%;width:' + (100 * c.w / w).toFixed(2) + '%;height:' + (100 * c.h / h).toFixed(2) + '%;--pl-k:' + (c.w / PL.w).toFixed(3);
     });
   }
   /* Versão viva: a planta volta ao palco, sem estilos, até o guião a colocar */
@@ -1053,29 +1169,91 @@ a{color:var(--ink)}
     ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     ren.setClearColor(0x000000, 0);
     var cena = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 700);
-    var geo = new T.BoxGeometry(1, 1, 1), ares = new T.EdgesGeometry(geo);
-    var lTinta = new T.LineBasicMaterial(), lFina = new T.LineBasicMaterial({transparent: true, opacity: 0.5});
+    var geo = new T.BoxGeometry(1, 1, 1), geos = [];
+    /* Uniformes partilhados por todos os materiais do edifício: a altura do plano de corte e o tom das sombras */
+    var U = {corte: {value: 1e6}, sombra: {value: new T.Color()}};
+    /* Os materiais básicos ganham duas coisas no vértice: o corte (uma caixa cuja base fica acima do plano não se desenha,
+       a que o atravessa é cortada nele, como no desenho vetorial) e o tom de cada face (aShade, a fração da cor que vai para a sombra).
+       Os vértices abaixo do corte seguem o caminho de sempre (modelViewMatrix), para as arestas e as faces coincidirem em profundidade. */
+    function remendo(sh) {
+      sh.uniforms.uCorte = U.corte;
+      sh.uniforms.uSombra = U.sombra;
+      sh.vertexShader = 'attribute float aBase;\nattribute float aShade;\nuniform float uCorte;\nvarying float vShade;\n' + sh.vertexShader.replace('#include <project_vertex>', [
+        'vec4 wPos = modelMatrix * vec4( transformed, 1.0 );',
+        'float wBase = ( modelMatrix * vec4( transformed.x, aBase, transformed.z, 1.0 ) ).y;',
+        'vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );',
+        'if ( wPos.y > uCorte ) { wPos.y = uCorte; mvPosition = viewMatrix * wPos; }',
+        'gl_Position = projectionMatrix * mvPosition;',
+        'if ( wBase > uCorte - 0.01 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );',
+        'vShade = aShade;'].join('\n'));
+      sh.fragmentShader = 'uniform vec3 uSombra;\nvarying float vShade;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( mix( diffuse, uSombra, vShade ), opacity );');
+    }
+    function material(M, o) { var m = new M(o); m.onBeforeCompile = remendo; m.customProgramCacheKey = function () { return 'poli-corte'; }; return m; }
+    var lTinta = material(T.LineBasicMaterial), lFina = material(T.LineBasicMaterial, {transparent: true, opacity: 0.5});
     var SOMB = [0.08, 0.08, 0, 0.12, 0.035, 0.035], mats = {}, C = {}, W = 1, H = 1;
     ['parede', 'laje', 'painel', 'janela', 'pv', 'enchimento', 'alu', 'rede'].forEach(function (p) {
-      mats[p] = SOMB.map(function () { return new T.MeshBasicMaterial({polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}); });
+      mats[p] = material(T.MeshBasicMaterial, {polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1});
     });
-    mats.enchimento.forEach(function (m) { m.transparent = true; m.opacity = 0.32; m.depthWrite = false; });
-    mats.rede.forEach(function (m) { m.transparent = true; m.opacity = 0.62; m.depthWrite = false; });
-    var jv = [];
-    [-6, -3, 0, 3, 6].forEach(function (z) { [-0.6, 0.6].forEach(function (x) { jv.push(x, -0.5, z / 18, x, 0.5, z / 18); }); });
-    var jg = new T.BufferGeometry();
-    jg.setAttribute('position', new T.Float32BufferAttribute(jv, 3));
-    function malha(e) {
-      var m = new T.Mesh(geo, mats[e.papel]);
-      if (e.papel !== 'enchimento') m.add(new T.LineSegments(ares, e.papel === 'janela' || e.papel === 'rede' ? lFina : lTinta));
-      if (e.juntas) m.add(new T.LineSegments(jg, lFina));
-      cena.add(m);
-      return m;
+    mats.enchimento.transparent = true; mats.enchimento.depthWrite = false;
+    mats.rede.transparent = true; mats.rede.opacity = 0.7; mats.rede.depthWrite = false;
+    /* Geometria junta: as caixas que se movem sempre juntas (o mesmo piso, a mesma parte e o mesmo material, ou a mesma peça alta)
+       numa só malha e num só conjunto de arestas, para o edifício caber em poucas chamadas de desenho. As arestas finas vão para
+       os caixilhos, a malha e os postes; o enchimento não tem arestas. O interior e o núcleo de cada piso ficam num conjunto à parte,
+       para se esconderem quando as fachadas os tapam. */
+    function dentroDe(e) { return e.grupo === 'interior' || e.grupo === 'nucleo'; }
+    function chave(e) { return e.alto ? 'a:' + e.parte + ':' + (e.parte === 'empena' ? e.lado : e.sz) : e.f + ':' + e.parte + ':' + e.papel + (dentroDe(e) ? ':dentro' : ''); }
+    function juntar(lista) {
+      var grupos = {}, ordem = [];
+      lista.forEach(function (e) { var k = chave(e); if (!grupos[k]) { grupos[k] = []; ordem.push(k); } grupos[k].push(e); });
+      return ordem.map(function (k) {
+        var es = grupos[k], pos = [], sh = [], bs = [], idx = [], lp = [], lb = [];
+        es.forEach(function (e) {
+          var cs = cantosLocais(e), lo = Math.min.apply(null, cs.map(function (p) { return p[1]; }));
+          FACES.forEach(function (fc, i) {
+            var n0 = pos.length / 3;
+            fc.v.forEach(function (v) { pos.push(cs[v][0], cs[v][1], cs[v][2]); sh.push(SOMB[i]); bs.push(lo); });
+            idx.push(n0, n0 + 1, n0 + 2, n0, n0 + 2, n0 + 3);
+          });
+          for (var i = 0; i < 8; i++) [1, 2, 4].forEach(function (bit) {
+            if (i & bit) return;
+            lp.push(cs[i][0], cs[i][1], cs[i][2], cs[i | bit][0], cs[i | bit][1], cs[i | bit][2]);
+            lb.push(lo, lo);
+          });
+        });
+        var g = new T.BufferGeometry();
+        g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+        g.setAttribute('aShade', new T.Float32BufferAttribute(sh, 1));
+        g.setAttribute('aBase', new T.Float32BufferAttribute(bs, 1));
+        g.setIndex(idx);
+        g.computeBoundingSphere();
+        var la = new T.BufferGeometry();
+        la.setAttribute('position', new T.Float32BufferAttribute(lp, 3));
+        la.setAttribute('aShade', new T.Float32BufferAttribute(new Float32Array(lb.length), 1));
+        la.setAttribute('aBase', new T.Float32BufferAttribute(lb, 1));
+        la.computeBoundingSphere();
+        geos.push(g, la);
+        return {e: es[0], g: g, la: la};
+      });
     }
-    var malhas = EL.map(malha), copias = REP.map(function (r) { return malha(r.e); });
-    /* Luz que varre a cobertura quando os painéis acendem */
+    function conjunto(j) {
+      var grupo = new T.Group(), p = j.e.papel, m = new T.Mesh(j.g, mats[p]);
+      if (p === 'enchimento') m.renderOrder = 1;
+      if (p === 'rede') m.renderOrder = 2;
+      grupo.add(m);
+      if (p !== 'enchimento') {
+        var l = new T.LineSegments(j.la, p === 'janela' || p === 'rede' || p === 'alu' ? lFina : lTinta);
+        if (p === 'rede') l.renderOrder = 2;
+        grupo.add(l);
+      }
+      grupo.e = j.e;
+      cena.add(grupo);
+      return grupo;
+    }
+    var principais = juntar(EL).map(conjunto), juntasRep = juntar(ELREP), copias = [];
+    BLOCOS.forEach(function (b) { juntasRep.forEach(function (j) { var g = conjunto(j); g.b = b; copias.push(g); }); });
+    /* Luz que varre a cobertura quando os painéis acendem: uma folha fina por cima dos painéis e da malha, entre as empenas */
     var matLuz = new T.MeshBasicMaterial({transparent: true, depthWrite: false, opacity: 0});
-    var luz = new T.Mesh(geo, matLuz);
+    var luz = new T.Mesh(geo, matLuz), LX = GD.interior.x, YLUZ = NV.topo - G.baseLaje(4) + 0.12;
     luz.renderOrder = 4;
     cena.add(luz);
     function textura() { var cv = document.createElement('canvas'); cv.width = cv.height = 64; return new T.CanvasTexture(cv); }
@@ -1084,51 +1262,54 @@ a{color:var(--ink)}
     var matE = new T.SpriteMaterial({map: texE, depthTest: false, depthWrite: false, transparent: true});
     var spr = SENS.map(function (s) { var sp = new T.Sprite(s.tipo === 'h' ? matH : matE); sp.renderOrder = 5; cena.add(sp); return sp; });
 
+    /* Marcador do sensor: quadrado de cor com margem em papel, de cantos retos */
     function quadrado(tex, cor) {
-      var g = tex.image.getContext('2d'), rr = function (x, y, s, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + s, y, x + s, y + s, r); g.arcTo(x + s, y + s, x, y + s, r); g.arcTo(x, y + s, x, y, r); g.arcTo(x, y, x + s, y, r); g.closePath(); g.fill(); };
+      var g = tex.image.getContext('2d');
       g.clearRect(0, 0, 64, 64);
-      g.fillStyle = 'rgb(' + C.surface.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; rr(4, 4, 56, 12);
-      g.fillStyle = 'rgb(' + cor.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; rr(12, 12, 40, 7);
+      g.fillStyle = 'rgb(' + C.surface.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; g.fillRect(4, 4, 56, 56);
+      g.fillStyle = 'rgb(' + cor.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; g.fillRect(12, 12, 40, 40);
       tex.needsUpdate = true;
     }
     /* A sombra das faces vai para o tom mais escuro do tema, para a luz vir sempre do mesmo lado */
-    function pinta(p, cor) { mats[p].forEach(function (m, i) { var v = mixc(cor, C.sombra, SOMB[i]); m.color.setRGB(v[0], v[1], v[2]); }); }
+    function pinta(p, cor) { mats[p].color.setRGB(cor[0], cor[1], cor[2]); }
     function cores() {
       var cs = getComputedStyle(raiz);
       ['surface', 'concrete-100', 'concrete-300', 'ink', 'orange', 'sky'].forEach(function (n) { C[n] = hexRGB(cs.getPropertyValue('--' + n)); });
       var escuro = lum(C.ink) < lum(C.surface);
       C.sombra = escuro ? C.ink : C.surface;
       C.claro = escuro ? C.surface : C.ink;
+      U.sombra.value.setRGB(C.sombra[0], C.sombra[1], C.sombra[2]);
       matLuz.color.setRGB(C.claro[0], C.claro[1], C.claro[2]);
       lTinta.color.setRGB(C.ink[0], C.ink[1], C.ink[2]);
       lFina.color.setRGB(C.ink[0], C.ink[1], C.ink[2]);
       pinta('parede', C.surface); pinta('laje', C['concrete-300']); pinta('painel', C['concrete-300']);
       pinta('janela', C['concrete-100']); pinta('enchimento', C.orange);
-      var alu = mixc(C['concrete-300'], C.surface, 0.55);
-      pinta('alu', alu); pinta('rede', alu);
+      mats.enchimento.opacity = parseFloat(cs.getPropertyValue('--enchimento')) || 0.32;
+      pinta('alu', mixc(C['concrete-300'], C.surface, 0.55)); pinta('rede', C['concrete-300']);
       quadrado(texH, C.sky); quadrado(texE, C.ink);
     }
     cores();
     function tamanho(w, h) { W = Math.max(1, w); H = Math.max(1, h); ren.setSize(W, H, false); }
+    function pousar(g, t) {
+      g.visible = !!t && t.sy > 0.003;
+      if (!g.visible) return;
+      g.position.set(t.o[0], t.o[1], t.o[2]);
+      g.scale.set(1, t.sy, 1);
+    }
     function desenhar(s, estreito) {
       var st = estado(s, estreito), cm = camara(st, W, H, estreito);
-      function pousar(m, g, e) {
-        if (!g) { m.visible = false; return; }
-        m.visible = true;
-        m.position.set(g.c[0], g.c[1], g.c[2]);
-        m.scale.set(g.s[0], g.s[1], g.s[2]);
-        m.rotation.x = e.rx || 0;
-        m.rotation.z = e.rz || 0;
-      }
-      EL.forEach(function (e, i) { pousar(malhas[i], geom(e, st), e); });
-      REP.forEach(function (r, i) { pousar(copias[i], st.rep > 0.001 ? geomRep(r, st) : null, r.e); });
+      U.corte.value = st.corte > 0.001 ? alturaCorte(st) : 1e6;
+      /* O interior e o núcleo só se desenham com o edifício cortado ou afastado; fechado, as fachadas tapam-nos */
+      var dentro = st.corte > 0.001 || st.ex > 0.001;
+      principais.forEach(function (g) { pousar(g, dentro || !dentroDe(g.e) ? xf(g.e, st) : null); });
+      copias.forEach(function (g) { pousar(g, st.rep > 0.001 ? xf(g.e, st, g.b) : null); });
       pinta('pv', mixc(C['concrete-100'], C.orange, suave((st.pv - 0.25) / 0.5)));
-      var xc = mix(-13, 13, st.luz), lx0 = Math.max(-10, xc - 1.2), lx1 = Math.min(10, xc + 1.2);
+      var xc = mix(-LX - 3, LX + 3, st.luz), lx0 = Math.max(-LX, xc - 1.2), lx1 = Math.min(LX, xc + 1.2);
       luz.visible = st.luz > 0.001 && st.luz < 0.999 && lx1 > lx0;
       if (luz.visible) {
         matLuz.opacity = 0.7 * Math.sin(Math.PI * st.luz);
-        luz.position.set((lx0 + lx1) / 2, base(4, st.ex) + st.ex * SEP + LJ + 0.92, 0);
-        luz.scale.set(lx1 - lx0, 0.04, 18.4);
+        luz.position.set((lx0 + lx1) / 2, base(4, st.ex) + st.ex * SEP + YLUZ, 0);
+        luz.scale.set(lx1 - lx0, 0.04, 2 * GD.malha.z);
       }
       var ks = 17 * cm.k;
       sensores(st).forEach(function (q, i) {
@@ -1154,8 +1335,8 @@ a{color:var(--ink)}
     }
     /* Liberta o que a cena criou: geometrias, materiais, texturas e o renderizador, com o contexto gráfico */
     function libertar() {
-      [geo, ares, jg].forEach(function (g) { g.dispose(); });
-      Object.keys(mats).forEach(function (p) { mats[p].forEach(function (m) { m.dispose(); }); });
+      geos.concat([geo]).forEach(function (g) { g.dispose(); });
+      Object.keys(mats).forEach(function (p) { mats[p].dispose(); });
       [lTinta, lFina, matLuz, matH, matE, texH, texE].forEach(function (m) { m.dispose(); });
       ren.dispose();
       ren.forceContextLoss();
@@ -1209,23 +1390,23 @@ a{color:var(--ink)}
       if (aberto === q.b) encaixar(q.c, q.b);
     });
   }
-  /* A planta deita-se sobre o plano de corte: três cantos do desenho (origem, canto direito, canto de baixo, com as varandas)
-     projetados pela câmara dão a transformação afim que leva as 200 por 210 unidades do desenho ao ecrã, seja qual for o ângulo.
-     A parede exterior assenta no bordo da laje (x de -10,15 a 10,15; z de -9,15 a 9,15 mais 1,525 de varanda).
-     Aparece enquanto a tampa sai e some enquanto os pisos voltam, sempre colada ao corte; as varandas só se leem com a vista de cima. */
+  /* A planta deita-se sobre o plano de corte: três cantos do enquadramento (origem atrás à esquerda, canto direito, canto da frente)
+     projetados pela câmara dão a transformação afim que leva o desenho (PL.u píxeis por metro, antes da transformação) ao ecrã,
+     seja qual for o ângulo. Aparece enquanto a tampa sai e some enquanto os pisos voltam, sempre colada ao corte;
+     o que fica abaixo do corte (varandas e malha) só se lê com a vista de cima. */
   function plantaQuadro(st) {
     var a = suave((st.corte - 0.6) / 0.35), yc = alturaCorte(st);
-    var o = a > 0.001 && motor.projetar([-10.15, yc, -10.675]), px = o && motor.projetar([10.15, yc, -10.675]), py = o && motor.projetar([-10.15, yc, 10.675]);
+    var o = a > 0.001 && motor.projetar([PL.x, yc, PL.z]), px = o && motor.projetar([PL.x + PL.w, yc, PL.z]), py = o && motor.projetar([PL.x, yc, PL.z + PL.h]);
     if (!o || !px || !py) {
       if (plantaVisivel) { planta.style.opacity = '0'; plantaVisivel = false; }
       return;
     }
-    var ax = (px[0] - o[0]) / 200, bx = (px[1] - o[1]) / 200, cy = (py[0] - o[0]) / 210, dy = (py[1] - o[1]) / 210;
+    var ax = (px[0] - o[0]) / (PL.w * PL.u), bx = (px[1] - o[1]) / (PL.w * PL.u), cy = (py[0] - o[0]) / (PL.h * PL.u), dy = (py[1] - o[1]) / (PL.h * PL.u);
     var m = 'matrix(' + [ax, bx, cy, dy, o[0], o[1]].map(function (v) { return v.toFixed(4); }).join(',') + ')';
     if (m !== plantaPos) {
       plantaPos = m;
       planta.style.transform = m;
-      planta.style.setProperty('--pl-k', Math.hypot(ax, bx).toFixed(3));
+      planta.style.setProperty('--pl-k', (Math.hypot(ax, bx) * PL.u).toFixed(3));
       planta.style.setProperty('--pl-v', suave((st.el - 70) / 19).toFixed(3));
     }
     planta.style.opacity = a.toFixed(3);
