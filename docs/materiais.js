@@ -5,25 +5,41 @@
    Metros e eixos de geometria.js: x ao longo das fachadas com varandas, y para cima, z positivo para a frente da entrada.
 
    API
-   qualidade(opc)               'alta' | 'media' | 'baixa' por heurística (toque, largura, núcleos, memória). ?qualidade=baixa força.
-   perfil(q)                    {textura, sombra, teto, rede, aniso}: lado das texturas, mapa de sombras, teto do pixelRatio, malha
-                                com alphaMap ('alpha') ou só cor translúcida ('cor'), anisotropia.
-   configurar(ren, opc)         sRGB, ACES com exposição calibrada, sombras PCF suaves, recorte local, teto do pixelRatio. Devolve o perfil.
+   qualidade(opc)               'alta' | 'media' | 'baixa' por heurística (núcleos, memória, poupança de dados). ?qualidade=baixa força.
+                                O perfil não baixa a resolução do telemóvel: baixa as sombras, a sombra da rede e as texturas.
+   perfil(q)                    {q, textura, sombra, teto, orcamento, orcamentoMov, rede, redeSombra, aniso}: lado das texturas,
+                                mapa de sombras, densidade máxima (3), orçamentos de píxeis da tela parada e em movimento,
+                                malha com alphaMap, sombra recortada da rede, anisotropia.
+   resolucao(w, h, opc)         resolução de uma tela de w por h CSS pelo orçamento de píxeis: {razao, teto, piso, mov, dpr, orcamento}.
+                                teto: parada (até 3x); mov: em movimento; piso: nunca abaixo de 1x do ecrã. opc.movimento: true
+                                (orçamento de movimento) ou um número de 0 a 1 (fração do teto, para a resolução adaptada).
+   razao(w, h, opc)             só o pixelRatio de resolucao().
+   dimensionar(ren, w, h, opc)  setPixelRatio e setSize(w, h, false) pelo orçamento, só quando mudam. Devolve o pixelRatio.
+   configurar(ren, opc)         sRGB, ACES, sombras PCF suaves, recorte local e a resolução inicial (opc.largura, opc.altura, ou o
+                                tamanho da tela). Devolve o perfil.
    ambiente(T, ren, cena, opc)  céu procedimental em scene.environment (PMREM), sol com sombra ajustada ao edifício, luz de céu.
                                 Devolve {sol, ceu, estado, ambiente(), definirSol(az, el), definirNorte(graus), definirTema(t),
                                 definirExposicao(e), ajustarSombra(lim), atualizarAmbiente(), direcao(), libertar()}.
                                 O PMREM só se refaz quando o sol anda mais de 7 graus, cruza o horizonte ou o tema muda.
+                                libertar() solta também a caixa de fundo do PMREM, que o three r128 partilha entre renderizadores.
    materiais(T, opc)            um material por papel: exterior, interior, mobiliário e chão. M.obter(chave) cria os que faltam.
-   papel(c)                     chave de material de uma caixa de POLI_GEO.caixas().
+   papel(c)                     chave de material de uma caixa de POLI_GEO.caixas() ou de POLI_GEO.mobiliario() ('eletro' passa a
+                                'ecra' na televisão e na placa, a 'alu' na cuba).
    caixa(T, c, opc)             geometria de uma caixa, já posicionada, com UV certas para o papel (metros, ou por caixa no vidro
                                 e no fotovoltaico); a malha das varandas sai num só plano com as duas faces.
    juntar(T, lista)             junta geometrias numa só (posição, normal, UV), para poucas chamadas de desenho.
    uvMundo(geo, escala, opc)    UV em metros reais por face, por projeção segundo a normal.
    corte(T, opc), cortar(m, c)  corte por altura com tampa: a face de trás vista pelo corte pinta-se na cor de secção.
-   chao(T, opc)                 pavimento claro junto ao edifício e relva à volta, a desvanecer para o fundo da página.
+   chao(T, opc)                 pavimento claro junto ao edifício e relva à volta, a desvanecer para o fundo da página. Perfis
+                                'amplo' e 'compacto'; luzRelva, opacidadeEscuro, raio. Sem halo no tema escuro.
+   lodRede(m, cam, ren, opc)    rede lisa de longe (losangos abaixo de 3 píxeis), malha recortada de perto; a sombra segue (meia
+                                sombra uniforme na lisa, com o desenho da malha de perto).
    ui(T, m), corUI(T, css)      materiais de interface (seleção, etiquetas): cor exata, sem tom de filme.
    preparar(mesh, chave)        sombras e ordem de desenho de uma malha segundo o papel.
    libertar()                   liberta texturas, ambientes, chãos e materiais criados aqui.
+
+   Aspeto: realismo limpo, como uma maqueta de arquitetura bem fotografada. Superfícies lisas e mate, sem grão, poros, manchas nem
+   relevo com ruído; só variação larga de 1 a 2 %, o tom de painel para painel e as juntas verticais das empenas.
 
    Indicativo: o fotovoltaico, a mobília que não está no projeto e os sensores não são desenhados aqui como certos;
    os materiais 'pv' e de mobiliário trazem userData.indicativo = true para as páginas o dizerem. */
@@ -32,8 +48,11 @@ var POLI_MAT = (function () {
   var RAD = Math.PI / 180;
   /* Tudo o que este módulo cria e tem de libertar */
   var REG = {tex: [], mat: [], env: [], chao: []}, CACHE = {}, ATUAL = {q: null};
-  /* Exposição calibrada: a parede branca ao sol fica quase branca, a da sombra num cinzento claro frio */
-  var EXPOSICAO = 1.0;
+  /* Luz calibrada para um realismo limpo, como uma maqueta bem fotografada: o reboco branco ao sol fica perto de 235 (sRGB, no ecrã),
+     sem estourar; o painel pré-fabricado ao sol entre 165 e 180 e à sombra entre 100 e 115. O sol pesa cerca de duas vezes a luz do
+     céu numa parede vertical: sombras suaves, que se leem sem escurecer as faces. Medido com o sol de manhã, de meio da tarde e de
+     fim de tarde, nos dois temas (ver as cores de PAINEL e REBOCO mais abaixo). */
+  var EXPOSICAO = 1.0, EXP_DIA = 0.86, SOL_INT = 1.2, CEU_INT = 0.75;
 
   function TT(T) { return T || window.THREE; }
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -44,22 +63,31 @@ var POLI_MAT = (function () {
 
   /* ========== Qualidade ========== */
 
+  /* A resolução não sai de um teto fixo de pixelRatio, mas de um orçamento de píxeis da tela (largura vezes altura, em píxeis do
+     aparelho): uma tela pequena, como a do telemóvel (cerca de 390 por 300 CSS), desenha-se à densidade inteira do ecrã, até 3x;
+     uma tela grande desce até caber no orçamento, nunca abaixo de 1x. orcamento: parado; orcamentoMov: em movimento.
+     Contas: telemóvel 3x, 390 x 292 = 1,02 milhões; portátil 2x, 1440 x 900 = 5,18 milhões (cabe inteiro no alto e no médio).
+     O perfil baixa o mapa de sombras, a sombra recortada da rede e o tamanho das texturas; a resolução do telemóvel não muda.
+     teto: densidade máxima aceite (o devicePixelRatio acima disto não se usa). redeSombra: a rede faz a sombra recortada. */
+  var DPR_MAX = 3;
   var PERFIS = {
-    alta: {textura: 512, sombra: 2048, teto: 2, rede: 'alpha', aniso: 8},
-    media: {textura: 512, sombra: 2048, teto: 1.5, rede: 'alpha', aniso: 4},
-    baixa: {textura: 256, sombra: 1024, teto: 1.25, rede: 'cor', aniso: 2}
+    alta: {textura: 512, sombra: 2048, teto: DPR_MAX, orcamento: 5.4e6, orcamentoMov: 3.4e6, rede: 'alpha', redeSombra: true, aniso: 8},
+    media: {textura: 512, sombra: 2048, teto: DPR_MAX, orcamento: 5.2e6, orcamentoMov: 2.2e6, rede: 'alpha', redeSombra: true, aniso: 4},
+    baixa: {textura: 256, sombra: 1024, teto: DPR_MAX, orcamento: 1.3e6, orcamentoMov: 1.1e6, rede: 'alpha', redeSombra: false, aniso: 4}
   };
+  /* Perfil pelo aparelho. A largura do ecrã já não conta (o orçamento de píxeis trata dela) e um telemóvel recente fica no médio
+     ou no alto: só os aparelhos fracos (poucos núcleos e pouca memória, ou poupança de dados) descem ao baixo. */
   function qualidade(opc) {
     opc = opc || {};
     if (PERFIS[opc.forcar]) return opc.forcar;
     try { var m = /[?&]qualidade=(alta|media|baixa)\b/.exec(location.search); if (m) return m[1]; } catch (e) { /* sem location */ }
     var n = navigator, toque = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
     if (n.connection && n.connection.saveData) return 'baixa';
-    var w = Math.min(window.innerWidth || 1024, (window.screen && screen.width) || 1e4);
-    var nucleos = n.hardwareConcurrency || 4, mem = n.deviceMemory || (toque ? 4 : 8), p = toque ? 0 : 2;
+    var nucleos = n.hardwareConcurrency || 4, mem = n.deviceMemory, p = 2;
     p += nucleos >= 8 ? 1 : nucleos <= 2 ? -2 : nucleos <= 4 ? -1 : 0;
+    /* Sem a memória (Safari, Firefox) não se penaliza: no telemóvel conta como média, no computador como folgada */
+    if (mem === undefined) mem = toque ? 4 : 8;
     p += mem >= 8 ? 1 : mem <= 2 ? -2 : mem < 4 ? -1 : 0;
-    if (w < 600) p -= 1;
     return p >= 3 ? 'alta' : p >= 1 ? 'media' : 'baixa';
   }
   function perfil(q) {
@@ -67,16 +95,42 @@ var POLI_MAT = (function () {
     for (var k in P) o[k] = P[k];
     return o;
   }
+  /* Resolução de uma tela de cssW por cssH píxeis CSS. opc: qualidade (ou perfil), dpr (por omissão o do ecrã),
+     movimento (true: o orçamento de movimento do perfil; um número de 0 a 1: fração do teto, para a resolução adaptada).
+     Devolve {razao, teto, piso, mov, dpr, orcamento}: teto é a resolução parada, mov a de movimento, piso o mínimo (1x do ecrã,
+     ou menos num ecrã abaixo de 1x). Os valores vão a passos de 1/8, para a tela não mudar de tamanho por ninharias. */
+  function resolucao(cssW, cssH, opc) {
+    opc = opc || {};
+    var P = opc.perfil || (opc.qualidade ? perfil(opc.qualidade) : perfilAtual());
+    var dpr = opc.dpr || window.devicePixelRatio || 1, area = Math.max(1, cssW) * Math.max(1, cssH);
+    var cima = Math.min(dpr, P.teto || DPR_MAX), piso = Math.min(dpr, 1);
+    function porOrcamento(o) { return Math.max(piso, Math.min(cima, Math.floor(Math.sqrt(o / area) * 8) / 8)); }
+    var teto = porOrcamento(P.orcamento || 3.4e6), mov = Math.min(teto, porOrcamento(P.orcamentoMov || P.orcamento || 2.1e6));
+    var r = teto, f = opc.movimento;
+    if (f === true) r = mov;
+    else if (typeof f === 'number' && f < 1) r = Math.max(piso, Math.floor(teto * Math.max(0, f) * 8) / 8);
+    return {razao: r, teto: teto, piso: piso, mov: mov, dpr: dpr, orcamento: P.orcamento};
+  }
+  function razao(cssW, cssH, opc) { return resolucao(cssW, cssH, opc).razao; }
+  /* Dá à tela o tamanho CSS e a resolução do orçamento (setPixelRatio e setSize, só quando mudam). Devolve o pixelRatio. */
+  function dimensionar(ren, cssW, cssH, opc) {
+    var r = razao(cssW, cssH, opc), sz = ren.getSize ? ren.getSize(new (TT(opc && opc.T)).Vector2()) : null;
+    if (r !== ren.getPixelRatio()) ren.setPixelRatio(r);
+    if (!sz || sz.x !== Math.max(1, cssW) || sz.y !== Math.max(1, cssH) || ren.domElement.width !== Math.floor(Math.max(1, cssW) * r)) ren.setSize(Math.max(1, cssW), Math.max(1, cssH), false);
+    return r;
+  }
 
   /* ========== Renderizador ========== */
 
-  /* opc: qualidade, exposicao, sombraManual (o mapa de sombras só se refaz com renderer.shadowMap.needsUpdate = true) */
+  /* opc: qualidade, exposicao, sombraManual (o mapa de sombras só se refaz com renderer.shadowMap.needsUpdate = true),
+     largura e altura (tamanho CSS da tela, para a resolução inicial; por omissão o da tela, se já estiver na página, ou o da janela).
+     A resolução final dá-se com dimensionar(ren, w, h) sempre que a tela muda de tamanho. */
   function configurar(ren, opc) {
     opc = opc || {};
     var T = TT(opc.T), P = perfil(opc.qualidade || ATUAL.q || qualidade());
     /* Sem WebGL 2, ou com texturas pequenas, desce um degrau */
     if (!ren.capabilities.isWebGL2 && P.q === 'alta') P = perfil('media');
-    if (ren.capabilities.maxTextureSize < 4096) { P.sombra = Math.min(P.sombra, 1024); P.textura = Math.min(P.textura, 256); }
+    if (ren.capabilities.maxTextureSize < 4096) { P.sombra = Math.min(P.sombra, 1024); P.textura = Math.min(P.textura, 256); P.orcamento = Math.min(P.orcamento, 2.1e6); }
     P.aniso = Math.min(P.aniso, ren.capabilities.getMaxAnisotropy ? ren.capabilities.getMaxAnisotropy() : 1);
     ren.outputEncoding = T.sRGBEncoding;
     ren.toneMapping = T.ACESFilmicToneMapping;
@@ -87,7 +141,8 @@ var POLI_MAT = (function () {
     ren.shadowMap.type = T.PCFSoftShadowMap;
     ren.shadowMap.autoUpdate = !opc.sombraManual;
     ren.localClippingEnabled = true;
-    ren.setPixelRatio(Math.min(P.teto, window.devicePixelRatio || 1));
+    var el = ren.domElement || {}, w = opc.largura || el.clientWidth || window.innerWidth || 1024, h = opc.altura || el.clientHeight || window.innerHeight || 768;
+    ren.setPixelRatio(resolucao(w, h, {perfil: P}).teto);
     ATUAL.q = P.q; ATUAL.P = P; ATUAL.exposicao = ren.toneMappingExposure;
     return P;
   }
@@ -104,12 +159,14 @@ var POLI_MAT = (function () {
     return {
       dia: dia,
       sol: solCor,
-      solInt: 3.0 * dia,
+      solInt: SOL_INT * dia,
       zen: mixc([0.05, 0.075, 0.14], [0.19, 0.255, 0.38], dia),
       hor: mixc([0.07, 0.085, 0.12], mixc([0.60, 0.56, 0.50], [0.54, 0.56, 0.59], alto), dia),
       chao: mixc([0.03, 0.032, 0.036], [0.19, 0.18, 0.165], dia),
-      ceuInt: mix(0.55, 0.12, dia),
-      exp: mix(2.4, 1, dia) * (esc ? 0.94 : 1)
+      /* Luz de céu difusa (sem reflexos): de dia enche as faces à sombra, que sem ela caíam a metade do alvo */
+      ceuInt: mix(0.55, CEU_INT, dia),
+      /* De dia a exposição fica em EXP_DIA (a calibração acima); de noite sobe a 2,4, como antes, para o edifício continuar legível */
+      exp: mix(2.4, EXP_DIA, dia) * (esc ? 0.94 : 1)
     };
   }
   /* Direção para o sol: azimute a partir do norte, no sentido dos ponteiros, e elevação, em graus.
@@ -153,6 +210,22 @@ var POLI_MAT = (function () {
     var ceuMat = new T.ShaderMaterial({uniforms: U, vertexShader: CEU_V, fragmentShader: CEU_F, side: T.BackSide, depthWrite: false});
     ceuCena.add(new T.Mesh(ceuGeo, ceuMat));
     var pmrem = new T.PMREMGenerator(ren), alvo = null;
+    /* O three r128 guarda ao nível do módulo a caixa de fundo e os planos do PMREM, partilhados por todos os renderizadores. Cada
+       renderizador que os desenha deixa-lhes um ouvinte de dispose que o prende na memória (com a tela, a cena e as texturas) depois
+       de desmontado. Anotam-se aqui as geometrias e os materiais das malhas sem pai que o PMREM desenha, e libertar() solta-os: os
+       ouvintes saem e o renderizador pode ser recolhido. Quem os voltar a usar carrega-os de novo, sem custo visível. */
+    var soltosG = [], soltosM = [];
+    function pmremCeu() {
+      var r0 = ren.render, proprio = Object.prototype.hasOwnProperty.call(ren, 'render');
+      ren.render = function (o, c) {
+        if (o && o.isMesh && !o.parent) {
+          if (o.geometry && soltosG.indexOf(o.geometry) < 0) soltosG.push(o.geometry);
+          if (o.material && soltosM.indexOf(o.material) < 0) soltosM.push(o.material);
+        }
+        return r0.call(this, o, c);
+      };
+      try { return pmrem.fromScene(ceuCena, 0.0, 0.1, 100); } finally { if (proprio) ren.render = r0; else delete ren.render; }
+    }
     /* Sol com sombra; luz de céu fraca para os materiais que não leem o ambiente */
     var sol = new T.DirectionalLight(0xffffff, 2.6);
     sol.castShadow = true;
@@ -170,7 +243,7 @@ var POLI_MAT = (function () {
       U.uSol.value.copy(d);
       U.uSolCor.value.setRGB(L.sol[0] * L.solInt, L.sol[1] * L.solInt, L.sol[2] * L.solInt);
       U.uDisco.value = 14 * L.dia;
-      var novo = pmrem.fromScene(ceuCena, 0.0, 0.1, 100);
+      var novo = pmremCeu();
       if (alvo) alvo.dispose();
       alvo = novo;
       cena.environment = alvo.texture;
@@ -236,6 +309,9 @@ var POLI_MAT = (function () {
       if (alvo) alvo.dispose();
       alvo = null;
       pmrem.dispose(); ceuGeo.dispose(); ceuMat.dispose();
+      soltosG.forEach(function (g) { g.dispose(); });
+      soltosM.forEach(function (m) { m.dispose(); });
+      soltosG.length = 0; soltosM.length = 0;
       var i = REG.env.indexOf(libertarAmb); if (i >= 0) REG.env.splice(i, 1);
     }
   }
@@ -257,40 +333,34 @@ var POLI_MAT = (function () {
     for (var i = 0; i < nome.length; i++) h = Math.imul(h ^ nome.charCodeAt(i), 16777619);
     return h >>> 0;
   }
-  function tela(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h || w; return c; }
-  function lerDados(c) { return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; }
+  /* Tela 2D das texturas, criada com willReadFrequently: fica na memória do processador, e o envio para a placa gráfica (texImage2D)
+     não obriga a ler de volta uma tela acelerada (os avisos "GPU stall due to ReadPixels"). O getContext seguinte devolve o mesmo. */
+  function tela(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w; c.height = h || w;
+    try { c.getContext('2d', {willReadFrequently: true}); } catch (e) { /* navegador antigo: contexto normal */ }
+    return c;
+  }
   /* Ruído de valor periódico: grelha sx por sy de valores ao acaso com interpolação suave (smoothstep), que repete sem costura.
-     Calcula-se numa grelha pequena (seis píxeis por célula) e amplia-se no canvas, com margem do outro lado da textura. */
+     Calcula-se em JavaScript à resolução inteira: nenhuma tela se lê de volta da placa gráfica (sem getImageData, sem paragens
+     do processador gráfico). As texturas são pequenas e só levam variação larga, por isso o custo é de poucos milissegundos. */
   function ruido(w, h, sx, sy, r) {
-    var v = new Float32Array(sx * sy), i, x, y;
+    var v = new Float32Array(sx * sy), f = new Float32Array(w * h), i, x, y;
     for (i = 0; i < sx * sy; i++) v[i] = r();
-    var fw = Math.min(w, Math.max(sx * 6, 16)), fh = Math.min(h, Math.max(sy * 6, 16)), f = new Float32Array(fw * fh);
-    for (y = 0; y < fh; y++) {
-      var gy = y / fh * sy, iy = Math.floor(gy), ty = gy - iy, y0 = (iy % sy) * sx, y1 = ((iy + 1) % sy) * sx;
+    var tx = new Float32Array(w), x0 = new Int32Array(w), x1 = new Int32Array(w);
+    for (x = 0; x < w; x++) {
+      var gx = x / w * sx, ix = Math.floor(gx), t = gx - ix;
+      tx[x] = t * t * (3 - 2 * t); x0[x] = ix % sx; x1[x] = (ix + 1) % sx;
+    }
+    for (y = 0; y < h; y++) {
+      var gy = y / h * sy, iy = Math.floor(gy), ty = gy - iy, y0 = (iy % sy) * sx, y1 = ((iy + 1) % sy) * sx;
       ty = ty * ty * (3 - 2 * ty);
-      for (x = 0; x < fw; x++) {
-        var gx = x / fw * sx, ix = Math.floor(gx), tx = gx - ix, x0 = ix % sx, x1 = (ix + 1) % sx;
-        tx = tx * tx * (3 - 2 * tx);
-        var a = v[y0 + x0] + (v[y0 + x1] - v[y0 + x0]) * tx, b = v[y1 + x0] + (v[y1 + x1] - v[y1 + x0]) * tx;
-        f[y * fw + x] = a + (b - a) * ty;
+      for (x = 0; x < w; x++) {
+        var a = v[y0 + x0[x]] + (v[y0 + x1[x]] - v[y0 + x0[x]]) * tx[x], b = v[y1 + x0[x]] + (v[y1 + x1[x]] - v[y1 + x0[x]]) * tx[x];
+        f[y * w + x] = a + (b - a) * ty;
       }
     }
-    return fw === w && fh === h ? f : ampliar(f, fw, fh, w, h);
-  }
-  /* Amplia um campo periódico no canvas: a margem de duas células com os valores do outro lado fecha a costura */
-  function ampliar(f, fw, fh, w, h) {
-    var px = fw + 4, py = fh + 4, p = tela(px, py), g = p.getContext('2d'), im = g.createImageData(px, py), x, y;
-    for (y = 0; y < py; y++) for (x = 0; x < px; x++) {
-      var o = (y * px + x) * 4, val = f[((y - 2 + fh) % fh) * fw + (x - 2 + fw) % fw] * 255;
-      im.data[o] = im.data[o + 1] = im.data[o + 2] = val; im.data[o + 3] = 255;
-    }
-    g.putImageData(im, 0, 0);
-    var c = tela(w, h), gc = c.getContext('2d'), kx = w / fw, ky = h / fh;
-    gc.imageSmoothingEnabled = true;
-    gc.drawImage(p, -2.5 * kx, -2.5 * ky, px * kx, py * ky);
-    var d = lerDados(c), out = new Float32Array(w * h);
-    for (var i = 0; i < w * h; i++) out[i] = d[i * 4] / 255;
-    return out;
+    return f;
   }
   /* Campo de 0 a 1: soma de oitavas [células em x, células em y, peso], esticada ao intervalo inteiro */
   function campo(w, h, oitavas, r) {
@@ -304,22 +374,6 @@ var POLI_MAT = (function () {
     for (i = 0; i < w * h; i++) f[i] = (f[i] - lo) * s;
     return f;
   }
-  /* Grão fino de píxel a píxel, de 0 a 1 */
-  function grao(n, r) { var f = new Float32Array(n), i; for (i = 0; i < n; i++) f[i] = r(); return f; }
-  /* Poros: pequenas depressões redondas, com as coordenadas a dar a volta nas bordas */
-  function poros(f, w, h, qtd, raio, r) {
-    var m = new Float32Array(w * h);
-    for (var k = 0; k < qtd; k++) {
-      var cx = r() * w, cy = r() * h, rr = raio * (0.4 + r() * 0.9), R = Math.ceil(rr);
-      for (var dy = -R; dy <= R; dy++) for (var dx = -R; dx <= R; dx++) {
-        var d = Math.sqrt(dx * dx + dy * dy) / rr;
-        if (d >= 1) continue;
-        var x = ((Math.floor(cx) + dx) % w + w) % w, y = ((Math.floor(cy) + dy) % h + h) % h, i = y * w + x;
-        m[i] = Math.max(m[i], 1 - d * d);
-      }
-    }
-    return m;
-  }
   /* Pinta um canvas píxel a píxel: fn(i, x, y, px) escreve px = [r, g, b] de 0 a 255 */
   function pintar(w, h, fn) {
     var c = tela(w, h), g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data, px = [0, 0, 0];
@@ -331,67 +385,45 @@ var POLI_MAT = (function () {
     return c;
   }
   function b8(v) { return v < 0 ? 0 : v > 255 ? 255 : v; }
+  /* Superfície lisa e mate: a cor base com uma variação larga e muito leve (amp: amplitude total, 0,02 = 2 % de luminância),
+     sem grão, poros nem manchas, que de perto se liam como sujidade e de longe cintilavam */
+  function liso(n, r, base, oitavas, amp) {
+    var lo = campo(n, n, oitavas, r);
+    return pintar(n, n, function (i, x, y, px) {
+      var k = 1 + amp * (lo[i] - 0.5);
+      px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
+    });
+  }
 
-  /* Geradores: cada um devolve {cor, dados, metros}. dados leva relevo no vermelho, rugosidade no verde e metal no azul
-     (como o three lê bumpMap.r, roughnessMap.g e metalnessMap.b). metros: o tamanho real que a textura cobre;
-     null quando as UV vêm de 0 a 1 por caixa (vidro, fotovoltaico). */
+  /* Cores base (sRGB) calibradas com a luz acima: ao sol, o reboco perto de 235 e o painel entre 165 e 180 */
+  var COR = {
+    reboco: [244, 242, 237],
+    painel: [139, 138, 134],
+    laje: [152, 150, 145],
+    cobertura: [164, 163, 159],
+    alu: [200, 203, 207],
+    rede: [140, 143, 147],
+    vidro: [17, 20, 24]
+  };
+
+  /* Geradores: cada um devolve {cor, dados, alfa, metros}. dados leva a rugosidade no verde e o metal no azul (como o three lê
+     roughnessMap.g e metalnessMap.b); só o vão e o fotovoltaico o usam, para separar o caixilho do vidro. metros: o tamanho real
+     que a textura cobre; null quando as UV vêm de 0 a 1 por caixa (vidro, fotovoltaico). Sem relevo com ruído (bumpMap). */
   var GERA = {
-    /* Reboco branco mate: grão fino, quase sem manchas */
+    /* Reboco branco mate: liso, com uma variação de cerca de 1,5 % em manchas de um a dois metros */
     reboco: function (n, r, o) {
-      var base = o.base || [236, 234, 229], lo = campo(n, n, [[3, 3, 0.6], [9, 9, 0.4]], r), md = campo(n, n, [[48, 48, 1]], r), gr = grao(n * n, r);
-      var h = new Float32Array(n * n), i;
-      for (i = 0; i < n * n; i++) h[i] = 0.45 * gr[i] + 0.35 * md[i] + 0.2 * lo[i];
-      return {
-        metros: [1, 1],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var k = 1 + 0.022 * (lo[i] - 0.5) + 0.03 * (h[i] - 0.5);
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = h[i] * 255; px[1] = b8((0.9 + 0.08 * (lo[i] - 0.5)) * 255); px[2] = 0; })
-      };
+      return {metros: [4, 4], cor: liso(n, r, o.base || COR.reboco, [[2, 2, 0.6], [5, 5, 0.4]], 0.016)};
     },
-    /* Betão pré-fabricado: manchas suaves, poros, grão. o.metros: tamanho coberto; o.base: cor sRGB */
+    /* Betão pré-fabricado: liso e mate, variação larga de cerca de 2 %. O tom de painel para painel e as juntas vêm do shader */
     betao: function (n, r, o) {
-      var base = o.base || [182, 180, 175], lo = campo(n, n, [[2, 2, 0.5], [4, 4, 0.3], [9, 9, 0.2]], r), md = campo(n, n, [[22, 22, 0.6], [60, 60, 0.4]], r);
-      var gr = grao(n * n, r), po = poros(null, n, n, Math.round(n * n / 520 * (o.poros || 1)), Math.max(0.8, n / 420), r), i, h = new Float32Array(n * n);
-      for (i = 0; i < n * n; i++) h[i] = 0.55 + 0.25 * (gr[i] - 0.5) + 0.2 * (md[i] - 0.5) - 0.45 * po[i];
-      var cm = o.manchas || 0.12;
-      return {
-        metros: o.metros || [2.4, 2.4],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var k = 1 + cm * (lo[i] - 0.5) + 0.05 * (md[i] - 0.5) + 0.035 * (gr[i] - 0.5) - 0.18 * po[i];
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k * 0.998); px[2] = b8(base[2] * k * 0.995);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = b8(h[i] * 255); px[1] = b8((0.82 + 0.1 * (lo[i] - 0.5) + 0.08 * po[i]) * 255); px[2] = 0; })
-      };
+      return {metros: o.metros || [3.2, 3.2], cor: liso(n, r, o.base || COR.painel, [[2, 2, 0.55], [3, 3, 0.25], [6, 6, 0.2]], o.variacao !== undefined ? o.variacao : 0.02)};
     },
-    /* Cobertura: acabamento cinzento claro, gravilha fina */
-    cobertura: function (n, r) {
-      var base = [192, 191, 187], lo = campo(n, n, [[3, 3, 0.6], [8, 8, 0.4]], r), gr = grao(n * n, r), md = campo(n, n, [[n / 6, n / 6, 1]], r), i, h = new Float32Array(n * n);
-      for (i = 0; i < n * n; i++) h[i] = 0.6 * md[i] + 0.4 * gr[i];
-      return {
-        metros: [1.2, 1.2],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var k = 1 + 0.06 * (lo[i] - 0.5) + 0.12 * (h[i] - 0.5);
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k * 0.995);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = h[i] * 255; px[1] = b8(0.93 * 255); px[2] = 0; })
-      };
-    },
-    /* Alumínio natural escovado: riscos ao comprido (v), cor quase neutra */
-    alu: function (n, r) {
-      var base = [206, 209, 212], ri = campo(n, n, [[n / 2, 3, 0.6], [n / 8, 2, 0.4]], r), lo = campo(n, n, [[3, 3, 1]], r);
-      return {
-        metros: [0.5, 0.5],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var k = 1 + 0.05 * (ri[i] - 0.5) + 0.03 * (lo[i] - 0.5);
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = ri[i] * 255; px[1] = b8((0.34 + 0.12 * ri[i]) * 255); px[2] = b8(0.88 * 255); })
-      };
+    /* Cobertura: acabamento cinzento claro, liso */
+    cobertura: function (n, r, o) {
+      return {metros: [4, 4], cor: liso(n, r, o.base || COR.cobertura, [[2, 2, 0.6], [5, 5, 0.4]], 0.016)};
     },
     /* Metal distendido: losangos abertos de 62 por 25 mm, fio de cerca de 7 mm. Branco é metal, preto é vazio (alphaMap).
-       A textura cobre dois losangos em largura e dois em altura (com os do meio), 0,124 por 0,05 m */
+       A textura cobre dois losangos em largura e dois em altura (com os do meio), 0,124 por 0,05 m. Metal em 58 % da área */
     rede: function (n, r) {
       var c = tela(n), g = c.getContext('2d');
       g.fillStyle = '#ffffff'; g.fillRect(0, 0, n, n);
@@ -405,10 +437,10 @@ var POLI_MAT = (function () {
       }
       return {metros: [0.124, 0.05], alfa: c};
     },
-    /* Vão: caixilho de alumínio natural à volta e vidro escuro. UV de 0 a 1 por caixa, para 0,9 por 2,6 m */
-    janela: function (n, r) {
-      var w = Math.max(64, n / 4), h = Math.round(w * 2.6 / 0.9), fx = 0.06 / 0.9 * w, fy = 0.06 / 2.6 * h, gx = 0.022 / 0.9 * w, gy = 0.022 / 2.6 * h;
-      var lo = campo(w, h, [[2, 5, 0.6], [4, 10, 0.4]], r);
+    /* Vão: caixilho de alumínio natural à volta e vidro escuro. UV de 0 a 1 por caixa, para 0,9 por 2,6 m; textura em potência
+       de 2 (128 por 512, ou 64 por 256 no perfil baixo). O vidro escurece um pouco para cima, como o interior visto de fora */
+    janela: function (n) {
+      var w = Math.max(64, n / 4), h = w * 4, fx = 0.06 / 0.9 * w, fy = 0.06 / 2.6 * h, gx = 0.022 / 0.9 * w, gy = 0.022 / 2.6 * h;
       function zona(x, y) {
         var dx = Math.min(x + 0.5, w - x - 0.5), dy = Math.min(y + 0.5, h - y - 0.5), d = Math.min(dx / fx, dy / fy);
         if (d < 1) return dx < 1.2 || dy < 1.2 ? 2 : 0;
@@ -419,18 +451,19 @@ var POLI_MAT = (function () {
       }
       var Z = new Uint8Array(w * h);
       for (var y = 0, i = 0; y < h; y++) for (var x = 0; x < w; x++, i++) Z[i] = zona(x, y);
+      var V = COR.vidro, A = COR.alu;
       return {
         metros: null,
         cor: pintar(w, h, function (i, x, y, px) {
           var z = Z[i];
-          if (z === 1) { var k = (1 + 0.08 * (lo[i] - 0.5)) * (1.1 - 0.2 * y / h); px[0] = 56 * k; px[1] = 62 * k; px[2] = 68 * k; return; }
-          var c = z === 2 ? 168 : z === 3 ? 178 : z === 4 ? 200 : 198;
-          px[0] = c; px[1] = c + 2; px[2] = c + 5;
+          if (z === 1) { var k = 0.9 + 0.2 * y / h; px[0] = V[0] * k; px[1] = V[1] * k; px[2] = V[2] * k; return; }
+          var c = z === 2 ? 0.84 : z === 3 ? 0.9 : 1;
+          px[0] = A[0] * c; px[1] = A[1] * c; px[2] = A[2] * c;
         }),
         dados: pintar(w, h, function (i, x, y, px) {
           var z = Z[i];
-          px[0] = z === 1 ? 128 : z === 3 ? 90 : 160;
-          px[1] = z === 1 ? 16 : 95;
+          px[0] = 0;
+          px[1] = z === 1 ? 10 : 95;
           px[2] = z === 1 ? 0 : 225;
         })
       };
@@ -439,7 +472,7 @@ var POLI_MAT = (function () {
     pv: function (n, r) {
       var w = Math.max(64, n / 2), h = w * 2, f = 0.035 * w, nc = 6, nl = 12, cw = (w - 2 * f) / nc, ch = (h - 2 * f) / nl;
       var lo = campo(w, h, [[3, 6, 1]], r), var_ = [];
-      for (var k = 0; k < nc * nl; k++) var_.push(1 + 0.06 * (r() - 0.5));
+      for (var k = 0; k < nc * nl; k++) var_.push(1 + 0.04 * (r() - 0.5));
       function zona(x, y) {
         if (x < f || y < f || x >= w - f || y >= h - f) return 2;
         var u = (x - f) / cw, v = (y - f) / ch, fu = u - Math.floor(u), fv = v - Math.floor(v);
@@ -453,21 +486,22 @@ var POLI_MAT = (function () {
           var z = zona(x, y);
           if (z === 2) { px[0] = 186; px[1] = 190; px[2] = 194; return; }
           if (z === 3) { px[0] = 44; px[1] = 50; px[2] = 60; return; }
-          var c = Math.floor((x - f) / cw) + Math.floor((y - f) / ch) * nc, k = (var_[c] || 1) * (1 + 0.05 * (lo[i] - 0.5));
+          var c = Math.floor((x - f) / cw) + Math.floor((y - f) / ch) * nc, k = (var_[c] || 1) * (1 + 0.03 * (lo[i] - 0.5));
           if (z === 4) { px[0] = 40 * k; px[1] = 45 * k; px[2] = 56 * k; return; }
           px[0] = 13 * k; px[1] = 17 * k; px[2] = 27 * k;
         }),
         dados: pintar(w, h, function (i, x, y, px) {
           var z = zona(x, y);
-          px[0] = z === 2 ? 200 : z === 3 ? 90 : 128; px[1] = z === 2 ? 90 : 64; px[2] = z === 2 ? 230 : 0;
+          px[0] = 0; px[1] = z === 2 ? 90 : 64; px[2] = z === 2 ? 230 : 0;
         })
       };
     },
-    /* Madeira de carvalho claro. o.tabuas: soalho de tábuas de 0,18 por 1,2 m com juntas; sem elas, folha de mobiliário */
+    /* Madeira de carvalho claro, com o veio ao longo de x. o.tabuas: soalho de tábuas de 0,18 por 1,2 m com juntas finas e um tom
+       por tábua; sem elas, folha de mobiliário. Veio suave (cerca de 4 %), sem grão */
     madeira: function (n, r, o) {
-      var base = o.base || [204, 176, 136], vei = campo(n, n, [[n / 3, 2, 0.5], [n / 10, 1, 0.3], [n / 2, 6, 0.2]], r), lo = campo(n, n, [[4, 4, 1]], r);
+      var base = o.base || [204, 176, 136], vei = campo(n, n, [[2, Math.round(n / 8), 0.6], [3, Math.round(n / 20), 0.4]], r), lo = campo(n, n, [[2, 2, 1]], r);
       var tab = o.tabuas, M = tab ? 1.2 : 1, nt = tab ? Math.round(M / 0.18) : 0, tonsT = [];
-      for (var k = 0; k < 64; k++) tonsT.push(1 + 0.1 * (r() - 0.5));
+      for (var k = 0; k < 64; k++) tonsT.push(1 + 0.07 * (r() - 0.5));
       function info(x, y) {
         if (!tab) return {t: 0, j: 0};
         var fy = y / n * nt, t = Math.floor(fy), off = (t % 2) * 0.5 + (t % 3) * 0.17, fx = (x / n + off) % 1;
@@ -477,55 +511,40 @@ var POLI_MAT = (function () {
       return {
         metros: [M, M],
         cor: pintar(n, n, function (i, x, y, px) {
-          var q = info(x, y), k = (tab ? tonsT[q.t % 64] : 1) * (1 + 0.14 * (vei[i] - 0.5) + 0.05 * (lo[i] - 0.5)) * (q.j ? 0.72 : 1);
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { var q = info(x, y); px[0] = q.j ? 40 : 128 + 40 * (vei[i] - 0.5); px[1] = b8((0.5 + 0.1 * vei[i]) * 255); px[2] = 0; })
-      };
-    },
-    /* Tecido: trama fina e quase sem brilho */
-    tecido: function (n, r, o) {
-      var base = o.base || [150, 146, 138], gr = grao(n * n, r), lo = campo(n, n, [[5, 5, 1]], r);
-      return {
-        metros: [0.25, 0.25],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var t = ((x >> 1) + (y >> 1)) % 2 ? 1.03 : 0.97, k = t * (1 + 0.06 * (gr[i] - 0.5) + 0.05 * (lo[i] - 0.5));
-          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
-        }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = ((x >> 1) + (y >> 1)) % 2 ? 160 : 96; px[1] = 245; px[2] = 0; })
-      };
-    },
-    /* Folhagem para plantas: verde natural com manchas de luz */
-    vegetal: function (n, r) {
-      var lo = campo(n, n, [[8, 8, 0.5], [24, 24, 0.5]], r);
-      return {
-        metros: [0.6, 0.6],
-        cor: pintar(n, n, function (i, x, y, px) { var k = 0.75 + 0.5 * lo[i]; px[0] = b8(70 * k); px[1] = b8(98 * k); px[2] = b8(54 * k); }),
-        dados: pintar(n, n, function (i, x, y, px) { px[0] = lo[i] * 255; px[1] = 190; px[2] = 0; })
-      };
-    },
-    /* Pavimento exterior: lajetas de betão claro de 0,4 m com juntas */
-    pavExt: function (n, r) {
-      var base = [206, 202, 194], lo = campo(n, n, [[3, 3, 0.6], [12, 12, 0.4]], r), gr = grao(n * n, r), tons = [];
-      for (var k = 0; k < 9; k++) tons.push(1 + 0.05 * (r() - 0.5));
-      var p = n / 3;
-      return {
-        metros: [1.2, 1.2],
-        cor: pintar(n, n, function (i, x, y, px) {
-          var jx = x % p, jy = y % p, j = Math.min(jx, p - 1 - jx, jy, p - 1 - jy) < Math.max(1, n / 300) ? 0.78 : 1;
-          var k = tons[Math.floor(x / p) + 3 * Math.floor(y / p)] * j * (1 + 0.06 * (lo[i] - 0.5) + 0.05 * (gr[i] - 0.5));
+          var q = info(x, y), k = (tab ? tonsT[q.t % 64] : 1) * (1 + 0.04 * (vei[i] - 0.5) + 0.02 * (lo[i] - 0.5)) * (q.j ? 0.8 : 1);
           px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
         })
       };
     },
-    /* Relva: verde natural, pouco saturado, com tufos e manchas secas */
-    relva: function (n, r) {
-      var md = campo(n, n, [[n / 16, n / 16, 0.5], [n / 6, n / 6, 0.5]], r), gr = grao(n * n, r), lo = campo(n, n, [[6, 6, 1]], r);
+    /* Tecido: cor lisa e mate, variação larga de cerca de 2 % (sem trama: a 2 píxeis por fio cintilava) */
+    tecido: function (n, r, o) {
+      return {metros: [1, 1], cor: liso(n, r, o.base || [150, 146, 138], [[2, 2, 0.6], [4, 4, 0.4]], 0.02)};
+    },
+    /* Folhagem para plantas: verde natural com tufos largos e suaves */
+    vegetal: function (n, r) {
+      return {metros: [0.6, 0.6], cor: liso(n, r, [72, 98, 56], [[4, 4, 0.5], [9, 9, 0.5]], 0.16)};
+    },
+    /* Pavimento exterior: lajetas de betão claro de 0,4 m com juntas finas e um tom por lajeta (cerca de 3 %), sem grão */
+    pavExt: function (n, r) {
+      var base = [186, 182, 175], lo = campo(n, n, [[2, 2, 1]], r), tons = [];
+      for (var k = 0; k < 9; k++) tons.push(1 + 0.03 * (r() - 0.5));
+      var p = n / 3, lj = Math.max(1, n / 300);
       return {
-        metros: [2, 2],
+        metros: [1.2, 1.2],
         cor: pintar(n, n, function (i, x, y, px) {
-          var s = 0.25 * lo[i] + 0.35 * md[i] + 0.4 * gr[i], c = mixc([66, 86, 46], [92, 102, 60], gr[i] * gr[i]);
-          var k = 0.8 + 0.4 * s;
+          var jx = x % p, jy = y % p, j = Math.min(jx, p - 1 - jx, jy, p - 1 - jy) < lj ? 0.84 : 1;
+          var k = tons[Math.floor(x / p) + 3 * Math.floor(y / p)] * j * (1 + 0.012 * (lo[i] - 0.5));
+          px[0] = b8(base[0] * k); px[1] = b8(base[1] * k); px[2] = b8(base[2] * k);
+        })
+      };
+    },
+    /* Relva: verde natural, pouco saturado, com zonas largas um pouco mais claras ou mais secas; sem grão */
+    relva: function (n, r) {
+      var lo = campo(n, n, [[2, 2, 0.5], [5, 5, 0.5]], r), tom = campo(n, n, [[3, 3, 1]], r);
+      return {
+        metros: [6, 6],
+        cor: pintar(n, n, function (i, x, y, px) {
+          var c = mixc([70, 88, 52], [78, 92, 56], tom[i]), k = 1 + 0.05 * (lo[i] - 0.5);
           px[0] = b8(c[0] * k); px[1] = b8(c[1] * k); px[2] = b8(c[2] * k);
         })
       };
@@ -622,66 +641,130 @@ var POLI_MAT = (function () {
   /* ========== Materiais ========== */
 
   var EXTERIOR = ['laje', 'parede', 'painel', 'janela', 'alu', 'rede', 'pv', 'cobertura'];
-  var INTERIOR = ['parInt', 'pavInt', 'tecido', 'madeira', 'lacado', 'louca', 'colchao', 'vegetal'];
+  var INTERIOR = ['parInt', 'pavInt', 'tecido', 'madeira', 'lacado', 'louca', 'colchao', 'vegetal', 'eletro', 'ecra'];
 
   function lin(T, c) { return new T.Color(c[0] / 255, c[1] / 255, c[2] / 255).convertSRGBToLinear(); }
-  /* Material base com cor e dados; na qualidade baixa sem relevo (poupa derivadas e uma leitura de textura por píxel) */
-  function padrao(T, s, o, P) {
-    var m = new T.MeshStandardMaterial({color: 0xffffff, roughness: 1, metalness: 0});
+  /* Material base liso e mate: cor da textura, rugosidade constante (o.rug), sem relevo nem mapa de rugosidade com ruído.
+     o.relevo, das versões anteriores, já não tem efeito: o único relevo que fica é o geométrico (as juntas, desenhadas no shader). */
+  function padrao(T, s, o) {
+    var m = new T.MeshStandardMaterial({color: 0xffffff, roughness: o.rug !== undefined ? o.rug : 0.9, metalness: 0});
     if (s.cor) m.map = s.cor;
-    if (s.dados) m.roughnessMap = s.dados;
-    if (s.dados && !(P && P.q === 'baixa')) { m.bumpMap = s.dados; m.bumpScale = o.relevo !== undefined ? o.relevo : 0.02; }
     m.envMapIntensity = o.env !== undefined ? o.env : 1;
     return m;
   }
-  /* Fábrica de cada material: f(T, P, opc) */
+  /* O vidro e o alumínio refletem o céu, também quando a câmara está acima deles: o raio refletido que desce para o chão do
+     ambiente sobe para o céu à mesma altura. Numa vista aérea o vidro lê-se escuro com um reflexo suave e frio do céu, que cresce
+     em ângulo rasante (Fresnel), em vez de refletir o chão castanho do ambiente. */
+  /* grad: no vidro, o reflexo de cada vidraça desce do horizonte, claro, em cima, para o céu mais alto e mais azul em baixo (pela
+     coordenada v da vidraça), como numa fotografia; sem isto, numa câmara ortográfica todas as vidraças refletiam a mesma cor lisa */
+  function reflexoCeu(T, m, grad) {
+    remendo(m, 'ceu' + (grad ? 'g' : ''), function (sh) {
+      var c = T.ShaderChunk.envmap_physical_pars_fragment, a = 'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );';
+      if (c.indexOf(a) < 0) return;
+      var b = a + '\n\t\treflectVec.y = abs( reflectVec.y );';
+      if (grad) b += '\n#ifdef USE_MAP\n\t\treflectVec.y = max( 0.03, reflectVec.y - ' + grad.toFixed(3) + ' * ( vUv.y - 0.5 ) );\n\t\treflectVec = normalize( reflectVec );\n#endif';
+      sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_physical_pars_fragment>', c.replace(a, b));
+    });
+    return m;
+  }
+  /* Lajes e cobertura recuam um pouco na profundidade. As paredes assentam na face de cima da laje: com o corte ligado, a face de
+     baixo de cada parede cortada pinta-se na cor de secção e ficava à mesma profundidade da laje, e as duas disputavam os píxeis
+     (riscas na planta, a cintilar em movimento). Assim ganha sempre a secção. Não muda a posição nem as sombras. */
+  function recuar(m) { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1; return m; }
+  /* Fábrica de cada material: f(T, P, opc). Texturas lisas pequenas (128 píxeis) onde só há variação larga */
   var FAB = {
-    parede: function (T, P) { return padrao(T, texturas(T, 'reboco', P), {relevo: 0.012, env: 0.95}, P); },
-    parInt: function (T, P) { var m = padrao(T, texturas(T, 'reboco', P), {relevo: 0.006, env: 0.9}, P); m.color.setRGB(1.01, 1.01, 1.01); return m; },
+    parede: function (T, P) { return padrao(T, texturas(T, 'reboco', P, {n: 128}), {rug: 0.92, env: 0.95}); },
+    parInt: function (T, P) { var m = padrao(T, texturas(T, 'reboco', P, {n: 128}), {rug: 0.92, env: 0.9}); m.color.setRGB(1.01, 1.01, 1.01); return m; },
     painel: function (T, P, opc) {
-      var m = padrao(T, texturas(T, 'painel', P, {gerador: 'betao', base: [180, 178, 173], metros: [3.2, 3.2], manchas: 0.08}), {relevo: 0.02, env: 0.95}, P);
+      var m = padrao(T, texturas(T, 'painel', P, {gerador: 'betao', n: 128, metros: [3.2, 3.2]}), {rug: 0.86, env: 1}, P);
       var G = geo();
-      /* Juntas verticais das empenas, só na face exterior (|x| acima da face interior das empenas) */
-      if (G && opc.juntas !== false) juntas(T, m, {eixoN: 'x', eixoL: 'z', valores: G.dados.empenas.juntas, largura: 0.02, forca: 0.5, tom: 0.07, faixa: [G.dados.empenas.x[0] + 0.1, 99]});
+      /* Juntas verticais das empenas, só na face exterior (|x| acima da face interior das empenas), e um tom por painel (cerca de 4 %) */
+      if (G && opc.juntas !== false) juntas(T, m, {eixoN: 'x', eixoL: 'z', valores: G.dados.empenas.juntas, largura: 0.02, forca: 0.45, tom: 0.04, faixa: [G.dados.empenas.x[0] + 0.1, 99]});
       return m;
     },
     laje: function (T, P, opc) {
-      var m = padrao(T, texturas(T, 'laje', P, {gerador: 'betao', base: [196, 194, 189], metros: [2.4, 2.4], manchas: 0.08, poros: 0.7}), {relevo: 0.015, env: 0.95}, P);
+      var m = padrao(T, texturas(T, 'laje', P, {gerador: 'betao', n: 128, base: COR.laje, metros: [2.4, 2.4]}), {rug: 0.86, env: 1}, P);
       var G = geo();
       /* Juntas entre as pranchas pré-fabricadas, no topo das lajes à vista nas varandas */
-      if (G && opc.juntas !== false) juntas(T, m, {eixoN: 'z', eixoL: 'x', valores: G.dados.juntasLaje, largura: 0.012, forca: 0.35, faixa: [G.dados.pegada.z - 0.05, G.dados.pegada.z + 0.05]});
-      return m;
+      if (G && opc.juntas !== false) juntas(T, m, {eixoN: 'z', eixoL: 'x', valores: G.dados.juntasLaje, largura: 0.012, forca: 0.3, faixa: [G.dados.pegada.z - 0.05, G.dados.pegada.z + 0.05]});
+      return recuar(m);
     },
-    cobertura: function (T, P) { return padrao(T, texturas(T, 'cobertura', P), {relevo: 0.02, env: 0.9}, P); },
-    alu: function (T, P) { var s = texturas(T, 'alu', P), m = padrao(T, s, {relevo: 0.002, env: 1}, P); m.metalnessMap = s.dados; m.metalness = 1; return m; },
-    rede: function (T, P) {
-      var m = new T.MeshStandardMaterial({color: lin(T, [156, 159, 163]), roughness: 0.5, metalness: 0.5, side: T.DoubleSide, transparent: true, depthWrite: false});
+    cobertura: function (T, P) { return recuar(padrao(T, texturas(T, 'cobertura', P, {n: 128}), {rug: 0.9, env: 0.9})); },
+    /* Alumínio natural (postes, apoios, cuba): cor quase neutra, acetinado, sem riscos (a 65 mm de largura não se leem e cintilavam) */
+    alu: function (T) {
+      var m = new T.MeshStandardMaterial({color: lin(T, COR.alu), roughness: 0.4, metalness: 0.85});
       m.envMapIntensity = 1;
+      return reflexoCeu(T, m);
+    },
+    /* Metal distendido: grelha cinzenta de alumínio, losangos recortados com alphaMap. Ver lodRede: de longe passa a liso */
+    rede: function (T, P) {
+      var s = texturas(T, 'rede', P);
+      var m = new T.MeshStandardMaterial({color: lin(T, COR.rede), roughness: 0.5, metalness: 0.6, side: T.DoubleSide, transparent: true, depthWrite: false});
+      m.envMapIntensity = 0.85;
+      m.alphaMap = s.alfa;
       m.userData.semTampa = true;
-      if (P.rede === 'alpha') {
-        var s = texturas(T, 'rede', P);
-        m.alphaMap = s.alfa;
-        /* A sombra da malha: o mesmo desenho com losangos ao dobro do tamanho, recortado a meio. Com o filtro das sombras
-           dá meia sombra com o desenho da malha, sem o serrilhado que os losangos verdadeiros dariam no mapa de sombras */
+      /* env: o reflexo do céu da malha recortada; envLisa: o da rede lisa, mais baixo, para se ler metal cinzento e não vidro fumado */
+      m.userData.lod = {alfa: s.alfa, cobertura: COBERTURA_REDE, lisa: false, malhas: [], env: 0.85, envLisa: 0.5};
+      /* Vista de lado, a chapa distendida fecha-se (os fios são inclinados e têm espessura): a cobertura cresce em ângulo rasante,
+         de 58 % de frente até cerca de 90 % quase de perfil. Assim a rede lê-se como metal e não como um véu translúcido.
+         Vale para a malha recortada e para a lisa, com a mesma média: a troca de uma para a outra não se nota. */
+      var uR = {value: 0.76}, RASANTE_LISA = 0.45;
+      m.userData.rasante = uR;
+      remendo(m, 'rasante', function (sh) {
+        sh.uniforms.uRedeRasante = uR;
+        sh.fragmentShader = 'uniform float uRedeRasante;\n#define RASANTE_LISA ' + RASANTE_LISA.toFixed(2) + '\n' + sh.fragmentShader.replace('#include <alphamap_fragment>', [
+          '#include <alphamap_fragment>',
+          '#ifndef FLAT_SHADED',
+          '{',
+          '  vec3 poliV = isOrthographic ? vec3( 0.0, 0.0, 1.0 ) : normalize( vViewPosition );',
+          '  float poliNV = abs( dot( normalize( vNormal ), poliV ) );',
+          '  float poliRas = uRedeRasante;',
+          /* Rede lisa (sem alphaMap, ver lodRede): metade do reforço. Já tem a cobertura média em toda a área, e com o reforço
+             inteiro tapava o reboco e as janelas por trás (a fachada lia-se cinzenta e baça) */
+          '#ifndef USE_ALPHAMAP',
+          '  poliRas *= RASANTE_LISA;',
+          '#endif',
+          '  diffuseColor.a = mix( diffuseColor.a, 1.0, poliRas * pow( 1.0 - poliNV, 1.5 ) );',
+          '}',
+          '#endif'].join('\n'));
+      });
+      /* A sombra da malha: o mesmo desenho com losangos ao dobro do tamanho, recortado a meio. Com o filtro das sombras
+         dá meia sombra com o desenho da malha, sem o serrilhado que os losangos verdadeiros dariam no mapa de sombras.
+         Com a rede lisa, a mesma meia sombra sem desenho (abaixo). No perfil baixo a rede não faz sombra (poupa uma passagem). */
+      if (P.redeSombra !== false) {
         var sa = s.alfa.clone();
         sa.repeat.set(0.5 / s.metros[0], 0.5 / s.metros[1]);
         sa.needsUpdate = true;
         REG.tex.push(sa);
         var d = new T.MeshDepthMaterial({depthPacking: T.RGBADepthPacking, alphaMap: sa, alphaTest: 0.5, side: T.DoubleSide});
+        /* Rede lisa (ver lodRede): a sombra deixa o desenho da malha e passa a uma trama regular de 3 por 3 texels do mapa de
+           sombras, com 5 de 9 cheios. O filtro PCF suave do three pesa sempre um quadrado de 3 por 3 texels (os bordos com pesos que
+           somam 1), por isso uma trama de período 3 dá uma meia sombra exatamente uniforme (56 %, perto da cobertura da malha),
+           sem desenho, sem grão e sem moiré, a qualquer escala. */
+        var uL = {value: 0};
+        d.onBeforeCompile = function (sh) {
+          sh.uniforms.uPoliRedeLisa = uL;
+          sh.fragmentShader = 'uniform float uPoliRedeLisa;\n' + sh.fragmentShader.replace('#include <alphamap_fragment>', [
+            '#include <alphamap_fragment>',
+            'if ( uPoliRedeLisa > 0.5 ) diffuseColor.a = mod( mod( floor( gl_FragCoord.x ), 3.0 ) + mod( floor( gl_FragCoord.y ), 3.0 ), 2.0 ) < 0.5 ? 1.0 : 0.0;'].join('\n'));
+        };
+        d.customProgramCacheKey = function () { return 'poli:redeSombra'; };
+        /* Com corte (clipShadows), o three desenha a sombra com um clone deste material, e o clone perdia o remendo: leva-o */
+        d.clone = function () { var c = T.MeshDepthMaterial.prototype.clone.call(this); c.onBeforeCompile = d.onBeforeCompile; c.customProgramCacheKey = d.customProgramCacheKey; return c; };
+        d.userData.lisa = uL;
         m.userData.profundidade = d;
         REG.mat.push(d);
-      } else {
-        m.opacity = 0.6;
       }
       return m;
     },
+    /* Vidro escuro de vidro duplo (reflexão de cerca de 8 % de frente, a crescer em ângulo rasante) com o reflexo do céu;
+       caixilho de alumínio natural. Na qualidade baixa, material padrão (4 % de frente) */
     janela: function (T, P) {
-      /* Vidro com reflexo um pouco acima do dielétrico simples (vidro duplo); na qualidade baixa, material padrão */
       var s = texturas(T, 'janela', P), m = P.q === 'baixa' ? new T.MeshStandardMaterial({color: 0xffffff, roughness: 1, metalness: 1})
-        : new T.MeshPhysicalMaterial({color: 0xffffff, roughness: 1, metalness: 1, reflectivity: 0.9});
+        : new T.MeshPhysicalMaterial({color: 0xffffff, roughness: 1, metalness: 1, reflectivity: 0.72});
       m.map = s.cor; m.roughnessMap = s.dados; m.metalnessMap = s.dados;
-      m.envMapIntensity = 1.15;
-      return m;
+      m.envMapIntensity = 2;
+      return reflexoCeu(T, m, 1.5);
     },
     pv: function (T, P) {
       var s = texturas(T, 'pv', P), m = P.q === 'baixa' ? new T.MeshStandardMaterial({color: 0xffffff, roughness: 1, metalness: 1})
@@ -691,13 +774,17 @@ var POLI_MAT = (function () {
       m.userData.indicativo = true;
       return m;
     },
-    pavInt: function (T, P) { return padrao(T, texturas(T, 'soalho', P, {gerador: 'madeira', tabuas: true}), {relevo: 0.004, env: 0.8}, P); },
-    madeira: function (T, P) { return padrao(T, texturas(T, 'madeira', P, {base: [196, 166, 124]}), {relevo: 0.003, env: 0.8}, P); },
-    tecido: function (T, P, opc) { var m = padrao(T, texturas(T, 'tecido', P, {n: Math.min(256, P.textura)}), {relevo: 0.004, env: 0.7}, P); if (opc.corTecido) m.color.copy(lin(T, opc.corTecido)).multiplyScalar(255 / 150); return m; },
-    colchao: function (T, P) { return padrao(T, texturas(T, 'colchao', P, {gerador: 'tecido', base: [232, 230, 224], n: Math.min(256, P.textura)}), {relevo: 0.003, env: 0.7}, P); },
+    pavInt: function (T, P) { return padrao(T, texturas(T, 'soalho', P, {gerador: 'madeira', tabuas: true}), {rug: 0.62, env: 0.8}); },
+    madeira: function (T, P) { return padrao(T, texturas(T, 'madeira', P, {base: [196, 166, 124], n: Math.min(256, P.textura)}), {rug: 0.6, env: 0.8}); },
+    tecido: function (T, P, opc) { var m = padrao(T, texturas(T, 'tecido', P, {n: 64}), {rug: 0.96, env: 0.7}); if (opc.corTecido) m.color.copy(lin(T, opc.corTecido)).multiplyScalar(255 / 150); return m; },
+    colchao: function (T, P) { return padrao(T, texturas(T, 'colchao', P, {gerador: 'tecido', base: [232, 230, 224], n: 64}), {rug: 0.95, env: 0.7}); },
     lacado: function (T) { var m = new T.MeshStandardMaterial({color: lin(T, [236, 235, 231]), roughness: 0.32, metalness: 0}); return m; },
     louca: function (T) { return new T.MeshStandardMaterial({color: lin(T, [246, 246, 243]), roughness: 0.14, metalness: 0}); },
-    vegetal: function (T, P) { var m = padrao(T, texturas(T, 'vegetal', P, {n: Math.min(256, P.textura)}), {relevo: 0.01, env: 0.6}, P); m.side = T.DoubleSide; m.userData.semTampa = true; return m; }
+    vegetal: function (T, P) { var m = padrao(T, texturas(T, 'vegetal', P, {n: 128}), {rug: 0.8, env: 0.6}); m.side = T.DoubleSide; m.userData.semTampa = true; return m; },
+    /* Eletrodomésticos claros (frigorífico, máquina de lavar): esmalte branco acetinado */
+    eletro: function (T) { var m = new T.MeshStandardMaterial({color: lin(T, [230, 231, 231]), roughness: 0.3, metalness: 0.05}); m.envMapIntensity = 0.9; return m; },
+    /* Ecrãs e placa de cozinhar: vidro quase preto, não negro puro, com o reflexo do céu reforçado (visto de cima reflete pouco) */
+    ecra: function (T) { var m = new T.MeshStandardMaterial({color: lin(T, [26, 28, 32]), roughness: 0.14, metalness: 0.25}); m.envMapIntensity = 2.2; return reflexoCeu(T, m); }
   };
 
   /* opc: qualidade, papeis (lista a criar já; por omissão o exterior), juntas (false tira as juntas desenhadas), corTecido [r, g, b] */
@@ -734,6 +821,8 @@ var POLI_MAT = (function () {
   function papel(c) {
     if (c.grupo === 'cobertura' && c.papel === 'laje') return 'cobertura';
     if (c.grupo === 'interior' && c.papel === 'parede') return 'parInt';
+    /* Eletrodomésticos do mobiliário: televisão e placa em vidro escuro, cuba em alumínio, frigorífico e máquina de lavar claros */
+    if (c.papel === 'eletro') return /televis|placa/.test(c.nome || '') ? 'ecra' : /cuba/.test(c.nome || '') ? 'alu' : 'eletro';
     return c.papel;
   }
 
@@ -863,29 +952,46 @@ var POLI_MAT = (function () {
 
   /* ========== Chão ========== */
 
+  /* Perfis do chão. amplo (landing): relva larga que desvanece devagar. compacto (plataforma, quadros pequenos): uma faixa de relva
+     de cerca de 1 m com o lancil nítido e um bordo de poucos píxeis, como a base cortada de uma maqueta (sem halo verde
+     desfocado); no tema escuro acaba logo depois do lancil.
+     desvanecer [início, fim] em metros a partir do bordo do pavimento, por tema. luzRelva: a luz de céu da relva por tema, quando a
+     página não a dá (por omissão 1,6): no amplo, de dia, a relva ao sol fica perto de 180 e à sombra sem anel escuro. */
+  var CHAO = {
+    amplo: {claro: [2.5, 12], escuro: [1.5, 8], margem: 2.2, luzRelva: {claro: 3.8, escuro: 1.6}},
+    compacto: {claro: [1.0, 1.12], escuro: [-0.1, 0.2], margem: 1.4}
+  };
   /* Plano de chão: pavimento claro em volta do edifício (margem), lancil, relva à volta, e a relva desvanece até ao
      fundo da página (o canvas é transparente: o fundo continua a ser o da página). Recebe sombra.
      opc: limites ({x, z} da planta, um ou vários blocos), y (cota; por omissão o terreno), margem (pavimento, m),
-     desvanecer [início, fim] em metros a partir do pavimento, qualidade. */
+     desvanecer [início, fim] em metros a partir do pavimento (fixo nos dois temas; sem ele, o do perfil e do tema),
+     perfil ('amplo' | 'compacto'), tema, raio (cantos do passeio, m; 0,3 quase retos),
+     luzRelva (multiplica a luz de céu da relva: à sombra fica perto de 40 % da relva ao sol, como numa fotografia, em vez de
+     cair quase a preto com o tom de filme), opacidadeEscuro (opacidade da relva no tema escuro: sem halo verde sobre o fundo
+     escuro), qualidade. */
   function chao(T, opc) {
     T = TT(T); opc = opc || {};
-    var P = opc.qualidade ? perfil(opc.qualidade) : perfilAtual(), G = geo();
+    var P = opc.qualidade ? perfil(opc.qualidade) : perfilAtual(), G = geo(), PF = CHAO[opc.perfil] || CHAO.amplo;
     var L = opc.limites || (G && G.limites) || {x: [-10, 10], z: [-10, 10]};
-    var y = opc.y !== undefined ? opc.y : (G ? G.limites.terreno : 0), margem = opc.margem !== undefined ? opc.margem : 2.2;
-    /* No tema escuro o chão acaba mais perto, para não parecer um foco de luz sobre o fundo escuro */
-    var fade = opc.desvanecer || (opc.tema === 'escuro' ? [1.5, 8] : [2.5, 12]);
-    var sp = texturas(T, 'pavExt', P), sr = texturas(T, 'relva', P);
+    var y = opc.y !== undefined ? opc.y : (G ? G.limites.terreno : 0), margem = opc.margem !== undefined ? opc.margem : PF.margem;
+    var tema = opc.tema === 'escuro' ? 'escuro' : 'claro', fixo = opc.desvanecer || null, fade = fixo || PF[tema];
+    var sp = texturas(T, 'pavExt', P), sr = texturas(T, 'relva', P, {n: 128});
+    var alfaEsc = opc.opacidadeEscuro !== undefined ? opc.opacidadeEscuro : 0.22;
     var U = {uPav: {value: sp.cor}, uRelva: {value: sr.cor}, uPavM: {value: new T.Vector2(sp.metros[0], sp.metros[1])}, uRelvaM: {value: new T.Vector2(sr.metros[0], sr.metros[1])},
-      uRet: {value: new T.Vector4()}, uFade: {value: new T.Vector2(fade[0], fade[1])}, uRaio: {value: 1.2}, uTom: {value: 1}};
+      uRet: {value: new T.Vector4()}, uFade: {value: new T.Vector2(fade[0], fade[1])}, uRaio: {value: opc.raio !== undefined ? opc.raio : 0.3}, uTom: {value: 1},
+      uPoliRelvaLuz: {value: 1.6}, uPoliRelvaAlfa: {value: 1}};
+    var luzFixa = opc.luzRelva !== undefined ? opc.luzRelva : null, luzPF = PF.luzRelva || {claro: 1.6, escuro: 1.6};
     var m = new T.MeshStandardMaterial({color: 0xffffff, roughness: 0.9, metalness: 0, transparent: true});
     m.envMapIntensity = 0.85;
     m.userData.semTampa = true;
+    m.userData.uniforms = U;
     m.onBeforeCompile = function (sh) {
       Object.keys(U).forEach(function (k) { sh.uniforms[k] = U[k]; });
       sh.vertexShader = 'varying vec3 vPoliMundo;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPoliMundo = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;');
       sh.fragmentShader = [
         'varying vec3 vPoliMundo;',
         'uniform sampler2D uPav; uniform sampler2D uRelva; uniform vec2 uPavM; uniform vec2 uRelvaM; uniform vec4 uRet; uniform vec2 uFade; uniform float uRaio; uniform float uTom;',
+        'uniform float uPoliRelvaLuz; uniform float uPoliRelvaAlfa;',
         'float poliRet( vec2 p ) { vec2 c = ( uRet.xy + uRet.zw ) * 0.5; vec2 h = ( uRet.zw - uRet.xy ) * 0.5 - uRaio; vec2 q = abs( p - c ) - h;',
         '  return length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - uRaio; }',
         sh.fragmentShader].join('\n')
@@ -894,18 +1000,17 @@ var POLI_MAT = (function () {
           'float dR = poliRet( pw );',
           'vec3 cPav = sRGBToLinear( texture2D( uPav, pw / uPavM ) ).rgb;',
           'vec3 cRel = sRGBToLinear( texture2D( uRelva, pw / uRelvaM ) ).rgb;',
-          'float macro = sRGBToLinear( texture2D( uRelva, pw / ( uRelvaM * 7.3 ) + 0.37 ) ).g / 0.1;',
-          'cRel *= mix( 0.82, 1.12, clamp( macro - 0.6, 0.0, 1.0 ) );',
           'float fw = max( fwidth( dR ), 1e-4 );',
           'float mRel = smoothstep( 0.12 - fw, 0.12 + fw, dR );',
           'float lancil = smoothstep( -fw, fw, dR ) * ( 1.0 - mRel );',
           'vec3 cor = mix( cPav, cRel, mRel );',
           'cor = mix( cor, cPav * 1.08, lancil );',
           'diffuseColor.rgb *= cor * mix( 1.0, uTom, mRel );',
-          'diffuseColor.a *= 1.0 - smoothstep( uFade.x, uFade.y, dR );'].join('\n'))
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( 0.86, 0.98, mRel );');
+          'diffuseColor.a *= ( 1.0 - smoothstep( uFade.x, uFade.y, dR ) ) * mix( 1.0, uPoliRelvaAlfa, mRel );'].join('\n'))
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix( 0.86, 0.98, mRel );')
+        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix( 1.0, uPoliRelvaLuz, mRel );');
     };
-    m.customProgramCacheKey = function () { return 'poli:chao'; };
+    m.customProgramCacheKey = function () { return 'poli:chao2'; };
     m.extensions = {derivatives: true};
     var g = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), mesh = new T.Mesh(g, m);
     mesh.receiveShadow = true;
@@ -914,14 +1019,23 @@ var POLI_MAT = (function () {
     mesh.name = 'poli-chao';
     function definirLimites(lim) {
       L = lim || L;
-      var x0 = L.x[0] - margem, x1 = L.x[1] + margem, z0 = L.z[0] - margem, z1 = L.z[1] + margem, f = U.uFade.value.y + 1;
+      var x0 = L.x[0] - margem, x1 = L.x[1] + margem, z0 = L.z[0] - margem, z1 = L.z[1] + margem, f = Math.max(0.5, U.uFade.value.y + 1);
       U.uRet.value.set(x0, z0, x1, z1);
       mesh.scale.set(x1 - x0 + 2 * f, 1, z1 - z0 + 2 * f);
       mesh.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
       mesh.updateMatrixWorld();
     }
+    /* No tema escuro a relva escurece um pouco e fica mais transparente, para se fundir com o fundo escuro sem fazer um halo
+       verde nem parecer um foco de luz; sem desvanecer fixo, o chão acaba mais perto */
+    function definirTema(t) {
+      tema = t === 'escuro' ? 'escuro' : 'claro';
+      U.uTom.value = tema === 'escuro' ? 0.62 : 1;
+      U.uPoliRelvaAlfa.value = tema === 'escuro' ? alfaEsc : 1;
+      U.uPoliRelvaLuz.value = luzFixa !== null ? luzFixa : luzPF[tema];
+      if (!fixo) { U.uFade.value.set(PF[tema][0], PF[tema][1]); definirLimites(L); }
+    }
     definirLimites(L);
-    if (opc.tema === 'escuro') U.uTom.value = 0.7;
+    definirTema(tema);
     function libertarChao() {
       if (mesh.parent) mesh.parent.remove(mesh);
       g.dispose(); m.dispose();
@@ -929,12 +1043,15 @@ var POLI_MAT = (function () {
     }
     REG.chao.push(libertarChao);
     return {
-      malha: mesh, material: m,
+      malha: mesh, material: m, uniforms: U,
+      /* As texturas do chão (vão por uniformes): para as soltar da placa gráfica ao desmontar, como as dos materiais */
+      texturas: [sp.cor, sr.cor],
       definirLimites: definirLimites,
       definirAltura: function (v) { y = v; definirLimites(L); },
-      definirDesvanecer: function (a, b) { U.uFade.value.set(a, b); definirLimites(L); },
-      /* No tema escuro a relva escurece um pouco, para se fundir com o fundo escuro sem parecer um foco de luz */
-      definirTema: function (t) { U.uTom.value = t === 'escuro' ? 0.7 : 1; },
+      definirDesvanecer: function (a, b) { fixo = [a, b]; U.uFade.value.set(a, b); definirLimites(L); },
+      definirTema: definirTema,
+      definirRaio: function (r) { U.uRaio.value = r; },
+      definirLuzRelva: function (v) { luzFixa = v; U.uPoliRelvaLuz.value = v; },
       libertar: libertarChao
     };
   }
@@ -952,7 +1069,8 @@ var POLI_MAT = (function () {
     m.needsUpdate = true;
     return m;
   }
-  /* Sombras e ordem de desenho segundo o papel: a malha desenha-se depois do resto e faz meia sombra (com alphaMap) */
+  /* Sombras e ordem de desenho segundo o papel: a malha desenha-se depois do resto e faz meia sombra (com alphaMap, ou uniforme
+     quando está lisa), salvo no perfil baixo; fica anotada no material, para lodRede trocar o desenho da sombra */
   function preparar(mesh, chave) {
     var m = mesh.material || {}, ud = m.userData || {};
     chave = chave || ud.papel;
@@ -960,9 +1078,58 @@ var POLI_MAT = (function () {
     mesh.castShadow = chave !== 'janela' && chave !== 'rede';
     if (chave === 'rede') {
       mesh.renderOrder = 2;
+      if (ud.lod && ud.lod.malhas.indexOf(mesh) < 0) ud.lod.malhas.push(mesh);
       if (ud.profundidade) { mesh.customDepthMaterial = ud.profundidade; mesh.castShadow = true; }
     }
     return mesh;
+  }
+
+  /* ========== Nível de detalhe da rede ========== */
+
+  /* Metal da rede em fração da área (58 %): o que os mipmaps do alphaMap dão de longe, e a opacidade da rede lisa */
+  var COBERTURA_REDE = 0.58, _dir = null;
+  /* Píxeis do aparelho por metro, no sítio da rede */
+  function pxPorMetro(T, cam, ren, opc, L) {
+    var h = (ren && ren.domElement && ren.domElement.height) || 1000;
+    if (cam.isOrthographicCamera) return h * (cam.zoom || 1) / Math.max(1e-6, cam.top - cam.bottom);
+    var p = opc.ponto, malha = L.malhas[0];
+    if (!p && malha) {
+      if (!malha.geometry.boundingSphere) malha.geometry.computeBoundingSphere();
+      p = malha.geometry.boundingSphere.center.clone().applyMatrix4(malha.matrixWorld);
+    }
+    var d = p ? cam.getWorldPosition(new T.Vector3()).distanceTo(p) : 40;
+    return h / (2 * d * Math.tan((cam.fov || 50) * RAD / 2) / (cam.zoom || 1));
+  }
+  /* Rede de metal distendido, a mesma regra nas duas páginas. De longe os losangos (25 mm de passo na vertical, encurtados pela
+     inclinação da câmara) ficam abaixo de três píxeis do aparelho e o desenho dá moiré: aí a rede passa a lisa (sem alphaMap), com a
+     mesma cobertura média e menos reflexo do céu (metal cinzento, não vidro fumado), e a sombra recortada, que a essa escala se lia
+     como grão, passa a meia sombra uniforme (ver a sombra em FAB.rede). De perto volta a malha verdadeira, com o desenho da sombra.
+     Folga de 15 % no limiar, para não oscilar. Barato: só muda o material quando passa o limiar.
+     Chamar antes de cada desenho, depois de pôr a câmara e o tamanho da tela. Devolve true quando a rede está lisa.
+     m: o material 'rede' (ou o conjunto de materiais); cam: câmara ortográfica ou de perspetiva; ren: o renderizador (os píxeis
+     do aparelho, e o mapa de sombras que se refaz quando muda); opc: malhas (por omissão as que passaram por preparar), limiar
+     (píxeis, 3), ponto (Vector3 do mundo, para a perspetiva; por omissão o centro da primeira malha), forcar (reaplica). */
+  function lodRede(m, cam, ren, opc) {
+    opc = opc || {};
+    if (m && !m.isMaterial && m.rede) m = m.rede;
+    var L = m && m.userData && m.userData.lod;
+    if (!L || !cam) return false;
+    var T = TT(opc.T);
+    _dir = _dir || new T.Vector3();
+    var dy = cam.getWorldDirection(_dir).y, px = pxPorMetro(T, cam, ren, opc, L) * 0.025 * Math.max(0.2, Math.sqrt(Math.max(0, 1 - dy * dy)));
+    var lim = opc.limiar || 3, lisa = L.lisa ? px < lim * 1.15 : px < lim;
+    L.px = px;
+    if (lisa === L.lisa && !opc.forcar) return lisa;
+    L.lisa = lisa;
+    m.alphaMap = lisa ? null : L.alfa;
+    m.opacity = lisa ? L.cobertura : 1;
+    if (L.env !== undefined) m.envMapIntensity = lisa ? L.envLisa : L.env;
+    m.needsUpdate = true;
+    var d = m.userData.profundidade;
+    if (d && d.userData.lisa) d.userData.lisa.value = lisa ? 1 : 0;
+    (opc.malhas || L.malhas).forEach(function (o) { o.customDepthMaterial = d; o.castShadow = !!d; });
+    if (ren && ren.shadowMap) ren.shadowMap.needsUpdate = true;
+    return lisa;
   }
 
   /* ========== Libertar ========== */
@@ -977,9 +1144,12 @@ var POLI_MAT = (function () {
   }
 
   var api = {
-    versao: '1.0',
+    versao: '1.1',
     qualidade: qualidade,
     perfil: perfil,
+    resolucao: resolucao,
+    razao: razao,
+    dimensionar: dimensionar,
     configurar: configurar,
     ambiente: function (T, ren, cena, opc) { var a = ambiente(T, ren, cena, opc); REG.env.push(a.libertar); return a; },
     luzDe: luzDe,
@@ -995,6 +1165,9 @@ var POLI_MAT = (function () {
     corUI: corUI,
     ui: ui,
     preparar: preparar,
+    lodRede: lodRede,
+    /* Cores base (sRGB) dos materiais, só para ler */
+    cores: function () { var o = {}; Object.keys(COR).forEach(function (k) { o[k] = COR[k].slice(); }); return o; },
     /* Tempos de geração das texturas (ms), para medir */
     tempos: function () { var o = {}; Object.keys(CACHE).forEach(function (k) { o[k] = Math.round(CACHE[k].ms); }); return o; },
     libertar: libertar

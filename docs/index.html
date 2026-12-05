@@ -223,13 +223,14 @@ a{color:var(--ink)}
 @media (min-width:1200px){.planta{--pl-k:30}}
 @media (min-width:1600px){.planta{--pl-k:40}}
 .planta :is(.pl-laje,.pl-area,.pl-patamar,.pl-div,.pl-varanda,.pl-elevador,.pl-lanco,.pl-fachada,.pl-movel){fill:none}
-.planta :is(.pl-movel:not(.pl-cozinha),.pl-divisoria,.pl-degrau,.pl-vao,.pl-malha,.pl-poste){display:none}
-.planta .pl-estrutura{fill:none;stroke:var(--ink);stroke-opacity:.4;stroke-width:calc(1px / var(--pl-k))}
+.planta :is(.pl-movel:not(.pl-cozinha),.pl-divisoria,.pl-vao,.pl-malha,.pl-poste){display:none}
+/* A escada do núcleo: o corte não a mostra (a caixa da escada fica vazia), por isso a planta desenha os dois lanços e os degraus no mesmo traço leve da estrutura */
+.planta :is(.pl-estrutura,.pl-lanco,.pl-degrau){fill:none;stroke:var(--ink);stroke-opacity:.4;stroke-width:calc(1px / var(--pl-k))}
 .planta text{font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:calc(4px / var(--pl-k));stroke-linejoin:round}
 .planta .pl-m2{font-weight:400;fill:var(--steel)}
 /* O corte por baixo é sempre de dia (pavimentos claros): no tema escuro os traços e a letra trocam de tom para continuarem escuros sobre claro */
 @media (prefers-color-scheme:dark){
-  .planta .pl-estrutura{stroke:var(--surface)}
+  .planta :is(.pl-estrutura,.pl-lanco,.pl-degrau){stroke:var(--surface)}
   .planta text{fill:var(--surface);stroke:var(--ink)}
   .planta .pl-m2{fill:var(--concrete-300)}
 }
@@ -361,7 +362,7 @@ a{color:var(--ink)}
           <div class="fichas" data-beat="0"></div>
           <a class="botao" href="mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o">Pedir apresentação</a>
         </div>
-        <figure class="vista" data-estado="0"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-0-escuro-720.webp 720w, img/v2/passo-0-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-0-1280.webp" srcset="img/v2/passo-0-720.webp 720w, img/v2/passo-0-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="Edifício de habitação com painéis solares indicativos na cobertura." decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="0"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-0-escuro-720.webp 720w, img/v2/passo-0-escuro-1280.webp 1280w, img/v2/passo-0-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-0-1280.webp" srcset="img/v2/passo-0-720.webp 720w, img/v2/passo-0-1280.webp 1280w, img/v2/passo-0-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício de habitação com painéis solares indicativos na cobertura." decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-fabrica">
@@ -370,7 +371,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Lajes e painéis pré-fabricados, paredes Baupanel. Menos tempo em obra, custo controlado.</p><p class="cartao-fila" id="fila-1" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="1"></div>
         </div>
-        <figure class="vista" data-estado="1"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-1-escuro-720.webp 720w, img/v2/passo-1-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-1-1280.webp" srcset="img/v2/passo-1-720.webp 720w, img/v2/passo-1-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="Vista explodida: lajes e painéis pré-fabricados e paredes Baupanel, piso a piso. Mobiliário e painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário e fotovoltaico indicativos.</p></noscript></figure>
+        <figure class="vista" data-estado="1"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-1-escuro-720.webp 720w, img/v2/passo-1-escuro-1280.webp 1280w, img/v2/passo-1-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-1-1280.webp" srcset="img/v2/passo-1-720.webp 720w, img/v2/passo-1-1280.webp 1280w, img/v2/passo-1-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Vista explodida: lajes e painéis pré-fabricados e paredes Baupanel, piso a piso. Mobiliário e painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário e fotovoltaico indicativos.</p></noscript></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-piso">
@@ -379,7 +380,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Dois T1 e dois T2, entregues prontos a habitar.</p><p class="cartao-fila" id="fila-2" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="2"></div>
         </div>
-        <figure class="vista" data-estado="2"><div class="quadro"><svg class="planta" style="left:10.67%;top:7.02%;width:78.66%;height:79.32%" viewBox="-9.8 -8.895 19.6 17.79" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes."><rect class="pl-laje" x="-9.6" y="-8.8" width="19.2" height="17.6"></rect><g class="pl-fracao" data-fracao="T1-tras" data-tipo="T1" data-lado="tras"><path class="pl-varanda" d="M-9.6 -8.8L-1.6 -8.8L-1.6 -7.645L-9.6 -7.645Z"></path><path class="pl-area" d="M-9.6 -7.315L-1.6 -7.315L-1.6 -1.4L-5.3 -1.4L-5.3 0L-9.6 0Z"></path><path class="pl-div" d="M-9.6 -7.315L-6.6 -7.315L-6.6 -2.6L-9.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 -2.5L-7.815 -2.5L-7.815 -0.105L-9.6 -0.105Z" data-div="is"></path><path class="pl-div" d="M-6.9 -1.3L-5.3 -1.3L-5.3 -0.105L-6.9 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 -7.315L-1.6 -7.315L-1.6 -1.4L-7.7 -1.4L-7.7 -2.5L-6.5 -2.5Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 -7.315L-1.6 -7.315L-1.6 -6.715L-2.2 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -6.715L-1.6 -6.715L-1.6 -5.515L-2.2 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 -5.515L-1.6 -5.515L-1.6 -4.915L-2.2 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.915L-1.6 -4.915L-1.6 -4.315L-2.2 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.315L-1.6 -4.315L-1.6 -3.715L-2.2 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -3.715L-1.6 -3.715L-1.6 -3.115L-2.2 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 -3.03L-1.6 -3.03L-1.6 -1.4L-1.805 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 -2.5L-9.15 -2.5L-9.15 -1.4L-9.6 -1.4Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 -0.634L-8.951 -0.634L-8.951 -0.12L-9.318 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-tras" data-tipo="T2" data-lado="tras"><path class="pl-varanda" d="M-1.4 -8.8L9.6 -8.8L9.6 -7.645L-1.4 -7.645Z"></path><path class="pl-area" d="M-1.4 -7.315L9.6 -7.315L9.6 0L5.3 0L5.3 -1.4L-1.4 -1.4Z"></path><path class="pl-div" d="M6.6 -7.315L9.6 -7.315L9.6 -2.6L6.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M3.6 -7.315L6.5 -7.315L6.5 -2.6L3.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M7.815 -2.5L9.6 -2.5L9.6 -0.105L7.815 -0.105Z" data-div="is"></path><path class="pl-div" d="M5.3 -1.3L6.9 -1.3L6.9 -0.105L5.3 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 -7.315L3.5 -7.315L3.5 -2.5L7.7 -2.5L7.7 -1.4L-1.4 -1.4Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 -7.315L-0.8 -7.315L-0.8 -6.715L-1.4 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -6.715L-0.8 -6.715L-0.8 -5.515L-1.4 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 -5.515L-0.8 -5.515L-0.8 -4.915L-1.4 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.915L-0.8 -4.915L-0.8 -4.315L-1.4 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.315L-0.8 -4.315L-0.8 -3.715L-1.4 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -3.715L-0.8 -3.715L-0.8 -3.115L-1.4 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 -3.03L-1.195 -3.03L-1.195 -1.4L-1.4 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 -2.485L9.6 -2.485L9.6 -1.385L9.15 -1.385Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 -0.634L9.318 -0.634L9.318 -0.12L8.951 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="-7.315" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="-2.6" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T1-frente" data-tipo="T1" data-lado="frente"><path class="pl-varanda" d="M-9.6 7.645L-1.6 7.645L-1.6 8.8L-9.6 8.8Z"></path><path class="pl-area" d="M-9.6 0L-5.3 0L-5.3 1.4L-1.6 1.4L-1.6 7.315L-9.6 7.315Z"></path><path class="pl-div" d="M-9.6 2.6L-6.6 2.6L-6.6 7.315L-9.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 0.105L-7.815 0.105L-7.815 2.5L-9.6 2.5Z" data-div="is"></path><path class="pl-div" d="M-6.9 0.105L-5.3 0.105L-5.3 1.3L-6.9 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 2.5L-7.7 2.5L-7.7 1.4L-1.6 1.4L-1.6 7.315L-6.5 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 6.715L-1.6 6.715L-1.6 7.315L-2.2 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 5.515L-1.6 5.515L-1.6 6.715L-2.2 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.915L-1.6 4.915L-1.6 5.515L-2.2 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.315L-1.6 4.315L-1.6 4.915L-2.2 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.715L-1.6 3.715L-1.6 4.315L-2.2 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.115L-1.6 3.115L-1.6 3.715L-2.2 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 1.4L-1.6 1.4L-1.6 3.03L-1.805 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 1.4L-9.15 1.4L-9.15 2.5L-9.6 2.5Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 0.12L-8.951 0.12L-8.951 0.634L-9.318 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-frente" data-tipo="T2" data-lado="frente"><path class="pl-varanda" d="M-1.4 7.645L9.6 7.645L9.6 8.8L-1.4 8.8Z"></path><path class="pl-area" d="M-1.4 1.4L5.3 1.4L5.3 0L9.6 0L9.6 7.315L-1.4 7.315Z"></path><path class="pl-div" d="M6.6 2.6L9.6 2.6L9.6 7.315L6.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M3.6 2.6L6.5 2.6L6.5 7.315L3.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M7.815 0.105L9.6 0.105L9.6 2.5L7.815 2.5Z" data-div="is"></path><path class="pl-div" d="M5.3 0.105L6.9 0.105L6.9 1.3L5.3 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 1.4L7.7 1.4L7.7 2.5L3.5 2.5L3.5 7.315L-1.4 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 6.715L-0.8 6.715L-0.8 7.315L-1.4 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 5.515L-0.8 5.515L-0.8 6.715L-1.4 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.915L-0.8 4.915L-0.8 5.515L-1.4 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.315L-0.8 4.315L-0.8 4.915L-1.4 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.715L-0.8 3.715L-0.8 4.315L-1.4 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.115L-0.8 3.115L-0.8 3.715L-1.4 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 1.4L-1.195 1.4L-1.195 3.03L-1.4 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 1.385L9.6 1.385L9.6 2.485L9.15 2.485Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 0.12L9.318 0.12L9.318 0.634L8.951 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="2.6" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="2.5" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-nucleo"><path class="pl-elevador" d="M-5.1 -1.2L-3.1 -1.2L-3.1 1.2L-5.1 1.2Z"></path><path class="pl-patamar" d="M-2.9 -1.19L-0.1 -1.19L-0.1 1.19L-2.9 1.19Z"></path><path class="pl-lanco" d="M1.66 -1.2L3.9 -1.2L3.9 0L1.66 0Z"></path><rect class="pl-degrau" x="1.935" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="-1.2" width="0.01" height="1.2"></rect><path class="pl-lanco" d="M1.66 0L3.9 0L3.9 1.2L1.66 1.2Z"></path><rect class="pl-degrau" x="1.935" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="0" width="0.01" height="1.2"></rect><rect class="pl-estrutura" x="-5.3" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-3.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-5.1" y="-1.4" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-5.1" y="1.2" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-0.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="5.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="0.1" y="-1.4" width="5" height="0.2"></rect><rect class="pl-estrutura" x="0.1" y="1.2" width="5" height="0.2"></rect><rect class="pl-estrutura" x="-2.9" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="-1.4" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-2.9" y="1.19" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="1.19" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="1.19" width="0.125" height="0.21"></rect></g><rect class="pl-estrutura pl-empena" x="-9.8" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura pl-empena" x="9.6" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura" x="-1.6" y="-8.8" width="0.2" height="7.4"></rect><rect class="pl-estrutura" x="-1.6" y="1.4" width="0.2" height="7.4"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="7.315" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="8.865" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="8.865" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="-7.645" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="-8.895" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="-8.895" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="-8.865" width="0.065" height="0.065"></rect><text class="pl-rot" x="-8.1" y="-5.16">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="-5.16">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text><text class="pl-rot" x="-8.1" y="5.18">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="5.18">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text></svg><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-2-escuro-720.webp 720w, img/v2/passo-2-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-2-1280.webp" srcset="img/v2/passo-2-720.webp 720w, img/v2/passo-2-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="Edifício cortado ao nível do primeiro piso, visto de cima, com mobiliário indicativo." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="2"><div class="quadro"><svg class="planta" style="left:10.67%;top:7.02%;width:78.66%;height:79.32%" viewBox="-9.8 -8.895 19.6 17.79" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes."><rect class="pl-laje" x="-9.6" y="-8.8" width="19.2" height="17.6"></rect><g class="pl-fracao" data-fracao="T1-tras" data-tipo="T1" data-lado="tras"><path class="pl-varanda" d="M-9.6 -8.8L-1.6 -8.8L-1.6 -7.645L-9.6 -7.645Z"></path><path class="pl-area" d="M-9.6 -7.315L-1.6 -7.315L-1.6 -1.4L-5.3 -1.4L-5.3 0L-9.6 0Z"></path><path class="pl-div" d="M-9.6 -7.315L-6.6 -7.315L-6.6 -2.6L-9.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 -2.5L-7.815 -2.5L-7.815 -0.105L-9.6 -0.105Z" data-div="is"></path><path class="pl-div" d="M-6.9 -1.3L-5.3 -1.3L-5.3 -0.105L-6.9 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 -7.315L-1.6 -7.315L-1.6 -1.4L-7.7 -1.4L-7.7 -2.5L-6.5 -2.5Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 -7.315L-1.6 -7.315L-1.6 -6.715L-2.2 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -6.715L-1.6 -6.715L-1.6 -5.515L-2.2 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 -5.515L-1.6 -5.515L-1.6 -4.915L-2.2 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.915L-1.6 -4.915L-1.6 -4.315L-2.2 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.315L-1.6 -4.315L-1.6 -3.715L-2.2 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -3.715L-1.6 -3.715L-1.6 -3.115L-2.2 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 -3.03L-1.6 -3.03L-1.6 -1.4L-1.805 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 -2.5L-9.15 -2.5L-9.15 -1.4L-9.6 -1.4Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 -0.634L-8.951 -0.634L-8.951 -0.12L-9.318 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-tras" data-tipo="T2" data-lado="tras"><path class="pl-varanda" d="M-1.4 -8.8L9.6 -8.8L9.6 -7.645L-1.4 -7.645Z"></path><path class="pl-area" d="M-1.4 -7.315L9.6 -7.315L9.6 0L5.3 0L5.3 -1.4L-1.4 -1.4Z"></path><path class="pl-div" d="M6.6 -7.315L9.6 -7.315L9.6 -2.6L6.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M3.6 -7.315L6.5 -7.315L6.5 -2.6L3.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M7.815 -2.5L9.6 -2.5L9.6 -0.105L7.815 -0.105Z" data-div="is"></path><path class="pl-div" d="M5.3 -1.3L6.9 -1.3L6.9 -0.105L5.3 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 -7.315L3.5 -7.315L3.5 -2.5L7.7 -2.5L7.7 -1.4L-1.4 -1.4Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 -7.315L-0.8 -7.315L-0.8 -6.715L-1.4 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -6.715L-0.8 -6.715L-0.8 -5.515L-1.4 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 -5.515L-0.8 -5.515L-0.8 -4.915L-1.4 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.915L-0.8 -4.915L-0.8 -4.315L-1.4 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.315L-0.8 -4.315L-0.8 -3.715L-1.4 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -3.715L-0.8 -3.715L-0.8 -3.115L-1.4 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 -3.03L-1.195 -3.03L-1.195 -1.4L-1.4 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 -2.485L9.6 -2.485L9.6 -1.385L9.15 -1.385Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 -0.634L9.318 -0.634L9.318 -0.12L8.951 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="-7.315" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="-2.6" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T1-frente" data-tipo="T1" data-lado="frente"><path class="pl-varanda" d="M-9.6 7.645L-1.6 7.645L-1.6 8.8L-9.6 8.8Z"></path><path class="pl-area" d="M-9.6 0L-5.3 0L-5.3 1.4L-1.6 1.4L-1.6 7.315L-9.6 7.315Z"></path><path class="pl-div" d="M-9.6 2.6L-6.6 2.6L-6.6 7.315L-9.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 0.105L-7.815 0.105L-7.815 2.5L-9.6 2.5Z" data-div="is"></path><path class="pl-div" d="M-6.9 0.105L-5.3 0.105L-5.3 1.3L-6.9 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 2.5L-7.7 2.5L-7.7 1.4L-1.6 1.4L-1.6 7.315L-6.5 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 6.715L-1.6 6.715L-1.6 7.315L-2.2 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 5.515L-1.6 5.515L-1.6 6.715L-2.2 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.915L-1.6 4.915L-1.6 5.515L-2.2 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.315L-1.6 4.315L-1.6 4.915L-2.2 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.715L-1.6 3.715L-1.6 4.315L-2.2 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.115L-1.6 3.115L-1.6 3.715L-2.2 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 1.4L-1.6 1.4L-1.6 3.03L-1.805 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 1.4L-9.15 1.4L-9.15 2.5L-9.6 2.5Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 0.12L-8.951 0.12L-8.951 0.634L-9.318 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-frente" data-tipo="T2" data-lado="frente"><path class="pl-varanda" d="M-1.4 7.645L9.6 7.645L9.6 8.8L-1.4 8.8Z"></path><path class="pl-area" d="M-1.4 1.4L5.3 1.4L5.3 0L9.6 0L9.6 7.315L-1.4 7.315Z"></path><path class="pl-div" d="M6.6 2.6L9.6 2.6L9.6 7.315L6.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M3.6 2.6L6.5 2.6L6.5 7.315L3.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M7.815 0.105L9.6 0.105L9.6 2.5L7.815 2.5Z" data-div="is"></path><path class="pl-div" d="M5.3 0.105L6.9 0.105L6.9 1.3L5.3 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 1.4L7.7 1.4L7.7 2.5L3.5 2.5L3.5 7.315L-1.4 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 6.715L-0.8 6.715L-0.8 7.315L-1.4 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 5.515L-0.8 5.515L-0.8 6.715L-1.4 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.915L-0.8 4.915L-0.8 5.515L-1.4 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.315L-0.8 4.315L-0.8 4.915L-1.4 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.715L-0.8 3.715L-0.8 4.315L-1.4 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.115L-0.8 3.115L-0.8 3.715L-1.4 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 1.4L-1.195 1.4L-1.195 3.03L-1.4 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 1.385L9.6 1.385L9.6 2.485L9.15 2.485Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 0.12L9.318 0.12L9.318 0.634L8.951 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="2.6" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="2.5" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-nucleo"><path class="pl-elevador" d="M-5.1 -1.2L-3.1 -1.2L-3.1 1.2L-5.1 1.2Z"></path><path class="pl-patamar" d="M-2.9 -1.19L-0.1 -1.19L-0.1 1.19L-2.9 1.19Z"></path><path class="pl-lanco" d="M1.66 -1.2L3.9 -1.2L3.9 0L1.66 0Z"></path><rect class="pl-degrau" x="1.935" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="-1.2" width="0.01" height="1.2"></rect><path class="pl-lanco" d="M1.66 0L3.9 0L3.9 1.2L1.66 1.2Z"></path><rect class="pl-degrau" x="1.935" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="0" width="0.01" height="1.2"></rect><rect class="pl-estrutura" x="-5.3" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-3.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-5.1" y="-1.4" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-5.1" y="1.2" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-0.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="5.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="0.1" y="-1.4" width="5" height="0.2"></rect><rect class="pl-estrutura" x="0.1" y="1.2" width="5" height="0.2"></rect><rect class="pl-estrutura" x="-2.9" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="-1.4" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-2.9" y="1.19" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="1.19" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="1.19" width="0.125" height="0.21"></rect></g><rect class="pl-estrutura pl-empena" x="-9.8" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura pl-empena" x="9.6" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura" x="-1.6" y="-8.8" width="0.2" height="7.4"></rect><rect class="pl-estrutura" x="-1.6" y="1.4" width="0.2" height="7.4"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="7.315" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="8.865" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="8.865" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="-7.645" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="-8.895" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="-8.895" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="-8.865" width="0.065" height="0.065"></rect><text class="pl-rot" x="-8.1" y="-5.16">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="-5.16">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text><text class="pl-rot" x="-8.1" y="5.18">T1<tspan class="pl-m2" x="-8.1" dy="1.3em">66 m²</tspan></text><text class="pl-rot" x="8.1" y="5.18">T2<tspan class="pl-m2" x="8.1" dy="1.3em">87 m²</tspan></text></svg><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-2-escuro-720.webp 720w, img/v2/passo-2-escuro-1280.webp 1280w, img/v2/passo-2-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-2-1280.webp" srcset="img/v2/passo-2-720.webp 720w, img/v2/passo-2-1280.webp 1280w, img/v2/passo-2-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício cortado ao nível do primeiro piso, visto de cima, com mobiliário indicativo." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário indicativo.</p></noscript></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-mede">
@@ -388,7 +389,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Sensores e plataforma de gestão incluídos. O aviso chega antes do problema.</p><p class="cartao-fila" id="fila-3" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="3"></div>
         </div>
-        <figure class="vista" data-estado="3"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-3-escuro-720.webp 720w, img/v2/passo-3-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-3-1280.webp" srcset="img/v2/passo-3-720.webp 720w, img/v2/passo-3-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="Sensores em disposição indicativa: na cobertura, nas juntas entre lajes e nas fachadas das casas. Painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Sensores e fotovoltaico indicativos.</p></noscript></figure>
+        <figure class="vista" data-estado="3"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-3-escuro-720.webp 720w, img/v2/passo-3-escuro-1280.webp 1280w, img/v2/passo-3-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-3-1280.webp" srcset="img/v2/passo-3-720.webp 720w, img/v2/passo-3-1280.webp 1280w, img/v2/passo-3-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Sensores em disposição indicativa: na cobertura, nas juntas entre lajes e nas fachadas das casas. Painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Sensores e fotovoltaico indicativos.</p></noscript></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-sol">
@@ -397,7 +398,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Isolamento, ventilação mecânica e bomba de calor. O sol da cobertura é de todas as casas.</p><p class="cartao-fila" id="fila-4" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="4"></div>
         </div>
-        <figure class="vista" data-estado="4"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-4-escuro-720.webp 720w, img/v2/passo-4-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-4-1280.webp" srcset="img/v2/passo-4-720.webp 720w, img/v2/passo-4-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="4"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-4-escuro-720.webp 720w, img/v2/passo-4-escuro-1280.webp 1280w, img/v2/passo-4-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-4-1280.webp" srcset="img/v2/passo-4-720.webp 720w, img/v2/passo-4-1280.webp 1280w, img/v2/passo-4-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-blocos">
@@ -406,7 +407,7 @@ a{color:var(--ink)}
           <div class="frase"><p class="lead">Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.</p><p class="cartao-fila" id="fila-5" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="5"></div>
         </div>
-        <figure class="vista" data-estado="5"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-5-escuro-720.webp 720w, img/v2/passo-5-escuro-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw"><img src="img/v2/passo-5-1280.webp" srcset="img/v2/passo-5-720.webp 720w, img/v2/passo-5-1280.webp 1280w" sizes="(max-width: 899px) calc(100vw - 32px), 56vw" width="1280" height="1152" alt="O mesmo edifício repetido, com painéis solares indicativos: um bloco encostado ao lado e uma fila de blocos atrás." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="5"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-5-escuro-720.webp 720w, img/v2/passo-5-escuro-1280.webp 1280w, img/v2/passo-5-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-5-1280.webp" srcset="img/v2/passo-5-720.webp 720w, img/v2/passo-5-1280.webp 1280w, img/v2/passo-5-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="O mesmo edifício repetido, com painéis solares indicativos: um bloco encostado ao lado e uma fila de blocos atrás." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
       </section>
     </div>
   </div>
@@ -512,16 +513,17 @@ a{color:var(--ink)}
   var AVISOS = ['Fotovoltaico indicativo.', 'Mobiliário e fotovoltaico indicativos.', 'Mobiliário indicativo.', 'Sensores e fotovoltaico indicativos.', 'Fotovoltaico indicativo.', 'Fotovoltaico indicativo.'];
   var K_PLANTA = 2;
   /* Cartazes: o mesmo edifício renderizado em cada passo pela própria página, para quem não tem WebGL e enquanto os quadros fixos
-     se desenham. Imagens com fundo transparente, 1280 por 1152 e 720 por 648; o fecho tem o seu, largo. O esboço de carga é o passo 0
-     sem o chão, para o chão do 3D entrar sem contorno duplo. */
+     se desenham. Imagens com fundo transparente, 1600 por 1440, 1280 por 1152 e 720 por 648 (nítidas a 3x num telemóvel e a 2x num
+     portátil); o fecho tem o seu, largo. O esboço de carga é o passo 0 sem o chão, para o chão do 3D entrar sem contorno duplo.
+     sizes: a largura da figura nos quadros fixos (uma coluna no telemóvel; sete doze avos, depois das margens e do intervalo, no ecrã largo) */
   var IMG = 'img/v2/', CART = {w: 1280, h: 1152};
   /* Cartazes em dois tons: o escuro tem o chão e a luz do tema escuro */
   function sufixo() { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? '-escuro' : ''; }
   function cartaz(k, alt, nome) {
     var im = no('img'), n = IMG + (nome || 'passo-') + k + sufixo();
     im.src = n + '-1280.webp';
-    im.srcset = n + '-720.webp 720w, ' + n + '-1280.webp 1280w';
-    im.sizes = '(max-width: 899px) calc(100vw - 32px), 56vw';
+    im.srcset = n + '-720.webp 720w, ' + n + '-1280.webp 1280w, ' + n + '-1600.webp 1600w';
+    im.sizes = '(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)';
     im.width = CART.w; im.height = CART.h; im.alt = alt; im.decoding = 'async';
     if (k) im.loading = 'lazy';
     return im;
@@ -600,11 +602,9 @@ a{color:var(--ink)}
       });
     }
     /* Mobiliário do primeiro piso, em todas as frações (geometria.js): as peças do projeto e as indicativas. Fica com a laje na vista explodida.
-       Os eletrodomésticos escuros (televisão, placa) e a cuba têm material próprio */
+       O material sai do papel de cada peça em materiais.js: televisão e placa em vidro escuro, cuba em alumínio, os outros eletrodomésticos claros */
     (typeof G.mobiliario === 'function' ? G.mobiliario(1) : []).forEach(function (mv) {
-      var m = mv.papel;
-      if (/televis|placa/.test(mv.nome)) m = 'ecra'; else if (/cuba/.test(mv.nome)) m = 'alu';
-      elem({id: mv.id, grupo: 'mobiliario', papel: mv.papel, mat: m, f: 1, parte: 'laje', base: G.baseLaje(1), c: assente(mv, 1), dentro: true});
+      elem({id: mv.id, grupo: 'mobiliario', papel: mv.papel, mat: papelDe(mv), f: 1, parte: 'laje', base: G.baseLaje(1), c: assente(mv, 1), dentro: true});
     });
     /* Sensores: humidade na parede branca das casas da frente e na cobertura, juntas no bordo das lajes da frente.
        p em metros, com y a contar da face inferior da laje do piso (como as caixas). Os sensores não estão no projeto:
@@ -1029,8 +1029,10 @@ a{color:var(--ink)}
   }
   /* Quadros fixos (movimento reduzido, sem WebGL, sem bibliotecas, contexto perdido). Primeiro, logo, o cartaz de cada passo no seu lugar,
      que já tem a proporção certa (a página não salta). Com WebGL, um motor de passagem redesenha depois cada passo, um por tarefa,
-     a começar pelo que está à vista, e o fundo do fecho no fim; depois é libertado. As telas desenham-se na largura do escalão de cima
-     e encolhem: só se refazem quando a largura muda de escalão ou o tema muda. */
+     a começar pelo que está à vista, e o fundo do fecho no fim; depois é libertado. Cada quadro desenha-se na largura exata da figura,
+     à densidade do ecrã (o orçamento de píxeis do módulo): um píxel da imagem para um píxel do ecrã, sem reamostrar. Só se refaz
+     quando a largura muda de escalão ou o tema muda; entre escalões a imagem acompanha a figura. Depois de desenhado, o quadro passa
+     a imagem PNG e a tela solta-se (ver largarTela). */
   var ESCALOES = [360, 480, 600, 720, 860, 1024, 1280, 1600, 2048], RAZAO = 0.9;
   function escalao(w) { for (var i = 0; i < ESCALOES.length; i++) if (w <= ESCALOES[i]) return ESCALOES[i]; return ESCALOES[ESCALOES.length - 1]; }
   var vistasFirma = '', fila = null, plantaFr = 0;
@@ -1085,12 +1087,13 @@ a{color:var(--ink)}
       if (!q.quente) { q.quente = true; aquecer(POLI_MAT.papeis.exterior.concat(['chao'], INTERIOR), function () { proximo(q); }); return; }
       if (!q.mt) { q.mt = Motor(no('canvas')); proximo(q); return; }
       if (q.n < q.ordem.length) {
-        var i = q.ordem[q.n++], fig = q.figs[i], k = +fig.getAttribute('data-estado'), w = q.es[i], qd = moldura(fig), im = qd.querySelector('img');
-        var cv = q.mt.foto(k, w, Math.round(w * RAZAO));
+        var i = q.ordem[q.n++], fig = q.figs[i], k = +fig.getAttribute('data-estado'), qd = moldura(fig), im = qd.querySelector('img');
+        var w = Math.round(fig.getBoundingClientRect().width) || q.es[i], cv = q.mt.foto(k, w, Math.round(w * RAZAO));
         cv.setAttribute('role', 'img');
         cv.setAttribute('aria-label', DESC[k]);
         if (im) qd.replaceChild(cv, im); else qd.insertBefore(cv, qd.firstChild);
         fig.setAttribute('data-pronto', '');
+        largarTela(cv, DESC[k]);
         proximo(q);
         return;
       }
@@ -1104,6 +1107,27 @@ a{color:var(--ink)}
     }
   }
   function pararFila() { var q = fila; fila = null; if (q && q.mt) { q.mt.libertar(); q.mt = null; } }
+  /* A tela de um quadro fixo passa a imagem PNG (sem perdas, os mesmos píxeis) e é solta: os seis quadros à densidade inteira eram
+     cerca de 25 MB de telas no telemóvel e 64 MB no portátil, sempre na memória; uma imagem fora do ecrã pode ser largada e
+     descodificada outra vez. Troca só depois de descodificada, sem piscar. Sem toBlob, fica a tela. */
+  function largarTela(cv, alt) {
+    if (!cv.toBlob || !window.URL || !URL.createObjectURL) return;
+    cv.toBlob(function (b) {
+      if (!b || !cv.parentNode) { if (!cv.parentNode) cv.width = cv.height = 0; return; }
+      var im = no('img'), u = URL.createObjectURL(b);
+      im.alt = alt; im.width = cv.width; im.height = cv.height;
+      im.setAttribute('data-gl', '');
+      function trocar() {
+        URL.revokeObjectURL(u);
+        if (!cv.parentNode) { cv.width = cv.height = 0; return; }
+        cv.parentNode.replaceChild(im, cv);
+        cv.width = cv.height = 0;
+      }
+      im.src = u;
+      if (im.decode) im.decode().then(trocar, function () { URL.revokeObjectURL(u); });
+      else { im.onload = trocar; im.onerror = function () { URL.revokeObjectURL(u); }; }
+    }, 'image/png');
+  }
   function fundoGL(mt) {
     if (!fundo || mqEstreito.matches) return;
     var w = fundo.clientWidth, h = fundo.clientHeight;
@@ -1111,6 +1135,7 @@ a{color:var(--ink)}
     var cv = mt.foto(ULT, w, h, {m: [0.08, 0.16, 0.08, 0.16], pr: 1});
     fundo.textContent = '';
     fundo.appendChild(cv);
+    largarTela(cv, '');
     fundoFirma = temaAtual() + ':gl';
   }
   /* Versão viva: a planta volta ao palco, sem estilos, até o guião a colocar */
@@ -1176,68 +1201,28 @@ a{color:var(--ink)}
      ficam curtas e a planta lê-se; a luz e o ambiente não se refazem.
      As cores de interface (enchimento, sensores, luz que varre os painéis) saem exatas, sem o tom de filme. */
   var SOL = {az: 135, el: 48, corte: 85};
-  /* Painéis pré-fabricados (empenas, frentes de laje, núcleo) mais escuros do que no módulo e com um pouco mais de luz de céu: ao sol,
-     o betão cinzento natural fica bem abaixo do reboco branco em vez de se confundir com ele, e à sombra não escurece mais do que antes */
-  var PAINEL = {cor: 0.5, ceu: 1.6};
-  /* Relva: com o tom de filme, a relva escura à sombra caía quase a preto (o pavimento à sombra fica num terço da luz, a relva ficava
-     num vigésimo). A luz de céu da relva sobe até a relva à sombra ficar perto de 40 % da relva ao sol, como numa fotografia.
-     No tema escuro a relva fica mais transparente, para não fazer um halo claro sobre o fundo escuro. Cantos do passeio quase retos. */
-  var RELVA = {luz: 4, escuro: 0.4, raio: 0.3};
+  /* O aspeto é todo do módulo, igual na plataforma: cor do painel pré-fabricado, luz e exposição, chão e relva (luz de céu, opacidade
+     no tema escuro, cantos do passeio), rede, vidro e eletrodomésticos. A página não afina materiais do módulo. */
   function Motor(canvas) {
-    var T = THREE, MAT = POLI_MAT, geos = [], extra = [], C = {}, W = 1, H = 1, firma = '', anelFirma = '', completo = false, fator = 1;
-    var sombraSuja = false, nSombra = 0, stSombra = null, texChao = [], redes = [], redeLisa = null, lisa = false;
+    var T = THREE, MAT = POLI_MAT, geos = [], C = {}, W = 1, H = 1, firma = '', anelFirma = '', completo = false, fator = 1;
+    var sombraSuja = false, nSombra = 0, stSombra = null, lisa = false;
     var ren = new T.WebGLRenderer({canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
     ren.setClearColor(0x000000, 0);
-    /* A biblioteca 3D guarda ao nível do módulo peças que todos os renderizadores usam (a caixa de fundo e os planos do PMREM, a geometria
-       dos sprites). Cada renderizador fica preso a elas pelos seus ouvintes de dispose. Anotam-se aqui e, no fim, solta-se este. */
-    var soltosG = [], soltosM = [], render0 = ren.render;
-    ren.render = function (o, c) {
-      if (o && o.isMesh && o.parent === null) {
-        if (soltosG.indexOf(o.geometry) < 0) soltosG.push(o.geometry);
-        if (soltosM.indexOf(o.material) < 0) soltosM.push(o.material);
-      }
-      return render0.call(this, o, c);
-    };
-    var P = MAT.configurar(ren, {qualidade: MAT.qualidade(), sombraManual: true}), PR = ren.getPixelRatio();
+    var P = MAT.configurar(ren, {qualidade: MAT.qualidade(), sombraManual: true});
     var cena = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 700), tema = temaAtual();
     var amb = MAT.ambiente(T, ren, cena, {azimute: SOL.az, elevacao: SOL.el, tema: tema, limites: {x: G.limites.x, z: G.limites.z, base: 0, topo: TOPO}});
     var M = MAT.materiais(T, {papeis: MAT.papeis.exterior});
-    if (M.painel) { M.painel.color.multiplyScalar(PAINEL.cor); M.painel.envMapIntensity *= PAINEL.ceu; }
     var corte = MAT.corte(T);
+    /* Chão do módulo com as opções por omissão (relva, tema escuro sem halo, cantos quase retos); o anel do pavimento e o desvanecer
+       acertam-se a cada quadro pelo enquadramento (anel) */
     var chao = MAT.chao(T, {limites: G.limites, y: NV.terreno - G.baseLaje(0), margem: 0, tema: tema});
-    var UR = {luz: {value: RELVA.luz}, alfa: {value: 1}, raio: {value: RELVA.raio}};
-    afinarChao(chao.material);
     cena.add(chao.malha);
-    /* Acrescenta ao chão do módulo a luz de céu da relva, a transparência da relva no tema escuro e o raio dos cantos; se o módulo mudar
-       e o remendo não encaixar, o chão fica como o módulo o desenha. Guarda também as texturas do chão, para as largar no fim. */
-    function afinarChao(m) {
-      var antes = m.onBeforeCompile, chave = m.customProgramCacheKey;
-      m.onBeforeCompile = function (sh, r) {
-        if (antes) antes.call(this, sh, r);
-        ['uPav', 'uRelva'].forEach(function (n) { var t = sh.uniforms[n] && sh.uniforms[n].value; if (t && texChao.indexOf(t) < 0) texChao.push(t); });
-        if (sh.fragmentShader.indexOf('float mRel') < 0 || sh.fragmentShader.indexOf('#include <aomap_fragment>') < 0) return;
-        sh.uniforms.uRelvaLuz = UR.luz;
-        sh.uniforms.uRelvaAlfa = UR.alfa;
-        if (sh.uniforms.uRaio) sh.uniforms.uRaio = UR.raio;
-        sh.fragmentShader = 'uniform float uRelvaLuz;\nuniform float uRelvaAlfa;\n' + sh.fragmentShader.replace('#include <aomap_fragment>',
-          '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= mix( 1.0, uRelvaLuz, mRel );\ndiffuseColor.a *= mix( 1.0, uRelvaAlfa, mRel );');
-      };
-      m.customProgramCacheKey = function () { return (chave ? chave.call(this) : '') + '+relva'; };
-      m.needsUpdate = true;
-    }
-    function lin(r, g, b) { return new T.Color(r / 255, g / 255, b / 255).convertSRGBToLinear(); }
-    /* Materiais que materiais.js ainda não tem: eletrodomésticos claros e ecrãs (televisão, placa), indicativos como o resto do mobiliário */
-    var LOCAIS = {
-      eletro: function () { return new T.MeshStandardMaterial({color: lin(228, 229, 229), roughness: 0.3, metalness: 0.05}); },
-      ecra: function () { return new T.MeshStandardMaterial({color: lin(28, 29, 31), roughness: 0.18, metalness: 0.1}); }
-    };
     var matEnc = MAT.ui(T, new T.MeshBasicMaterial({transparent: true, depthWrite: false}));
     MAT.cortar(matEnc, corte, {tampa: false});
     var mats = {enchimento: matEnc};
     function mat(k) {
       if (mats[k]) return mats[k];
       var m = M.obter(k);
-      if (!m && LOCAIS[k]) { m = LOCAIS[k](); m.userData.indicativo = true; m.userData.papel = k; extra.push(m); }
       if (!m) m = M.obter('lacado');
       MAT.cortar(m, corte);
       mats[k] = m;
@@ -1261,7 +1246,6 @@ a{color:var(--ink)}
       MAT.preparar(m, e.mat);
       if (e.mat === 'pavInt') m.castShadow = false;
       if (e.mat === 'enchimento') { m.castShadow = m.receiveShadow = false; m.renderOrder = 1; }
-      if (e.mat === 'rede') redes.push(m);
       m.e = e; m.b = b;
       if (e.alto) prepararAlto(m);
       cena.add(m);
@@ -1304,29 +1288,11 @@ a{color:var(--ink)}
       principais = principais.concat(agrupar(EL.filter(function (e) { return e.dentro; })));
       firma = '';
     }
-    /* Rede das varandas e da cobertura: de longe, os losangos ficam abaixo de três píxeis e o desenho dá moiré. Aí a rede passa a
-       translúcida lisa, com a mesma cobertura média (58 % de metal, o que os mipmaps da malha dão de longe), e deixa de fazer a sombra
-       recortada, que a essa escala se lia como grão. De perto volta a malha verdadeira. */
-    function lodRede(cm, pr) {
-      var malhaR = mats.rede;
-      if (!malhaR || !malhaR.alphaMap) return;
-      var l = 0.025 * Math.max(0.2, cm.ce) / cm.k * pr < 3;
-      if (l === lisa) return;
-      lisa = l;
-      if (l && !redeLisa) {
-        redeLisa = new T.MeshStandardMaterial({color: malhaR.color.clone(), roughness: malhaR.roughness, metalness: malhaR.metalness,
-          side: T.DoubleSide, transparent: true, depthWrite: false, opacity: 0.58});
-        redeLisa.envMapIntensity = malhaR.envMapIntensity;
-        redeLisa.userData.semTampa = true;
-        MAT.cortar(redeLisa, corte);
-        extra.push(redeLisa);
-      }
-      redes.forEach(function (m) {
-        m.material = l ? redeLisa : malhaR;
-        m.customDepthMaterial = l ? undefined : malhaR.userData.profundidade;
-        m.castShadow = !l && !(m.b && P.q === 'baixa');
-      });
-      sombraSuja = true;
+    /* Rede das varandas e da cobertura: a regra do módulo, a mesma da plataforma. De longe (losangos abaixo de três píxeis do aparelho)
+       passa a lisa, sem moiré nem a sombra recortada; de perto volta a malha. Quando troca, o mapa de sombras refaz-se. Depois de apontar a câmara. */
+    function rede() {
+      var l = MAT.lodRede(M, cam, ren);
+      if (l !== lisa) { lisa = l; sombraSuja = true; }
     }
     /* Luz que varre a cobertura quando os painéis acendem: uma folha fina por cima dos painéis e da malha, entre as empenas */
     var geoLuz = new T.BoxGeometry(1, 1, 1), matLuz = MAT.ui(T, new T.MeshBasicMaterial({transparent: true, depthWrite: false, opacity: 0}));
@@ -1353,7 +1319,6 @@ a{color:var(--ink)}
       var cs = getComputedStyle(raiz), t = temaAtual();
       ['surface', 'concrete-300', 'steel', 'ink', 'orange', 'sky'].forEach(function (n) { C[n] = cs.getPropertyValue('--' + n).trim(); });
       if (t !== tema) { tema = t; amb.estado.el = SOL.el; amb.definirTema(t); chao.definirTema(t); anelFirma = ''; firma = ''; }
-      UR.alfa.value = t === 'escuro' ? RELVA.escuro : 1;
       corte.cor(t === 'escuro' ? C['concrete-300'] : C.steel);
       matEnc.color.copy(MAT.corUI(T, C.orange));
       matEnc.opacity = parseFloat(cs.getPropertyValue('--enchimento')) || 0.32;
@@ -1362,14 +1327,16 @@ a{color:var(--ink)}
       quadrado(texH, C.sky); quadrado(texE, C.ink);
     }
     cores();
-    function tamanho(w, h) { W = Math.max(1, w); H = Math.max(1, h); ren.setSize(W, H, false); }
-    /* Resolução da tela em relação ao teto do perfil: o guião baixa-a em movimento quando os quadros demoram e volta a 1 parado */
+    /* Resolução da tela: a do orçamento de píxeis do módulo para o tamanho da tela (a densidade inteira do ecrã numa tela pequena,
+       até 3x no telemóvel; uma tela grande desce até caber no orçamento). fator: fração dessa resolução que o guião pede em movimento
+       quando os quadros demoram; nunca abaixo de 1x do ecrã, e parado volta a 1 (resolução inteira) */
+    function dimensionar() { MAT.dimensionar(ren, W, H, fator < 1 ? {movimento: fator} : null); }
+    function tamanho(w, h) { W = Math.max(1, w); H = Math.max(1, h); dimensionar(); }
     function resolucao(f) {
       f = Math.max(0.5, Math.min(1, Math.round(f * 8) / 8));
       if (f === fator) return;
       fator = f;
-      ren.setPixelRatio(PR * f);
-      ren.setSize(W, H, false);
+      dimensionar();
     }
     function pousar(m, t) {
       m.visible = !!t && t.sy > 0.003;
@@ -1451,32 +1418,32 @@ a{color:var(--ink)}
     function desenhar(s, estreito, mov) {
       var st = estado(s, estreito), cm = camara(st, W, H, estreito);
       posar(st, cm);
-      lodRede(cm, ren.getPixelRatio());
+      apontar(cm, W, H);
+      rede();
       sombra(!mov);
       anel(st, cm, W, H, estreito ? 'b' : '');
-      apontar(cm, W, H);
       ren.render(cena, cam);
       return st;
     }
-    /* Quadro fixo de um passo (ou do fecho) numa tela 2D própria: sem animação, com o anel do chão dentro do quadro.
+    /* Quadro fixo de um passo (ou do fecho) numa tela 2D própria: sem animação, com o anel do chão dentro do quadro, à resolução
+       inteira do orçamento para o tamanho do quadro (ou, com o2.pr, a essa densidade fixa).
        Muda o tamanho do renderizador; o motor da página volta ao seu com medir() e redesenha na mesma tarefa. */
     function foto(k, w, h, o2) {
       o2 = o2 || {};
       var st = estado(k, false);
       st.m = o2.m || MARG_P; st.foco = 0;
-      if (o2.pr) ren.setPixelRatio(o2.pr);
-      tamanho(w, h);
+      W = Math.max(1, w); H = Math.max(1, h); fator = 1;
+      if (o2.pr) { ren.setPixelRatio(o2.pr); ren.setSize(W, H, false); } else dimensionar();
       var cm = camara(st, w, h, false);
       posar(st, cm);
-      lodRede(cm, ren.getPixelRatio());
+      apontar(cm, w, h);
+      rede();
       sombra(true);
       anel(st, cm, w, h, 'edcb');
-      apontar(cm, w, h);
       ren.render(cena, cam);
       var cv = document.createElement('canvas');
       cv.width = ren.domElement.width; cv.height = ren.domElement.height;
       cv.getContext('2d').drawImage(ren.domElement, 0, 0);
-      if (o2.pr) ren.setPixelRatio(PR * fator);
       return cv;
     }
     function medir(w, h) { tamanho(w, h); anelFirma = ''; }
@@ -1499,18 +1466,19 @@ a{color:var(--ink)}
       var tex = [];
       function junta(t) { if (t && t.isTexture && tex.indexOf(t) < 0) tex.push(t); }
       Object.keys(mats).forEach(function (k) {
-        var m = mats[k], d = m.userData.profundidade;
-        ['map', 'roughnessMap', 'bumpMap', 'metalnessMap', 'alphaMap'].forEach(function (n) { junta(m[n]); });
+        var m = mats[k], d = m.userData.profundidade, l = m.userData.lod;
+        ['map', 'roughnessMap', 'metalnessMap', 'alphaMap'].forEach(function (n) { junta(m[n]); });
         if (d) junta(d.alphaMap);
+        /* A rede lisa não tem alphaMap: a textura da malha fica no nível de detalhe */
+        if (l) junta(l.alfa);
       });
-      texChao.forEach(junta);
+      chao.texturas.forEach(junta);
       tex.forEach(function (t) { t.dispose(); });
       geos.forEach(function (g) { g.dispose(); });
+      /* A geometria dos sprites é partilhada pela biblioteca 3D; a caixa de fundo do PMREM solta-a amb.libertar() */
       if (spr.length) spr[0].geometry.dispose();
-      soltosG.forEach(function (g) { if (g && g.dispose) g.dispose(); });
-      soltosM.forEach(function (m) { if (m && m.dispose) m.dispose(); });
       M.libertar();
-      extra.concat([matEnc, matLuz, matH, matE, texH, texE]).forEach(function (m) { m.dispose(); });
+      [matEnc, matLuz, matH, matE, texH, texE].forEach(function (m) { m.dispose(); });
       chao.libertar(); amb.libertar();
       ren.dispose();
       var gl = ren.getContext();
@@ -1584,7 +1552,8 @@ a{color:var(--ink)}
     plantaVisivel = true;
   }
   /* Resolução adaptada: em movimento contínuo, se o intervalo entre quadros passa de cerca de 30 por segundo, a tela desce
-     de resolução (até metade do teto do perfil) e sobe outra vez quando há folga; parado, um quadro nítido à resolução inteira */
+     de resolução (até metade da resolução inteira do orçamento, nunca abaixo de 1x do ecrã) e sobe outra vez quando há folga;
+     parado, um quadro nítido à resolução inteira */
   var rit = {ini: 0, s: 0, n: 0, ema: 0, f: 1}, tNitido = 0, nitido = false;
   function ritmo(t) {
     var d = t - rit.ini, mov = Math.abs(o.s - rit.s) > 1e-6;
@@ -1616,7 +1585,8 @@ a{color:var(--ink)}
     var t0 = performance.now(), mov = !nitido && !primeiro && Math.abs(o.s - sAntes) > 1e-6;
     sAntes = o.s;
     if (nitido || primeiro) { rit.ini = t0; rit.s = o.s; rit.n = 0; } else ritmo(t0);
-    motor.resolucao(nitido || primeiro ? 1 : rit.f);
+    /* Um quadro parado (tema, tamanho, letra carregada) sai logo à resolução inteira; rit.f fica para o movimento seguinte */
+    motor.resolucao(nitido || primeiro || !mov ? 1 : rit.f);
     var st = motor.desenhar(o.s, mqEstreito.matches, mov);
     clearTimeout(tNitido);
     /* Parado: um quadro nítido à resolução inteira e com a sombra em dia */
