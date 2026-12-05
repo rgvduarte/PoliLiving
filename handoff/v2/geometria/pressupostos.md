@@ -129,3 +129,48 @@ Divisões do piso tipo (áreas calculadas, sem área rotulada no PDF):
 - Planta do piso 0 (folha 2): átrio, armários, fração da frente direita, alpendre, patamar, degrau e rampa sobrepostos à folha, sem desvios visíveis.
 - Alçado principal (folha 7): pavimentos, bandas de malha (com a interrupção no alpendre), banda da cobertura, vãos, porta de entrada, pilaretes e rampa sobrepostos à folha, sem desvios visíveis.
 - Alçado lateral esquerdo (folha 10): as 8 juntas verticais coincidem com as linhas do desenho.
+
+## 9. Mobiliário indicativo
+
+`G.mobiliario(n, opc)` devolve o mobiliário do piso n em caixas no formato de `G.caixas()`, no grupo `mobiliario`, para os cortes mobilados da landing e da plataforma. Não muda as caixas, as frações nem as plantas do módulo. Opções: `fracao` (id ou lista), `indicativos: false` (só o projeto), `varandas: false`. Papéis: tecido, madeira, lacado, colchao, louca, vegetal, eletro.
+
+Peças do projeto (`projeto: true`, `alturaIndicativa: true`): a planta é a da folha 3; só a altura é indicativa.
+
+| Peça | Altura (m) | Papel |
+|---|---|---|
+| Módulos de cozinha (bancadas, lava-loiça, placa) | 0 a 0,86 | lacado |
+| Máquina de lavar roupa | 0 a 0,86 | eletro |
+| Tampo contínuo sobre os módulos, sem o frigorífico | 0,86 a 0,90 | madeira |
+| Cuba e placa à face do tampo | 0,90 a 0,906 | eletro |
+| Frigorífico | 0 a 1,85 | eletro |
+| Armário de entrada | 0 a 2,20 | lacado |
+| Bancada de lavatório, suspensa | 0,76 a 0,80 | lacado |
+| Lavatório (círculo de 0,40 m, em quadrado) | 0,80 a 0,85 | louca |
+| Sanita | 0 a 0,40 | louca |
+
+- O círculo de rotação de 1,50 m não é peça. Fica livre de mobiliário indicativo. No desenho já toca na bancada suspensa do lavatório e na sanita.
+- No desenho o frigorífico entra 1,5 cm no remate da cozinha. O módulo recorta as peças do projeto pela face da parede quando entram até 3 cm.
+- Piso 0, frente direita: a folha 2 desenha cozinha, armário de entrada e louças, mas o JSON mestre não os tem em polígono. O gerador põe-nos em `dados.piso0.fracaoFrenteDireita` (`moveisDerivados`, `portasDerivadas`, `portaEntrada`). Cozinha, louças e portas interiores são o espelho do T1 da frente; a cozinha encosta à parede do átrio e coincide com a zona da nota do JSON mestre. O armário de entrada (x 1,625 a 3,255; z 2,79 a 3,015; portas para -z) foi lido nos vetores da folha 2. O remate de 0,10 m atrás dele (z 3,015 a 3,115) também está na folha 2, mas não entra nas paredes para não mudar as caixas. `fracoes(0)` e as plantas ficam como estavam. Por validar.
+
+Peças indicativas (`indicativo: true`), que o projeto não desenha:
+
+| Divisão | Peça e posição | Planta (m) | Altura (m) |
+|---|---|---|---|
+| Quarto junto à empena | Cama de casal com a cabeceira estofada contra a empena; estrado, colchão, colcha e duas almofadas | 1,60 x 2,00, cabeceira 0,08 | estrado 0,30; colchão 0,52; cabeceira 1,10 |
+| | Duas mesas de cabeceira | 0,40 x 0,45 | 0,50 |
+| | Roupeiro contra a parede da instalação sanitária, até à porta; 0,95 m livres à frente | 1,90 x 0,60 | 2,20 |
+| Quarto central do T2 | Cama de solteiro encostada à parede do outro quarto, cabeceira na parede do corredor | 0,90 x 2,00, cabeceira 0,06 | colchão 0,50; cabeceira 0,95 |
+| | Mesa de cabeceira | 0,40 x 0,40 | 0,50 |
+| | Secretária na fachada, ao lado da porta de sacada, e cadeira | 1,20 x 0,60; 0,44 x 0,44 | 0,75; costas 0,88 |
+| Sala | Móvel de televisão e televisão na fachada, ao lado da porta de sacada | 1,20 x 0,40; 1,10 x 0,05 | 0,45; 1,10 |
+| | Planta em vaso no canto da fachada | vaso 0,30; folhagem 0,42 | 1,35 |
+| | Tapete fino; mesa baixa assente nele | 1,45 x 1,30; 1,00 x 0,50 | 0,012; 0,40 |
+| | Sofá virado para a televisão: assento, costas e dois braços | 1,80 x 0,85 | assento 0,44; costas 0,84 |
+| | Mesa de jantar entre o sofá e o corredor, a caminho da cozinha; quatro cadeiras | 1,20 x 0,80; 0,44 x 0,44 | 0,75; costas 0,88 |
+| Varanda | Mesa pequena e duas cadeiras no topo junto à empena, para lá da última porta | 0,60 x 0,60; 0,44 x 0,44 | 0,73 |
+
+- A sala arruma-se a partir da divisória do quarto, que é cega desse lado. A faixa do lado da cozinha fica livre do corredor às portas de sacada: 0,95 m junto ao sofá e 1,25 m junto à mesa. No T2 e na frente direita do piso 0 a disposição é a mesma, em espelho.
+- Aos pés da cama de casal ficam 0,92 m livres até à divisória da sala.
+- A fração da frente direita do piso 0 está desenhada com um só quarto e é mobilada assim (ver questão 2).
+
+Verificado por código, em todos os pisos e frações: nenhuma peça entra nas paredes interiores, nas paredes de fachada (face interior a ±7,315), nas empenas (|x| > 9,60), na parede central, no núcleo, no átrio, nas coretes ou noutra peça (em 3D: a mesa baixa assenta no tapete e as cadeiras entram 0,15 m sob o tampo, abaixo dele); o quadrado de abertura de cada porta interior e de entrada fica livre dos dois lados da parede; ficam 0,90 m livres à frente de cada vão de fachada, dentro e na varanda; os círculos de rotação ficam livres; há passagem de 0,90 m da porta de entrada a todas as portas e vãos de cada fração.
