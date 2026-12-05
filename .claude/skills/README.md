@@ -12,6 +12,7 @@ Pastas isoladas copiadas dos repositórios de origem (nunca packs inteiros). Cad
 | coordinated-data-views | dembrandt/dembrandt-skills (MIT) | Lista e modelo 3D sincronizados na plataforma |
 | dashboards-and-real-time-visualization | openai/plugins (MIT declarado) | Dado vivo vs histórico, leituras obsoletas, quiosque vs administrador |
 | home-assistant-best-practices | homeassistant-ai/skills (MIT) | Instalação real: contadores a 15 min, dashboards por utilizador, alertas |
+| poli-living-animation | kit do cliente (v2) | Migração do 3D para a geometria do projeto: inventário, geometria mestre, verificação |
 
 Regras que prevalecem sobre qualquer skill:
 
