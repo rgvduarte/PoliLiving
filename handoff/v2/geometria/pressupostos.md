@@ -76,6 +76,15 @@ Composição de cada piso: revestimento 0,01 + betonilha 0,07 + laje alveolar pr
 16. Mobiliário: só estão desenhados cozinhas lineares de 0,60 m (máquina de lavar, lava-loiça de 1,20 m, bancada, placa, bancada e frigorífico, da fachada para o interior), armários de entrada de 0,20 m, bancada com lavatório, sanita e círculo de rotação. Camas, sofás, mesas e bases de duche não estão desenhados e o JSON não os inventa.
 17. Estados no JSON: "confirmado" quando a medida foi lida nos vetores e é coerente entre folhas; "aproximado" quando houve interpretação ou arredondamento (por exemplo os polígonos das divisões e as áreas); "por validar" quando o desenho não mostra o elemento ou está em conflito com o briefing, com a melhor estimativa e o motivo.
 
+### Ajustes feitos no módulo das páginas (docs/geometria.js)
+
+O JSON mestre fica como foi lido. O gerador (tools/geometria/gerar.js) e o módulo aplicam estes ajustes por cima dele:
+
+18. Postes de 65 mm: a face interior continua no bordo da laje (z = ±8,80), o eixo passa a ±8,8325 e a malha passa para a face exterior do poste, com o plano exterior a ±8,895 (no desenho, ±8,88 com postes de 50 mm). A malha lateral do alpendre encosta à face do poste em x = 1,6 (x = 1,5375 a 1,5675) e assenta na laje do piso 0.
+19. Parede central: em cada lado fica em dois troços, interior (|z| = 1,40 a 7,315) e varanda (|z| = 7,645 a 8,80), interrompida pela parede de fachada que passa à frente dela.
+20. Piso 0, frente direita: as divisões medidas na folha 2 são o espelho exato das do T1 da frente. As divisórias e a corete vêm desse espelho, sem o septo e o remate da cozinha, que no piso 0 não estão medidos. Por validar.
+21. Fotovoltaico (indicativo, não desenhado no projeto): 8 painéis de 8,0 x 2,0 m inclinados a 10 graus, com o bordo baixo 2 cm acima do acabamento e o bordo alto em três apoios de alumínio. O bordo alto fica a cerca de 13,57 m, abaixo do topo da malha da cobertura (13,98).
+
 ## 6. Áreas calculadas e áreas indicadas
 
 O PDF não tem áreas escritas. As áreas indicadas pelo cliente (65,71 m² para o T1 e 87,45 m² para o T2) vêm do briefing. As áreas úteis foram calculadas pela fórmula do polígono, divisão a divisão, entre faces de paredes e descontando as divisórias.

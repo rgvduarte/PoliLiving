@@ -49,13 +49,30 @@ var fr = G.fracoes.piso_tipo.fracoes.map(function (f) {
 
 var p0 = G.piso0, fd = p0.fracao_frente_direita, ex = p0.exterior;
 var c = G.fachadas.comum_frente_tardoz, mal = c.malha, pil = c.pilaretes, N = G.niveis, nu = G.nucleo;
+
+/* Postes de 65 mm (secção fixada pelo cliente; o projeto desenha 50 mm). A face interior do poste fica no bordo da laje,
+   como no desenho, e a malha passa para a face exterior do poste: plano exterior da malha a 8,80 + 0,065 + 0,03 = 8,895
+   (no desenho, 8,88). A malha lateral do alpendre encosta à face do poste em x = 1,6. */
+function r4(v) { return Math.round(v * 10000) / 10000; }
+var BORDO = 8.8, SP = pil.seccao_cliente, zPoste = r4(BORDO + SP / 2), zMalha = r4(BORDO + SP + mal.espessura);
+var mlat = p0.alpendre.malha_lateral, xPosteLat = pil.centros_x.reduce(function (m, x) { return Math.abs(x - mlat.x[1]) < Math.abs(m - mlat.x[1]) ? x : m; });
+var malhaLateralX = [r4(xPosteLat - SP / 2 - (mlat.x[1] - mlat.x[0])), r4(xPosteLat - SP / 2)];
+
+/* Piso 0, frente direita: a folha 2 dá as divisões, que são o espelho exato das do T1 da frente (quarto, instalação
+   sanitária, arrumo e corete). As divisórias e a corete vêm desse espelho (x para -x), sem o septo e o remate da cozinha,
+   que no piso 0 não estão medidos. Por validar com o projeto. */
+var t1f = G.fracoes.piso_tipo.fracoes.filter(function (f) { return f.id === 'T1-frente'; })[0];
+function espelho(p) { return p.map(function (q) { return [r(-q[0]), r(q[1])]; }); }
+var fdParedes = t1f.paredes_interiores.filter(function (w) { return !/septo|remate|entre-fracoes/.test(w.id); })
+  .map(function (w) { return {a: [r(-w.a[0]), r(w.a[1])], b: [r(-w.b[0]), r(w.b[1])], e: r(w.espessura)}; });
+var fdTecnicos = (t1f.espacos_tecnicos || []).map(function (d) { return espelho(d.poligono); });
 var D = {
   versao: G.meta.versao,
   fonte: 'projeto de arquitetura, folhas 2 a 16',
   niveis: {pp: N.pe_direito_piso_a_piso, laje: N.laje.espessura_total_pavimento_a_teto_estrutural, teto: N.teto.teto_falso_altura_livre,
     sobLaje: N.teto.face_inferior_laje, cobBase: N.cobertura.laje_estrutural_face_inferior, cobTopo: N.cobertura.laje_estrutural_topo,
     cumeeira: N.cobertura.acabamento_cumeeira_z0, caleira: N.cobertura.acabamento_junto_caleiras, topo: N.empenas_topo, terreno: N.terreno_exterior_na_base_da_rampa},
-  pegada: {x: 9.8, z: 8.8, malhaZ: mal.plano_z_exterior},
+  pegada: {x: 9.8, z: BORDO, malhaZ: zMalha},
   interior: {x: 9.6, z: 7.645, faceInt: r(7.645 - c.espessura_parede)},
   empenas: {x: [9.6, 9.8], juntas: G.estrutura.empenas[0].juntas_verticais_z},
   central: {x: [G.estrutura.parede_central.x0, G.estrutura.parede_central.x1], trocos: G.estrutura.parede_central['troços'].map(function (t) { return [t.z0, t.z1]; })},
@@ -63,8 +80,8 @@ var D = {
   lados: {T1: [c.paredes_brancas_recuadas[0].x0, c.paredes_brancas_recuadas[0].x1], T2: [c.paredes_brancas_recuadas[1].x0, c.paredes_brancas_recuadas[1].x1]},
   vaos: c.vaos_por_piso.map(function (v) { return [v.x0, v.x1]; }),
   verga: c.vaos_por_piso[0].verga,
-  pilaretes: {x: pil.centros_x, z: Math.abs(pil.z_centro[1]), seccao: pil.seccao_cliente, seccaoDesenhada: pil.seccao_desenhada, base: pil.base, topo: pil.topo},
-  malha: {z: mal.plano_z_exterior, e: mal.espessura, banda: mal.bandas_por_piso.relativo_ao_pavimento, cobertura: mal.banda_cobertura,
+  pilaretes: {x: pil.centros_x, z: zPoste, zDesenhado: Math.abs(pil.z_centro[1]), seccao: SP, seccaoDesenhada: pil.seccao_desenhada, base: pil.base, topo: pil.topo},
+  malha: {z: zMalha, zDesenhado: mal.plano_z_exterior, e: mal.espessura, banda: mal.bandas_por_piso.relativo_ao_pavimento, cobertura: mal.banda_cobertura,
     extensoes: mal.extensao_x_por_banda, piso0SemMalha: mal.piso0_frente_sem_malha_x},
   nucleo: {
     caixa: pol(nu.envolvente.poligono),
@@ -82,13 +99,14 @@ var D = {
     armarios: pol(p0.atrio.armarios.poligono),
     porta: {x: [p0.porta_entrada.x0, p0.porta_entrada.x1], verga: p0.porta_entrada.verga},
     alpendre: pol(p0.alpendre.poligono),
-    malhaLateral: {x: p0.alpendre.malha_lateral.x, z: p0.alpendre.malha_lateral.z},
+    malhaLateral: {x: malhaLateralX, z: mlat.z},
     postesInterrompidos: p0.alpendre.pilaretes_interrompidos_x,
     patamar: {p: pol(ex.patamar.poligono), y: ex.patamar.cota_superior},
     degrau: {p: pol(ex.degrau.poligono), y: ex.degrau.cota_superior},
     rampa: {p: pol(ex.rampa.poligono), y: [ex.rampa.cota_inicio, ex.rampa.cota_fim]},
     fracaoFrenteDireita: {id: fd.id, tipoDesenhado: 'T1', tipoCliente: 'T2', estado: fd.estado, contorno: pol(fd.contorno),
       divisoes: fd.divisoes.map(function (d) { return {id: d.id, nome: d.nome, tipo: tipoDiv(d.nome), p: pol(d.poligono), area: d.area_calculada}; }),
+      paredes: fdParedes, tecnicos: fdTecnicos, paredesEstado: 'espelho do T1 da frente, por validar',
       vaos: fd.vaos_fachada.map(function (v) { return [r(v.x0), r(v.x1)]; }), varanda: pol(fd.varanda.poligono)}
   },
   cobertura: {caleiras: G.cobertura.pendentes.caleiras.map(function (q) { return [q.z0, q.z1]; }), elementoNucleo: pol(G.cobertura.nucleo_acima_da_cobertura.elemento_folha6)},
