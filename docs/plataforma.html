@@ -309,6 +309,10 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .rl b{display:block;font-weight:600;color:var(--ink)}
 .rl .w{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;color:var(--danger)}
 .rls.sm .rl .t{display:none}
+/* Quadro baixo (telemóvel deitado): cada leitura numa só linha, para as etiquetas não taparem o corte */
+.rls.lo .rl{padding:2px 6px;font-size:13px}
+.rls.lo .rl b{display:inline;margin-right:4px}
+.rls.lo .rl .w{display:inline-flex;margin-left:6px}
 .plan svg.sm .t14,.plan svg.sm .t15,.plan svg.sm .tcr{font-size:12.5px}
 /* Planta de recurso, da geometria do edifício: a casa a branco, o resto a betão claro, paredes a aço */
 .plan .pl *{vector-effect:non-scaling-stroke;stroke-width:1}
@@ -1221,7 +1225,9 @@ function buildFlat(box) {
       const a = w / h, m = 1.06; let hw = ex * m, hh = ey * m;
       if (hw / hh < a) hw = hh * a; else hh = hw / a;
       cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
-      if (lay) lay.classList.toggle('sm', w < 560);
+      /* sm: só a humidade em cada etiqueta (quadro estreito ou baixo); lo: numa só linha, no quadro baixo e largo do telemóvel deitado */
+      const lo = h < 340 && w > 1.8 * h;
+      if (lay) { lay.classList.toggle('sm', w < 560 || lo); lay.classList.toggle('lo', lo); }
       draw(); place();
     }
     /* Contexto WebGL perdido (separador em segundo plano, pouca memória): o céu e as sombras perdem-se com ele. Quando volta, o corte
@@ -1400,10 +1406,16 @@ const PVTXT = 'Painéis solares em disposição indicativa.';
 /* Norte do projeto por confirmar: nenhuma folha o indica. Ângulo, em graus no sentido dos ponteiros, entre o eixo -z do modelo e o norte
    verdadeiro. Com 0 o norte fica em -z e a fachada da entrada (+z) vira a sul, como no cálculo da produção solar. Muda só este valor. */
 const NORTE = 0;
-/* MSAA só onde se vê: a 2,5x ou mais da densidade do ecrã o serrilhado já não se distingue, e o MSAA multiplica por quatro a memória
-   da tela (num telemóvel deitado passava dos 100 MB, com risco de perder o contexto). A razão prevista sai do orçamento de píxeis do
-   módulo para a caixa onde o modelo vai entrar */
-const msaa = box => { const w = box ? box.clientWidth : 0, h = box ? box.clientHeight : 0; return !(w && h) || POLI_MAT.resolucao(w, h).teto < 2.5; };
+/* MSAA sempre que a tela é pequena. A 3x o serrilhado não se vê parado, mas os postes finos e as arestas do corte cintilam ao rodar.
+   O MSAA multiplica por quatro a memória da tela: acima de cerca de 1,6 milhões de píxeis (telemóvel deitado, mais de 100 MB)
+   fica desligado para não perder o contexto. A tela prevista sai do orçamento de píxeis do módulo para a caixa onde o modelo entra */
+const MSAA_PX = 1.6e6;
+const msaa = box => {
+  const w = box ? box.clientWidth : 0, h = box ? box.clientHeight : 0;
+  if (!(w && h)) return true;
+  const t = POLI_MAT.resolucao(w, h).teto;
+  return t < 2.5 || w * h * t * t <= MSAA_PX;
+};
 function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
 function build3D(box) {
   const T = THREE, G = GEO, PM = POLI_MAT, N = G.niveis, scene = new T.Scene();
@@ -1422,11 +1434,11 @@ function build3D(box) {
     const LIM = G.limites, Y0 = LIM.base - 0.25, TGT = new T.Vector3(0, (Y0 + LIM.topo) / 2, (LIM.z[0] + LIM.z[1]) / 2), AZ = 135 * RAD, EL = 30 * RAD, DIST = 140;
     const posAt = (az, el) => cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az), TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az));
     const home = () => { posAt(AZ, EL); cam.lookAt(TGT); };
-    /* Chão do módulo, perfil compacto: pavimento claro à volta e uma faixa de relva de 1 m inteira, com textura e o bordo do lancil nítido,
-       que só depois desvanece para o fundo da página. No tema escuro o chão acaba logo depois do lancil, sem halo verde nem faixa iluminada.
+    /* Chão do módulo, perfil compacto: pavimento claro à volta e a relva da landing (a mesma luz, cor e forma), numa faixa de 2 m que
+       desvanece suave para o fundo da página, sem aresta. No tema escuro a relva quase não se vê.
        O enquadramento lê do chão a margem do pavimento (CHM) e o fim do desvanecer do tema: CH é o que se vê para lá da pegada */
     const tema = dark ? 'escuro' : 'claro';
-    chao = PM.chao(T, {limites: LIM, perfil: 'compacto', tema});
+    chao = PM.chao(T, {limites: LIM, perfil: 'compacto', tema, alcance: 2.6});
     chao.texturas.forEach(t => texChao.add(t));
     const CHM = LIM.x[0] - chao.uniforms.uRet.value.x, CH = CHM + chao.uniforms.uFade.value.y;
     /* Enquadramento que serve a volta inteira: a maior largura e altura do edifício vistas de qualquer azimute, à elevação da câmara.
@@ -1461,9 +1473,10 @@ function build3D(box) {
     amb = PM.ambiente(T, r, scene, {azimute: s0.azimuth, elevacao: s0.elevation, norte: NORTE, tema, limites: LIM});
     /* O sol fica sempre na cena, com intensidade nula de noite: o número de luzes não muda ao passar o nascer ou o pôr do sol e os
        sombreadores não se recompilam. Depois do pôr do sol a exposição desce para perto de 1 (o módulo sobe-a a 2,4), com o céu azulado:
-       a noite lê-se no modelo (o reboco desce de 235 para perto de 175 e a empena à sombra para cerca de 70 % do dia) e o edifício
-       continua legível */
-    const NOITE = 1.0, kN = Math.min(1, NOITE / PM.luzDe(-90, tema).exp);
+       a noite lê-se no modelo (o reboco desce de 235 para perto de 175 e a empena à sombra para cerca de 80 % do dia) e o edifício
+       continua legível. O módulo estende a claridade do céu até ao fim do crepúsculo civil: logo depois do pôr do sol o fim da tarde
+       fica entre o dia e a noite */
+    const NOITE = 1.06, kN = Math.min(1, NOITE / PM.luzDe(-90, tema).exp);
     let expK = 1;
     const solDe = s => {
       amb.definirSol(s.azimuth, s.elevation);
