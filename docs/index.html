@@ -126,6 +126,9 @@ a{color:var(--ink)}
 .sv-parede{--c:var(--surface)}
 .sv-laje,.sv-painel{--c:var(--concrete-300)}
 .sv-janela,.sv-pv{--c:var(--concrete-100)}
+/* Alumínio natural: postes, caixilhos e rede; a rede deixa ver a parede atrás */
+.sv-alu,.sv-rede{--c:color-mix(in srgb,var(--concrete-300) 45%,var(--surface))}
+.axo .sv-rede{fill-opacity:.62;stroke:var(--draft)}
 .sv-pv.on,.sv-enchimento{--c:var(--orange)}
 .axo line{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
 .axo .sv-junta{stroke:var(--draft)}
@@ -666,11 +669,16 @@ a{color:var(--ink)}
     {n: [1, 0, 0], v: [1, 3, 7, 5], o: 'x'}, {n: [-1, 0, 0], v: [0, 4, 6, 2], o: 'x'},
     {n: [0, 1, 0], v: [2, 6, 7, 3], o: 't'}, {n: [0, -1, 0], v: [0, 1, 5, 4], o: 'b'},
     {n: [0, 0, 1], v: [4, 5, 7, 6], o: 'z'}, {n: [0, 0, -1], v: [0, 2, 3, 1], o: 'z'}];
-  function rodar(v, a) { var c = Math.cos(a), s = Math.sin(a); return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]; }
-  function cantos(g, rx) {
+  /* Rotação de um vetor: primeiro em torno de z (b, a rampa), depois em torno de x (a, os painéis solares) */
+  function rodar(v, a, b) {
+    if (b) { var cb = Math.cos(b), sb = Math.sin(b); v = [v[0] * cb - v[1] * sb, v[0] * sb + v[1] * cb, v[2]]; }
+    var c = Math.cos(a), s = Math.sin(a);
+    return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c];
+  }
+  function cantos(g, rx, rz) {
     var out = [];
     for (var i = 0; i < 8; i++) {
-      var v = rodar([(i & 1 ? 0.5 : -0.5) * g.s[0], ((i >> 1) & 1 ? 0.5 : -0.5) * g.s[1], ((i >> 2) & 1 ? 0.5 : -0.5) * g.s[2]], rx);
+      var v = rodar([(i & 1 ? 0.5 : -0.5) * g.s[0], ((i >> 1) & 1 ? 0.5 : -0.5) * g.s[1], ((i >> 2) & 1 ? 0.5 : -0.5) * g.s[2]], rx, rz);
       out.push([v[0] + g.c[0], v[1] + g.c[1], v[2] + g.c[2]]);
     }
     return out;
@@ -709,10 +717,10 @@ a{color:var(--ink)}
     var cm = camara(st, w, h, opc.estreito), c = cm.c, it = [];
     function caixa(e, g) {
       if (!g) return;
-      var rx = e.rx || 0, cs = cantos(g, rx), ps = cs.map(cm.px), s = '';
+      var rx = e.rx || 0, rz = e.rz || 0, cs = cantos(g, rx, rz), ps = cs.map(cm.px), s = '';
       var cls = 'sv-' + e.papel + (e.papel === 'pv' && st.pv > 0.5 ? ' on' : '');
       FACES.forEach(function (fc) {
-        if (pt(rodar(fc.n, rx), c) <= 1e-4) return;
+        if (pt(rodar(fc.n, rx, rz), c) <= 1e-4) return;
         s += '<polygon class="' + cls + ' sv-' + fc.o + '" points="' + fc.v.map(function (i) { return n1(ps[i][0]) + ',' + n1(ps[i][1]); }).join(' ') + '"/>';
       });
       if (e.juntas && pt([e.lado, 0, 0], c) > 0) {
@@ -1048,17 +1056,18 @@ a{color:var(--ink)}
     var geo = new T.BoxGeometry(1, 1, 1), ares = new T.EdgesGeometry(geo);
     var lTinta = new T.LineBasicMaterial(), lFina = new T.LineBasicMaterial({transparent: true, opacity: 0.5});
     var SOMB = [0.08, 0.08, 0, 0.12, 0.035, 0.035], mats = {}, C = {}, W = 1, H = 1;
-    ['parede', 'laje', 'painel', 'janela', 'pv', 'enchimento'].forEach(function (p) {
+    ['parede', 'laje', 'painel', 'janela', 'pv', 'enchimento', 'alu', 'rede'].forEach(function (p) {
       mats[p] = SOMB.map(function () { return new T.MeshBasicMaterial({polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}); });
     });
     mats.enchimento.forEach(function (m) { m.transparent = true; m.opacity = 0.32; m.depthWrite = false; });
+    mats.rede.forEach(function (m) { m.transparent = true; m.opacity = 0.62; m.depthWrite = false; });
     var jv = [];
     [-6, -3, 0, 3, 6].forEach(function (z) { [-0.6, 0.6].forEach(function (x) { jv.push(x, -0.5, z / 18, x, 0.5, z / 18); }); });
     var jg = new T.BufferGeometry();
     jg.setAttribute('position', new T.Float32BufferAttribute(jv, 3));
     function malha(e) {
       var m = new T.Mesh(geo, mats[e.papel]);
-      if (e.papel !== 'enchimento') m.add(new T.LineSegments(ares, e.papel === 'janela' ? lFina : lTinta));
+      if (e.papel !== 'enchimento') m.add(new T.LineSegments(ares, e.papel === 'janela' || e.papel === 'rede' ? lFina : lTinta));
       if (e.juntas) m.add(new T.LineSegments(jg, lFina));
       cena.add(m);
       return m;
@@ -1095,21 +1104,24 @@ a{color:var(--ink)}
       lFina.color.setRGB(C.ink[0], C.ink[1], C.ink[2]);
       pinta('parede', C.surface); pinta('laje', C['concrete-300']); pinta('painel', C['concrete-300']);
       pinta('janela', C['concrete-100']); pinta('enchimento', C.orange);
+      var alu = mixc(C['concrete-300'], C.surface, 0.55);
+      pinta('alu', alu); pinta('rede', alu);
       quadrado(texH, C.sky); quadrado(texE, C.ink);
     }
     cores();
     function tamanho(w, h) { W = Math.max(1, w); H = Math.max(1, h); ren.setSize(W, H, false); }
     function desenhar(s, estreito) {
       var st = estado(s, estreito), cm = camara(st, W, H, estreito);
-      function pousar(m, g, rx) {
+      function pousar(m, g, e) {
         if (!g) { m.visible = false; return; }
         m.visible = true;
         m.position.set(g.c[0], g.c[1], g.c[2]);
         m.scale.set(g.s[0], g.s[1], g.s[2]);
-        m.rotation.x = rx || 0;
+        m.rotation.x = e.rx || 0;
+        m.rotation.z = e.rz || 0;
       }
-      EL.forEach(function (e, i) { pousar(malhas[i], geom(e, st), e.rx); });
-      REP.forEach(function (r, i) { pousar(copias[i], st.rep > 0.001 ? geomRep(r, st) : null, r.e.rx); });
+      EL.forEach(function (e, i) { pousar(malhas[i], geom(e, st), e); });
+      REP.forEach(function (r, i) { pousar(copias[i], st.rep > 0.001 ? geomRep(r, st) : null, r.e); });
       pinta('pv', mixc(C['concrete-100'], C.orange, suave((st.pv - 0.25) / 0.5)));
       var xc = mix(-13, 13, st.luz), lx0 = Math.max(-10, xc - 1.2), lx1 = Math.min(10, xc + 1.2);
       luz.visible = st.luz > 0.001 && st.luz < 0.999 && lx1 > lx0;
