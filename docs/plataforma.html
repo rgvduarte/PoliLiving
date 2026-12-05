@@ -197,6 +197,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .est{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:48px;align-items:start}
 .est-r{position:sticky;top:24px}
 .est .three{aspect-ratio:16/10}
+.est .v3c{margin:8px 0 24px}
 .flhead{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
 .flhead span:last-child{text-align:right}
 .fr .fl{display:block;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
@@ -309,6 +310,22 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .rl .w{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;color:var(--danger)}
 .rls.sm .rl .t{display:none}
 .plan svg.sm .t14,.plan svg.sm .t15,.plan svg.sm .tcr{font-size:12.5px}
+/* Planta de recurso, da geometria do edifício: a casa a branco, o resto a betão claro, paredes a aço */
+.plan .pl *{vector-effect:non-scaling-stroke;stroke-width:1}
+.plan .pl-laje,.plan .pl-varanda,.plan .pl-area,.plan .pl-div,.plan .pl-elevador,.plan .pl-patamar,.plan .pl-lanco,.plan .pl-atrio,.plan .pl-exterior{fill:var(--concrete-100);stroke:none}
+.plan .pl-casa .pl-area,.plan .pl-casa .pl-div{fill:var(--surface)}
+.plan .pl-casa .pl-div{stroke:var(--concrete-300)}
+.plan .pl-casa .pl-varanda{fill:var(--concrete-300)}
+.plan .pl-movel{display:none}
+.plan .pl-casa .pl-movel{display:inline;fill:none;stroke:var(--concrete-600)}
+.plan .pl-degrau{fill:var(--concrete-300)}
+.plan .pl-divisoria,.plan .pl-estrutura,.plan .pl-fachada{fill:var(--steel);stroke:none}
+.plan .pl-vao{fill:var(--surface);stroke:var(--ink)}
+.plan .pl-malha{fill:var(--concrete-600)}
+.plan .pl-poste{fill:var(--ink)}
+.plan .pl-humido{fill:var(--danger);fill-opacity:.1;stroke:var(--danger)}
+@media (prefers-color-scheme:dark){.plan .pl-humido{fill-opacity:.3}}
+.plan .pl-etiqueta{fill:var(--surface)}
 
 /* folha A4 e ecrã */
 .a4{display:flex;flex-direction:column;width:100%;max-width:560px;aspect-ratio:210/297;padding:40px;background:var(--surface);border:1px solid var(--line);color:var(--steel)}
@@ -360,6 +377,7 @@ main>.sim{display:block}
 .est-r{display:contents}
 .est{align-items:stretch}
 .est .v3{order:-1;margin:0 0 16px}
+.est .v3c{order:-1;margin:-8px 0 16px}
 .est .three{aspect-ratio:auto;height:min(36vh,320px)}
 .est #sel{order:2;margin-top:32px}
 .est #rooms{order:3}
@@ -391,7 +409,7 @@ h1{font-size:28px}
 .dated li{grid-template-columns:minmax(0,1fr)}
 .ctrls{grid-template-columns:minmax(0,1fr)}
 .est .v3{margin:0 0 16px}
-.est .btn.rot{right:16px;bottom:8px}
+.btn.rot{position:static;display:flex;width:max-content;margin:8px 0 0 auto}
 .figs dd{font-size:20px}
 .rl{padding:2px 6px;font-size:13px}
 .steps{margin-left:0}
@@ -463,6 +481,7 @@ h1{font-size:28px}
   <div class="more" id="more"></div>
 </div>
 
+<script src="geometria.js"></script>
 <script>
 {
 'use strict';
@@ -911,71 +930,95 @@ function spark() {
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${lp}" fill="none" stroke="var(--ink)" stroke-width="1.25" vector-effect="non-scaling-stroke"/><path d="${pp}" fill="none" stroke="var(--orange)" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="${hx}" x2="${hx}" y1="0" y2="${H}" stroke="var(--draft)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
-/* Planta do T2 em metros: x ao longo da fachada da varanda, y para o interior; paredes exteriores com 0,3 m e interiores com 0,12 m.
-   Cada parede é um troço [x0, y0, x1, y1, vãos]; o lado maior dá a direção. Vão: [de, até, tipo], com p porta, j janela com peitoril a 0,9 m e v porta de varanda.
-   O mesmo desenho serve o corte 3D e a planta plana de recurso. */
-const T2P = {
-  W: 10, D: 8.7, CUT: 1.35,
-  rooms: [['Quarto', 0, 0, 4, 4.6], ['Quarto 2', 4, 0, 7.4, 4.6], ['Banho', 7.4, 0, 10, 2.6], ['Entrada', 7.4, 2.6, 10, 4.6], ['Sala', 0, 4.6, 6.2, 8.7], ['Cozinha', 6.2, 4.6, 10, 8.7]],
-  walls: [
-    [-0.3, -0.3, 10.3, 0, [[0.9, 2.9, 'v'], [4.7, 6.7, 'v'], [8.2, 9.2, 'j']]],
-    [-0.3, 8.7, 10.3, 9, []],
-    [-0.3, 0, 0, 8.7, [[1.2, 3.2, 'j'], [5.4, 7.8, 'j']]],
-    [10, 0, 10.3, 8.7, [[3.1, 4.1, 'p']]],
-    [0, 4.54, 7.46, 4.66, [[2.9, 3.7, 'p'], [5, 5.8, 'p']]],
-    [3.94, 0, 4.06, 4.54, []],
-    [7.34, 0, 7.46, 4.54, []],
-    [7.46, 2.54, 10, 2.66, [[8.1, 8.9, 'p']]]
-  ],
-  /* Mobiliário: [x0, y0, x1, y1, altura] */
-  furn: [
-    [1.9, 1.5, 3.94, 3.1, 0.5], [3.45, 1, 3.94, 1.45, 0.5], [3.45, 3.15, 3.94, 3.6, 0.5],
-    [6.4, 2.3, 7.34, 4.3, 0.5], [4.06, 2, 4.66, 3.3, 0.75],
-    [9, 1.2, 10, 2.54, 0.06], [7.46, 0.35, 7.96, 0.9, 0.85], [7.46, 1.3, 7.86, 1.95, 0.4],
-    [1.2, 7.75, 3.8, 8.7, 0.8], [1.9, 6.6, 3.1, 7.2, 0.4], [4.2, 5.3, 5.8, 6.2, 0.75],
-    [6.5, 8.1, 10, 8.7, 0.9], [6.9, 6.2, 8.9, 6.9, 0.9]
-  ]
-};
-/* Troços de uma parede cortada: [x0, y0, x1, y1, h0, h1, tipo], com s parede e g vidro */
-function wallParts([x0, y0, x1, y1, gaps]) {
-  const hz = x1 - x0 >= y1 - y0, a1 = hz ? x1 : y1, out = [], C = T2P.CUT;
-  const seg = (a, b, h0, h1, k) => out.push(hz ? [a, y0, b, y1, h0, h1, k] : [x0, a, x1, b, h0, h1, k]);
-  let c = hz ? x0 : y0;
-  gaps.forEach(([a, b, t]) => { if (a > c) seg(c, a, 0, C, 's'); if (t === 'j') { seg(a, b, 0, 0.9, 's'); seg(a, b, 0.9, C, 'g'); } else if (t === 'v') seg(a, b, 0, C, 'g'); c = b; });
-  if (a1 > c) seg(c, a1, 0, C, 's');
-  return out;
+/* Geometria do edifício: lida só de geometria.js (projeto de arquitetura), em metros.
+   x ao longo das fachadas com varandas (T1 em x < 0, T2 em x > 0), z positivo para a frente da entrada, y para cima. */
+const GEO = window.POLI_GEO || null;
+/* Fração do projeto que cada unidade ocupa: q par é T2 (x > 0), ímpar é T1; q 0 e 1 no tardoz, 2 e 3 na frente.
+   No piso 0 a fração da frente do lado T2 é a desenhada mais pequena; o rótulo T2 fica até o cliente confirmar a tipologia. */
+const fracId = u => `${u.q % 2 === 0 ? 'T2' : 'T1'}-${u.q < 2 ? 'tras' : 'frente'}`;
+const fracOf = u => GEO.fracoes(u.f).find(f => f.id === fracId(u));
+const bbox = p => { const xs = p.map(q => q[0]), zs = p.map(q => q[1]); return {x: [Math.min(...xs), Math.max(...xs)], z: [Math.min(...zs), Math.max(...zs)]}; };
+const rectP = (x, z) => [[x[0], z[0]], [x[1], z[0]], [x[1], z[1]], [x[0], z[1]]];
+function centroid(p) {
+  let a = 0, cx = 0, cz = 0;
+  p.forEach((q, i) => { const r = p[(i + 1) % p.length], k = q[0] * r[1] - r[0] * q[1]; a += k; cx += (q[0] + r[0]) * k; cz += (q[1] + r[1]) * k; });
+  return Math.abs(a) < 1e-9 ? p[0] : [cx / (3 * a), cz / (3 * a)];
+}
+/* Parede dada por eixo e espessura: retângulo em planta (vem da geometria) */
+const wallRect = w => GEO.parede(w);
+const minus = (seg, c) => c[1] <= seg[0] || c[0] >= seg[1] ? [seg] : [[seg[0], c[0]], [c[1], seg[1]]].filter(s => s[1] - s[0] > 1e-3);
+
+/* Casa do inquilino: a fração do projeto que a 2.1 ocupa (T2 do tardoz, piso 2) */
+const casa = () => fracOf(U(ME));
+const COZ = ['máquina de lavar roupa', 'lava-loiça', 'bancada', 'placa', 'frigorífico'];
+/* Zonas das leituras. Quarto, Quarto 2 e Banho são divisões do projeto. A sala é um espaço contínuo: a cozinha linear fica junto à parede central,
+   até à divisória que a separa da zona de estar; a zona de estar vai dessa divisória até à parede do quarto central. */
+function zonasCasa(f) {
+  const div = t => f.divisoes.find(d => d.id === `${f.id}-${t}`) || f.divisoes.find(d => d.tipo === t);
+  const sala = div('sala-cozinha') || div('sala'), S = bbox(sala.p);
+  const K = bbox([].concat(...f.moveis.filter(m => m.p && COZ.includes(m.n)).map(m => m.p)));
+  const dir = (K.x[0] + K.x[1]) / 2 < (S.x[0] + S.x[1]) / 2 ? 1 : -1, kin = dir > 0 ? K.x[1] : K.x[0];
+  const dv = f.paredes.filter(w => Math.abs(w.a[0] - w.b[0]) < 1e-6 && (w.a[0] - kin) * dir > 0 && w.a[0] > S.x[0] && w.a[0] < S.x[1]).sort((a, b) => (a.a[0] - b.a[0]) * dir)[0];
+  const facZ = f.lado === 'tras' ? S.z[0] : S.z[1], kEnd = f.lado === 'tras' ? K.z[1] : K.z[0];
+  const xd = dv.a[0], hd = dv.e / 2, dz = [Math.min(dv.a[1], dv.b[1]), Math.max(dv.a[1], dv.b[1])], dEnd = f.lado === 'tras' ? dz[1] : dz[0];
+  const outer = sala.p.filter(q => Math.abs(q[1] - facZ) < 1e-3).map(q => q[0]).find(x => (x - xd) * dir > 0);
+  const zr = (a, b) => [Math.min(a, b), Math.max(a, b)];
+  const coz = rectP(dir > 0 ? [S.x[0], xd - hd] : [xd + hd, S.x[1]], zr(facZ, kEnd));
+  const est = rectP(dir > 0 ? [xd + hd, outer] : [outer, xd - hd], zr(facZ, dEnd));
+  return {Sala: est, Quarto: (div('quarto-a') || div('quarto')).p, 'Quarto 2': div('quarto-b') ? div('quarto-b').p : null, Banho: div('is').p, Cozinha: coz};
 }
 const roomRead = (u, n) => u.rooms.find(r => r.r === n);
-const roomAria = u => T2P.rooms.map(([n]) => { const d = roomRead(u, n); return d ? `${n}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${d.h > 75 ? ', alta' : ''}` : ''; }).filter(Boolean).join('; ');
-/* Planta plana, de recurso quando o navegador não desenha 3D: paredes a aço, janelas em traço, varanda a betão claro */
-function planSVG(W, u) {
-  const P = T2P, sm = W < 480, lh = sm ? 16 : 19, pad = 14, S = (W - pad * 2) / (P.W + 0.6), H = Math.round((P.D + 1.9) * S + pad * 2);
-  const X = m => pad + (m + 0.3) * S, Y = m => pad + (m + 1.6) * S, L = m => m * S;
-  const rect = (a, b, c, d, fill, x = '') => `<rect x="${X(a).toFixed(1)}" y="${Y(b).toFixed(1)}" width="${L(c - a).toFixed(1)}" height="${L(d - b).toFixed(1)}" fill="${fill}"${x}/>`;
-  let s = rect(-0.3, -1.6, P.W + 0.3, -0.3, 'var(--concrete-100)') + `<line x1="${X(-0.3).toFixed(1)}" x2="${X(P.W + 0.3).toFixed(1)}" y1="${Y(-1.6).toFixed(1)}" y2="${Y(-1.6).toFixed(1)}" stroke="var(--ink)" stroke-width="2"/>`;
-  P.rooms.forEach(([n, a, b, c, d]) => { const r = roomRead(u, n); s += rect(a, b, c, d, 'var(--surface)'); if (r && r.h > 75) s += rect(a, b, c, d, 'var(--danger)', ' fill-opacity="0.1"'); });
-  P.furn.forEach(([a, b, c, d]) => { s += rect(a, b, c, d, 'none', ' stroke="var(--concrete-600)"'); });
-  P.walls.forEach(w => {
-    const [a, b, c, d, gaps] = w, hz = c - a >= d - b, mid = hz ? (b + d) / 2 : (a + c) / 2;
-    wallParts(w).forEach(([x0, y0, x1, y1, h0, h1, k]) => { if (k === 's' && h1 >= P.CUT) s += rect(x0, y0, x1, y1, 'var(--steel)'); });
-    gaps.filter(g => g[2] !== 'p').forEach(([p, q]) => { s += hz ? `<line x1="${X(p).toFixed(1)}" x2="${X(q).toFixed(1)}" y1="${Y(mid).toFixed(1)}" y2="${Y(mid).toFixed(1)}" stroke="var(--ink)"/>` : `<line x1="${X(mid).toFixed(1)}" x2="${X(mid).toFixed(1)}" y1="${Y(p).toFixed(1)}" y2="${Y(q).toFixed(1)}" stroke="var(--ink)"/>`; });
-  });
-  s += rect(-0.3, -0.3, P.W + 0.3, P.D + 0.3, 'none', ' stroke="var(--ink)" stroke-width="1.5"');
-  P.rooms.forEach(([n, a, b]) => {
-    const d = roomRead(u, n); if (!d) return;
-    const bx = X(a) + (sm ? 7 : 12), by = Y(b) + (sm ? 20 : 26), wet = d.h > 75;
-    const lines = [[n, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
-    if (wet) lines.push(['Humidade alta', 'tcr']);
-    lines.forEach(([t, c], i) => { s += `<text x="${bx.toFixed(1)}" y="${(by + i * lh).toFixed(1)}" class="${c}">${t}</text>`; });
-  });
-  return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}. ${esc(roomAria(u))}.">${s}</svg>`;
+const roomAria = u => ROOMS.map(n => { const d = roomRead(u, n); return d ? `${n}: ${un(d.t, 1, '°C')}, humidade ${pct(d.h)}${d.h > 75 ? ', alta' : ''}` : ''; }).filter(Boolean).join('; ');
+/* Recorte da casa em planta: a fração com as paredes à volta e a varanda até à malha; m é a folga para lá das paredes */
+function casaBox(f, m = 0.15) {
+  const D = GEO.dados, B = bbox(f.contorno), s = f.lado === 'tras' ? -1 : 1, e = 0.105;
+  return {x: [B.x[0] - (D.empenas.x[1] - D.empenas.x[0]) - m, B.x[1] + (D.empenas.x[1] - D.empenas.x[0]) + m], z: s < 0 ? [-D.malha.z - 0.1, B.z[1] + e + m] : [B.z[0] - e - m, D.malha.z + 0.1]};
 }
-/* Corte 3D da casa do inquilino: o T2 cortado a 1,35 m do chão e visto de cima, com o corte das paredes a cheio,
-   vãos de janela e de varanda em vidro e o mobiliário em volume baixo. As leituras ficam por cima em texto, presas ao centro de cada divisão.
+/* Largura de um texto, para o fundo das etiquetas da planta */
+let MC = null;
+function textW(t, font) { try { MC = MC || document.createElement('canvas').getContext('2d'); MC.font = font; return MC.measureText(t).width; } catch (_) { return t.length * 8; } }
+/* Planta plana, de recurso quando o navegador não desenha 3D: a planta do piso da geometria mestre, recortada à fração
+   (até à face das paredes à volta) e rodada para a varanda ficar em baixo, como no corte 3D.
+   As leituras ficam no centro de cada divisão, numa etiqueta com fundo, como no corte 3D. */
+function planSVG(W, u) {
+  const f = casa(), Z = zonasCasa(f), B = casaBox(f, 0.02), sm = W < 480, lh = sm ? 16 : 19, pad = 14;
+  const S = (W - pad * 2) / (B.x[1] - B.x[0]), H = Math.round((B.z[1] - B.z[0]) * S + pad * 2);
+  /* Rodada 180 graus: x cresce para a esquerda e o tardoz (z negativo) fica em baixo */
+  const tx = pad + S * B.x[1], ty = pad + S * B.z[1], X = x => tx - S * x, Y = z => ty - S * z;
+  let pl = GEO.plantaSVG(u.f, {moveis: true}).replace(`class="pl-fracao" data-fracao="${f.id}"`, `class="pl-fracao pl-casa" data-fracao="${f.id}"`);
+  ROOMS.forEach(n => { const p = Z[n], d = roomRead(u, n); if (p && d && d.h > 75) pl += `<path class="pl-humido" d="M${p.map(q => q[0] + ' ' + q[1]).join('L')}Z"/>`; });
+  const clip = `<clipPath id="pl-recorte"><rect x="${B.x[0].toFixed(3)}" y="${B.z[0].toFixed(3)}" width="${(B.x[1] - B.x[0]).toFixed(3)}" height="${(B.z[1] - B.z[0]).toFixed(3)}"/></clipPath>`;
+  let s = `<g class="pl" transform="matrix(${(-S).toFixed(4)} 0 0 ${(-S).toFixed(4)} ${tx.toFixed(2)} ${ty.toFixed(2)})">${clip}<g clip-path="url(#pl-recorte)">${pl}</g></g>`;
+  const fs = sm ? 12.5 : 15, FONT = {t14: `400 ${sm ? 12.5 : 14}px Aileron, Arial, sans-serif`, t15: `400 ${fs}px Aileron, Arial, sans-serif`, tcr: `600 ${sm ? 12.5 : 14}px Aileron, Arial, sans-serif`};
+  ROOMS.forEach(n => {
+    const p = Z[n], d = roomRead(u, n); if (!p || !d) return;
+    const c = centroid(p), wet = d.h > 75, lines = [[n, 't14'], [un(d.t, 1, '°C'), 't15'], [`${pct(d.h)} HR`, wet ? 'tcr' : 't15']];
+    if (wet) lines.push(['Humidade alta', 'tcr']);
+    const tw = Math.max(...lines.map(([t, k]) => textW(t, FONT[k]))) + 12, th = lines.length * lh + 8;
+    const x = Math.min(W - tw / 2, Math.max(tw / 2, X(c[0]))), yc = Math.min(H - th / 2, Math.max(th / 2, Y(c[1]))), y0 = yc - (lines.length - 1) * lh / 2 + 5;
+    s += `<rect class="pl-etiqueta" x="${(x - tw / 2).toFixed(1)}" y="${(yc - th / 2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th}"/>`;
+    lines.forEach(([t, k], i) => { s += `<text x="${x.toFixed(1)}" y="${(y0 + i * lh).toFixed(1)}" text-anchor="middle" class="${k}">${t}</text>`; });
+  });
+  return `<svg${sm ? ' class="sm"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Planta da fração ${u.id}, vista da varanda. ${esc(roomAria(u))}.">${s}</svg>`;
+}
+/* Corte 3D da casa do inquilino, a partir da geometria mestre: a fração cortada a 1,35 m do chão e vista de cima, do lado da varanda.
+   Paredes interiores do pavimento ao teto falso, cortadas a cheio; parede de fachada com os vãos em vidro; empena, parede central e núcleo à volta;
+   varanda com a malha e os postes. Só entra o mobiliário desenhado no projeto (cozinha, armário de entrada e louças): camas, sofás e mesas não estão desenhados.
+   As leituras ficam por cima em texto, presas ao centro de cada divisão.
    Com rato, arrastar roda o corte dentro de limites; em ecrãs tácteis fica parado e o dedo desliza a página. Desenha-se só quando muda. */
 const P3 = {r: null};
+/* Deteção de WebGL feita uma vez, sem criar o renderizador: sem WebGL a página vai direta ao recurso, sem erros na consola */
+let GL = null;
+function hasGL() {
+  if (GL === null) {
+    GL = false;
+    try { const c = document.createElement('canvas'), x = window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')); GL = !!x; const lo = x && x.getExtension('WEBGL_lose_context'); if (lo) lo.loseContext(); } catch (_) { GL = false; }
+  }
+  return GL;
+}
 function buildFlat() {
-  const T = THREE, P = T2P, scene = new T.Scene(), OX = P.W / 2, OZ = P.D / 2;
+  const T = THREE, D = GEO.dados, N = GEO.niveis, f = casa(), Z = zonasCasa(f), B = casaBox(f), CUT = 1.35, scene = new T.Scene();
+  const OX = (B.x[0] + B.x[1]) / 2, OZ = (B.z[0] + B.z[1]) / 2, sz = f.lado === 'tras' ? -1 : 1;
   const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), steel: tok('--steel'), sky: tok('--sky'), surface: tok('--surface'), danger: tok('--danger')};
   const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, DRAG = FINE && !COARSE;
   const r = new T.WebGLRenderer({antialias: true, alpha: true});
@@ -984,34 +1027,78 @@ function buildFlat() {
   const hemi = new T.HemisphereLight(0xffffff, C.c600, 0.72), sun = new T.DirectionalLight(0xffffff, 0.42);
   sun.position.set(-30, 60, -40); scene.add(hemi, sun);
   const L = c => new T.MeshLambertMaterial({color: c});
-  const add = (x0, y0, x1, y1, h0, h1, mat, ec) => {
-    const g = new T.BoxGeometry(x1 - x0, h1 - h0, y1 - y0), m = new T.Mesh(g, mat);
-    m.position.set((x0 + x1) / 2 - OX, (h0 + h1) / 2, (y0 + y1) / 2 - OZ);
-    if (ec) m.add(new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: ec})));
-    scene.add(m); return m;
+  const edges = (m, ec) => { if (ec) m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({color: ec}))); scene.add(m); return m; };
+  /* Caixa por intervalos em planta (x, z) e em altura */
+  const add = (x, z, h0, h1, mat, ec) => {
+    const m = new T.Mesh(new T.BoxGeometry(x[1] - x[0], h1 - h0, z[1] - z[0]), mat);
+    m.position.set((x[0] + x[1]) / 2 - OX, (h0 + h1) / 2, (z[0] + z[1]) / 2 - OZ);
+    return edges(m, ec);
   };
-  /* Laje, varanda e guarda de vidro com corrimão */
-  add(-0.3, -0.3, P.W + 0.3, P.D + 0.3, -0.25, 0, L(C.c300), C.ink);
-  add(-0.3, -1.6, P.W + 0.3, -0.3, -0.2, 0, L(C.c300), C.ink);
-  const glass = new T.MeshBasicMaterial({color: C.sky, transparent: true, opacity: 0.28, depthWrite: false});
-  add(-0.3, -1.6, P.W + 0.3, -1.56, 0, 0.96, glass, C.c600);
-  add(-0.3, -1.62, P.W + 0.3, -1.54, 0.96, 1.02, L(C.c600), C.ink);
-  /* Pavimento de cada divisão; a divisão com alerta fica com um véu da cor de perigo */
-  const floors = {};
-  P.rooms.forEach(([n, x0, y0, x1, y1]) => { floors[n] = add(x0, y0, x1, y1, 0, 0.02, L(C.surface), C.c600); });
+  /* Prisma de um polígono em planta, entre duas alturas */
+  const prism = (p, h0, h1, mat, ec) => {
+    const g = new T.ExtrudeGeometry(new T.Shape(p.map(q => new T.Vector2(q[0] - OX, q[1] - OZ))), {depth: h1 - h0, bevelEnabled: false});
+    g.rotateX(Math.PI / 2); g.translate(0, h1, 0);
+    return edges(new T.Mesh(g, mat), ec);
+  };
+  /* Laje do piso, das faces exteriores da empena e da parede central até ao bordo da varanda e ao núcleo */
+  const xw = f.tipo === 'T2' ? [D.central.x[0], D.empenas.x[1]] : [-D.empenas.x[1], -D.central.x[0]];
+  const nuc = D.nucleo.escada, eInt = bbox(nuc.int), eExt = bbox(nuc.ext), zBal = sz * D.pegada.z;
+  /* Lado oposto à varanda: face da parede entre as frações da frente e do tardoz */
+  const zFar = -sz * (f.paredes.find(w => w.e > 0.2) || {e: 0.21}).e / 2;
+  const notch = f.tipo === 'T2' ? eInt.x[1] : bbox(D.nucleo.elevador.int).x[0];
+  const zNuc = sz < 0 ? eInt.z[0] : eInt.z[1];
+  const slabP = f.tipo === 'T2' ? [[xw[0], zBal], [xw[1], zBal], [xw[1], zFar], [notch, zFar], [notch, zNuc], [xw[0], zNuc]] : [[xw[1], zBal], [xw[0], zBal], [xw[0], zFar], [notch, zFar], [notch, zNuc], [xw[1], zNuc]];
+  prism(slabP, -N.laje, 0, L(C.c300), C.ink);
+  /* Pavimento da fração e de cada divisão; véu da cor de perigo sobre a zona com alerta */
+  prism(f.contorno, 0, 0.01, L(C.surface), C.c600);
+  f.divisoes.forEach(d => prism(d.p, 0.01, 0.02, L(C.surface), C.c600));
+  const dark = C.surface.getHSL({h: 0, s: 0, l: 0}).l < 0.5, veils = {};
+  const wetM = () => dark ? new T.MeshBasicMaterial({color: C.danger, transparent: true, opacity: 0.4, depthWrite: false}) : new T.MeshLambertMaterial({color: C.surface.clone().lerp(C.danger, 0.22)});
+  ROOMS.forEach(n => { if (Z[n]) { const m = prism(Z[n], 0.02, 0.026, wetM(), dark ? C.danger : null); m.visible = false; veils[n] = m; } });
   /* Paredes: faces a betão claro e a face de corte a cheio, como numa planta */
   const side = L(C.c100), cut = new T.MeshBasicMaterial({color: C.steel}), wm = [side, side, cut, side, side, side];
-  P.walls.forEach(w => wallParts(w).forEach(([x0, y0, x1, y1, h0, h1, k]) => {
-    if (k === 'g') { const hz = x1 - x0 > y1 - y0, c = hz ? (y0 + y1) / 2 : (x0 + x1) / 2; if (hz) add(x0, c - 0.015, x1, c + 0.015, h0, h1, glass, C.c600); else add(c - 0.015, y0, c + 0.015, y1, h0, h1, glass, C.c600); return; }
-    add(x0, y0, x1, y1, h0, h1, h1 >= P.CUT ? wm : side, C.ink);
-  }));
+  const pan = L(C.c300), pm = [pan, pan, cut, pan, pan, pan];
+  const wall = (x, z, mat) => add(x, z, 0, CUT, mat || wm, C.ink);
+  f.paredes.forEach(w => { const g = wallRect(w); wall(g.x, g.z); });
+  (f.tecnicos || []).forEach(p => { const g = bbox(p); wall(g.x, g.z); });
+  /* Fachada da varanda com as portas de sacada (peitoril 0, verga acima do corte): vidro do chão ao corte */
+  const glass = new T.MeshBasicMaterial({color: C.sky, transparent: true, opacity: 0.28, depthWrite: false});
+  const zf = sz < 0 ? [-D.interior.z, -D.interior.faceInt] : [D.interior.faceInt, D.interior.z], CB = bbox(f.contorno);
+  let xs = [[CB.x[0], CB.x[1]]];
+  f.vaos.forEach(v => { xs = [].concat(...xs.map(s => minus(s, v))); });
+  xs.forEach(x => wall(x, zf));
+  f.vaos.forEach(v => add(v, [(zf[0] + zf[1]) / 2 - 0.015, (zf[0] + zf[1]) / 2 + 0.015], 0, CUT, glass, C.c600));
+  /* Empena pré-fabricada, cega, e parede central, até ao bordo da varanda */
+  const ze = sz < 0 ? [zBal, zFar] : [zFar, zBal];
+  wall(f.tipo === 'T2' ? D.empenas.x : [-D.empenas.x[1], -D.empenas.x[0]], ze, pm);
+  wall(D.central.x, sz < 0 ? D.central.trocos[0] : D.central.trocos[1], pm);
+  /* Núcleo à volta: parede da escada e do patamar, com a porta de entrada da fração */
+  const zn = sz < 0 ? [eExt.z[0], eInt.z[0]] : [eInt.z[1], eExt.z[1]];
+  if (f.tipo === 'T2') {
+    wall(eExt.x, zn, pm);
+    wall([eInt.x[1], eExt.x[1]], sz < 0 ? [eExt.z[0], zFar] : [zFar, eExt.z[1]], pm);
+    const pp = D.nucleo.paredesPatamar.find(w => (w.z[0] + w.z[1]) / 2 * sz > 0), porta = D.nucleo.portas.find(p => p.fracao === f.id);
+    minus([D.central.x[0], pp.x[1]], porta.x).forEach(x => wall(x, pp.z, pm));
+  }
+  /* Varanda: malha em alumínio natural e postes de 65 mm, do chão ao corte */
+  const alu = L(C.c600), mesh = new T.MeshLambertMaterial({color: C.c600, transparent: true, opacity: 0.45, depthWrite: false});
+  const zm = sz < 0 ? [-D.malha.z, -D.malha.z + D.malha.e] : [D.malha.z - D.malha.e, D.malha.z];
+  add([CB.x[0], CB.x[1]], zm, D.malha.banda[0], D.malha.banda[1], mesh, C.c600);
+  const ps = D.pilaretes.seccao / 2;
+  D.pilaretes.x.filter(x => x >= CB.x[0] - 1e-6 && x <= CB.x[1] + 1e-6).forEach(x => add([x - ps, x + ps], [sz * D.pilaretes.z - ps, sz * D.pilaretes.z + ps], D.malha.banda[0], CUT, alu));
+  /* Cozinha linear, armário de entrada e louças do projeto; o corte passa acima das bancadas */
+  const HM = {'máquina de lavar roupa': 0.85, 'lava-loiça': 0.9, 'bancada': 0.9, 'placa': 0.9, 'frigorífico': 1.8, 'armário de entrada': 2.1, 'bancada de lavatório': 0.85, 'sanita': 0.4};
   const fm = L(C.c100);
-  P.furn.forEach(([x0, y0, x1, y1, h]) => add(x0, y0, x1, y1, 0.02, h, fm, C.c600));
-  /* Câmara ortográfica da frente da varanda, à esquerda e de cima; o enquadramento cobre todos os ângulos permitidos, para nada sair do quadro ao rodar */
-  const TGT = new T.Vector3(0, 0.55, -0.65), AZ = -18 * RAD, EL = 60 * RAD, DIST = 60, SPAN = 30 * RAD;
-  const at = (az, el) => { cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az), TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az)); cam.lookAt(TGT); cam.updateMatrixWorld(); };
+  f.moveis.forEach(m => {
+    if (m.p) { const g = bbox(m.p); add(g.x, g.z, 0.02, Math.min(HM[m.n] || 0.8, CUT - 0.05), fm, C.c600); return; }
+    if (/rota/.test(m.n)) return;
+    const cy = new T.Mesh(new T.CylinderGeometry(m.r, m.r, 0.06, 24), fm); cy.position.set(m.c[0] - OX, 0.88, m.c[1] - OZ); edges(cy, null);
+  });
+  /* Câmara ortográfica do lado da varanda, à esquerda e de cima; o enquadramento cobre todos os ângulos permitidos, para nada sair do quadro ao rodar */
+  const TGT = new T.Vector3(0, 0.55, 0), AZ = -18 * RAD, EL = 60 * RAD, DIST = 60, SPAN = 30 * RAD, sgn = -sz;
+  const at = (az, el) => { cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az) * sgn, TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az) * sgn); cam.lookAt(TGT); cam.updateMatrixWorld(); };
   const corners = [];
-  [-0.3, P.W + 0.3].forEach(x => [-1.6, P.D + 0.3].forEach(y => [-0.25, P.CUT].forEach(h => corners.push(new T.Vector3(x - OX, h, y - OZ)))));
+  B.x.forEach(x => B.z.forEach(z => [D.malha.banda[0], CUT].forEach(h => corners.push(new T.Vector3(x - OX, h, z - OZ)))));
   const rgt = new T.Vector3(), upv = new T.Vector3(), tmp = new T.Vector3();
   let ex = 0, ey = 0;
   (DRAG ? [-SPAN, 0, SPAN] : [0]).forEach(da => (DRAG ? [EL, EL - 10 * RAD] : [EL]).forEach(el => {
@@ -1021,29 +1108,35 @@ function buildFlat() {
   at(AZ, EL);
   const ctl = new T.OrbitControls(cam, r.domElement);
   ctl.target.copy(TGT); ctl.enabled = DRAG; ctl.enablePan = false; ctl.enableZoom = false; ctl.enableDamping = false; ctl.rotateSpeed = 0.5;
-  const th = Math.atan2(Math.sin(AZ), -Math.cos(AZ)), ph = Math.PI / 2 - EL;
+  const th = Math.atan2(cam.position.x - TGT.x, cam.position.z - TGT.z), ph = Math.PI / 2 - EL;
   ctl.minAzimuthAngle = th - SPAN; ctl.maxAzimuthAngle = th + SPAN; ctl.minPolarAngle = ph; ctl.maxPolarAngle = ph + 10 * RAD;
   ctl.update();
   let lay = null, items = [];
   const v = new T.Vector3();
   const draw = () => r.render(scene, cam);
-  /* Cada etiqueta fica no centro da sua divisão, dentro do quadro; se duas se tocam, a de baixo desce o necessário */
+  /* Cada etiqueta fica no centro da sua divisão, dentro do quadro. Se duas se tocam, a segunda afasta-se para o lado ou na vertical,
+     o que for menor e couber no quadro; assim nenhuma é empurrada para fora da casa */
   function place() {
     if (!lay) return;
-    const w = lay.clientWidth, h = lay.clientHeight, bx = items.map(([el, p]) => { v.copy(p).project(cam); const ew = el.offsetWidth, eh = el.offsetHeight; return {el, ew, eh, x: Math.min(w - ew / 2, Math.max(ew / 2, (v.x + 1) / 2 * w)), y: (1 - v.y) / 2 * h}; });
+    const w = lay.clientWidth, h = lay.clientHeight, cx = (b, x) => Math.min(w - b.ew / 2, Math.max(b.ew / 2, x)), cy = (b, y) => Math.min(h - b.eh / 2, Math.max(b.eh / 2, y));
+    const bx = items.map(([el, p]) => { v.copy(p).project(cam); const ew = el.offsetWidth, eh = el.offsetHeight, b = {el, ew, eh}; b.x = cx(b, (v.x + 1) / 2 * w); b.y = cy(b, (1 - v.y) / 2 * h); return b; });
     bx.sort((a, b) => a.y - b.y);
-    for (let k = 0; k < 2; k++) for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {
-      const a = bx[i], b = bx[j], ox = (a.ew + b.ew) / 2 + 4 - Math.abs(a.x - b.x), oy = (a.eh + b.eh) / 2 + 4 - (b.y - a.y);
-      if (ox > 0 && oy > 0) b.y += oy;
+    for (let k = 0; k < 3; k++) for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) {
+      const a = bx[i], b = bx[j], ox = (a.ew + b.ew) / 2 + 4 - Math.abs(a.x - b.x), oy = (a.eh + b.eh) / 2 + 4 - Math.abs(b.y - a.y);
+      if (ox <= 0 || oy <= 0) continue;
+      const sx = b.x >= a.x ? 1 : -1, sy = b.y >= a.y ? 1 : -1;
+      const moves = [[cx(b, b.x + sx * ox), b.y], [b.x, cy(b, b.y + sy * oy)], [b.x, cy(b, b.y - sy * (b.eh + a.eh + 8 - oy))]]
+        .filter(([x, y]) => (a.ew + b.ew) / 2 + 4 - Math.abs(a.x - x) <= 0.5 || (a.eh + b.eh) / 2 + 4 - Math.abs(a.y - y) <= 0.5)
+        .sort((p, q) => Math.hypot(p[0] - b.x, p[1] - b.y) - Math.hypot(q[0] - b.x, q[1] - b.y));
+      if (moves.length) { b.x = moves[0][0]; b.y = moves[0][1]; } else b.y = cy(b, b.y + sy * oy);
     }
     bx.forEach(b => { b.el.style.transform = `translate(${(b.x - b.ew / 2).toFixed(1)}px,${(b.y - b.eh / 2).toFixed(1)}px)`; });
   }
   ctl.addEventListener('change', () => { draw(); place(); });
-  const wetC = C.surface.clone().lerp(C.danger, 0.22);
   function attach(layer, u) {
     lay = layer; items = [];
     const rows = [];
-    P.rooms.forEach(([n, x0, y0, x1, y1]) => { const d = roomRead(u, n), wet = !!(d && d.h > 75); floors[n].material.color.copy(wet ? wetC : C.surface); if (d) rows.push([n, (x0 + x1) / 2, (y0 + y1) / 2, d, wet]); });
+    ROOMS.forEach(n => { const d = roomRead(u, n), wet = !!(d && d.h > 75); if (veils[n]) veils[n].visible = wet; if (d && Z[n]) { const c = centroid(Z[n]); rows.push([n, c[0], c[1], d, wet]); } });
     layer.innerHTML = rows.map(([n, , , d, wet]) => `<p class="rl"><b>${n}</b><span class="t">${un(d.t, 1, '°C')}, </span>${pct(d.h)} HR${wet ? `<span class="w">${tri('Alta')}Humidade alta</span>` : ''}</p>`).join('');
     [...layer.children].forEach((el, i) => items.push([el, new T.Vector3(rows[i][1] - OX, 0.05, rows[i][2] - OZ)]));
     place(); draw();
@@ -1066,11 +1159,14 @@ function buildFlat() {
 }
 function mountPlan() {
   const box = $('#plan'); if (!box) return;
-  const u = U(ME), flat = () => paint(box, w => planSVG(w, u));
-  if (!window.THREE || !THREE.OrbitControls) { flat(); return; }
+  const u = U(ME);
+  /* Sem a geometria do edifício fica a tabela das leituras, com a mesma informação */
+  if (!GEO) { box.innerHTML = roomsTable(u); return; }
+  const flat = () => paint(box, w => planSVG(w, u));
+  if (!window.THREE || !THREE.OrbitControls || !hasGL()) { flat(); return; }
   try { if (!P3.r) Object.assign(P3, buildFlat()); } catch (_) { P3.r = null; flat(); return; }
   box.classList.add('p3'); box.classList.toggle('rodar', P3.drag);
-  box.setAttribute('role', 'group'); box.setAttribute('aria-label', `Corte 3D da fração ${u.id}, com as leituras de cada divisão`);
+  box.setAttribute('role', 'group'); box.setAttribute('aria-label', `Corte 3D da fração ${u.id}, vista da varanda, com as leituras de cada divisão`);
   box.innerHTML = '';
   box.appendChild(P3.r.domElement);
   box.style.aspectRatio = P3.aspect.toFixed(3);
@@ -1181,40 +1277,130 @@ function month(i) {
 const nextOf = m => { const now = new Date(2026, 11, 1); const r = m.runs.map(([y, mo, d]) => new Date(y, mo, d)).filter(d => d >= now); return r[0] || new Date(m.runs[0][0], m.runs[0][1], m.runs[0][2]); };
 const consentTxt = u => !u.occupied ? 'Fração vaga' : u.consent ? `Autorizado até ${u.consent.until}` : u.req ? 'Pedido enviado ao inquilino' : 'Sem acesso';
 
-/* Vista 3D: câmara ortográfica a 225° de azimute e 30° de elevação, luz do sol calculada.
+/* Vista 3D: o edifício da geometria mestre, câmara ortográfica a 135° de azimute e 30° de elevação, luz do sol calculada.
+   A câmara vê a frente da entrada e a empena do lado T2, onde fica a 2.1 (no modelo antigo o lado T2 era o outro e o azimute era 225°).
    O modelo é construído uma vez e roda devagar (uma volta em 45 s); escolher uma fração só muda as cores. */
 const V3 = {r: null};
 let rotOn = true;
+/* O fotovoltaico não está no projeto: a disposição é indicativa e a legenda fica junto ao modelo */
+const PVTXT = 'Painéis solares em disposição indicativa.';
 function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
+/* Junta caixas com o mesmo material numa só geometria (e as arestas numa só linha): poucas chamadas de desenho por quadro */
+function mergeGeo(T, list, lines) {
+  const parts = list.map(g => lines ? new T.EdgesGeometry(g) : g.index ? g.toNonIndexed() : g);
+  const n = parts.reduce((a, g) => a + g.attributes.position.count, 0), pos = new Float32Array(n * 3), nor = lines ? null : new Float32Array(n * 3);
+  let o = 0;
+  parts.forEach(g => { pos.set(g.attributes.position.array, o * 3); if (nor) nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; });
+  parts.forEach((g, i) => { if (g !== list[i]) g.dispose(); });
+  const out = new T.BufferGeometry(); out.setAttribute('position', new T.BufferAttribute(pos, 3)); if (nor) out.setAttribute('normal', new T.BufferAttribute(nor, 3));
+  return out;
+}
 function build3D() {
-  const T = THREE, scene = new T.Scene();
-  const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), orange: tok('--orange'), surface: tok('--surface'), danger: tok('--danger'), black: new T.Color(0)};
+  const T = THREE, G = GEO, N = G.niveis, scene = new T.Scene();
+  const C = {ink: tok('--ink'), c100: tok('--concrete-100'), c300: tok('--concrete-300'), c600: tok('--concrete-600'), steel: tok('--steel'), orange: tok('--orange'), surface: tok('--surface'), danger: tok('--danger')};
   const cam = new T.OrthographicCamera(-15, 15, 15, -15, 1, 500);
   /* Em ecrãs tácteis o modelo não se arrasta: roda sozinho e a lista é o comando. Assim o dedo continua a deslizar a página. */
   const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   const r = new T.WebGLRenderer({antialias: true, alpha: true});
   /* Resolução limitada a 1,5 em ecrãs tácteis e a 2 nos outros: as arestas ficam nítidas e poupa-se bateria nos telemóveis */
   r.setPixelRatio(Math.min(COARSE ? 1.5 : 2, window.devicePixelRatio || 1));
-  const TGT = new T.Vector3(0, 6.2, 0), AZ = 225 * RAD, EL = 30 * RAD, DIST = 140;
-  const home = () => { cam.position.set(TGT.x + DIST * Math.cos(EL) * Math.sin(AZ), TGT.y + DIST * Math.sin(EL), TGT.z - DIST * Math.cos(EL) * Math.cos(AZ)); cam.lookAt(TGT); };
+  /* Alvo no centro da caixa envolvente (com a rampa da entrada), para o edifício ficar centrado enquanto roda */
+  const LIM = G.limites, Y0 = LIM.base - 0.25, TGT = new T.Vector3(0, (Y0 + LIM.topo) / 2, (LIM.z[0] + LIM.z[1]) / 2), AZ = 135 * RAD, EL = 30 * RAD, DIST = 140;
+  const posAt = (az, el) => cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az), TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az));
+  const home = () => { posAt(AZ, EL); cam.lookAt(TGT); };
+  /* Enquadramento que serve a volta inteira: a maior largura e altura do edifício vistas de qualquer azimute, à elevação da câmara.
+     A largura não depende da elevação; a altura sim. A rotação fica a 30°; ao arrastar para cima ou para baixo o quadro só se afasta, nunca corta. */
+  const corners = [];
+  LIM.x.forEach(x => LIM.z.forEach(z => [Y0, LIM.topo].forEach(y => corners.push([x - TGT.x, y - TGT.y, z - TGT.z]))));
+  const extent = el => {
+    const se = Math.sin(el), ce = Math.cos(el); let w = 0, h = 0;
+    for (let k = 0; k < 24; k++) {
+      const sa = Math.sin(k * 15 * RAD), ca = Math.cos(k * 15 * RAD);
+      corners.forEach(([x, y, z]) => { w = Math.max(w, Math.abs(ca * x + sa * z)); h = Math.max(h, Math.abs(-se * sa * x + ce * y + se * ca * z)); });
+    }
+    return [w, h];
+  };
+  const [ex, ey0] = extent(EL);
+  let ey = ey0, fEl = EL, vw = 0, vh = 0;
   home();
   const ctl = new T.OrbitControls(cam, r.domElement);
   ctl.enabled = !COARSE;
   ctl.target.copy(TGT); ctl.enablePan = false; ctl.enableZoom = false; ctl.minPolarAngle = 10 * RAD; ctl.maxPolarAngle = 85 * RAD;
   ctl.autoRotateSpeed = 1.33; ctl.enableDamping = false;
-  const hemi = new T.HemisphereLight(0xffffff, C.c600, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5);
-  scene.add(hemi, sun, sun.target);
-  const edge = m => { m.add(new T.LineSegments(new T.EdgesGeometry(m.geometry), new T.LineBasicMaterial({color: C.ink}))); return m; };
-  const box = (w, h, d, mat, x, y, z) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); scene.add(m); return edge(m); };
-  const FH = 3.2, picks = [];
-  for (let f = 0; f <= 4; f++) box(20.4, 0.3, 18.4, new T.MeshLambertMaterial({color: C.c300}), 0, f * FH + 0.15, 0);
-  units.forEach(u => { const m = box(9.7, FH - 0.3, 8.7, new T.MeshLambertMaterial({color: C.c100}), u.q % 2 === 0 ? -5 : 5, u.f * FH + 0.3 + (FH - 0.3) / 2, u.q < 2 ? -4.5 : 4.5); m.userData = {unit: u.id}; picks.push(m); });
-  box(3.4, 2.4, 3.4, new T.MeshLambertMaterial({color: C.c100}), 0, 4 * FH + 0.3 + 1.2, 0);
-  const pvMat = new T.MeshLambertMaterial({color: C.c600});
-  for (let row = 0; row < 4; row++) for (let c = 0; c < 2; c++) { const p = box(7.2, 0.12, 2.3, pvMat, c ? 5.7 : -5.7, 4 * FH + 1.3, -6.3 + row * 4.2); p.rotation.x = 30 * RAD; }
+  /* Os controlos olham para a origem quando nascem: com o alvo certo, a câmara volta a olhar para o centro do edifício */
+  ctl.update();
+  /* Sol calculado pela hora, luz do céu com reflexo claro do chão e uma luz fraca do lado da câmara, para a face à sombra não ficar escura */
+  const dark = C.surface.getHSL({h: 0, s: 0, l: 0}).l < 0.5;
+  const hemi = new T.HemisphereLight(0xffffff, dark ? C.steel : C.c300, 0.62), sun = new T.DirectionalLight(0xffffff, 0.5), fill = new T.DirectionalLight(0xffffff, 0.3);
+  fill.target.position.copy(TGT);
+  scene.add(hemi, sun, sun.target, fill, fill.target);
+  /* Materiais da plataforma: paredes recuadas brancas, lajes e painéis pré-fabricados a betão, postes, malha e caixilhos em alumínio natural,
+     vidro escuro; o interior das casas não entra. No tema escuro fica a mesma hierarquia com os tokens do tema:
+     paredes claras (aço do tema), pré-fabricado a cinzento médio, vidro e painéis solares escuros, arestas escuras */
+  const K = dark ? {parede: C.steel, betao: C.c600, vidro: C.c100, pv: C.c300, aresta: C.c100, realce: C.c300} : {parede: C.surface, betao: C.c300, vidro: C.steel, pv: C.c600, aresta: C.ink, realce: C.c600};
+  const lam = c => new T.MeshLambertMaterial({color: c});
+  const MAT = {
+    laje: [lam(K.betao), K.aresta],
+    parede: [lam(K.parede), K.aresta],
+    painel: [lam(K.betao), K.aresta],
+    janela: [lam(K.vidro), C.c600],
+    alu: [lam(C.c600), null],
+    rede: [new T.MeshLambertMaterial({color: C.c600, transparent: true, opacity: 0.45, depthWrite: false}), C.c600],
+    pv: [lam(K.pv), K.aresta]
+  };
+  const bins = {};
+  G.caixas().forEach(b => {
+    if (b.grupo === 'interior' || b.grupo === 'nucleo' || !MAT[b.papel]) return;
+    const g = new T.BoxGeometry(b.x[1] - b.x[0], b.y[1] - b.y[0], b.z[1] - b.z[0]);
+    if (b.rx) g.rotateX(b.rx);
+    if (b.rz) g.rotateZ(b.rz);
+    g.translate((b.x[0] + b.x[1]) / 2, (b.y[0] + b.y[1]) / 2, (b.z[0] + b.z[1]) / 2);
+    (bins[b.papel] = bins[b.papel] || []).push(g);
+  });
+  Object.keys(bins).forEach(k => {
+    const [mat, ec] = MAT[k], m = new T.Mesh(mergeGeo(T, bins[k]), mat);
+    if (k === 'rede') m.renderOrder = 2;
+    scene.add(m);
+    if (ec) scene.add(new T.LineSegments(mergeGeo(T, bins[k], true), new T.LineBasicMaterial({color: ec})));
+    bins[k].forEach(g => g.dispose());
+  });
+  Object.keys(MAT).forEach(k => { if (!bins[k]) MAT[k][0].dispose(); });
+  /* Volumes de escolha: a zona de cada fração, da parede entre frações ao bordo da varanda, do pavimento ao teto, e até 5 mm fora da face da empena.
+     Ficam invisíveis; a fração escolhida aparece a laranja na varanda e numa faixa da empena, no piso certo.
+     São desenhados depois da malha translúcida, para o laranja não ficar acastanhado atrás dela, e sem sombreado, na cor exata do laranja */
+  const picks = [], xE = G.dados.empenas.x[1] + 0.005, xI = G.dados.interior.x;
+  units.forEach(u => {
+    const fr = fracOf(u), zn = G.zona(fr), z = zn.map(p => [Math.abs(Math.abs(p[0]) - xI) < 1e-3 ? Math.sign(p[0]) * xE : p[0], p[1]]), y0 = G.pavimento(u.f);
+    const g = new T.ExtrudeGeometry(new T.Shape(z.map(p => new T.Vector2(p[0], p[1]))), {depth: N.teto, bevelEnabled: false});
+    g.rotateX(Math.PI / 2); g.translate(0, y0 + N.teto, 0);
+    const m = new T.Mesh(g, new T.MeshBasicMaterial({color: C.c100, transparent: true, opacity: 1}));
+    m.renderOrder = 3;
+    m.add(new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({color: K.aresta})));
+    /* Pontos da etiqueta de alerta: centro da faixa da varanda e centro da faixa da empena, a meio do piso */
+    const c = centroid(zn), Bz = bbox(zn), ym = y0 + N.teto / 2 + 0.3, sx = fr.tipo === 'T2' ? 1 : -1, sz = fr.lado === 'frente' ? 1 : -1;
+    m.visible = false;
+    m.userData = {unit: u.id, n: [sx, sz], c: new T.Vector3(c[0], ym, c[1]), bal: new T.Vector3((Bz.x[0] + Bz.x[1]) / 2, ym, sz * G.dados.pegada.z), emp: new T.Vector3(sx * xE, ym, (Bz.z[0] + Bz.z[1]) / 2)};
+    scene.add(m); picks.push(m);
+  });
   const dir = h => { const s = sunAt(h), e = s.elevation * RAD, a = s.azimuth * RAD; return new T.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); };
-  const draw = () => r.render(scene, cam);
-  ctl.addEventListener('change', draw);
+  /* A etiqueta de alerta desliza entre a varanda e a empena da fração, conforme a face que está virada para a câmara;
+     com as duas faces do lado de trás, aproxima-se do centro da fração, dentro do edifício */
+  const sprites = [], dv = new T.Vector3();
+  const anchor = sp => {
+    const d = dv.copy(cam.position).sub(TGT), hz = Math.hypot(d.x, d.z) || 1, ud = sp.userData;
+    const wb = Math.exp(4 * ud.n[1] * d.z / hz), we = Math.exp(4 * ud.n[0] * d.x / hz);
+    sp.position.copy(ud.bal).multiplyScalar(wb).addScaledVector(ud.emp, we).add(ud.c).divideScalar(wb + we + 1);
+  };
+  const draw = () => { fill.position.copy(cam.position); sprites.forEach(anchor); r.render(scene, cam); };
+  /* Quadro do canvas para a elevação atual: só se afasta acima dos 30°, para o edifício caber inteiro */
+  function frame() {
+    if (!vw || !vh) return;
+    const a = vw / vh, m = 1.05; let hw = ex * m, hh = ey * m;
+    if (hw / hh < a) hw = hh * a; else hh = hw / a;
+    cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
+  }
+  const refit = () => { const el = Math.PI / 2 - ctl.getPolarAngle(); if (Math.abs(el - fEl) < 0.25 * RAD) return; fEl = el; ey = Math.max(ey0, extent(el)[1]); frame(); };
+  ctl.addEventListener('change', () => { refit(); draw(); });
   /* Rotação: pára com o ponteiro ou o dedo sobre o modelo, com o separador escondido, fora do ecrã e com movimento reduzido.
      O movimento reduzido lê-se de uma variável que só o ouvinte muda: ler a consulta a cada quadro fazia o navegador engolir o evento. */
   let hover = false, touch = false, inView = true, raf = 0, reduced = RMQ.matches;
@@ -1234,10 +1420,10 @@ function build3D() {
   const io = window.IntersectionObserver ? new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) start(); }) : null;
   if (io) io.observe(el);
   document.addEventListener('visibilitychange', start);
-  const onRM = () => { reduced = RMQ.matches; if (reduced) { cancelAnimationFrame(raf); raf = 0; if (!el.isConnected) return; home(); ctl.update(); draw(); syncRot(); } else { syncRot(); start(); } };
+  const onRM = () => { reduced = RMQ.matches; if (reduced) { cancelAnimationFrame(raf); raf = 0; if (!el.isConnected) return; home(); ctl.update(); if (lastSel) face(lastSel); draw(); syncRot(); } else { syncRot(); start(); } };
   if (RMQ.addEventListener) RMQ.addEventListener('change', onRM); else if (RMQ.addListener) RMQ.addListener(onRM);
   /* Triângulos de alerta fixos, com a identificação da fração */
-  const sprites = []; let sig = null;
+  let sig = null;
   function makeSprite(id, pr) {
     const cv = document.createElement('canvas'); cv.width = 240; cv.height = 104; const g = cv.getContext('2d');
     g.fillStyle = C.surface.getStyle(); g.fillRect(3, 3, 234, 98); g.strokeStyle = C.ink.getStyle(); g.lineWidth = 4; g.strokeRect(3, 3, 234, 98);
@@ -1248,7 +1434,8 @@ function build3D() {
     const sp = new T.Sprite(new T.SpriteMaterial({map: tex, depthTest: false, transparent: true}));
     sp.scale.set(4.4, 1.9, 1); sp.renderOrder = 10; return sp;
   }
-  /* Tocar numa fração também a escolhe, mas nenhuma tarefa depende disso: a lista faz o mesmo. A página não se mexe; a linha escolhida fica marcada na lista. */
+  /* Tocar numa fração também a escolhe, mas nenhuma tarefa depende disso: a lista faz o mesmo. A página não se mexe; a linha escolhida fica marcada na lista.
+     O raio procura a zona da fração sob o ponteiro, mesmo atrás da fachada ou da empena */
   const ray = new T.Raycaster(), mv = new T.Vector2(); let down = null;
   const pick = e => { const b = el.getBoundingClientRect(); mv.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1); ray.setFromCamera(mv, cam); const hit = ray.intersectObjects(picks, false)[0]; return hit ? hit.object.userData.unit : null; };
   el.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
@@ -1260,8 +1447,24 @@ function build3D() {
   });
   /* Realce de passagem, só com rato: a fração sob o ponteiro realça a linha da lista e vice-versa, uma vez por quadro; a escolha continua a laranja */
   let hov = null, hovRow = null, mvE = null, mvRaf = 0;
-  const paintPicks = () => { const sel = role === 'admin' ? state.unit : ME; picks.forEach(m => { const id = m.userData.unit, on = id === sel, hv = !on && role === 'admin' && id === hov; m.material.color.copy(on ? C.orange : hv ? C.c300 : C.c100); m.material.emissive.copy(on ? C.orange : C.black).multiplyScalar(on ? 0.45 : 0); }); };
+  const paintPicks = () => {
+    const sel = role === 'admin' ? state.unit : ME;
+    picks.forEach(m => {
+      const id = m.userData.unit, on = id === sel, hv = !on && role === 'admin' && id === hov;
+      m.visible = on || hv;
+      m.material.color.copy(on ? C.orange : hv ? K.realce : C.c100);
+    });
+  };
   function hoverUnit(id) { if (id === hov) return; hov = id; paintPicks(); draw(); }
+  /* Com o modelo parado (movimento reduzido ou rotação em pausa), escolher uma fração que está do lado de trás roda a vista, sem animação,
+     para o quadrante dela; a lista continua a ser o comando */
+  let lastSel = null;
+  const face = id => {
+    const m = picks.find(p => p.userData.unit === id); if (!m) return;
+    const [sx, sz] = m.userData.n, d = dv.copy(cam.position).sub(TGT), hz = Math.hypot(d.x, d.z) || 1;
+    if (sx * d.x / hz > 0.2 || sz * d.z / hz > 0.2) return;
+    posAt(Math.atan2(sx, -sz), Math.PI / 2 - ctl.getPolarAngle()); cam.lookAt(TGT); ctl.update();
+  };
   const hoverRow = id => { if (hovRow) hovRow.classList.remove('hov'); hovRow = id ? $(`#flist [data-unit="${id}"]`) : null; if (hovRow) hovRow.classList.add('hov'); };
   if (FINE) {
     el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || role !== 'admin') return; mvE = e; if (!mvRaf) mvRaf = requestAnimationFrame(() => { mvRaf = 0; const id = pick(mvE); hoverUnit(id); hoverRow(id); }); });
@@ -1271,25 +1474,24 @@ function build3D() {
   function update() {
     const admin = role === 'admin', sel = admin ? state.unit : ME;
     paintPicks();
+    if (sel !== lastSel) { lastSel = sel; if (sel && (reduced || !rotOn)) face(sel); }
     const s2 = admin ? openAlerts().filter(a => a.unit).map(a => a.unit + a.pr).join() : '';
     if (s2 !== sig) {
       sig = s2;
       sprites.splice(0).forEach(sp => { scene.remove(sp); sp.material.map.dispose(); sp.material.dispose(); });
       if (admin) {
         const seen = new Set();
-        openAlerts().forEach(a => { if (!a.unit || seen.has(a.unit)) return; seen.add(a.unit); const m = picks.find(p => p.userData.unit === a.unit); if (!m) return; const sp = makeSprite(a.unit, a.pr); sp.position.copy(m.position); sp.position.y += 0.3; scene.add(sp); sprites.push(sp); });
+        openAlerts().forEach(a => { if (!a.unit || seen.has(a.unit)) return; seen.add(a.unit); const m = picks.find(p => p.userData.unit === a.unit); if (!m) return; const sp = makeSprite(a.unit, a.pr); sp.userData = m.userData; scene.add(sp); sprites.push(sp); });
       }
     }
     const v = dir(hour), up = v.y > 0.02;
     sun.position.copy(v.clone().multiplyScalar(100)); sun.intensity = up ? 0.5 : 0; hemi.intensity = up ? 0.62 : 0.8;
-    el.setAttribute('aria-label', admin ? (sel ? `Modelo 3D do edifício com a fração ${sel} a laranja e triângulos nas frações com alerta. A lista de frações tem a mesma informação.` : 'Modelo 3D do edifício com triângulos nas frações com alerta. A lista de frações tem a mesma informação.') : `Modelo 3D do edifício com a sua fração, ${ME}, a laranja.`);
+    el.setAttribute('aria-label', (admin ? (sel ? `Modelo 3D do edifício com a fração ${sel} a laranja e triângulos nas frações com alerta. A lista de frações tem a mesma informação.` : 'Modelo 3D do edifício com triângulos nas frações com alerta. A lista de frações tem a mesma informação.') : `Modelo 3D do edifício com a sua fração, ${ME}, a laranja.`) + ' ' + PVTXT);
     draw(); start();
   }
   function size(w, h) {
     r.setSize(w, h, false);
-    const a = w / h, V = 31 / (a >= 1.2 ? 1.05 : 0.95); let hw, hh;
-    if (a >= 1) { hh = V / 2; hw = hh * a; } else { hw = V / 2; hh = hw / a; }
-    cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix(); draw();
+    vw = w; vh = h; frame(); draw();
   }
   const refont = () => { sig = null; update(); };
   /* Desmontar: pára o ciclo, retira os ouvintes e liberta geometrias, materiais, texturas e o contexto */
@@ -1309,8 +1511,8 @@ function syncRot() { const b = $('#rot'); if (!b) return; b.hidden = RMQ.matches
 function mount3D() {
   const box = $('#three'); if (!box) return;
   const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.' : 'Modelo 3D indisponível neste navegador.';
-  const off = () => { box.innerHTML = `<p class="fallback">${fb}</p>`; const b = $('#rot'); if (b) b.remove(); };
-  if (!window.THREE || !THREE.OrbitControls) { off(); return; }
+  const off = () => { box.innerHTML = `<p class="fallback">${fb}</p>`; const b = $('#rot'); if (b) b.remove(); const c = $('.v3c'); if (c) c.remove(); };
+  if (!window.THREE || !THREE.OrbitControls || !GEO || !hasGL()) { off(); return; }
   try { if (!V3.r) Object.assign(V3, build3D()); } catch (_) { V3.r = null; off(); return; }
   box.appendChild(V3.r.domElement);
   V3.r.domElement.style.cssText = '';
@@ -1588,6 +1790,7 @@ const VIEWS = {
         <section class="est-l" aria-labelledby="h-fl"><h2 id="h-fl" class="vh">Frações</h2>${part('flist', flatList, 'div', 'class="flist" role="listbox" aria-label="Frações, do piso 3 ao piso 0"')}</section>
         <div class="est-r">
           <div class="v3"><div class="three" id="three"></div>${rotBtn()}</div>
+          <p class="cap v3c">${PVTXT}</p>
           ${part('sel', selDetail, 'section', 'aria-labelledby="h-sel"')}
           ${part('rooms', roomsPart)}
         </div>
@@ -1750,7 +1953,7 @@ const VIEWS = {
     status() { return `Hoje a cobertura produz <strong>${kwh(DT.P)}</strong> e <strong>${pct(DT.inside / DT.P * 100)}</strong> fica no edifício.`; },
     body() {
       return `<div class="g">
-        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações.</p></section>
+        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações. ${PVTXT}</p></section>
         <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', `<span><span class="ok">Normal</span> ${stamp(null, 'sensor')}</span>`], ['Elevador', `<span>Em funcionamento ${stamp(null, 'sensor')}</span>`], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
           <p class="cap">Valores sem IVA. ${IVA}</p></section>
       </div>`;

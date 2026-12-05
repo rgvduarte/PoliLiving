@@ -1,0 +1,6094 @@
+{
+ "meta": {
+  "titulo": "Geometria mestre do edifício-tipo PoliLiving (Pombal)",
+  "versao": "1.0",
+  "data": "2026-12-05",
+  "fonte": "projeto de arquitetura, folhas 2 a 16 (planta 1:100)",
+  "unidades": "metros",
+  "escala": {
+   "valor": "1:100",
+   "pt_por_metro": 28.3465,
+   "calibracao": [
+    "escala 1:100 escrita no carimbo; folha A3 1191 x 842 pt",
+    "círculo de rotação desenhado com 42,57 pt = 1,502 m (norma 1,50 m)",
+    "folhas de porta interiores 24,09 pt = 0,850 m; portas de entrada 25,51 pt = 0,900 m",
+    "cobertor de escada 7,94 pt = 0,280 m; módulos de laje 34,02 pt = 1,200 m"
+   ]
+  },
+  "referencial": {
+   "origem": "centro da pegada estrutural (faces exteriores das empenas em x; bordos das lajes em z) ao nível do pavimento acabado do piso 0",
+   "x": "ao longo das fachadas compridas (frente e tardoz), cresce para a direita tal como se lê a planta da folha 3",
+   "z": "perpendicular, positivo para a fachada da entrada principal (fundo da folha nas plantas; Alçado Principal, folha 7)",
+   "y": "para cima",
+   "conversao_desde_pagina": "x = (px - 538.625) / 28.3465 ; z = (py - 420.96) / 28.3465 ; y = (608.47 - py) / 28.3465 nos alçados e cortes 7, 9, 10, 11, 13",
+   "norte": "não indicado nas folhas"
+  },
+  "estados": {
+   "confirmado": "lido diretamente nos vetores e coerente entre folhas",
+   "aproximado": "lido nos vetores mas com interpretação ou arredondamento",
+   "por validar": "não legível ou em conflito; valor é a melhor estimativa"
+  },
+  "nomes": "O PDF não tem nomes de compartimentos nem áreas escritas (só 'frigorífico' e 'máq. lavar roupa'). Os nomes das divisões são atribuídos pela função."
+ },
+ "niveis": {
+  "estado": "confirmado",
+  "fonte": {
+   "folha": [
+    11,
+    12,
+    13,
+    14,
+    7
+   ],
+   "metodo": "linhas de acabamento de pavimento, lajes e tetos falsos nos cortes; vetores do PDF (coordenadas de página convertidas a 1:100)"
+  },
+  "referencia": "y = 0,000 no pavimento acabado do piso 0",
+  "pisos": [
+   {
+    "id": "piso0",
+    "pavimento_acabado": 0.0,
+    "laje_face_inferior": 2.91,
+    "teto_falso": 2.7,
+    "piso_a_piso": 3.24,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      11,
+      13
+     ],
+     "metodo": "linha de revestimento de piso a 608.47 pt"
+    }
+   },
+   {
+    "id": "piso1",
+    "pavimento_acabado": 3.24,
+    "laje_face_inferior": 6.15,
+    "teto_falso": 5.94,
+    "piso_a_piso": 3.24,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      11,
+      13
+     ],
+     "metodo": "linha de revestimento de piso a 516.63 pt"
+    }
+   },
+   {
+    "id": "piso2",
+    "pavimento_acabado": 6.48,
+    "laje_face_inferior": 9.39,
+    "teto_falso": 9.18,
+    "piso_a_piso": 3.24,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      11,
+      13
+     ],
+     "metodo": "linha de revestimento de piso a 424.79 pt"
+    }
+   },
+   {
+    "id": "piso3",
+    "pavimento_acabado": 9.72,
+    "laje_face_inferior": 12.63,
+    "teto_falso": 12.42,
+    "piso_a_piso": 3.24,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      11,
+      13
+     ],
+     "metodo": "linha de revestimento de piso a 332.94 pt"
+    }
+   }
+  ],
+  "pe_direito_piso_a_piso": 3.24,
+  "laje": {
+   "espessura_total_pavimento_a_teto_estrutural": 0.33,
+   "camadas": [
+    {
+     "nome": "revestimento de piso",
+     "espessura": 0.01
+    },
+    {
+     "nome": "betonilha",
+     "espessura": 0.07
+    },
+    {
+     "nome": "laje alveolar pré-fabricada (alvéolos visíveis no corte transversal, vão segundo x)",
+     "espessura": 0.25
+    }
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     11,
+     13,
+     14
+    ],
+    "metodo": "espessuras das camadas desenhadas"
+   }
+  },
+  "teto": {
+   "teto_falso_altura_livre": 2.7,
+   "face_inferior_laje": 2.91,
+   "plenum": 0.195,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     11,
+     12
+    ],
+    "metodo": "linha dupla de teto falso a 76,53 pt do pavimento"
+   }
+  },
+  "cobertura": {
+   "laje_estrutural_topo": 12.88,
+   "laje_estrutural_face_inferior": 12.63,
+   "acabamento_cumeeira_z0": 13.42,
+   "acabamento_junto_caleiras": 13.15,
+   "fundo_caleira": 13.02,
+   "pendente_aprox": 0.03,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     13,
+     14,
+     11,
+     12
+    ],
+    "metodo": "membrana a azul com cumeeira ao centro (z = 0) e caleiras junto aos bordos frente e tardoz"
+   }
+  },
+  "platibanda_malha_topo": 13.98,
+  "empenas_topo": 13.98,
+  "empenas_base": -0.75,
+  "altura_total_desde_piso0": 13.98,
+  "altura_total_desde_terreno_na_rampa": 14.35,
+  "terreno_exterior_na_base_da_rampa": -0.37,
+  "nota": "O terreno exterior não está desenhado como linha própria. -0,370 é a base da rampa e do degrau inferior (folhas 7 e 10). A base das empenas desenhada a -0,750 é tomada como enterrada."
+ },
+ "implantacao": {
+  "pegada_estrutural": {
+   "poligono": [
+    [
+     -9.8,
+     -8.8
+    ],
+    [
+     9.8,
+     -8.8
+    ],
+    [
+     9.8,
+     8.8
+    ],
+    [
+     -9.8,
+     8.8
+    ]
+   ],
+   "dimensoes": [
+    19.6,
+    17.6
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     2,
+     6
+    ],
+    "metodo": "faces exteriores das empenas (x) e topos das empenas e das lajes de varanda (z)"
+   }
+  },
+  "pegada_com_malha": {
+   "poligono": [
+    [
+     -9.8,
+     -8.88
+    ],
+    [
+     9.8,
+     -8.88
+    ],
+    [
+     9.8,
+     8.88
+    ],
+    [
+     -9.8,
+     8.88
+    ]
+   ],
+   "dimensoes": [
+    19.6,
+    17.76
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "face exterior da malha das varandas"
+   }
+  },
+  "volume_fechado": {
+   "descricao": "Entre as faces exteriores das paredes brancas recuadas (frente e tardoz) e as faces interiores das empenas",
+   "poligono": [
+    [
+     -9.6,
+     -7.645
+    ],
+    [
+     9.6,
+     -7.645
+    ],
+    [
+     9.6,
+     7.645
+    ],
+    [
+     -9.6,
+     7.645
+    ]
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     7
+    ],
+    "metodo": "face exterior do reboco da parede de fachada"
+   }
+  },
+  "varandas": [
+   {
+    "id": "varanda-T1-tardoz",
+    "fachada": "tardoz",
+    "poligono": [
+     [
+      -9.6,
+      -8.8
+     ],
+     [
+      -1.6,
+      -8.8
+     ],
+     [
+      -1.6,
+      -7.645
+     ],
+     [
+      -9.6,
+      -7.645
+     ]
+    ],
+    "profundidade_ate_bordo_laje": 1.155,
+    "profundidade_ate_face_betao_da_parede": 1.2,
+    "comprimento": 8.0,
+    "area": 9.24,
+    "cota_superior_relativa_ao_piso": -0.03,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      13
+     ],
+     "metodo": "entre a face exterior da parede (z = ±7,645) e o bordo da laje (z = ±8,800); laje de varanda 0,03 abaixo do pavimento interior no corte 13"
+    }
+   },
+   {
+    "id": "varanda-T2-tardoz",
+    "fachada": "tardoz",
+    "poligono": [
+     [
+      -1.4,
+      -8.8
+     ],
+     [
+      9.6,
+      -8.8
+     ],
+     [
+      9.6,
+      -7.645
+     ],
+     [
+      -1.4,
+      -7.645
+     ]
+    ],
+    "profundidade_ate_bordo_laje": 1.155,
+    "profundidade_ate_face_betao_da_parede": 1.2,
+    "comprimento": 11.0,
+    "area": 12.71,
+    "cota_superior_relativa_ao_piso": -0.03,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      13
+     ],
+     "metodo": "entre a face exterior da parede (z = ±7,645) e o bordo da laje (z = ±8,800); laje de varanda 0,03 abaixo do pavimento interior no corte 13"
+    }
+   },
+   {
+    "id": "varanda-T1-frente",
+    "fachada": "frente",
+    "poligono": [
+     [
+      -9.6,
+      7.645
+     ],
+     [
+      -1.6,
+      7.645
+     ],
+     [
+      -1.6,
+      8.8
+     ],
+     [
+      -9.6,
+      8.8
+     ]
+    ],
+    "profundidade_ate_bordo_laje": 1.155,
+    "profundidade_ate_face_betao_da_parede": 1.2,
+    "comprimento": 8.0,
+    "area": 9.24,
+    "cota_superior_relativa_ao_piso": -0.03,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      13
+     ],
+     "metodo": "entre a face exterior da parede (z = ±7,645) e o bordo da laje (z = ±8,800); laje de varanda 0,03 abaixo do pavimento interior no corte 13"
+    }
+   },
+   {
+    "id": "varanda-T2-frente",
+    "fachada": "frente",
+    "poligono": [
+     [
+      -1.4,
+      7.645
+     ],
+     [
+      9.6,
+      7.645
+     ],
+     [
+      9.6,
+      8.8
+     ],
+     [
+      -1.4,
+      8.8
+     ]
+    ],
+    "profundidade_ate_bordo_laje": 1.155,
+    "profundidade_ate_face_betao_da_parede": 1.2,
+    "comprimento": 11.0,
+    "area": 12.71,
+    "cota_superior_relativa_ao_piso": -0.03,
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      13
+     ],
+     "metodo": "entre a face exterior da parede (z = ±7,645) e o bordo da laje (z = ±8,800); laje de varanda 0,03 abaixo do pavimento interior no corte 13"
+    }
+   }
+  ],
+  "patamar_rampa_piso0": "ver piso0.exterior"
+ },
+ "estrutura": {
+  "empenas": [
+   {
+    "id": "empena-esquerda",
+    "x0": -9.8,
+    "x1": -9.6,
+    "espessura": 0.2,
+    "z0": -8.8,
+    "z1": 8.8,
+    "topo": 13.98,
+    "base": -0.75,
+    "paineis": [
+     {
+      "id": "empena-esquerda-p1",
+      "z0": -8.8,
+      "z1": -6.2,
+      "largura": 2.6
+     },
+     {
+      "id": "empena-esquerda-p2",
+      "z0": -6.2,
+      "z1": -3.8,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-esquerda-p3",
+      "z0": -3.8,
+      "z1": -1.4,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-esquerda-p4",
+      "z0": -1.4,
+      "z1": 1.4,
+      "largura": 2.8
+     },
+     {
+      "id": "empena-esquerda-p5",
+      "z0": 1.4,
+      "z1": 3.8,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-esquerda-p6",
+      "z0": 3.8,
+      "z1": 6.2,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-esquerda-p7",
+      "z0": 6.2,
+      "z1": 8.8,
+      "largura": 2.6
+     }
+    ],
+    "juntas_verticais_z": [
+     -8.8,
+     -6.2,
+     -3.8,
+     -1.4,
+     1.4,
+     3.8,
+     6.2,
+     8.8
+    ],
+    "juntas_horizontais": "nenhuma desenhada (painéis de altura total)",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      6,
+      8,
+      10
+     ],
+     "metodo": "segmentos das empenas em planta coincidem com as juntas verticais dos alçados laterais"
+    }
+   },
+   {
+    "id": "empena-direita",
+    "x0": 9.6,
+    "x1": 9.8,
+    "espessura": 0.2,
+    "z0": -8.8,
+    "z1": 8.8,
+    "topo": 13.98,
+    "base": -0.75,
+    "paineis": [
+     {
+      "id": "empena-direita-p1",
+      "z0": -8.8,
+      "z1": -6.2,
+      "largura": 2.6
+     },
+     {
+      "id": "empena-direita-p2",
+      "z0": -6.2,
+      "z1": -3.8,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-direita-p3",
+      "z0": -3.8,
+      "z1": -1.4,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-direita-p4",
+      "z0": -1.4,
+      "z1": 1.4,
+      "largura": 2.8
+     },
+     {
+      "id": "empena-direita-p5",
+      "z0": 1.4,
+      "z1": 3.8,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-direita-p6",
+      "z0": 3.8,
+      "z1": 6.2,
+      "largura": 2.4
+     },
+     {
+      "id": "empena-direita-p7",
+      "z0": 6.2,
+      "z1": 8.8,
+      "largura": 2.6
+     }
+    ],
+    "juntas_verticais_z": [
+     -8.8,
+     -6.2,
+     -3.8,
+     -1.4,
+     1.4,
+     3.8,
+     6.2,
+     8.8
+    ],
+    "juntas_horizontais": "nenhuma desenhada (painéis de altura total)",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      6,
+      8,
+      10
+     ],
+     "metodo": "segmentos das empenas em planta coincidem com as juntas verticais dos alçados laterais"
+    }
+   }
+  ],
+  "parede_central": {
+   "descricao": "Parede estrutural pré-fabricada no eixo que separa o lado T1 do lado T2; vai até ao bordo das lajes e divide as varandas",
+   "x0": -1.6,
+   "x1": -1.4,
+   "espessura": 0.2,
+   "troços": [
+    {
+     "z0": -8.8,
+     "z1": -1.4
+    },
+    {
+     "z0": 1.4,
+     "z1": 8.8
+    }
+   ],
+   "juntas_z": [
+    -6.2,
+    -3.8,
+    3.8,
+    6.2
+   ],
+   "topo": 12.88,
+   "base": -0.75,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     6,
+     11
+    ],
+    "metodo": "retângulos cinzentos 5,67 pt; interrompida no patamar do núcleo"
+   }
+  },
+  "lajes": {
+   "tipo": "lajes alveolares pré-fabricadas com vão segundo x (entre empenas e parede central)",
+   "juntas_z": [
+    -8.8,
+    -7.6,
+    -7.4,
+    -6.2,
+    -5.0,
+    -3.8,
+    -2.6,
+    -1.4,
+    1.4,
+    2.6,
+    3.8,
+    5.0,
+    6.2,
+    7.4,
+    7.6,
+    8.8
+   ],
+   "largura_modulo": 1.2,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     6,
+     14,
+     16
+    ],
+    "metodo": "linhas tracejadas a cada 34,02 pt e alvéolos no corte transversal"
+   }
+  }
+ },
+ "nucleo": {
+  "envolvente": {
+   "poligono": [
+    [
+     -5.3,
+     -1.4
+    ],
+    [
+     5.3,
+     -1.4
+    ],
+    [
+     5.3,
+     1.4
+    ],
+    [
+     -5.3,
+     1.4
+    ]
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "elevador": {
+   "caixa_exterior": [
+    [
+     -5.3,
+     -1.4
+    ],
+    [
+     -2.9,
+     -1.4
+    ],
+    [
+     -2.9,
+     1.4
+    ],
+    [
+     -5.3,
+     1.4
+    ]
+   ],
+   "caixa_interior": [
+    [
+     -5.1,
+     -1.2
+    ],
+    [
+     -3.1,
+     -1.2
+    ],
+    [
+     -3.1,
+     1.2
+    ],
+    [
+     -5.1,
+     1.2
+    ]
+   ],
+   "espessura_paredes": 0.2,
+   "porta": {
+    "parede": "x = -2.900 (face do patamar)",
+    "z0": -0.425,
+    "z1": 0.425,
+    "largura_livre": 0.85,
+    "tipo": "porta telescópica de 2 folhas",
+    "centro": [
+     -2.999,
+     0.0
+    ]
+   },
+   "volume_acima_da_cobertura": "não desenhado em cortes nem alçados (nenhum corte passa pela caixa do elevador)",
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     6
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "escada": {
+   "caixa_exterior": [
+    [
+     -0.1,
+     -1.4
+    ],
+    [
+     5.3,
+     -1.4
+    ],
+    [
+     5.3,
+     1.4
+    ],
+    [
+     -0.1,
+     1.4
+    ]
+   ],
+   "caixa_interior": [
+    [
+     0.1,
+     -1.2
+    ],
+    [
+     5.1,
+     -1.2
+    ],
+    [
+     5.1,
+     1.2
+    ],
+    [
+     0.1,
+     1.2
+    ]
+   ],
+   "tipo": "dois lanços paralelos com patamares nas extremidades",
+   "lancos": [
+    {
+     "id": "lanco-tardoz",
+     "poligono": [
+      [
+       1.66,
+       -1.2
+      ],
+      [
+       3.9,
+       -1.2
+      ],
+      [
+       3.9,
+       0.0
+      ],
+      [
+       1.66,
+       0.0
+      ]
+     ],
+     "largura": 1.2
+    },
+    {
+     "id": "lanco-frente",
+     "poligono": [
+      [
+       1.66,
+       0.0
+      ],
+      [
+       3.9,
+       0.0
+      ],
+      [
+       3.9,
+       1.2
+      ],
+      [
+       1.66,
+       1.2
+      ]
+     ],
+     "largura": 1.2
+    }
+   ],
+   "degraus_por_lanco": 8,
+   "cobertor": 0.28,
+   "espelho_estimado": 0.18,
+   "nota_espelho": "3,24 / 18 espelhos; espelhos não cotados",
+   "patamar_entrada": [
+    [
+     0.1,
+     -1.2
+    ],
+    [
+     1.66,
+     -1.2
+    ],
+    [
+     1.66,
+     1.2
+    ],
+    [
+     0.1,
+     1.2
+    ]
+   ],
+   "patamar_intermedio": [
+    [
+     3.9,
+     -1.2
+    ],
+    [
+     5.1,
+     -1.2
+    ],
+    [
+     5.1,
+     1.2
+    ],
+    [
+     3.9,
+     1.2
+    ]
+   ],
+   "guarda_central": [
+    [
+     1.68,
+     -0.09
+    ],
+    [
+     3.88,
+     -0.09
+    ],
+    [
+     3.88,
+     0.09
+    ],
+    [
+     1.68,
+     0.09
+    ]
+   ],
+   "porta": {
+    "parede": "x = -0.100 a 0.100",
+    "z0": 0.175,
+    "z1": 1.075,
+    "largura_livre": 0.9,
+    "dobradica": [
+     0.0,
+     1.075
+    ],
+    "abre_para": "+x (para dentro da escada)"
+   },
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3,
+     6
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100); sentido de subida não indicado"
+   }
+  },
+  "patamar": {
+   "poligono": [
+    [
+     -2.9,
+     -1.19
+    ],
+    [
+     -0.1,
+     -1.19
+    ],
+    [
+     -0.1,
+     1.19
+    ],
+    [
+     -2.9,
+     1.19
+    ]
+   ],
+   "dimensoes": [
+    2.8,
+    2.38
+   ],
+   "paredes": [
+    {
+     "id": "parede-patamar-tardoz",
+     "z0": -1.4,
+     "z1": -1.19,
+     "x0": -2.9,
+     "x1": -0.1,
+     "espessura": 0.21
+    },
+    {
+     "id": "parede-patamar-frente",
+     "z0": 1.19,
+     "z1": 1.4,
+     "x0": -2.9,
+     "x1": -0.1,
+     "espessura": 0.21
+    }
+   ],
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "portas_fracoes": [
+   {
+    "fracao": "T1-tras",
+    "parede": "parede-patamar-tardoz",
+    "centro": [
+     -2.325,
+     -1.295
+    ],
+    "x0": -2.775,
+    "x1": -1.875,
+    "largura_livre": 0.9,
+    "altura_livre_estimada": 2.075,
+    "dobradica": [
+     -1.875,
+     -1.4
+    ],
+    "abre_para": "-z (para dentro da fração)",
+    "nota": "",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3
+     ],
+     "metodo": "folha da porta desenhada aberta a 90 graus e arco de abertura"
+    }
+   },
+   {
+    "fracao": "T2-tras",
+    "parede": "parede-patamar-tardoz",
+    "centro": [
+     -0.675,
+     -1.295
+    ],
+    "x0": -1.125,
+    "x1": -0.225,
+    "largura_livre": 0.9,
+    "altura_livre_estimada": 2.075,
+    "dobradica": [
+     -1.125,
+     -1.4
+    ],
+    "abre_para": "-z (para dentro da fração)",
+    "nota": "",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3
+     ],
+     "metodo": "folha da porta desenhada aberta a 90 graus e arco de abertura"
+    }
+   },
+   {
+    "fracao": "T1-frente",
+    "parede": "parede-patamar-frente",
+    "centro": [
+     -2.325,
+     1.295
+    ],
+    "x0": -2.775,
+    "x1": -1.875,
+    "largura_livre": 0.9,
+    "altura_livre_estimada": 2.075,
+    "dobradica": [
+     -1.875,
+     1.4
+    ],
+    "abre_para": "+z (para dentro da fração)",
+    "nota": "",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3
+     ],
+     "metodo": "folha da porta desenhada aberta a 90 graus e arco de abertura"
+    }
+   },
+   {
+    "fracao": "T2-frente",
+    "parede": "parede-patamar-frente",
+    "centro": [
+     -0.675,
+     1.295
+    ],
+    "x0": -1.125,
+    "x1": -0.225,
+    "largura_livre": 0.9,
+    "altura_livre_estimada": 2.075,
+    "dobradica": [
+     -1.125,
+     1.4
+    ],
+    "abre_para": "+z (para dentro da fração)",
+    "nota": "no piso 0 a porta da fração T2-frente não existe aqui (ver piso0)",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3
+     ],
+     "metodo": "folha da porta desenhada aberta a 90 graus e arco de abertura"
+    }
+   }
+  ]
+ },
+ "fracoes": {
+  "piso_tipo": {
+   "pisos": [
+    "piso1",
+    "piso2",
+    "piso3"
+   ],
+   "fonte": {
+    "folha": [
+     3,
+     4,
+     5
+    ],
+    "metodo": "as três folhas são idênticas primitiva a primitiva"
+   },
+   "fracoes": [
+    {
+     "id": "T1-tras",
+     "tipologia": "T1",
+     "lado": "tardoz (-z)",
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       4,
+       5
+      ],
+      "metodo": "folhas 3, 4 e 5 idênticas (comparação de primitivas); medido diretamente na folha 3"
+     },
+     "nota_nomes": "Sem nome escrito no PDF: nome atribuído pela função desenhada (equipamento, portas).",
+     "contorno": {
+      "poligono": [
+       [
+        -9.6,
+        -7.315
+       ],
+       [
+        -1.6,
+        -7.315
+       ],
+       [
+        -1.6,
+        -1.4
+       ],
+       [
+        -5.3,
+        -1.4
+       ],
+       [
+        -5.3,
+        0.0
+       ],
+       [
+        -9.6,
+        0.0
+       ]
+      ],
+      "descricao": "Interior da fração: face interior da fachada, face interior da empena, face da parede central, paredes do núcleo e eixo da parede entre frações",
+      "estado": "confirmado"
+     },
+     "divisoes": [
+      {
+       "id": "T1-tras-quarto",
+       "nome": "quarto",
+       "poligono": [
+        [
+         -9.6,
+         -7.315
+        ],
+        [
+         -6.6,
+         -7.315
+        ],
+        [
+         -6.6,
+         -2.6
+        ],
+        [
+         -9.6,
+         -2.6
+        ]
+       ],
+       "area_calculada": 14.14,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-tras-is",
+       "nome": "instalação sanitária acessível",
+       "poligono": [
+        [
+         -9.6,
+         -2.5
+        ],
+        [
+         -7.815,
+         -2.5
+        ],
+        [
+         -7.815,
+         -0.105
+        ],
+        [
+         -9.6,
+         -0.105
+        ]
+       ],
+       "area_calculada": 4.28,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-tras-arrumo",
+       "nome": "arrumo",
+       "poligono": [
+        [
+         -6.9,
+         -1.3
+        ],
+        [
+         -5.3,
+         -1.3
+        ],
+        [
+         -5.3,
+         -0.105
+        ],
+        [
+         -6.9,
+         -0.105
+        ]
+       ],
+       "area_calculada": 1.91,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-tras-sala-cozinha",
+       "nome": "sala, cozinha e entrada (espaço contínuo)",
+       "poligono": [
+        [
+         -6.5,
+         -7.315
+        ],
+        [
+         -1.6,
+         -7.315
+        ],
+        [
+         -1.6,
+         -1.4
+        ],
+        [
+         -7.7,
+         -1.4
+        ],
+        [
+         -7.7,
+         -2.5
+        ],
+        [
+         -6.5,
+         -2.5
+        ]
+       ],
+       "area_calculada": 29.84,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "Zona de cozinha entre o septo e a parede central: [[-3.4, -7.315], [-1.6, -7.315], [-1.6, -3.13], [-3.4, -3.13]]",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      }
+     ],
+     "espacos_tecnicos": [
+      {
+       "id": "T1-tras-corete",
+       "nome": "corete (courette) técnica",
+       "poligono": [
+        [
+         -7.785,
+         -1.285
+        ],
+        [
+         -7.015,
+         -1.285
+        ],
+        [
+         -7.015,
+         -0.285
+        ],
+        [
+         -7.785,
+         -0.285
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      },
+      {
+       "id": "T1-tras-corete-partilhada",
+       "nome": "corete partilhada com a fração da frente",
+       "poligono": [
+        [
+         -7.7,
+         -0.185
+        ],
+        [
+         -7.0,
+         -0.185
+        ],
+        [
+         -7.0,
+         0.0
+        ],
+        [
+         -7.7,
+         0.0
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      }
+     ],
+     "paredes_interiores": [
+      {
+       "id": "T1-tras-p-quarto-is",
+       "descricao": "quarto | instalação sanitária e corredor",
+       "a": [
+        -9.6,
+        -2.55
+       ],
+       "b": [
+        -7.575,
+        -2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-quarto-ombreira",
+       "descricao": "ombreira da porta do quarto",
+       "a": [
+        -6.725,
+        -2.55
+       ],
+       "b": [
+        -6.5,
+        -2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-quarto-sala",
+       "descricao": "quarto | sala",
+       "a": [
+        -6.55,
+        -7.315
+       ],
+       "b": [
+        -6.55,
+        -2.5
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-is-corredor-a",
+       "descricao": "instalação sanitária | corredor (acima da porta)",
+       "a": [
+        -7.757,
+        -2.5
+       ],
+       "b": [
+        -7.757,
+        -2.375
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-is-corredor-b",
+       "descricao": "instalação sanitária | corredor (abaixo da porta)",
+       "a": [
+        -7.757,
+        -1.525
+       ],
+       "b": [
+        -7.757,
+        -1.3
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-corredor-corete",
+       "descricao": "corredor | corete e arrumo",
+       "a": [
+        -7.7,
+        -1.35
+       ],
+       "b": [
+        -6.275,
+        -1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-arrumo-ombreira",
+       "descricao": "ombreira da porta do arrumo",
+       "a": [
+        -5.425,
+        -1.35
+       ],
+       "b": [
+        -5.3,
+        -1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-corete-arrumo",
+       "descricao": "corete | arrumo",
+       "a": [
+        -6.95,
+        -1.3
+       ],
+       "b": [
+        -6.95,
+        -0.105
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-corete-is",
+       "descricao": "corete | instalação sanitária (forra)",
+       "a": [
+        -7.8,
+        -1.3
+       ],
+       "b": [
+        -7.8,
+        -0.105
+       ],
+       "espessura": 0.03,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-septo-cozinha",
+       "descricao": "septo isolado entre sala e zona de cozinha",
+       "a": [
+        -3.45,
+        -6.2
+       ],
+       "b": [
+        -3.45,
+        -2.5
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-remate-cozinha",
+       "descricao": "remate da bancada / armário de entrada",
+       "a": [
+        -2.5,
+        -3.08
+       ],
+       "b": [
+        -1.6,
+        -3.08
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-tras-p-entre-fracoes",
+       "descricao": "parede dupla entre a fração de tardoz e a de frente (com isolamento a verde)",
+       "a": [
+        -9.6,
+        0.0
+       ],
+       "b": [
+        -5.3,
+        0.0
+       ],
+       "troco_no_lado_do_nucleo": "interrompida pela corete partilhada",
+       "espessura": 0.21,
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "faixas 417,98 a 423,94 pt"
+       },
+       "interrupcao_corete": [
+        -7.8,
+        -6.9
+       ]
+      }
+     ],
+     "portas_interiores": [
+      {
+       "id": "T1-tras-porta-quarto",
+       "para": "quarto",
+       "centro": [
+        -7.15,
+        -2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        -6.725,
+        -2.55
+       ],
+       "abre_para": "-z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T1-tras-porta-is",
+       "para": "instalação sanitária",
+       "centro": [
+        -7.757,
+        -1.95
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a z",
+       "dobradica": [
+        -7.7,
+        -1.525
+       ],
+       "abre_para": "+x (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T1-tras-porta-arrumo",
+       "para": "arrumo",
+       "centro": [
+        -5.85,
+        -1.35
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        -6.275,
+        -1.35
+       ],
+       "abre_para": "-z (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      }
+     ],
+     "vaos_fachada": [
+      {
+       "id": "T1-tras-vao-1",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": -7.6,
+       "x1": -6.7,
+       "centro_x": -7.15,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T1-tras-vao-2",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": -4.615,
+       "x1": -3.715,
+       "centro_x": -4.165,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T1-tras-vao-3",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": -3.2,
+       "x1": -2.3,
+       "centro_x": -2.75,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "zona de cozinha",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      }
+     ],
+     "areas": {
+      "area_util_calculada_soma_divisoes": 50.17,
+      "area_varanda": 9.24,
+      "area_zona_bruta_com_varanda": 65.22,
+      "area_cliente": 65.71,
+      "nota": "O PDF não tem áreas escritas. A área do cliente aproxima-se da zona da fração medida da face da empena à face da parede central e do bordo da laje da varanda ao eixo da parede entre frações, menos o núcleo (ver pressupostos.md)."
+     }
+    },
+    {
+     "id": "T2-tras",
+     "tipologia": "T2",
+     "lado": "tardoz (-z)",
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       4,
+       5
+      ],
+      "metodo": "folhas 3, 4 e 5 idênticas (comparação de primitivas); medido diretamente na folha 3"
+     },
+     "nota_nomes": "Sem nome escrito no PDF: nome atribuído pela função desenhada (equipamento, portas).",
+     "contorno": {
+      "poligono": [
+       [
+        -1.4,
+        -7.315
+       ],
+       [
+        9.6,
+        -7.315
+       ],
+       [
+        9.6,
+        0.0
+       ],
+       [
+        5.3,
+        0.0
+       ],
+       [
+        5.3,
+        -1.4
+       ],
+       [
+        -1.4,
+        -1.4
+       ]
+      ],
+      "descricao": "Interior da fração: face interior da fachada, face interior da empena, face da parede central, paredes do núcleo e eixo da parede entre frações",
+      "estado": "confirmado"
+     },
+     "divisoes": [
+      {
+       "id": "T2-tras-quarto-a",
+       "nome": "quarto (junto à empena)",
+       "poligono": [
+        [
+         6.6,
+         -7.315
+        ],
+        [
+         9.6,
+         -7.315
+        ],
+        [
+         9.6,
+         -2.6
+        ],
+        [
+         6.6,
+         -2.6
+        ]
+       ],
+       "area_calculada": 14.15,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-tras-quarto-b",
+       "nome": "quarto (central)",
+       "poligono": [
+        [
+         3.6,
+         -7.315
+        ],
+        [
+         6.5,
+         -7.315
+        ],
+        [
+         6.5,
+         -2.6
+        ],
+        [
+         3.6,
+         -2.6
+        ]
+       ],
+       "area_calculada": 13.67,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-tras-is",
+       "nome": "instalação sanitária acessível",
+       "poligono": [
+        [
+         7.815,
+         -2.5
+        ],
+        [
+         9.6,
+         -2.5
+        ],
+        [
+         9.6,
+         -0.105
+        ],
+        [
+         7.815,
+         -0.105
+        ]
+       ],
+       "area_calculada": 4.28,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-tras-arrumo",
+       "nome": "arrumo",
+       "poligono": [
+        [
+         5.3,
+         -1.3
+        ],
+        [
+         6.9,
+         -1.3
+        ],
+        [
+         6.9,
+         -0.105
+        ],
+        [
+         5.3,
+         -0.105
+        ]
+       ],
+       "area_calculada": 1.91,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-tras-sala-cozinha",
+       "nome": "sala, cozinha, entrada e corredor (espaço contínuo)",
+       "poligono": [
+        [
+         -1.4,
+         -7.315
+        ],
+        [
+         3.5,
+         -7.315
+        ],
+        [
+         3.5,
+         -2.5
+        ],
+        [
+         7.7,
+         -2.5
+        ],
+        [
+         7.7,
+         -1.4
+        ],
+        [
+         -1.4,
+         -1.4
+        ]
+       ],
+       "area_calculada": 33.14,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "Zona de cozinha entre a parede central e o septo: [[-1.4, -7.315], [0.4, -7.315], [0.4, -3.13], [-1.4, -3.13]]",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      }
+     ],
+     "espacos_tecnicos": [
+      {
+       "id": "T2-tras-corete",
+       "nome": "corete (courette) técnica",
+       "poligono": [
+        [
+         7.015,
+         -1.285
+        ],
+        [
+         7.785,
+         -1.285
+        ],
+        [
+         7.785,
+         -0.285
+        ],
+        [
+         7.015,
+         -0.285
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      },
+      {
+       "id": "T2-tras-corete-partilhada",
+       "nome": "corete partilhada com a fração da frente",
+       "poligono": [
+        [
+         7.0,
+         -0.185
+        ],
+        [
+         7.7,
+         -0.185
+        ],
+        [
+         7.7,
+         0.0
+        ],
+        [
+         7.0,
+         0.0
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      }
+     ],
+     "paredes_interiores": [
+      {
+       "id": "T2-tras-p-sala-quartob",
+       "descricao": "sala | quarto central",
+       "a": [
+        3.55,
+        -7.315
+       ],
+       "b": [
+        3.55,
+        -2.5
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-quartob-quartoa",
+       "descricao": "quarto central | quarto junto à empena",
+       "a": [
+        6.55,
+        -7.315
+       ],
+       "b": [
+        6.55,
+        -2.6
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-quartos-corredor-a",
+       "descricao": "ombreira",
+       "a": [
+        3.5,
+        -2.55
+       ],
+       "b": [
+        3.725,
+        -2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-quartos-corredor-b",
+       "descricao": "quartos | corredor",
+       "a": [
+        4.575,
+        -2.55
+       ],
+       "b": [
+        6.725,
+        -2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-quartoa-is",
+       "descricao": "quarto junto à empena | instalação sanitária",
+       "a": [
+        7.575,
+        -2.55
+       ],
+       "b": [
+        9.6,
+        -2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-is-corredor-a",
+       "descricao": "instalação sanitária | corredor (acima da porta)",
+       "a": [
+        7.758,
+        -2.5
+       ],
+       "b": [
+        7.758,
+        -2.375
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-is-corredor-b",
+       "descricao": "instalação sanitária | corredor (abaixo da porta)",
+       "a": [
+        7.758,
+        -1.525
+       ],
+       "b": [
+        7.758,
+        -1.3
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-corredor-arrumo-a",
+       "descricao": "ombreira da porta do arrumo",
+       "a": [
+        5.3,
+        -1.35
+       ],
+       "b": [
+        5.425,
+        -1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-corredor-arrumo-b",
+       "descricao": "corredor | arrumo e corete",
+       "a": [
+        6.275,
+        -1.35
+       ],
+       "b": [
+        7.7,
+        -1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-arrumo-corete",
+       "descricao": "arrumo | corete",
+       "a": [
+        6.95,
+        -1.3
+       ],
+       "b": [
+        6.95,
+        -0.105
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-corete-is",
+       "descricao": "corete | instalação sanitária (forra)",
+       "a": [
+        7.8,
+        -1.3
+       ],
+       "b": [
+        7.8,
+        -0.105
+       ],
+       "espessura": 0.03,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-septo-cozinha",
+       "descricao": "septo isolado entre zona de cozinha e sala",
+       "a": [
+        0.45,
+        -6.2
+       ],
+       "b": [
+        0.45,
+        -2.5
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-remate-cozinha",
+       "descricao": "remate da bancada / armário de entrada",
+       "a": [
+        -1.4,
+        -3.08
+       ],
+       "b": [
+        -0.5,
+        -3.08
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-tras-p-entre-fracoes",
+       "descricao": "parede dupla entre a fração de tardoz e a de frente (com isolamento a verde)",
+       "a": [
+        5.3,
+        0.0
+       ],
+       "b": [
+        9.6,
+        0.0
+       ],
+       "troco_no_lado_do_nucleo": "interrompida pela corete partilhada",
+       "espessura": 0.21,
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "faixas 417,98 a 423,94 pt"
+       },
+       "interrupcao_corete": [
+        6.9,
+        7.8
+       ]
+      }
+     ],
+     "portas_interiores": [
+      {
+       "id": "T2-tras-porta-quarto-b",
+       "para": "quarto central",
+       "centro": [
+        4.15,
+        -2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        3.725,
+        -2.55
+       ],
+       "abre_para": "-z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-tras-porta-quarto-a",
+       "para": "quarto junto à empena",
+       "centro": [
+        7.15,
+        -2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        6.725,
+        -2.55
+       ],
+       "abre_para": "-z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-tras-porta-is",
+       "para": "instalação sanitária",
+       "centro": [
+        7.758,
+        -1.95
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a z",
+       "dobradica": [
+        7.7,
+        -1.525
+       ],
+       "abre_para": "-x (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-tras-porta-arrumo",
+       "para": "arrumo",
+       "centro": [
+        5.85,
+        -1.35
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        6.275,
+        -1.35
+       ],
+       "abre_para": "-z (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      }
+     ],
+     "vaos_fachada": [
+      {
+       "id": "T2-tras-vao-1",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": -0.7,
+       "x1": 0.2,
+       "centro_x": -0.25,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-tras-vao-2",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": 0.7,
+       "x1": 1.6,
+       "centro_x": 1.15,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-tras-vao-3",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": 3.7,
+       "x1": 4.6,
+       "centro_x": 4.15,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto central",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-tras-vao-4",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "tardoz",
+       "x0": 6.7,
+       "x1": 7.6,
+       "centro_x": 7.15,
+       "largura": 0.9,
+       "z_face_exterior": -7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto junto à empena",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      }
+     ],
+     "areas": {
+      "area_util_calculada_soma_divisoes": 67.15,
+      "area_varanda": 12.71,
+      "area_zona_bruta_com_varanda": 87.42,
+      "area_cliente": 87.45,
+      "nota": "O PDF não tem áreas escritas. A área do cliente aproxima-se da zona da fração medida da face da empena à face da parede central e do bordo da laje da varanda ao eixo da parede entre frações, menos o núcleo (ver pressupostos.md)."
+     }
+    },
+    {
+     "id": "T1-frente",
+     "tipologia": "T1",
+     "lado": "frente (+z)",
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       4,
+       5
+      ],
+      "metodo": "folhas 3, 4 e 5 idênticas (comparação de primitivas); espelho exato da fração de tardoz em z (verificado nas primitivas)"
+     },
+     "nota_nomes": "Sem nome escrito no PDF: nome atribuído pela função desenhada (equipamento, portas).",
+     "contorno": {
+      "poligono": [
+       [
+        -9.6,
+        -0.0
+       ],
+       [
+        -5.3,
+        -0.0
+       ],
+       [
+        -5.3,
+        1.4
+       ],
+       [
+        -1.6,
+        1.4
+       ],
+       [
+        -1.6,
+        7.315
+       ],
+       [
+        -9.6,
+        7.315
+       ]
+      ],
+      "descricao": "Interior da fração: face interior da fachada, face interior da empena, face da parede central, paredes do núcleo e eixo da parede entre frações",
+      "estado": "confirmado"
+     },
+     "divisoes": [
+      {
+       "id": "T1-frente-quarto",
+       "nome": "quarto",
+       "poligono": [
+        [
+         -9.6,
+         2.6
+        ],
+        [
+         -6.6,
+         2.6
+        ],
+        [
+         -6.6,
+         7.315
+        ],
+        [
+         -9.6,
+         7.315
+        ]
+       ],
+       "area_calculada": 14.14,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-frente-is",
+       "nome": "instalação sanitária acessível",
+       "poligono": [
+        [
+         -9.6,
+         0.105
+        ],
+        [
+         -7.815,
+         0.105
+        ],
+        [
+         -7.815,
+         2.5
+        ],
+        [
+         -9.6,
+         2.5
+        ]
+       ],
+       "area_calculada": 4.28,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-frente-arrumo",
+       "nome": "arrumo",
+       "poligono": [
+        [
+         -6.9,
+         0.105
+        ],
+        [
+         -5.3,
+         0.105
+        ],
+        [
+         -5.3,
+         1.3
+        ],
+        [
+         -6.9,
+         1.3
+        ]
+       ],
+       "area_calculada": 1.91,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T1-frente-sala-cozinha",
+       "nome": "sala, cozinha e entrada (espaço contínuo)",
+       "poligono": [
+        [
+         -6.5,
+         2.5
+        ],
+        [
+         -7.7,
+         2.5
+        ],
+        [
+         -7.7,
+         1.4
+        ],
+        [
+         -1.6,
+         1.4
+        ],
+        [
+         -1.6,
+         7.315
+        ],
+        [
+         -6.5,
+         7.315
+        ]
+       ],
+       "area_calculada": 29.84,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "Zona de cozinha: [[-3.4, 3.13], [-1.6, 3.13], [-1.6, 7.315], [-3.4, 7.315]]",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      }
+     ],
+     "espacos_tecnicos": [
+      {
+       "id": "T1-frente-corete",
+       "nome": "corete (courette) técnica",
+       "poligono": [
+        [
+         -7.785,
+         0.285
+        ],
+        [
+         -7.015,
+         0.285
+        ],
+        [
+         -7.015,
+         1.285
+        ],
+        [
+         -7.785,
+         1.285
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      },
+      {
+       "id": "T1-frente-corete-partilhada",
+       "nome": "corete partilhada com a fração da frente",
+       "poligono": [
+        [
+         -7.7,
+         -0.0
+        ],
+        [
+         -7.0,
+         -0.0
+        ],
+        [
+         -7.0,
+         0.185
+        ],
+        [
+         -7.7,
+         0.185
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      }
+     ],
+     "paredes_interiores": [
+      {
+       "id": "T1-frente-p-quarto-is",
+       "descricao": "quarto | instalação sanitária e corredor",
+       "a": [
+        -9.6,
+        2.55
+       ],
+       "b": [
+        -7.575,
+        2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-quarto-ombreira",
+       "descricao": "ombreira da porta do quarto",
+       "a": [
+        -6.725,
+        2.55
+       ],
+       "b": [
+        -6.5,
+        2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-quarto-sala",
+       "descricao": "quarto | sala",
+       "a": [
+        -6.55,
+        2.5
+       ],
+       "b": [
+        -6.55,
+        7.315
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-is-corredor-a",
+       "descricao": "instalação sanitária | corredor (acima da porta)",
+       "a": [
+        -7.757,
+        2.375
+       ],
+       "b": [
+        -7.757,
+        2.5
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-is-corredor-b",
+       "descricao": "instalação sanitária | corredor (abaixo da porta)",
+       "a": [
+        -7.757,
+        1.3
+       ],
+       "b": [
+        -7.757,
+        1.525
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-corredor-corete",
+       "descricao": "corredor | corete e arrumo",
+       "a": [
+        -7.7,
+        1.35
+       ],
+       "b": [
+        -6.275,
+        1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-arrumo-ombreira",
+       "descricao": "ombreira da porta do arrumo",
+       "a": [
+        -5.425,
+        1.35
+       ],
+       "b": [
+        -5.3,
+        1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-corete-arrumo",
+       "descricao": "corete | arrumo",
+       "a": [
+        -6.95,
+        0.105
+       ],
+       "b": [
+        -6.95,
+        1.3
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-corete-is",
+       "descricao": "corete | instalação sanitária (forra)",
+       "a": [
+        -7.8,
+        0.105
+       ],
+       "b": [
+        -7.8,
+        1.3
+       ],
+       "espessura": 0.03,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-septo-cozinha",
+       "descricao": "septo isolado entre sala e zona de cozinha",
+       "a": [
+        -3.45,
+        2.5
+       ],
+       "b": [
+        -3.45,
+        6.2
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-remate-cozinha",
+       "descricao": "remate da bancada / armário de entrada",
+       "a": [
+        -2.5,
+        3.08
+       ],
+       "b": [
+        -1.6,
+        3.08
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T1-frente-p-entre-fracoes",
+       "descricao": "parede dupla entre a fração de tardoz e a de frente (com isolamento a verde)",
+       "a": [
+        -9.6,
+        0.0
+       ],
+       "b": [
+        -5.3,
+        0.0
+       ],
+       "troco_no_lado_do_nucleo": "interrompida pela corete partilhada",
+       "espessura": 0.21,
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "faixas 417,98 a 423,94 pt"
+       },
+       "interrupcao_corete": [
+        -7.8,
+        -6.9
+       ]
+      }
+     ],
+     "portas_interiores": [
+      {
+       "id": "T1-frente-porta-quarto",
+       "para": "quarto",
+       "centro": [
+        -7.15,
+        2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        -6.725,
+        2.55
+       ],
+       "abre_para": "+z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T1-frente-porta-is",
+       "para": "instalação sanitária",
+       "centro": [
+        -7.757,
+        1.95
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a z",
+       "dobradica": [
+        -7.7,
+        1.525
+       ],
+       "abre_para": "+x (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T1-frente-porta-arrumo",
+       "para": "arrumo",
+       "centro": [
+        -5.85,
+        1.35
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        -6.275,
+        1.35
+       ],
+       "abre_para": "+z (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      }
+     ],
+     "vaos_fachada": [
+      {
+       "id": "T1-frente-vao-1",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": -7.6,
+       "x1": -6.7,
+       "centro_x": -7.15,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T1-frente-vao-2",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": -4.615,
+       "x1": -3.715,
+       "centro_x": -4.165,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T1-frente-vao-3",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": -3.2,
+       "x1": -2.3,
+       "centro_x": -2.75,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "zona de cozinha",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      }
+     ],
+     "areas": {
+      "area_util_calculada_soma_divisoes": 50.17,
+      "area_varanda": 9.24,
+      "area_zona_bruta_com_varanda": 65.22,
+      "area_cliente": 65.71,
+      "nota": "O PDF não tem áreas escritas. A área do cliente aproxima-se da zona da fração medida da face da empena à face da parede central e do bordo da laje da varanda ao eixo da parede entre frações, menos o núcleo (ver pressupostos.md)."
+     }
+    },
+    {
+     "id": "T2-frente",
+     "tipologia": "T2",
+     "lado": "frente (+z)",
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       4,
+       5
+      ],
+      "metodo": "folhas 3, 4 e 5 idênticas (comparação de primitivas); espelho exato da fração de tardoz em z (verificado nas primitivas)"
+     },
+     "nota_nomes": "Sem nome escrito no PDF: nome atribuído pela função desenhada (equipamento, portas).",
+     "contorno": {
+      "poligono": [
+       [
+        -1.4,
+        1.4
+       ],
+       [
+        5.3,
+        1.4
+       ],
+       [
+        5.3,
+        -0.0
+       ],
+       [
+        9.6,
+        -0.0
+       ],
+       [
+        9.6,
+        7.315
+       ],
+       [
+        -1.4,
+        7.315
+       ]
+      ],
+      "descricao": "Interior da fração: face interior da fachada, face interior da empena, face da parede central, paredes do núcleo e eixo da parede entre frações",
+      "estado": "confirmado"
+     },
+     "divisoes": [
+      {
+       "id": "T2-frente-quarto-a",
+       "nome": "quarto (junto à empena)",
+       "poligono": [
+        [
+         6.6,
+         2.6
+        ],
+        [
+         9.6,
+         2.6
+        ],
+        [
+         9.6,
+         7.315
+        ],
+        [
+         6.6,
+         7.315
+        ]
+       ],
+       "area_calculada": 14.15,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-frente-quarto-b",
+       "nome": "quarto (central)",
+       "poligono": [
+        [
+         3.6,
+         2.6
+        ],
+        [
+         6.5,
+         2.6
+        ],
+        [
+         6.5,
+         7.315
+        ],
+        [
+         3.6,
+         7.315
+        ]
+       ],
+       "area_calculada": 13.67,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-frente-is",
+       "nome": "instalação sanitária acessível",
+       "poligono": [
+        [
+         7.815,
+         0.105
+        ],
+        [
+         9.6,
+         0.105
+        ],
+        [
+         9.6,
+         2.5
+        ],
+        [
+         7.815,
+         2.5
+        ]
+       ],
+       "area_calculada": 4.28,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-frente-arrumo",
+       "nome": "arrumo",
+       "poligono": [
+        [
+         5.3,
+         0.105
+        ],
+        [
+         6.9,
+         0.105
+        ],
+        [
+         6.9,
+         1.3
+        ],
+        [
+         5.3,
+         1.3
+        ]
+       ],
+       "area_calculada": 1.91,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      },
+      {
+       "id": "T2-frente-sala-cozinha",
+       "nome": "sala, cozinha, entrada e corredor (espaço contínuo)",
+       "poligono": [
+        [
+         -1.4,
+         1.4
+        ],
+        [
+         7.7,
+         1.4
+        ],
+        [
+         7.7,
+         2.5
+        ],
+        [
+         3.5,
+         2.5
+        ],
+        [
+         3.5,
+         7.315
+        ],
+        [
+         -1.4,
+         7.315
+        ]
+       ],
+       "area_calculada": 33.14,
+       "area_rotulada": null,
+       "estado": "aproximado",
+       "nota": "Zona de cozinha: [[-1.4, 3.13], [0.4, 3.13], [0.4, 7.315], [-1.4, 7.315]]",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "retângulos entre faces de paredes; área calculada pela fórmula do polígono menos septos interiores"
+       }
+      }
+     ],
+     "espacos_tecnicos": [
+      {
+       "id": "T2-frente-corete",
+       "nome": "corete (courette) técnica",
+       "poligono": [
+        [
+         7.015,
+         0.285
+        ],
+        [
+         7.785,
+         0.285
+        ],
+        [
+         7.785,
+         1.285
+        ],
+        [
+         7.015,
+         1.285
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      },
+      {
+       "id": "T2-frente-corete-partilhada",
+       "nome": "corete partilhada com a fração da frente",
+       "poligono": [
+        [
+         7.0,
+         -0.0
+        ],
+        [
+         7.7,
+         -0.0
+        ],
+        [
+         7.7,
+         0.185
+        ],
+        [
+         7.0,
+         0.185
+        ]
+       ],
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "caixa branca com contorno grosso e membrana verde"
+       }
+      }
+     ],
+     "paredes_interiores": [
+      {
+       "id": "T2-frente-p-sala-quartob",
+       "descricao": "sala | quarto central",
+       "a": [
+        3.55,
+        2.5
+       ],
+       "b": [
+        3.55,
+        7.315
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-quartob-quartoa",
+       "descricao": "quarto central | quarto junto à empena",
+       "a": [
+        6.55,
+        2.6
+       ],
+       "b": [
+        6.55,
+        7.315
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-quartos-corredor-a",
+       "descricao": "ombreira",
+       "a": [
+        3.5,
+        2.55
+       ],
+       "b": [
+        3.725,
+        2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-quartos-corredor-b",
+       "descricao": "quartos | corredor",
+       "a": [
+        4.575,
+        2.55
+       ],
+       "b": [
+        6.725,
+        2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-quartoa-is",
+       "descricao": "quarto junto à empena | instalação sanitária",
+       "a": [
+        7.575,
+        2.55
+       ],
+       "b": [
+        9.6,
+        2.55
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-is-corredor-a",
+       "descricao": "instalação sanitária | corredor (acima da porta)",
+       "a": [
+        7.758,
+        2.375
+       ],
+       "b": [
+        7.758,
+        2.5
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-is-corredor-b",
+       "descricao": "instalação sanitária | corredor (abaixo da porta)",
+       "a": [
+        7.758,
+        1.3
+       ],
+       "b": [
+        7.758,
+        1.525
+       ],
+       "espessura": 0.115,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-corredor-arrumo-a",
+       "descricao": "ombreira da porta do arrumo",
+       "a": [
+        5.3,
+        1.35
+       ],
+       "b": [
+        5.425,
+        1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-corredor-arrumo-b",
+       "descricao": "corredor | arrumo e corete",
+       "a": [
+        6.275,
+        1.35
+       ],
+       "b": [
+        7.7,
+        1.35
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-arrumo-corete",
+       "descricao": "arrumo | corete",
+       "a": [
+        6.95,
+        0.105
+       ],
+       "b": [
+        6.95,
+        1.3
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-corete-is",
+       "descricao": "corete | instalação sanitária (forra)",
+       "a": [
+        7.8,
+        0.105
+       ],
+       "b": [
+        7.8,
+        1.3
+       ],
+       "espessura": 0.03,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "aproximado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-septo-cozinha",
+       "descricao": "septo isolado entre zona de cozinha e sala",
+       "a": [
+        0.45,
+        2.5
+       ],
+       "b": [
+        0.45,
+        6.2
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-remate-cozinha",
+       "descricao": "remate da bancada / armário de entrada",
+       "a": [
+        -1.4,
+        3.08
+       ],
+       "b": [
+        -0.5,
+        3.08
+       ],
+       "espessura": 0.1,
+       "altura": "pavimento ao teto falso (2,70)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "pares de placas de 15 mm (preenchimento branco) com núcleo; espessura total medida"
+       }
+      },
+      {
+       "id": "T2-frente-p-entre-fracoes",
+       "descricao": "parede dupla entre a fração de tardoz e a de frente (com isolamento a verde)",
+       "a": [
+        5.3,
+        0.0
+       ],
+       "b": [
+        9.6,
+        0.0
+       ],
+       "troco_no_lado_do_nucleo": "interrompida pela corete partilhada",
+       "espessura": 0.21,
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3
+        ],
+        "metodo": "faixas 417,98 a 423,94 pt"
+       },
+       "interrupcao_corete": [
+        6.9,
+        7.8
+       ]
+      }
+     ],
+     "portas_interiores": [
+      {
+       "id": "T2-frente-porta-quarto-b",
+       "para": "quarto central",
+       "centro": [
+        4.15,
+        2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        3.725,
+        2.55
+       ],
+       "abre_para": "+z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-frente-porta-quarto-a",
+       "para": "quarto junto à empena",
+       "centro": [
+        7.15,
+        2.55
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        6.725,
+        2.55
+       ],
+       "abre_para": "+z (para dentro do quarto)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-frente-porta-is",
+       "para": "instalação sanitária",
+       "centro": [
+        7.758,
+        1.95
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a z",
+       "dobradica": [
+        7.7,
+        1.525
+       ],
+       "abre_para": "-x (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      },
+      {
+       "id": "T2-frente-porta-arrumo",
+       "para": "arrumo",
+       "centro": [
+        5.85,
+        1.35
+       ],
+       "largura_livre": 0.85,
+       "altura_livre": 2.075,
+       "parede": "paralela a x",
+       "dobradica": [
+        6.275,
+        1.35
+       ],
+       "abre_para": "+z (para o corredor)",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         11
+        ],
+        "metodo": "folha a 90 graus com arco tracejado; altura no corte 11"
+       }
+      }
+     ],
+     "vaos_fachada": [
+      {
+       "id": "T2-frente-vao-1",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": -0.7,
+       "x1": 0.2,
+       "centro_x": -0.25,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-frente-vao-2",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": 0.7,
+       "x1": 1.6,
+       "centro_x": 1.15,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "sala",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-frente-vao-3",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": 3.7,
+       "x1": 4.6,
+       "centro_x": 4.15,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto central",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      },
+      {
+       "id": "T2-frente-vao-4",
+       "tipo": "porta de sacada para a varanda",
+       "fachada": "frente",
+       "x0": 6.7,
+       "x1": 7.6,
+       "centro_x": 7.15,
+       "largura": 0.9,
+       "z_face_exterior": 7.645,
+       "peitoril": 0.0,
+       "verga": 2.6,
+       "caixilho": "aro de cerca de 0,10 m; folha envidraçada interior com cerca de 0,70 m",
+       "divisao": "quarto junto à empena",
+       "estado": "confirmado",
+       "fonte": {
+        "folha": [
+         3,
+         7,
+         9,
+         13
+        ],
+        "metodo": "vão na parede de fachada em planta; verga a 73,70 pt do pavimento nos alçados; corte 13 atravessa um vão"
+       }
+      }
+     ],
+     "areas": {
+      "area_util_calculada_soma_divisoes": 67.15,
+      "area_varanda": 12.71,
+      "area_zona_bruta_com_varanda": 87.42,
+      "area_cliente": 87.45,
+      "nota": "O PDF não tem áreas escritas. A área do cliente aproxima-se da zona da fração medida da face da empena à face da parede central e do bordo da laje da varanda ao eixo da parede entre frações, menos o núcleo (ver pressupostos.md)."
+     }
+    }
+   ]
+  },
+  "piso0_mesmas": [
+   "T1-tras",
+   "T2-tras",
+   "T1-frente"
+  ],
+  "piso0_diferente": "T2-frente (ver piso0.fracao_frente_direita)"
+ },
+ "piso0": {
+  "resumo": "Iguais ao piso tipo: T1-tras, T2-tras e T1-frente. A fração da frente do lado direito perde a faixa junto ao núcleo para o átrio de entrada e fica só com um quarto.",
+  "estado": "confirmado",
+  "fonte": {
+   "folha": [
+    2,
+    3
+   ],
+   "metodo": "comparação primitiva a primitiva: diferenças só em x 486 a 811 pt, y 424 a 713 pt"
+  },
+  "atrio": {
+   "poligono": [
+    [
+     -2.9,
+     -1.19
+    ],
+    [
+     -0.1,
+     -1.19
+    ],
+    [
+     -0.1,
+     1.4
+    ],
+    [
+     1.415,
+     1.4
+    ],
+    [
+     1.415,
+     7.315
+    ],
+    [
+     -1.4,
+     7.315
+    ],
+    [
+     -1.4,
+     1.4
+    ],
+    [
+     -1.85,
+     1.4
+    ],
+    [
+     -1.85,
+     1.19
+    ],
+    [
+     -2.9,
+     1.19
+    ]
+   ],
+   "area_calculada": 23.68,
+   "descricao": "Átrio de entrada contínuo com o patamar do núcleo; largura entre a parede central e a parede do átrio",
+   "largura": 2.815,
+   "parede_atrio_fracao": {
+    "x0": 1.415,
+    "x1": 1.625,
+    "z0": 1.4,
+    "z1": 7.315,
+    "espessura": 0.21,
+    "isolamento": true
+   },
+   "armarios": {
+    "poligono": [
+     [
+      -1.4,
+      4.055
+     ],
+     [
+      -0.8,
+      4.055
+     ],
+     [
+      -0.8,
+      7.315
+     ],
+     [
+      -1.4,
+      7.315
+     ]
+    ],
+    "compartimentos": 4,
+    "profundidade": 0.6,
+    "portas": "8 folhas de 0,40 m viradas para o átrio (+x)",
+    "funcao": "por validar (provável armário técnico de contadores ou arrumos do condomínio)",
+    "estado": "aproximado"
+   },
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     2
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "sala_tecnica": {
+   "estado": "por validar",
+   "nota": "Não há compartimento técnico fechado desenhado na folha 2. O único espaço com essa função possível são os 4 armários do átrio (0,60 x 3,26 m)."
+  },
+  "porta_entrada": {
+   "fachada": "frente",
+   "x0": -0.65,
+   "x1": 0.55,
+   "centro_x": -0.05,
+   "largura": 1.2,
+   "z_face_exterior": 7.645,
+   "verga": 2.6,
+   "peitoril": 0.0,
+   "folha_interior": [
+    -0.55,
+    0.45
+   ],
+   "sentido_abertura": "não desenhado",
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     2,
+     7
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "alpendre": {
+   "descricao": "Zona de varanda à frente do átrio, sem malha nem pilaretes ao nível do piso 0, coberta pelas varandas dos pisos superiores",
+   "poligono": [
+    [
+     -1.4,
+     7.645
+    ],
+    [
+     1.542,
+     7.645
+    ],
+    [
+     1.542,
+     8.8
+    ],
+    [
+     -1.4,
+     8.8
+    ]
+   ],
+   "malha_lateral": {
+    "x": [
+     1.542,
+     1.572
+    ],
+    "z": [
+     7.833,
+     8.833
+    ],
+    "altura": "igual às bandas (pavimento -0,48 a +1,02)"
+   },
+   "pilaretes_interrompidos_x": [
+    -1.4,
+    -0.4,
+    0.6
+   ],
+   "nota_pilaretes": "Os três pilaretes em frente ao átrio não descem ao terreno: terminam sob a banda de malha do piso 1 (cerca de +2,76 a +3,04).",
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     2,
+     7
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "volume_de_entrada_saliente": {
+   "estado": "por validar",
+   "nota": "Os desenhos não mostram um volume construído saliente. O que sai da pegada é o patamar exterior com degrau e a rampa (abaixo). O alçado principal mostra só a porta na parede recuada."
+  },
+  "exterior": {
+   "patamar": {
+    "poligono": [
+     [
+      -0.8,
+      8.8
+     ],
+     [
+      0.7,
+      8.8
+     ],
+     [
+      0.7,
+      10.3
+     ],
+     [
+      -0.8,
+      10.3
+     ]
+    ],
+    "cota_superior": -0.03,
+    "estado": "confirmado"
+   },
+   "degrau": {
+    "poligono": [
+     [
+      -1.1,
+      8.9
+     ],
+     [
+      -0.8,
+      8.9
+     ],
+     [
+      -0.8,
+      10.3
+     ],
+     [
+      -1.1,
+      10.3
+     ]
+    ],
+    "cota_superior": -0.2,
+    "espelho": 0.17,
+    "cobertor": 0.3,
+    "estado": "confirmado"
+   },
+   "rampa": {
+    "poligono": [
+     [
+      0.7,
+      8.9
+     ],
+     [
+      6.7,
+      8.9
+     ],
+     [
+      6.7,
+      10.3
+     ],
+     [
+      0.7,
+      10.3
+     ]
+    ],
+    "comprimento": 6.0,
+    "largura": 1.4,
+    "cota_inicio": -0.03,
+    "cota_fim": -0.37,
+    "inclinacao": 0.0567,
+    "sentido": "desce de x = 0.70 para x = 6.70",
+    "corrimao": "não desenhado",
+    "estado": "confirmado"
+   },
+   "terreno": -0.37,
+   "fonte": {
+    "folha": [
+     2,
+     7,
+     10,
+     14
+    ],
+    "metodo": "blocos cinzentos em planta, linha inclinada no alçado principal e degraus nos alçados laterais"
+   }
+  },
+  "fracao_frente_direita": {
+   "id": "P0-frente-direita",
+   "tipologia_desenhada": "T1 (um quarto)",
+   "tipologia_cliente": "T2",
+   "estado": "por validar",
+   "contorno": [
+    [
+     1.625,
+     1.4
+    ],
+    [
+     5.3,
+     1.4
+    ],
+    [
+     5.3,
+     0.105
+    ],
+    [
+     9.6,
+     0.105
+    ],
+    [
+     9.6,
+     7.315
+    ],
+    [
+     1.625,
+     7.315
+    ]
+   ],
+   "divisoes": [
+    {
+     "id": "P0-frente-direita-sala-cozinha",
+     "nome": "sala, cozinha, entrada e corredor (espaço contínuo)",
+     "poligono": [
+      [
+       1.625,
+       1.4
+      ],
+      [
+       7.7,
+       1.4
+      ],
+      [
+       7.7,
+       2.5
+      ],
+      [
+       6.5,
+       2.5
+      ],
+      [
+       6.5,
+       7.315
+      ],
+      [
+       1.625,
+       7.315
+      ]
+     ],
+     "area_calculada": 29.99,
+     "area_rotulada": null,
+     "estado": "aproximado",
+     "nota": "Zona de cozinha ao longo da parede do átrio: [[1.625, 3.115], [2.225, 3.115], [2.225, 7.315], [1.625, 7.315]]",
+     "fonte": {
+      "folha": [
+       2
+      ],
+      "metodo": "medido na folha 2"
+     }
+    },
+    {
+     "id": "P0-frente-direita-quarto-a",
+     "nome": "quarto (junto à empena)",
+     "poligono": [
+      [
+       6.6,
+       2.6
+      ],
+      [
+       9.6,
+       2.6
+      ],
+      [
+       9.6,
+       7.315
+      ],
+      [
+       6.6,
+       7.315
+      ]
+     ],
+     "area_calculada": 14.14,
+     "area_rotulada": null,
+     "estado": "aproximado",
+     "nota": "",
+     "fonte": {
+      "folha": [
+       2
+      ],
+      "metodo": "medido na folha 2"
+     }
+    },
+    {
+     "id": "P0-frente-direita-is",
+     "nome": "instalação sanitária acessível",
+     "poligono": [
+      [
+       7.815,
+       0.105
+      ],
+      [
+       9.6,
+       0.105
+      ],
+      [
+       9.6,
+       2.5
+      ],
+      [
+       7.815,
+       2.5
+      ]
+     ],
+     "area_calculada": 4.28,
+     "area_rotulada": null,
+     "estado": "aproximado",
+     "nota": "",
+     "fonte": {
+      "folha": [
+       2
+      ],
+      "metodo": "medido na folha 2"
+     }
+    },
+    {
+     "id": "P0-frente-direita-arrumo",
+     "nome": "arrumo",
+     "poligono": [
+      [
+       5.3,
+       0.105
+      ],
+      [
+       6.9,
+       0.105
+      ],
+      [
+       6.9,
+       1.3
+      ],
+      [
+       5.3,
+       1.3
+      ]
+     ],
+     "area_calculada": 1.91,
+     "area_rotulada": null,
+     "estado": "aproximado",
+     "nota": "",
+     "fonte": {
+      "folha": [
+       2
+      ],
+      "metodo": "medido na folha 2"
+     }
+    }
+   ],
+   "porta_entrada": {
+    "parede": "parede do átrio (paralela a z)",
+    "centro": [
+     1.52,
+     1.975
+    ],
+    "largura_livre": 0.9,
+    "dobradica": [
+     1.625,
+     1.525
+    ],
+    "abre_para": "+x (para dentro da fração)"
+   },
+   "vaos_fachada": [
+    {
+     "id": "P0-frente-direita-vao-1",
+     "x0": 3.7,
+     "x1": 4.6,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "divisao": "sala"
+    },
+    {
+     "id": "P0-frente-direita-vao-2",
+     "x0": 6.7,
+     "x1": 7.6,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "divisao": "quarto"
+    }
+   ],
+   "varanda": {
+    "poligono": [
+     [
+      1.572,
+      7.645
+     ],
+     [
+      9.6,
+      7.645
+     ],
+     [
+      9.6,
+      8.8
+     ],
+     [
+      1.572,
+      8.8
+     ]
+    ],
+    "area": 9.27,
+    "estado": "confirmado"
+   },
+   "fonte": {
+    "folha": [
+     2,
+     7
+    ],
+    "metodo": "medido na folha 2; vãos no alçado principal ao nível do piso 0"
+   },
+   "area_util_calculada_soma_divisoes": 50.32
+  }
+ },
+ "fachadas": {
+  "frente": {
+   "folha": 7,
+   "titulo_na_folha": "Alçado Principal",
+   "plano_parede_branca_z": 7.645,
+   "vista_de": "+z",
+   "leitura": "esquerda da folha = -x",
+   "contem_entrada": true,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     7,
+     2,
+     3
+    ],
+    "metodo": "título do alçado e correspondência com as plantas"
+   }
+  },
+  "tardoz": {
+   "folha": 9,
+   "titulo_na_folha": "Alçado Posterior",
+   "plano_parede_branca_z": -7.645,
+   "vista_de": "-z",
+   "leitura": "esquerda da folha = +x (espelhado)",
+   "contem_entrada": false,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     9,
+     3
+    ],
+    "metodo": "título do alçado e correspondência com as plantas"
+   }
+  },
+  "lateral_direita": {
+   "folha": 8,
+   "titulo_na_folha": "Alçado Lateral Direito",
+   "plano_x": 9.8,
+   "vista_de": "+x",
+   "leitura": "esquerda da folha = +z (frente)",
+   "cega": true,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     8,
+     3
+    ],
+    "metodo": "título do alçado e correspondência com as plantas"
+   }
+  },
+  "lateral_esquerda": {
+   "folha": 10,
+   "titulo_na_folha": "Alçado Lateral Esquerdo",
+   "plano_x": -9.8,
+   "vista_de": "-x",
+   "leitura": "esquerda da folha = -z (tardoz)",
+   "cega": true,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     10,
+     3
+    ],
+    "metodo": "título do alçado e correspondência com as plantas"
+   }
+  },
+  "orientacao_norte": {
+   "estado": "por validar",
+   "nota": "Nenhuma seta de norte nem planta de localização no conjunto de folhas."
+  },
+  "comum_frente_tardoz": {
+   "paredes_brancas_recuadas": [
+    {
+     "lado": "T1",
+     "x0": -9.6,
+     "x1": -1.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "face exterior da parede de fachada em planta e zonas brancas nos alçados"
+     }
+    },
+    {
+     "lado": "T2",
+     "x0": -1.4,
+     "x1": 9.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "face exterior da parede de fachada em planta e zonas brancas nos alçados"
+     }
+    }
+   ],
+   "recuo_em_relacao_ao_bordo_da_laje_e_empenas": 1.155,
+   "espessura_parede": 0.33,
+   "camadas_parede": "reboco exterior, painel com duas lâminas de betão e núcleo isolante, forra interior (folha 3)",
+   "faixa_parede_central_visivel": {
+    "x0": -1.6,
+    "x1": -1.4,
+    "nota": "topo da parede central vista entre os pilaretes x = -1,600 e -1,400",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      7
+     ],
+     "metodo": "parede central entre as duas bandas de malha"
+    }
+   },
+   "vaos_por_piso": [
+    {
+     "x0": -7.6,
+     "x1": -6.7,
+     "centro_x": -7.15,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": -4.615,
+     "x1": -3.715,
+     "centro_x": -4.165,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": -3.2,
+     "x1": -2.3,
+     "centro_x": -2.75,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": -0.7,
+     "x1": 0.2,
+     "centro_x": -0.25,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": 0.7,
+     "x1": 1.6,
+     "centro_x": 1.15,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": 3.7,
+     "x1": 4.6,
+     "centro_x": 4.15,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    },
+    {
+     "x0": 6.7,
+     "x1": 7.6,
+     "centro_x": 7.15,
+     "largura": 0.9,
+     "peitoril": 0.0,
+     "verga": 2.6,
+     "estado": "confirmado",
+     "fonte": {
+      "folha": [
+       3,
+       7,
+       9
+      ],
+      "metodo": "aberturas na parede de fachada em planta e caixilhos nos alçados"
+     }
+    }
+   ],
+   "ritmo": "7 portas de sacada iguais (0,90 x 2,60) por piso e por fachada: 3 do lado T1 e 4 do lado T2, à mesma posição em frente e tardoz e em todos os pisos (exceto piso 0 frente)",
+   "pilaretes": {
+    "quantidade_por_fachada": 21,
+    "centros_x": [
+     -9.6,
+     -8.6,
+     -7.6,
+     -6.6,
+     -5.6,
+     -4.6,
+     -3.6,
+     -2.6,
+     -1.6,
+     -1.4,
+     -0.4,
+     0.6,
+     1.6,
+     2.6,
+     3.6,
+     4.6,
+     5.6,
+     6.6,
+     7.6,
+     8.6,
+     9.6
+    ],
+    "z_centro": [
+     -8.825,
+     8.825
+    ],
+    "seccao_desenhada": 0.05,
+    "seccao_cliente": 0.065,
+    "passo": 1.0,
+    "base": -0.205,
+    "topo": 13.98,
+    "emendas_aparentes": [
+     -0.205,
+     3.035,
+     6.275,
+     9.515,
+     12.755
+    ],
+    "nota": "Desenhados com 50 x 50 mm (1,42 pt) a cada 1,00 m, face interior no bordo da laje. O cliente fixou 65 x 65 mm contínuos do chão à cobertura. Os pilaretes extremos encostam à face interior das empenas e há um de cada lado da parede central.",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      2,
+      3,
+      6,
+      7,
+      9,
+      10
+     ],
+     "metodo": "quadrados de 1,42 pt nas plantas; linhas duplas nos alçados"
+    }
+   },
+   "malha": {
+    "plano_z_exterior": 8.88,
+    "espessura": 0.03,
+    "modulo": 1.0,
+    "bandas_por_piso": {
+     "relativo_ao_pavimento": [
+      -0.48,
+      1.02
+     ],
+     "altura": 1.5
+    },
+    "bandas_absolutas": [
+     [
+      -0.48,
+      1.02
+     ],
+     [
+      2.76,
+      4.26
+     ],
+     [
+      6.0,
+      7.5
+     ],
+     [
+      9.24,
+      10.74
+     ]
+    ],
+    "banda_cobertura": [
+     12.48,
+     13.98
+    ],
+    "extensao_x_por_banda": [
+     [
+      -9.6,
+      -1.6
+     ],
+     [
+      -1.4,
+      9.6
+     ]
+    ],
+    "extensao_x_cobertura": [
+     -9.6,
+     9.6
+    ],
+    "nota_cobertura": "Na banda da cobertura a malha é contínua entre as faces interiores das empenas, passando à frente da parede central (folha 7, ampliação do canto superior).",
+    "padrao_desenhado": "quadrícula de cerca de 28 x 28 mm (pode ser simbólica)",
+    "piso0_frente_sem_malha_x": [
+     -1.4,
+     1.6
+    ],
+    "nota_piso0": "No alçado principal o alpendre de entrada não tem malha acima do patamar exterior; a malha do piso 0 recomeça em x = +1,60. Abaixo da cota do patamar vê-se ainda uma faixa de malha até -0,48, provavelmente o remate inferior da banda.",
+    "estado": "confirmado",
+    "fonte": {
+     "folha": [
+      3,
+      6,
+      7,
+      9,
+      10
+     ],
+     "metodo": "retângulos de 1,00 x 0,03 m em planta e bandas quadriculadas nos alçados"
+    }
+   }
+  },
+  "laterais": {
+   "paineis_largura_m": [
+    2.6,
+    2.4,
+    2.4,
+    2.8,
+    2.4,
+    2.4,
+    2.6
+   ],
+   "juntas_verticais_z": [
+    -8.8,
+    -6.2,
+    -3.8,
+    -1.4,
+    1.4,
+    3.8,
+    6.2,
+    8.8
+   ],
+   "altura_paineis": [
+    -0.75,
+    13.98
+   ],
+   "juntas_horizontais": "nenhuma",
+   "aberturas": "nenhuma (empenas cegas)",
+   "elementos_visiveis_de_perfil": "bordos das bandas de malha (5 por fachada) e pilaretes de canto",
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     8,
+     10,
+     3
+    ],
+    "metodo": "linhas verticais a 289,18; 362,88; 430,91; 498,94; 578,31; 646,34; 714,38; 788,08 pt"
+   }
+  }
+ },
+ "cobertura": {
+  "contorno": [
+   [
+    -9.8,
+    -8.8
+   ],
+   [
+    9.8,
+    -8.8
+   ],
+   [
+    9.8,
+    8.8
+   ],
+   [
+    -9.8,
+    8.8
+   ]
+  ],
+  "platibandas": {
+   "laterais": {
+    "tipo": "empenas pré-fabricadas que sobem até 13.980",
+    "altura_acima_da_laje": 1.1
+   },
+   "frente_e_tardoz": {
+    "tipo": "só a malha (banda de 1,50 m de 12.480 a 13.980), sem guarda adicional por cima",
+    "altura_acima_da_laje": 1.1,
+    "altura_acima_do_acabamento_junto_a_caleira": 0.83
+   },
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     6,
+     7,
+     11,
+     13,
+     16
+    ],
+    "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+   }
+  },
+  "pendentes": {
+   "cumeeira": "linha z = 0 ao longo de x",
+   "caleiras": [
+    {
+     "z0": 8.37,
+     "z1": 8.72
+    },
+    {
+     "z0": -8.72,
+     "z1": -8.37
+    }
+   ],
+   "inclinacao": 0.03,
+   "estado": "confirmado",
+   "fonte": {
+    "folha": [
+     13,
+     14
+    ],
+    "metodo": "membrana a azul"
+   }
+  },
+  "nucleo_acima_da_cobertura": {
+   "estado": "por validar",
+   "nota": "Nos cortes e alçados não há volume acima da laje de cobertura. A perspetiva da folha 16 (imagem) mostra uma pequena caixa aberta, quadrada, sobre a cobertura, junto à parede central do lado do patamar (aproximadamente x -1,4 a 0,0 e z -0,8 a +0,8; cerca de 1,2 a 1,5 m de lado e 0,5 m de altura). A folha 6 mostra um elemento pequeno no patamar superior da escada (provável escada de acesso à cobertura).",
+   "elemento_folha6": [
+    [
+     0.101,
+     -1.099
+    ],
+    [
+     0.37,
+     -1.099
+    ],
+    [
+     0.37,
+     -0.461
+    ],
+    [
+     0.101,
+     -0.461
+    ]
+   ]
+  },
+  "claraboias_alcapoes": "nenhum desenhado na planta de cobertura (ver nucleo_acima_da_cobertura)",
+  "fotovoltaico": "Não há painéis fotovoltaicos desenhados em nenhuma folha.",
+  "malha": "contínua de x = -9,60 a +9,60 (entre as faces interiores das empenas) na frente e no tardoz, passa à frente da parede central (módulo adicional desenhado sobre a junta)",
+  "fonte": {
+   "folha": [
+    6,
+    13,
+    14,
+    16
+   ],
+   "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+  }
+ },
+ "mobiliario": {
+  "estado": "aproximado",
+  "indicativo": true,
+  "nota": "Só estão desenhados cozinha, louças sanitárias, círculo de rotação de 1,50 m e armários. Camas, sofás e mesas não estão desenhados.",
+  "fonte": {
+   "folha": [
+    2,
+    3
+   ],
+   "metodo": "vetores do PDF (coordenadas de página convertidas a 1:100)"
+  },
+  "por_fracao": [
+   {
+    "fracao": "T1-tras",
+    "itens": [
+     {
+      "tipo": "cozinha linear (0,60 m)",
+      "modulos": [
+       {
+        "nome": "máquina de lavar roupa",
+        "poligono": [
+         [
+          -2.2,
+          -7.315
+         ],
+         [
+          -1.6,
+          -7.315
+         ],
+         [
+          -1.6,
+          -6.715
+         ],
+         [
+          -2.2,
+          -6.715
+         ]
+        ]
+       },
+       {
+        "nome": "lava-loiça",
+        "poligono": [
+         [
+          -2.2,
+          -6.715
+         ],
+         [
+          -1.6,
+          -6.715
+         ],
+         [
+          -1.6,
+          -5.515
+         ],
+         [
+          -2.2,
+          -5.515
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -2.2,
+          -5.515
+         ],
+         [
+          -1.6,
+          -5.515
+         ],
+         [
+          -1.6,
+          -4.915
+         ],
+         [
+          -2.2,
+          -4.915
+         ]
+        ]
+       },
+       {
+        "nome": "placa",
+        "poligono": [
+         [
+          -2.2,
+          -4.915
+         ],
+         [
+          -1.6,
+          -4.915
+         ],
+         [
+          -1.6,
+          -4.315
+         ],
+         [
+          -2.2,
+          -4.315
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -2.2,
+          -4.315
+         ],
+         [
+          -1.6,
+          -4.315
+         ],
+         [
+          -1.6,
+          -3.715
+         ],
+         [
+          -2.2,
+          -3.715
+         ]
+        ]
+       },
+       {
+        "nome": "frigorífico",
+        "poligono": [
+         [
+          -2.2,
+          -3.715
+         ],
+         [
+          -1.6,
+          -3.715
+         ],
+         [
+          -1.6,
+          -3.115
+         ],
+         [
+          -2.2,
+          -3.115
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "armário de entrada (0,20 m, 4 portas)",
+      "poligono": [
+       [
+        -1.805,
+        -3.03
+       ],
+       [
+        -1.6,
+        -3.03
+       ],
+       [
+        -1.6,
+        -1.4
+       ],
+       [
+        -1.805,
+        -1.4
+       ]
+      ],
+      "portas_para": "-x"
+     },
+     {
+      "tipo": "bancada de lavatório",
+      "poligono": [
+       [
+        -9.6,
+        -2.5
+       ],
+       [
+        -9.15,
+        -2.5
+       ],
+       [
+        -9.15,
+        -1.4
+       ],
+       [
+        -9.6,
+        -1.4
+       ]
+      ]
+     },
+     {
+      "tipo": "lavatório",
+      "circulo": {
+       "centro": [
+        -9.353,
+        -1.953
+       ],
+       "raio": 0.2
+      }
+     },
+     {
+      "tipo": "sanita",
+      "poligono": [
+       [
+        -9.318,
+        -0.634
+       ],
+       [
+        -8.951,
+        -0.634
+       ],
+       [
+        -8.951,
+        -0.12
+       ],
+       [
+        -9.318,
+        -0.12
+       ]
+      ]
+     },
+     {
+      "tipo": "círculo de rotação (acessibilidade)",
+      "circulo": {
+       "centro": [
+        -8.574,
+        -1.188
+       ],
+       "raio": 0.75
+      },
+      "fonte": {
+       "folha": [
+        3
+       ],
+       "metodo": "círculo tracejado vermelho com 42,57 pt de diâmetro"
+      }
+     },
+     {
+      "tipo": "base de duche",
+      "estado": "por validar",
+      "nota": "não desenhada"
+     }
+    ]
+   },
+   {
+    "fracao": "T2-tras",
+    "itens": [
+     {
+      "tipo": "cozinha linear (0,60 m)",
+      "modulos": [
+       {
+        "nome": "máquina de lavar roupa",
+        "poligono": [
+         [
+          -1.4,
+          -7.315
+         ],
+         [
+          -0.8,
+          -7.315
+         ],
+         [
+          -0.8,
+          -6.715
+         ],
+         [
+          -1.4,
+          -6.715
+         ]
+        ]
+       },
+       {
+        "nome": "lava-loiça",
+        "poligono": [
+         [
+          -1.4,
+          -6.715
+         ],
+         [
+          -0.8,
+          -6.715
+         ],
+         [
+          -0.8,
+          -5.515
+         ],
+         [
+          -1.4,
+          -5.515
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -1.4,
+          -5.515
+         ],
+         [
+          -0.8,
+          -5.515
+         ],
+         [
+          -0.8,
+          -4.915
+         ],
+         [
+          -1.4,
+          -4.915
+         ]
+        ]
+       },
+       {
+        "nome": "placa",
+        "poligono": [
+         [
+          -1.4,
+          -4.915
+         ],
+         [
+          -0.8,
+          -4.915
+         ],
+         [
+          -0.8,
+          -4.315
+         ],
+         [
+          -1.4,
+          -4.315
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -1.4,
+          -4.315
+         ],
+         [
+          -0.8,
+          -4.315
+         ],
+         [
+          -0.8,
+          -3.715
+         ],
+         [
+          -1.4,
+          -3.715
+         ]
+        ]
+       },
+       {
+        "nome": "frigorífico",
+        "poligono": [
+         [
+          -1.4,
+          -3.715
+         ],
+         [
+          -0.8,
+          -3.715
+         ],
+         [
+          -0.8,
+          -3.115
+         ],
+         [
+          -1.4,
+          -3.115
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "armário de entrada (0,20 m, 4 portas)",
+      "poligono": [
+       [
+        -1.4,
+        -3.03
+       ],
+       [
+        -1.195,
+        -3.03
+       ],
+       [
+        -1.195,
+        -1.4
+       ],
+       [
+        -1.4,
+        -1.4
+       ]
+      ],
+      "portas_para": "+x"
+     },
+     {
+      "tipo": "bancada de lavatório",
+      "poligono": [
+       [
+        9.15,
+        -2.485
+       ],
+       [
+        9.6,
+        -2.485
+       ],
+       [
+        9.6,
+        -1.385
+       ],
+       [
+        9.15,
+        -1.385
+       ]
+      ]
+     },
+     {
+      "tipo": "lavatório",
+      "circulo": {
+       "centro": [
+        9.353,
+        -1.953
+       ],
+       "raio": 0.2
+      }
+     },
+     {
+      "tipo": "sanita",
+      "poligono": [
+       [
+        8.951,
+        -0.634
+       ],
+       [
+        9.318,
+        -0.634
+       ],
+       [
+        9.318,
+        -0.12
+       ],
+       [
+        8.951,
+        -0.12
+       ]
+      ]
+     },
+     {
+      "tipo": "círculo de rotação (acessibilidade)",
+      "circulo": {
+       "centro": [
+        8.574,
+        -1.188
+       ],
+       "raio": 0.75
+      },
+      "fonte": {
+       "folha": [
+        3
+       ],
+       "metodo": "círculo tracejado vermelho com 42,57 pt de diâmetro"
+      }
+     },
+     {
+      "tipo": "base de duche",
+      "estado": "por validar",
+      "nota": "não desenhada"
+     }
+    ]
+   },
+   {
+    "fracao": "T1-frente",
+    "itens": [
+     {
+      "tipo": "cozinha linear (0,60 m)",
+      "modulos": [
+       {
+        "nome": "máquina de lavar roupa",
+        "poligono": [
+         [
+          -2.2,
+          6.715
+         ],
+         [
+          -1.6,
+          6.715
+         ],
+         [
+          -1.6,
+          7.315
+         ],
+         [
+          -2.2,
+          7.315
+         ]
+        ]
+       },
+       {
+        "nome": "lava-loiça",
+        "poligono": [
+         [
+          -2.2,
+          5.515
+         ],
+         [
+          -1.6,
+          5.515
+         ],
+         [
+          -1.6,
+          6.715
+         ],
+         [
+          -2.2,
+          6.715
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -2.2,
+          4.915
+         ],
+         [
+          -1.6,
+          4.915
+         ],
+         [
+          -1.6,
+          5.515
+         ],
+         [
+          -2.2,
+          5.515
+         ]
+        ]
+       },
+       {
+        "nome": "placa",
+        "poligono": [
+         [
+          -2.2,
+          4.315
+         ],
+         [
+          -1.6,
+          4.315
+         ],
+         [
+          -1.6,
+          4.915
+         ],
+         [
+          -2.2,
+          4.915
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -2.2,
+          3.715
+         ],
+         [
+          -1.6,
+          3.715
+         ],
+         [
+          -1.6,
+          4.315
+         ],
+         [
+          -2.2,
+          4.315
+         ]
+        ]
+       },
+       {
+        "nome": "frigorífico",
+        "poligono": [
+         [
+          -2.2,
+          3.115
+         ],
+         [
+          -1.6,
+          3.115
+         ],
+         [
+          -1.6,
+          3.715
+         ],
+         [
+          -2.2,
+          3.715
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "armário de entrada (0,20 m, 4 portas)",
+      "poligono": [
+       [
+        -1.805,
+        1.4
+       ],
+       [
+        -1.6,
+        1.4
+       ],
+       [
+        -1.6,
+        3.03
+       ],
+       [
+        -1.805,
+        3.03
+       ]
+      ],
+      "portas_para": "-x"
+     },
+     {
+      "tipo": "bancada de lavatório",
+      "poligono": [
+       [
+        -9.6,
+        1.4
+       ],
+       [
+        -9.15,
+        1.4
+       ],
+       [
+        -9.15,
+        2.5
+       ],
+       [
+        -9.6,
+        2.5
+       ]
+      ]
+     },
+     {
+      "tipo": "lavatório",
+      "circulo": {
+       "centro": [
+        -9.353,
+        1.953
+       ],
+       "raio": 0.2
+      }
+     },
+     {
+      "tipo": "sanita",
+      "poligono": [
+       [
+        -9.318,
+        0.12
+       ],
+       [
+        -8.951,
+        0.12
+       ],
+       [
+        -8.951,
+        0.634
+       ],
+       [
+        -9.318,
+        0.634
+       ]
+      ]
+     },
+     {
+      "tipo": "círculo de rotação (acessibilidade)",
+      "circulo": {
+       "centro": [
+        -8.574,
+        1.188
+       ],
+       "raio": 0.75
+      },
+      "fonte": {
+       "folha": [
+        3
+       ],
+       "metodo": "círculo tracejado vermelho com 42,57 pt de diâmetro"
+      }
+     },
+     {
+      "tipo": "base de duche",
+      "estado": "por validar",
+      "nota": "não desenhada"
+     }
+    ]
+   },
+   {
+    "fracao": "T2-frente",
+    "itens": [
+     {
+      "tipo": "cozinha linear (0,60 m)",
+      "modulos": [
+       {
+        "nome": "máquina de lavar roupa",
+        "poligono": [
+         [
+          -1.4,
+          6.715
+         ],
+         [
+          -0.8,
+          6.715
+         ],
+         [
+          -0.8,
+          7.315
+         ],
+         [
+          -1.4,
+          7.315
+         ]
+        ]
+       },
+       {
+        "nome": "lava-loiça",
+        "poligono": [
+         [
+          -1.4,
+          5.515
+         ],
+         [
+          -0.8,
+          5.515
+         ],
+         [
+          -0.8,
+          6.715
+         ],
+         [
+          -1.4,
+          6.715
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -1.4,
+          4.915
+         ],
+         [
+          -0.8,
+          4.915
+         ],
+         [
+          -0.8,
+          5.515
+         ],
+         [
+          -1.4,
+          5.515
+         ]
+        ]
+       },
+       {
+        "nome": "placa",
+        "poligono": [
+         [
+          -1.4,
+          4.315
+         ],
+         [
+          -0.8,
+          4.315
+         ],
+         [
+          -0.8,
+          4.915
+         ],
+         [
+          -1.4,
+          4.915
+         ]
+        ]
+       },
+       {
+        "nome": "bancada",
+        "poligono": [
+         [
+          -1.4,
+          3.715
+         ],
+         [
+          -0.8,
+          3.715
+         ],
+         [
+          -0.8,
+          4.315
+         ],
+         [
+          -1.4,
+          4.315
+         ]
+        ]
+       },
+       {
+        "nome": "frigorífico",
+        "poligono": [
+         [
+          -1.4,
+          3.115
+         ],
+         [
+          -0.8,
+          3.115
+         ],
+         [
+          -0.8,
+          3.715
+         ],
+         [
+          -1.4,
+          3.715
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "tipo": "armário de entrada (0,20 m, 4 portas)",
+      "poligono": [
+       [
+        -1.4,
+        1.4
+       ],
+       [
+        -1.195,
+        1.4
+       ],
+       [
+        -1.195,
+        3.03
+       ],
+       [
+        -1.4,
+        3.03
+       ]
+      ],
+      "portas_para": "+x"
+     },
+     {
+      "tipo": "bancada de lavatório",
+      "poligono": [
+       [
+        9.15,
+        1.385
+       ],
+       [
+        9.6,
+        1.385
+       ],
+       [
+        9.6,
+        2.485
+       ],
+       [
+        9.15,
+        2.485
+       ]
+      ]
+     },
+     {
+      "tipo": "lavatório",
+      "circulo": {
+       "centro": [
+        9.353,
+        1.953
+       ],
+       "raio": 0.2
+      }
+     },
+     {
+      "tipo": "sanita",
+      "poligono": [
+       [
+        8.951,
+        0.12
+       ],
+       [
+        9.318,
+        0.12
+       ],
+       [
+        9.318,
+        0.634
+       ],
+       [
+        8.951,
+        0.634
+       ]
+      ]
+     },
+     {
+      "tipo": "círculo de rotação (acessibilidade)",
+      "circulo": {
+       "centro": [
+        8.574,
+        1.188
+       ],
+       "raio": 0.75
+      },
+      "fonte": {
+       "folha": [
+        3
+       ],
+       "metodo": "círculo tracejado vermelho com 42,57 pt de diâmetro"
+      }
+     },
+     {
+      "tipo": "base de duche",
+      "estado": "por validar",
+      "nota": "não desenhada"
+     }
+    ]
+   }
+  ],
+  "piso0": {
+   "fracao": "P0-frente-direita",
+   "itens": [
+    {
+     "tipo": "cozinha linear (0,60 m)",
+     "modulos": [
+      {
+       "nome": "frigorífico",
+       "poligono": [
+        [
+         1.625,
+         3.115
+        ],
+        [
+         2.225,
+         3.115
+        ],
+        [
+         2.225,
+         3.715
+        ],
+        [
+         1.625,
+         3.715
+        ]
+       ]
+      },
+      {
+       "nome": "bancada",
+       "poligono": [
+        [
+         1.625,
+         3.715
+        ],
+        [
+         2.225,
+         3.715
+        ],
+        [
+         2.225,
+         4.315
+        ],
+        [
+         1.625,
+         4.315
+        ]
+       ]
+      },
+      {
+       "nome": "placa",
+       "poligono": [
+        [
+         1.625,
+         4.315
+        ],
+        [
+         2.225,
+         4.315
+        ],
+        [
+         2.225,
+         4.915
+        ],
+        [
+         1.625,
+         4.915
+        ]
+       ]
+      },
+      {
+       "nome": "bancada",
+       "poligono": [
+        [
+         1.625,
+         4.915
+        ],
+        [
+         2.225,
+         4.915
+        ],
+        [
+         2.225,
+         5.515
+        ],
+        [
+         1.625,
+         5.515
+        ]
+       ]
+      },
+      {
+       "nome": "lava-loiça",
+       "poligono": [
+        [
+         1.625,
+         5.515
+        ],
+        [
+         2.225,
+         5.515
+        ],
+        [
+         2.225,
+         6.715
+        ],
+        [
+         1.625,
+         6.715
+        ]
+       ]
+      },
+      {
+       "nome": "máquina de lavar roupa",
+       "poligono": [
+        [
+         1.625,
+         6.715
+        ],
+        [
+         2.225,
+         6.715
+        ],
+        [
+         2.225,
+         7.315
+        ],
+        [
+         1.625,
+         7.315
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "armário alto no topo da cozinha (0,22 m, 4 portas)",
+     "poligono": [
+      [
+       1.625,
+       2.79
+      ],
+      [
+       3.255,
+       2.79
+      ],
+      [
+       3.255,
+       3.015
+      ],
+      [
+       1.625,
+       3.015
+      ]
+     ]
+    },
+    {
+     "tipo": "armários do átrio (4 compartimentos)",
+     "poligono": [
+      [
+       -1.4,
+       4.055
+      ],
+      [
+       -0.8,
+       4.055
+      ],
+      [
+       -0.8,
+       7.315
+      ],
+      [
+       -1.4,
+       7.315
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "resumo_areas": [
+  {
+   "fracao": "T1-tras",
+   "tipologia": "T1",
+   "area_util_calculada": 50.17,
+   "area_zona_bruta_com_varanda": 65.22,
+   "varanda": 9.24,
+   "area_cliente": 65.71,
+   "estado": "aproximado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "áreas calculadas pela fórmula do polígono sobre os vetores; área do cliente vinda do briefing (não está escrita no PDF)"
+   }
+  },
+  {
+   "fracao": "T2-tras",
+   "tipologia": "T2",
+   "area_util_calculada": 67.15,
+   "area_zona_bruta_com_varanda": 87.42,
+   "varanda": 12.71,
+   "area_cliente": 87.45,
+   "estado": "aproximado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "áreas calculadas pela fórmula do polígono sobre os vetores; área do cliente vinda do briefing (não está escrita no PDF)"
+   }
+  },
+  {
+   "fracao": "T1-frente",
+   "tipologia": "T1",
+   "area_util_calculada": 50.17,
+   "area_zona_bruta_com_varanda": 65.22,
+   "varanda": 9.24,
+   "area_cliente": 65.71,
+   "estado": "aproximado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "áreas calculadas pela fórmula do polígono sobre os vetores; área do cliente vinda do briefing (não está escrita no PDF)"
+   }
+  },
+  {
+   "fracao": "T2-frente",
+   "tipologia": "T2",
+   "area_util_calculada": 67.15,
+   "area_zona_bruta_com_varanda": 87.42,
+   "varanda": 12.71,
+   "area_cliente": 87.45,
+   "estado": "aproximado",
+   "fonte": {
+    "folha": [
+     3
+    ],
+    "metodo": "áreas calculadas pela fórmula do polígono sobre os vetores; área do cliente vinda do briefing (não está escrita no PDF)"
+   }
+  }
+ ]
+}
