@@ -14,3 +14,11 @@ Regras curtas:
 - Verificar com `tools/preview/render.js` (ver `HANDOFF.md`) antes de fazer commit. Cada push publica.
 
 Skills em `.claude/skills/` (ver o README dessa pasta).
+
+Geometria 3D (ramo `gd/site-v2-3d`):
+
+- O modelo do edifício sai de uma só geometria mestre, `docs/geometria.js`, derivada do projeto de arquitetura (ver `handoff/v2/geometria/`). Landing e plataforma leem dela; não desenhar caixas à parte.
+- Piso 0 e três pisos. Paredes brancas recuadas, painéis pré-fabricados cinzentos nas empenas com juntas verticais, rede, postes e caixilhos em alumínio natural. Postes 65 x 65 mm contínuos do chão à cobertura; a própria rede é a platibanda da cobertura, sem guarda acima. Empenas cegas, entrada e rampa mantidas.
+- Os documentos de referência (PDF do projeto, folhas e imagens de conceito) ficam em `privado/`, fora do git e fora de `docs/`. Nunca publicar.
+- Fotovoltaico, potências, poupanças e sensores: não inventar; o que não estiver no projeto fica marcado como indicativo.
+- Não publicar sem aprovação: o GitHub Pages só muda de ramo por decisão do cliente.
