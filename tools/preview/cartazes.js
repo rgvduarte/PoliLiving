@@ -3,14 +3,19 @@
 // Reprodutível: a página desenha cada passo com a geometria mestre e os materiais; este script só captura as telas.
 // Também imprime o estilo da planta do passo 2 por cima do cartaz (percentagens), para o HTML fixo.
 // O esboço de carga (esboco-0) é o passo 0 sem o chão: a página carrega com o chão escondido e só se captura esse quadro.
-// As telas fixas desenham-se na largura do escalão (360, 480, ..., 1280, ...): cada largura pedida tem de ser um escalão.
-// uso: node tools/preview/cartazes.js [docsDir] [saida] [larguras, por omissão 1280,720] [qualidade WebP, por omissão 75]
+// Os quadros fixos desenham-se na largura exata da figura; o script acerta a janela para a figura ter a largura pedida.
+// Depois de desenhado, cada quadro passa de tela a imagem PNG (img[data-gl], os mesmos píxeis): lê-se uma ou outra.
+// Larguras: 720 (telemóvel a 2x), 1280 (telemóvel a 3x, cerca de 1080 píxeis) e 1600 (portátil a 2x, cerca de 1530 píxeis).
+// Decisão: sem escalão de 2048. Num ecrã largo a 2x (1680 CSS ou mais) o cartaz de 1600 fica ampliado 1,13 a 1,31x, mas só se vê
+// sem WebGL ou enquanto o WebGL não desenha os quadros fixos, e o total tem de ficar perto de 2 MB.
+// Captura a deviceScaleFactor 1: a tela tem exatamente a largura do escalão, sem ampliar.
+// uso: node tools/preview/cartazes.js [docsDir] [saida] [larguras, por omissão 1600,1280,720] [qualidade WebP, por omissão 75]
 // requer: playwright (chromium) e python3 com Pillow
 const {chromium} = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os'), {execFileSync} = require('child_process');
 const RAIZ = path.resolve(process.argv[2] || path.join(__dirname, '../../docs'));
 const SAIDA = path.resolve(process.argv[3] || path.join(RAIZ, 'img/v2'));
-const LARG = (process.argv[4] || '1280,720').split(',').map(Number);
+const LARG = (process.argv[4] || '1600,1280,720').split(',').map(Number);
 const QUAL = +(process.argv[5] || 75);
 const VEND = path.join(__dirname, 'vendor');
 const TIPOS = {'.woff2': 'font/woff2', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml'};
@@ -19,7 +24,7 @@ const TIPOS = {'.woff2': 'font/woff2', '.css': 'text/css', '.js': 'text/javascri
 function quadrosProntos(p, L, estados) {
   return p.waitForFunction(([L, estados]) => {
     const figs = [...document.querySelectorAll('.vista')].filter(f => !estados || estados.includes(+f.dataset.estado));
-    return figs.length && figs.every(f => { const c = f.querySelector('canvas'); return f.hasAttribute('data-pronto') && c && (!L || c.width === L); });
+    return figs.length && figs.every(f => { const c = f.querySelector('canvas, img[data-gl]'); return f.hasAttribute('data-pronto') && c && (!L || (c.naturalWidth || c.width) === L); });
   }, [L || 0, estados || null], {timeout: 180000});
 }
 async function pagina(b, largura, tom, opc = {}) {
@@ -40,9 +45,19 @@ async function pagina(b, largura, tom, opc = {}) {
     for (const n of ['three.min.js', 'gsap.min.js', 'ScrollTrigger.min.js']) if (u.pathname.endsWith(n)) return r.fulfill({path: path.join(VEND, n), contentType: 'text/javascript'});
     return r.abort();
   });
+  await p.addInitScript(LER);
   await p.goto('http://site.local/index.html?qualidade=alta');
   return {p, erros};
 }
+// Píxeis de um quadro fixo (tela ou a imagem PNG em que passou), em PNG: [largura, altura, dataURL]
+const LER = `window.__lerQuadro = function (c) {
+  if (!c) return null;
+  if (c.tagName === 'CANVAS') return [c.width, c.height, c.toDataURL('image/png')];
+  const t = document.createElement('canvas');
+  t.width = c.naturalWidth; t.height = c.naturalHeight;
+  t.getContext('2d').drawImage(c, 0, 0);
+  return [t.width, t.height, t.toDataURL('image/png')];
+};`;
 // Ajusta a janela até as figuras terem a largura pedida (a do escalão) e espera que a página volte a desenhar os quadros nela
 async function larguraFiguras(p, alvo, estados) {
   for (let i = 0; i < 6; i++) {
@@ -77,12 +92,12 @@ function gravar(dataURL, nome, tmp) {
     const {p, erros: e} = await pagina(b, Math.round(128 + L * 12 / 7), tom);
     if (!await larguraFiguras(p, L)) throw new Error('figuras sem a largura ' + L);
     const q = await p.evaluate(() => ({
-      telas: [...document.querySelectorAll('.vista')].map(f => { const c = f.querySelector('canvas'); return [+f.dataset.estado, c.width, c.height, c.toDataURL('image/png')]; }),
+      telas: [...document.querySelectorAll('.vista')].map(f => [+f.dataset.estado].concat(window.__lerQuadro(f.querySelector('canvas, img[data-gl]')))),
       planta: (document.querySelector('.vista .planta') || {style: {}}).style.cssText
     }));
     for (const [k, w, h, d] of q.telas) { const n = 'passo-' + k + suf + '-' + L; feitos.push([n, w + 'x' + h, gravar(d, n, tmp)]); }
     console.log('planta ' + tom + ' ' + L + ': ' + q.planta);
-    if (L === LARG[0] && !suf) estilo = q.planta;
+    if (!suf && !estilo) estilo = q.planta;
     erros = erros.concat(e);
     await p.close();
   }
@@ -90,7 +105,7 @@ function gravar(dataURL, nome, tmp) {
   for (const L of LARG) {
     const {p, erros: e} = await pagina(b, Math.round(128 + L * 12 / 7), tom, {semChao: true});
     if (!await larguraFiguras(p, L, [0])) throw new Error('esboço sem a largura ' + L);
-    const d = await p.evaluate(() => { const c = document.querySelector('.vista[data-estado="0"] canvas'); return [c.width, c.height, c.toDataURL('image/png')]; });
+    const d = await p.evaluate(() => window.__lerQuadro(document.querySelector('.vista[data-estado="0"] :is(canvas, img[data-gl])')));
     const n = 'esboco-0' + suf + '-' + L;
     feitos.push([n, d[0] + 'x' + d[1], gravar(d[2], n, tmp)]);
     erros = erros.concat(e);
@@ -99,8 +114,8 @@ function gravar(dataURL, nome, tmp) {
   // Fundo do fecho: o último passo, esbatido por trás do texto num ecrã largo
   {
     const {p, erros: e} = await pagina(b, 1600, tom);
-    await p.waitForFunction(() => document.querySelector('.fecho .fundo canvas'), null, {timeout: 180000});
-    const d = await p.evaluate(() => { const c = document.querySelector('.fecho .fundo canvas'); return c ? [c.width, c.height, c.toDataURL('image/png')] : null; });
+    await p.waitForFunction(() => document.querySelector('.fecho .fundo :is(canvas, img[data-gl])'), null, {timeout: 180000});
+    const d = await p.evaluate(() => window.__lerQuadro(document.querySelector('.fecho .fundo :is(canvas, img[data-gl])')));
     if (d) feitos.push(['fecho' + suf + '-1600', d[0] + 'x' + d[1], gravar(d[2], 'fecho' + suf + '-1600', tmp)]);
     erros = erros.concat(e);
     await p.close();
