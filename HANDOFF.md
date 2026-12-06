@@ -1,6 +1,6 @@
 # PoliLiving: guia de passagem
 
-Estado do projeto a 3 de dezembro de 2026, para quem pegar nele a seguir.
+Estado do projeto a 6 de dezembro de 2026, para quem pegar nele a seguir.
 
 ## O que é
 
@@ -10,13 +10,16 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `docs/` | O site publicado no GitHub Pages: `index.html` (página de apresentação) e `plataforma.html` (plataforma de gestão simulada). Fontes em `docs/fonts/`, imagem de partilha em `docs/img/`. |
+| `docs/` | O site publicado no GitHub Pages: `index.html` (página de apresentação) e `plataforma.html` (plataforma de gestão simulada). Fontes em `docs/fonts/`, imagem de partilha em `docs/img/`. O 3D das duas páginas lê dois módulos partilhados: `geometria.js` (`POLI_GEO`, a forma do edifício, gerada a partir da geometria mestre) e `materiais.js` (`POLI_MAT`, o aspeto: materiais, luz, céu, chão e relva, plano de corte, rede lisa ao longe, resolução e anti-serrilhado). `docs/img/v2/` tem os cartazes da landing: os quadros fixos de cada passo em WebP, claro e escuro, em 720, 1280 e 1600 de largura, e o esboço da capa (`esboco-0-*`), que aparece só com CSS enquanto o 3D carrega. |
 | `handoff/design-system/` | O sistema de design PoliLiving: `README.md` (livro de marca), `tokens.json` (cores, tipografia, espaçamentos), `components/` (pré-visualizações e guias), `assets/Logos/`. |
 | `handoff/apresentacao/` | A apresentação inicial, 16 folhas 16:9: `deck.json` (ordem), `deck.css`, `slides/*.html`. As imagens do logótipo Poliune nas folhas apontam para ficheiros da plataforma onde a apresentação foi publicada; substituir por `handoff/design-system/assets/Logos/` se for preciso reconstruir. As fontes referidas em `deck.json` estão em `docs/fonts/`. |
 | `handoff/docs/` | Exportações em Markdown dos documentos: a estratégia de gestão e partilha solar, e o business plan anterior (desatualizado: foi feito para 20 fogos e para um modelo de gestão que ficou por definir). Também o guia de instalação Home Assistant (`deployment-home-assistant.md`), o relatório dos skills e os registos DNS do domínio. |
 | `handoff/briefs/` | `brief-v2.txt`, o briefing acumulado com todas as decisões do cliente por ordem (a última secção manda), e `spec.txt`, a especificação de design que serviu de base. Nomes de ferramentas externas foram retirados. |
 | `handoff/imagens/` | Imagem do logótipo para grupos de mensagens, clara e escura. |
-| `tools/preview/` | Ferramenta de captura de ecrã das páginas com Playwright, usada para verificar cada alteração (ver abaixo). |
+| `handoff/v2/geometria/` | A geometria mestre (`geometria-mestre.json`) lida do projeto de arquitetura, os pressupostos e questões em aberto (`pressupostos.md`) e o manifesto das cenas (`manifesto-cenas.json`: para cada cena da landing e da plataforma, os nós da geometria mestre, a câmara, a luz, o cartaz WebP e o que é indicativo). Os documentos de referência do projeto ficam fora do git, em `privado/`. |
+| `handoff/v2/` | `site-coverage.json`, o inventário de cada vista e estado do site (143 entradas) com a aceitação da v3, a evidência e o comando que a reproduz; `capturas/`, seis folhas WebP antes e depois (v2 publicada contra v3). |
+| `tools/geometria/` | `gerar.js` reescreve o bloco de dados de `docs/geometria.js` a partir da geometria mestre: `node tools/geometria/gerar.js`. |
+| `tools/preview/` | `render.js`, captura de ecrã das páginas a 1x com Playwright, usada para provar que cada alteração não dá erros; `captura.js`, captura à densidade real do aparelho com medidas das telas e tempos de fotograma; `cartazes.js`, que refaz os cartazes de `docs/img/v2/` (ver abaixo). |
 
 ## Regras que o cliente fixou
 
@@ -31,23 +34,135 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 
 ## Como verificar uma alteração
 
+As três ferramentas precisam de Playwright com Chromium. `NODE_PATH` aponta para a pasta onde o Playwright está instalado (aqui, a instalação global do npm). As bibliotecas externas das páginas são servidas a partir de `tools/preview/vendor/` para o teste não depender da rede.
+
 ```
 cd tools/preview
-NODE_PATH= node render.js ../../docs index.html /tmp/out 1440 900 none "y0,y2700,hover:[data-hotspot]:not([hidden])"
-NODE_PATH= node render.js ../../docs plataforma.html /tmp/out 390 844 admin "edificio,tap:[data-unit='3.2']"
+NODE_PATH="$(npm root -g)" node render.js ../../docs index.html /tmp/out 1440 900 none "y0,y2700,hover:.passo.ativo [data-hotspot]:not([hidden])"
+NODE_PATH="$(npm root -g)" node render.js ../../docs plataforma.html /tmp/out 390 844 admin "edificio,tap:[data-unit='3.2']"
 ```
 
-Passos: um nome de rota (captura da página inteira), `yNNNN` (desloca e captura o ecrã), `hover:<seletor>`, `tap:<seletor>`, `click:<seletor>` (imprime a posição de scroll antes e depois, para confirmar que a página não saltou). Precisa de Playwright com Chromium; as bibliotecas externas das páginas são servidas a partir de `tools/preview/vendor/` para o teste não depender da rede.
+`render.js` captura a 1x e imprime "no errors" quando a página não deu erros. Passos: um nome de rota (captura da página inteira), `yNNNN` (desloca e captura o ecrã), `hover:<seletor>` (na landing, só os pontos do passo ativo se podem apontar: `.passo.ativo [data-hotspot]:not([hidden])`), `tap:<seletor>`, `click:<seletor>` (imprime a posição de scroll antes e depois, para confirmar que a página não saltou).
+
+Para ver o 3D como num aparelho real (densidade, anti-serrilhado, toque), usar `captura.js`:
+
+```
+cd tools/preview
+NODE_PATH="$(npm root -g)" node captura.js ../../docs index.html /tmp/v3 portatil none "y0,y900,y1800,y2700,y3600,y4500"
+NODE_PATH="$(npm root -g)" node captura.js ../../docs index.html /tmp/v3 telemovel none "y0,y664,y1328,y1992,y2656,y3320"
+NODE_PATH="$(npm root -g)" node captura.js ../../docs plataforma.html#edificio /tmp/v3 telemovel admin "#edificio,tap:[data-unit='3.2']"
+NODE_PATH="$(npm root -g)" node captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant "#casa,#t-edificio" reduzido
+NODE_PATH="$(npm root -g)" node captura.js ../../docs index.html /tmp/v3 portatil none "y0,espera:3000,rolar:900"
+```
+
+Aparelhos: `telemovel` (iPhone 13, janela 390 x 664 CSS a 3x, toque), `deitado` (844 x 390 a 3x), `portatil` (1440 x 900 a 2x) ou `LxA@D` (por exemplo `1366x768@1`). Passos: `yNNNN`, `ver:<seletor>`, `#rota`, `tap:` e `click:<seletor>` (scroll antes e depois), `passar:<seletor>` (rato por cima), `tecla:<nome>` (por exemplo `tecla:Escape`), `espera:NNNN`, e `fotogramas:NNNN` ou `rolar:NNNN` para tempos de fotograma. Opções: `escuro`, `reduzido` (movimento reduzido), `semwebgl`. Cada captura imprime uma linha JSON com o tamanho de cada tela em píxeis do aparelho e CSS, se tem anti-serrilhado (MSAA), a posição de scroll, o passo ativo da landing, o `data-state` e os erros. Os passos separam-se por vírgulas, por isso os seletores não podem ter vírgulas. A página aceita `?qualidade=alta`, `media` ou `baixa` para forçar um perfil de qualidade.
+
+Cada entrada de `handoff/v2/site-coverage.json` tem a aceitação da v3, a evidência (`evidencia_v3`), o que falta (`falta`) e, em `captura_v3`, o comando que a reproduz ou a folha de `handoff/v2/capturas/` onde se vê. As medidas de rede lenta e de mudança de preferência a meio da visita vêm de testes desta ronda que o `captura.js` não repete (ver a entrada). Os 31 comandos `captura.js` aí citados correram de novo a 6 de dezembro de 2026 sem erros.
+
+## Versão 3: o 3D realista
+
+O ramo `gd/site-v3-realista` muda o 3D das duas páginas e o que o acompanha: cartazes, avisos de "indicativo" junto ao modelo, mensagens sem WebGL ou sem JavaScript. Na plataforma mudam também a disposição com o telemóvel deitado e o toque no perfil antes de a página acabar de carregar. Os textos das secções da landing e as vistas da plataforma sem 3D ficam iguais à v2 publicada.
+
+- Forma e aspeto separados. A forma sai de `docs/geometria.js` (`POLI_GEO`, 433 caixas com ids estáveis, nos grupos estrutura, fachada, núcleo, interior, cobertura, pv e exterior). O aspeto sai de `docs/materiais.js` (`POLI_MAT`, versão 1.1): materiais de parede, painel, rede e alumínio, céu e sol, chão e relva, plano de corte, rede lisa ao longe, resolução e anti-serrilhado. Não desenhar caixas nem materiais à parte nas páginas; a documentação de cada função está no topo de cada módulo.
+- Luz. Céu de ambiente gerado no próprio navegador e sol com direção e sombras. Na landing o sol está fixo (azimute 135, elevação 48; 85 no corte); na plataforma segue a hora simulada e a posição de Pombal, e de noite fica só a luz do céu. O norte não está no projeto: o código usa `NORTE = 0` (entrada virada a sul) até haver confirmação.
+- Resolução. Não há um teto fixo de densidade: cada tela tem um orçamento de píxeis do aparelho, parado e em movimento, por perfil (alto 5,4 e 3,4 milhões; médio 5,2 e 2,2; baixo 1,3 e 1,1), com densidade máxima 3x e nunca abaixo de 1x. O telemóvel desenha à densidade inteira do ecrã (3x); uma tela grande desce até caber. O perfil sai do aparelho (núcleos, memória, poupança de dados), não da largura do ecrã; só os aparelhos fracos descem ao baixo, que também reduz sombras e texturas.
+- Anti-serrilhado (MSAA). Ligado sempre que a densidade fica abaixo de 2,5x ou a tela não passa de 1,6 milhões de píxeis do aparelho; acima disso a densidade desce até caber, desde que fique perto de 2,5x ou mais; se não couber, o MSAA desliga e a densidade mantém-se. O MSAA fixa-se quando a tela é criada: um telemóvel que abre a landing já deitado fica sem ele. A rede passa a superfície lisa quando cada losango fica abaixo de 3 píxeis do aparelho (com 15 % de histerese), para não cintilar.
+- Relva. A mesma nas duas páginas (cor, luz e forma em `RELVA`), com sombra de contacto junto às paredes (`CONTACTO`). Na landing a relva fica a 16 px de cada borda do quadro e a 24 px da coluna de texto; na plataforma o chão é o perfil compacto, com uma faixa de relva de 1,6 a 2,6 m que desvanece para o fundo da página; no tema escuro a relva quase não se vê.
+- Cartazes. Os quadros fixos de cada passo são desenhados pela própria página em WebGL com movimento reduzido e gravados em WebP por `cartazes.js`. Servem quem não tem WebGL ou JavaScript (`picture` em `noscript` em cada figura) e a espera do 3D. O esboço da capa aparece só com CSS antes de qualquer script.
+- Cenas. `handoff/v2/geometria/manifesto-cenas.json` descreve as 11 cenas: esboço, passos 0 a 5 e fecho da landing, o edifício do administrador e do inquilino e o corte da casa do inquilino. Não há ficheiros GLB nem .blend: a cena monta-se no navegador a partir dos dois módulos.
+
+### Cartazes
+
+Sempre que a landing mudar o que se vê nos passos (geometria, materiais, luz, enquadramento ou margens do guião), refazer os cartazes:
+
+```
+cd tools/preview
+NODE_PATH="$(npm root -g)" node cartazes.js
+```
+
+Grava em `docs/img/v2/` 44 ficheiros: 36 cartazes dos passos (6 passos, claro e escuro, em 720, 1280 e 1600), 2 do fecho (claro e escuro, em 1600) e 6 do esboço da capa (claro e escuro, nas três larguras). Imprime as larguras reais do esboço recortado: vão à mão no `srcset` do esboço e nas duas linhas de pré-carga (`<link rel="preload" as="image">`) de `index.html`. O total de `docs/img/v2/` tem de ficar abaixo de 2 000 000 bytes (`du -cb docs/img/v2/*`); a qualidade WebP por omissão (73) foi escolhida para isso. Requer também python3 com Pillow.
+
+- O esboço da capa sai recortado à caixa do modelo com 2 % de folga, e a página mostra-o contido nas margens do passo 0, com a mesma folga devolvida por CSS. Se as margens do passo 0 mudarem, mudar também `.esboco img` em `index.html`.
+- O Chromium usado nos testes desenha WebGL por software (SwiftShader). As capturas servem para comparar imagens, mas os quadros por segundo e os tempos de transição medidos assim não representam um telemóvel ou portátil reais: confirmar a fluidez em aparelho.
+
+## Medidas da v3
+
+Medidas a 6 de dezembro de 2026 sobre a árvore de trabalho do ramo `gd/site-v3-realista`, com Chromium 158 (Playwright 1.63) e WebGL por software (SwiftShader, ANGLE sobre Vulkan) num Xeon de 2,3 GHz com 4 núcleos virtuais. Os tempos não representam um aparelho real; servem para comparar versões na mesma máquina.
+
+Tamanho dos recursos, em bytes (gzip -9 entre parênteses):
+
+| Ficheiro | v3 | v2 publicada |
+| --- | --- | --- |
+| `index.html` | 142 219 (40 277) | 166 632 (43 214) |
+| `plataforma.html` | 202 767 (67 167) | 178 335 (57 703) |
+| `geometria.js` | 48 025 (13 191) | 31 952 (8 760) |
+| `materiais.js` | 89 749 (30 043) | não existia |
+| three r128, `three.min.js` | 603 445 (148 737) | igual |
+| GSAP 3.12.5 e ScrollTrigger | 72 214 (28 012) e 43 380 (17 663) | igual |
+| `OrbitControls.js` (só a plataforma) | 26 375 (5 396) | igual |
+| Aileron 400, 600 e 700 | 17 044, 18 008 e 18 204 | igual |
+| Cartazes `docs/img/v2/` (44) | 1 888 972 (720: 311 166; 1280: 651 342; 1600: 926 464) | não existiam |
+| Pasta `docs/` (`du -sb docs`) | 2 587 726 | 592 913 |
+
+- Primeira carga, comprimida e sem imagens: landing 331 179 bytes (HTML, dois módulos, três bibliotecas e três fontes) mais o esboço da capa (20 a 55 kB conforme a largura); plataforma 317 790 bytes.
+- O maior cartaz é `passo-5-escuro-1600.webp` (79 496 bytes). Ficam publicados sem uso `Aileron-300.woff2` (17 748) e `archivo-wdth.woff2` (90 104): retirá-los é decisão do cliente.
+- Palavras visíveis na landing a 390 px: 298 (v2 publicada: 296; orçamento 300).
+
+Telas 3D em píxeis do aparelho (todas com MSAA, salvo indicação):
+
+| Vista | v3 | v2 publicada |
+| --- | --- | --- |
+| Landing, portátil 1440 x 900 a 2x | 2880 x 1800 | 2880 x 1800 |
+| Landing, telemóvel 390 x 664 a 3x | 1170 x 876 | 780 x 584 |
+| Landing, telemóvel deitado 844 x 390 a 3x | 2532 x 1170, sem MSAA quando abre já deitado | |
+| Landing, 820 x 1180 a 2x; 1024 x 768 a 2x; 1366 x 768 a 1x | 1640 x 1228; 2048 x 1536; 1366 x 768 | |
+| Plataforma, administrador no portátil | 1268 x 792 (634 x 396 CSS) | |
+| Plataforma, administrador no telemóvel | 1074 x 717 | |
+| Plataforma, inquilino no telemóvel, casa e edifício | 1074 x 906 e 1074 x 1074 | 537 x 453 e 537 x 537 |
+| Plataforma, telemóvel deitado, administrador e inquilino | 2189 x 706 e 1990 x 735 | |
+
+Tempos de fotograma (SwiftShader, não um aparelho real), intervalo entre quadros desenhados, de duas ou três corridas na mesma máquina:
+
+- Landing no portátil, a rolar de 0 a 900: mediana 550 a 617 ms, percentil 90 de 717 a 933 ms, tarefa longa maior entre 875 e 982 ms.
+- Landing no telemóvel, a rolar de 0 a 664: mediana 217 a 267 ms, percentil 90 de 333 a 417 ms, tarefa longa maior entre 513 e 594 ms.
+- Plataforma, rotação do administrador: 283 a 300 ms no portátil (percentil 90 de 300 a 317 ms) e 233 ms no telemóvel (uma corrida).
+
+Outras verificações desta ronda: nenhum erro de página em todas as capturas; CLS 0 na carga da landing no portátil e no telemóvel; escolher uma fração por clique ou toque não move a página (scroll 0/0, 409/409, 1063/1063); a ordem de foco e o Escape funcionam; o scroll inverso passa pelos passos 5 a 0 por ordem; perder o contexto WebGL na landing mantém a posição e passa à versão parada, e na plataforma, sem restauro, mostra o texto de recurso; sem WebGL, a landing mostra os cartazes e a plataforma o texto de recurso ou a planta. Em rede lenta (2 s de latência e 50 kB/s, servidor local com gzip), no telemóvel: o texto aparece aos 2,2 s, o esboço aos 7,2 s e o 3D aos 13,7 s na landing (CLS 0,0045), e a plataforma mostra o 3D aos 12,1 s (CLS 0,0094), sem erros nem versão parada. As bibliotecas foram servidas localmente nesse teste, por isso a latência das CDN não está medida.
 
 ## Publicação
 
-O GitHub Pages serve a pasta `docs/` deste ramo (Settings, Pages, pasta /docs). Cada push publica. Endereço: https://poli.living. No DNS do domínio só ficam os quatro A e os quatro AAAA do GitHub e o CNAME www; os A 15.197.148.33 e 3.33.130.190 (estacionamento do registador) impedem o certificado HTTPS.
+O GitHub Pages serve a pasta `docs/` do ramo escolhido nas definições (Settings, Pages, pasta /docs). Cada push nesse ramo publica. Endereço: https://poli.living. A v3 está no ramo `gd/site-v3-realista` e não está publicada: o Pages só muda de ramo por decisão do cliente. No DNS do domínio só ficam os quatro A e os quatro AAAA do GitHub e o CNAME www; os A 15.197.148.33 e 3.33.130.190 (estacionamento do registador) impedem o certificado HTTPS.
 
-## Por fazer ou a confirmar
+## Questões em aberto
 
+Só o cliente ou o projeto as resolvem. Até lá, o site marca como indicativo o que não está no projeto. Os pormenores de leitura estão em `handoff/v2/geometria/pressupostos.md`, secção 7.
+
+- Norte: não está indicado em nenhuma folha do projeto. O código usa `NORTE = 0` (entrada virada a sul); a direção do sol na plataforma e a orientação dos painéis dependem disto.
+- Tipologia da fração 0.3 (piso 0, frente à direita): desenhada com um só quarto (50,32 m² úteis), porque o átrio lhe tira uma faixa; o briefing conta dois T1 e dois T2 por piso. Muda a área anunciada e a permilagem.
+- Critério das áreas: o site mostra 66 e 87 m²; o cliente indicou 65,71 e 87,45 m²; as áreas úteis calculadas são 50,17 e 67,15 m². As áreas do cliente só batem com a zona bruta com varanda. As permilagens da partilha solar saem destas áreas.
+- Número de sensores: a landing desenha 17 (8 na fachada, 3 na cobertura, 6 nas juntas), o cartão da cobertura diz "8 pontos" com "Indicativo." e a plataforma conta 23 sensores. Fixar o número e a posição.
+- Solar térmico: está no briefing e a landing nomeia-o no passo 4 ("Água quente: Solar térmico"), mas não está desenhado no projeto nem no 3D. Fixar coletores, posição e se entram no desenho.
+- Fotovoltaico: não está desenhado no projeto. O site desenha 8 painéis de 8 x 2 m a 10°, indicativos; a simulação de energia da plataforma usa 30° e azimute 180; os 38 kWp vêm do briefing. Fixar a configuração e alinhar desenho e simulação.
+- Postes: o desenho tem 21 por fachada comprida, com passo de 1,00 m e 50 mm de secção; o cliente fixou 65 x 65 mm contínuos e alguns renders sugerem passo maior. Confirmar passo, secção e se as emendas a cada piso são reais.
+- Cobertura: casa das máquinas do elevador ou saída para a cobertura (o site desenha uma caixa junto ao núcleo, por validar).
+- Escada: sentido de subida e altura dos espelhos (0,18 m estimados).
+- Entrada: sentido de abertura da porta, corrimão da rampa e função dos 4 armários do átrio.
+- Instalações sanitárias: bases de duche não desenhadas (duche de pavimento contínuo?).
+- Terreno: cota à volta do edifício (a base das empenas está a -0,75).
+- Rede: malha real com o fornecedor (a quadrícula do desenho pode ser simbólica) e a faixa de rede abaixo do patamar exterior, não modelada.
+- Vista explodida da landing (passo 1): validar a sequência de montagem com o engenheiro.
+- Casa do inquilino: o alerta de humidade está no quarto junto à empena ("Quarto"); é um pressuposto.
 - Custos por casa (T1, T2), por piso e por edifício: em estudo. A landing mostra "Em estudo" na secção de custos; quando houver valores, mostrar sem IVA com a nota "Acresce IVA à taxa em vigor."
-- A agenda de Pombal na plataforma é de exemplo: a Câmara publica a agenda em PDF mensal; importar exige tratamento ou dados estruturados da Câmara.
 - Confirmar com a E-REDES se aceita coeficientes de partilha dinâmicos a cada 15 minutos; caso contrário a sobra de uma fração é vendida em vez de passar às outras.
 - Decidir o cenário da energia solar: A (solar gratuito para as frações, só o excedente para o fundo) ou B (tarifa solar a metade do preço da rede, a favor do fundo).
 - Modelo de gestão do edifício por definir; a plataforma foi desenhada para servir qualquer um.
+- Design system: fontes publicadas sem uso (Aileron 300 e archivo-wdth) e o raio de 2 px em `.dot`; retirar ou acertar precisa de decisão do cliente.
+
+## Por fazer ou a confirmar
+
+- A agenda de Pombal na plataforma é de exemplo: a Câmara publica a agenda em PDF mensal; importar exige tratamento ou dados estruturados da Câmara.
+- Landing em ecrãs baixos: com o telemóvel deitado, no passo 2, o anel de relva fica assimétrico; os avisos "indicativo" com fundo tapam a base do edifício com o telemóvel deitado e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada.
+- Landing, passos 2 para 3: troca brusca do interior cortado para a laje fechada a meio da transição. Passos 1 para 2: confirmar se os postes aparecem por cima do corte a meio da transição.
+- Casa do inquilino: a etiqueta "Quarto" fica por cima da cama em algumas vistas; cada troca entre "A minha casa" e "O edifício" cria um contexto WebGL novo.
+- Etiquetas soltas e encaixe inverso lento (3,5 a 6,5 s) vistos só em SwiftShader: confirmar em aparelho real, com a fluidez de todas as transições e da rotação.
 - Apresentação e documento de estratégia já não nomeiam a Vigobloco (decisão do cliente a 3 de dezembro de 2026).

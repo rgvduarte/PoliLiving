@@ -149,8 +149,10 @@ var D = {
 };
 
 var txt = fs.readFileSync(destino, 'utf8');
-var ini = '/* DADOS: início (gerado por tools/geometria/gerar.js, não editar à mão) */', fim = '/* DADOS: fim */';
-var a = txt.indexOf(ini), b = txt.indexOf(fim);
+/* O comentário de abertura não nomeia caminhos internos, porque docs/ é público; o marcador antigo ainda é reconhecido */
+var ini = '/* DADOS: início (gerado a partir da geometria mestre, não editar à mão; ver a documentação do projeto) */', fim = '/* DADOS: fim */';
+var antigo = '/* DADOS: início (gerado por tools/geometria/gerar.js, não editar à mão) */';
+var a = txt.indexOf(ini) >= 0 ? txt.indexOf(ini) : txt.indexOf(antigo), b = txt.indexOf(fim);
 if (a < 0 || b < 0) throw new Error('marcadores DADOS em falta em docs/geometria.js');
 var bloco = ini + '\n  var D = ' + JSON.stringify(D) + ';\n  ' + fim;
 fs.writeFileSync(destino, txt.slice(0, a) + bloco + txt.slice(b + fim.length));
