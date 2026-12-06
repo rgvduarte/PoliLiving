@@ -1,0 +1,960 @@
+{
+ "gerado": "2026-12-06",
+ "ramo": "gd/site-v3-realista (22cd10f e as alterações por gravar desta ronda)",
+ "forma": "docs/geometria.js (POLI_GEO), gerado de handoff/v2/geometria/geometria-mestre.json por tools/geometria/gerar.js; pressupostos em handoff/v2/geometria/pressupostos.md",
+ "aspeto": "docs/materiais.js (POLI_MAT, versão 1.1): materiais, luz, céu, chão e relva, corte, rede, resolução e MSAA",
+ "unidades": "metros; x ao longo das fachadas com varandas (T1 em x negativo, T2 em x positivo), y para cima, z positivo para a fachada da entrada; ângulos em graus",
+ "convencao_nos": "ids estáveis de POLI_GEO.caixas(): {n} piso 0 a 3, {k} e {i} índices, {j} apoio; \"…\" resume os ids de um grupo. 433 caixas: 4 lajes, 8 fachadas, 55 vãos, 17 malhas, 16 troços centrais, 40 do núcleo, 197 interiores, 2 lajes e 2 malhas de cobertura, 1 caixa do núcleo na cobertura, 8 painéis e 24 apoios PV, 14 painéis de empena, 42 postes, 3 peças da entrada.",
+ "exportacoes": "Não há ficheiros GLB nem .blend: as duas páginas constroem a cena no navegador a partir de POLI_GEO e POLI_MAT (three r128), e os cartazes WebP são capturas dessa cena (tools/preview/cartazes.js). A geometria mestre em JSON é a fonte única.",
+ "camadas_landing": "ex (vista explodida), corte (corte a meio do piso 1, visto de cima), foco (aproxima a cobertura), sens (sensores), pv (painéis acesos), luz (luz que varre os painéis), enc (casas preenchidas pela permilagem), rep (blocos repetidos), dim (esbatido do fecho); de 0 a 1, interpoladas entre passos",
+ "cenas": [
+  {
+   "id": "landing-esboco-0",
+   "pagina": "docs/index.html",
+   "seletor": ".modelo > .esboco",
+   "descricao": "Esboço da capa enquanto o 3D carrega: o passo 0 sem o chão, posto só com CSS antes de qualquer script; desaparece quando o primeiro quadro 3D é desenhado.",
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 218,
+    "elevacao": 26,
+    "enquadramento": "recorte à caixa do modelo com 2 % de folga (FOLGA em tools/preview/cartazes.js), contido nas margens do passo 0 e ampliado 1,04 por CSS (.esboco img)"
+   },
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/esboco-0-720.webp",
+     "bytes": 20372,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/esboco-0-1280.webp",
+     "bytes": 41942,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/esboco-0-1600.webp",
+     "bytes": 55052,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/esboco-0-escuro-720.webp",
+     "bytes": 20356,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/esboco-0-escuro-1280.webp",
+     "bytes": 41980,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/esboco-0-escuro-1600.webp",
+     "bytes": 55404,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     638,
+     580
+    ],
+    "1280": [
+     1134,
+     1032
+    ],
+    "1600": [
+     1418,
+     1288
+    ]
+   },
+   "notas": "As larguras reais (638w, 1134w, 1418w) estão à mão no srcset do esboço e nas duas linhas de pré-carga de index.html; só se pré-carrega com prefers-reduced-motion: no-preference.",
+   "indicativo": [
+    "fotovoltaico (pv-*)"
+   ],
+   "codigo": "docs/index.html (.esboco, preload); tools/preview/cartazes.js (opção semChao)"
+  },
+  {
+   "id": "landing-passo-0",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo.capa; .palco .modelo canvas",
+   "titulo": "Casas que duram.",
+   "guiao": {
+    "s": 0,
+    "camadas": {},
+    "peso": 1
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 218,
+    "elevacao": 26,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.16,
+     0.05,
+     0.08,
+     0.5
+    ],
+    "margens_telemovel_alto": [
+     0.2,
+     0.1,
+     0.04,
+     0.07
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "Edifício-tipo",
+    "Renda ou venda",
+    "Chave na mão"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-0-720.webp",
+     "bytes": 22280,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-0-1280.webp",
+     "bytes": 48258,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-0-1600.webp",
+     "bytes": 63924,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-0-escuro-720.webp",
+     "bytes": 23834,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-0-escuro-1280.webp",
+     "bytes": 50280,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-0-escuro-1600.webp",
+     "bytes": 66606,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "indicativo": [
+    "fotovoltaico (pv-*)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-passo-1",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo (t-fabrica); .palco .modelo canvas",
+   "titulo": "Feito em fábrica.",
+   "guiao": {
+    "s": 1,
+    "camadas": {
+     "ex": 1
+    },
+    "peso": 1
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "{T1|T2}-{frente|tras}-p{n}-… (divisórias e coretes das frações, grupo interior)",
+    "parede-atrio",
+    "nucleo-p{n}-… (paredes do elevador, do patamar e da escada, grupo nucleo)",
+    "mobiliário do piso 1 (POLI_GEO.mobiliario(1)), fica com a laje",
+    "pavimento-{fração}-p{n} (derivado na página, à face da laje)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 158,
+    "elevacao": 18,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.1,
+     0.5,
+     0.06,
+     0.06
+    ],
+    "margens_telemovel_alto": [
+     0.06,
+     0.1,
+     0.04,
+     0.07
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "Laje pré-fabricada",
+    "Parede Baupanel",
+    "Montagem"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-1-720.webp",
+     "bytes": 22914,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-1-1280.webp",
+     "bytes": 46534,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-1-1600.webp",
+     "bytes": 62628,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-1-escuro-720.webp",
+     "bytes": 23528,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-1-escuro-1280.webp",
+     "bytes": 48596,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-1-escuro-1600.webp",
+     "bytes": 63840,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Mobiliário e fotovoltaico indicativos.",
+   "indicativo": [
+    "fotovoltaico (pv-*)",
+    "mobiliário que não está no projeto (camas, sofá, mesas, cadeiras, plantas; userData.indicativo)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-passo-2",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo (t-piso); .palco .modelo canvas",
+   "titulo": "Quatro casas por piso.",
+   "guiao": {
+    "s": 2,
+    "camadas": {
+     "corte": 1
+    },
+    "peso": 1
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "{T1|T2}-{frente|tras}-p{n}-… (divisórias e coretes das frações, grupo interior)",
+    "parede-atrio",
+    "nucleo-p{n}-… (paredes do elevador, do patamar e da escada, grupo nucleo)",
+    "mobiliário do piso 1 (POLI_GEO.mobiliario(1))",
+    "pavimento-{fração}-p{n}",
+    "planta SVG do piso tipo por cima (POLI_GEO.plantaSVG, .planta na página)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 180,
+    "elevacao": 89,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.08,
+     0.5,
+     0.06,
+     0.05
+    ],
+    "margens_telemovel_alto": [
+     0.05,
+     0.1,
+     0.04,
+     0.07
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado); no corte o sol sobe a 85 graus só para as sombras",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "T1",
+    "T2",
+    "Cozinha",
+    "Acabamentos"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-2-720.webp",
+     "bytes": 11548,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-2-1280.webp",
+     "bytes": 23652,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-2-1600.webp",
+     "bytes": 30828,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-2-escuro-720.webp",
+     "bytes": 12606,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-2-escuro-1280.webp",
+     "bytes": 25258,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-2-escuro-1600.webp",
+     "bytes": 33944,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Mobiliário indicativo.",
+   "indicativo": [
+    "mobiliário que não está no projeto",
+    "altura das peças do projeto (cozinha, armário de entrada, louças: planta do projeto, altura indicativa)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-passo-3",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo (t-mede); .palco .modelo canvas",
+   "titulo": "O edifício mede-se a si próprio.",
+   "guiao": {
+    "s": 3,
+    "camadas": {
+     "foco": 1,
+     "sens": 1
+    },
+    "peso": 1
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "sensores (sprites da página: humidade na parede branca das casas da frente e na cobertura, juntas no bordo das lajes)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 200,
+    "elevacao": 36,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.1,
+     0.08,
+     0.06,
+     0.5
+    ],
+    "margens_telemovel_alto": [
+     0.05,
+     0.1,
+     0.05,
+     0.07
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "Cobertura",
+    "Plataforma",
+    "Privacidade"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-3-720.webp",
+     "bytes": 24874,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-3-1280.webp",
+     "bytes": 52112,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-3-1600.webp",
+     "bytes": 71632,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-3-escuro-720.webp",
+     "bytes": 25378,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-3-escuro-1280.webp",
+     "bytes": 52828,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-3-escuro-1600.webp",
+     "bytes": 70444,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Sensores e fotovoltaico indicativos.",
+   "indicativo": [
+    "sensores (número e posição: o cartão da cobertura diz \"8 pontos\" com \"Indicativo.\")",
+    "fotovoltaico (pv-*)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-passo-4",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo (t-sol); .palco .modelo canvas",
+   "titulo": "Eficiente de raiz.",
+   "guiao": {
+    "s": 4,
+    "camadas": {
+     "pv": 1,
+     "luz": 1,
+     "enc": 1
+    },
+    "peso": 1
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "enchimento-{fração}-p{n} (casas da frente preenchidas pela permilagem, derivado na página)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 214,
+    "elevacao": 34,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.14,
+     0.5,
+     0.1,
+     0.08
+    ],
+    "margens_telemovel_alto": [
+     0.06,
+     0.1,
+     0.04,
+     0.07
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "Cobertura solar",
+    "Água quente",
+    "Ventilação"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-4-720.webp",
+     "bytes": 24072,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-4-1280.webp",
+     "bytes": 50634,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-4-1600.webp",
+     "bytes": 68680,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-4-escuro-720.webp",
+     "bytes": 24804,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-4-escuro-1280.webp",
+     "bytes": 50906,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-4-escuro-1600.webp",
+     "bytes": 67986,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "indicativo": [
+    "fotovoltaico (pv-*); o cartão \"Cobertura solar, cerca de 38 kWp\" abre com \"Indicativo.\" (potência do briefing, não do projeto)",
+    "permilagem do enchimento: sai das áreas do cliente (T1 65,71 m², T2 87,45 m²), por validar (critério das áreas)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-passo-5",
+   "pagina": "docs/index.html",
+   "seletor": "section.passo (t-blocos); .palco .modelo canvas",
+   "titulo": "Repete-se onde for preciso.",
+   "guiao": {
+    "s": 5,
+    "camadas": {
+     "luz": 1,
+     "rep": 1
+    },
+    "peso": 0.25
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "três cópias do exterior (um bloco encostado pela empena, DX = 19,6 m, e dois atrás, DZ = -28 m), sem interior nem enchimento"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 222,
+    "elevacao": 26,
+    "alvo": "centro da caixa do modelo no estado do guião (caixaModelo), zoom pelas margens",
+    "margens_ecra_largo": [
+     0.12,
+     0.05,
+     0.08,
+     0.5
+    ],
+    "margens_telemovel_alto": [
+     0.08,
+     0.06,
+     0.04,
+     0.06
+    ],
+    "margens_quadro_fixo": [
+     0.07,
+     0.07,
+     0.07,
+     0.07
+    ],
+    "notas": "margens [cima, direita, baixo, esquerda] em fração da altura (cima, baixo) e da largura (lados); no ecrã largo o edifício troca de lado com a coluna de texto"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [
+    "Lado a lado",
+    "Em fila"
+   ],
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/passo-5-720.webp",
+     "bytes": 27102,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-5-1280.webp",
+     "bytes": 58660,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-5-1600.webp",
+     "bytes": 79222,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-5-escuro-720.webp",
+     "bytes": 27498,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-5-escuro-1280.webp",
+     "bytes": 59702,
+     "tema": "escuro"
+    },
+    {
+     "ficheiro": "docs/img/v2/passo-5-escuro-1600.webp",
+     "bytes": 79496,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "720": [
+     720,
+     648
+    ],
+    "1280": [
+     1280,
+     1152
+    ],
+    "1600": [
+     1600,
+     1440
+    ]
+   },
+   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "indicativo": [
+    "fotovoltaico (pv-*)",
+    "implantação dos blocos repetidos (ilustrativa: lado a lado e em fila)"
+   ],
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+  },
+  {
+   "id": "landing-fecho",
+   "pagina": "docs/index.html",
+   "seletor": ".fecho .fundo",
+   "titulo": "Um edifício-tipo para o seu município.",
+   "guiao": {
+    "s": 6,
+    "camadas": {
+     "luz": 1,
+     "rep": 1,
+     "dim": 1
+    }
+   },
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)",
+    "os mesmos blocos repetidos do passo 5"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 214,
+    "elevacao": 24,
+    "margens_ecra_largo": [
+     0.3,
+     0.2,
+     0.06,
+     0.2
+    ],
+    "margens_telemovel_alto": [
+     0.12,
+     0.1,
+     0.06,
+     0.1
+    ]
+   },
+   "cartaz": [
+    {
+     "ficheiro": "docs/img/v2/fecho-1600.webp",
+     "bytes": 28862,
+     "tema": "claro"
+    },
+    {
+     "ficheiro": "docs/img/v2/fecho-escuro-1600.webp",
+     "bytes": 27916,
+     "tema": "escuro"
+    }
+   ],
+   "dimensoes": {
+    "1600": [
+     1600,
+     496
+    ]
+   },
+   "notas": "Só nos ecrãs largos, esbatido (opacidade 0,16) por trás do texto; no telemóvel o fecho é papel limpo, sem imagem. É sempre o cartaz: o 3D da página não para para o desenhar.",
+   "indicativo": [
+    "fotovoltaico (pv-*)"
+   ],
+   "codigo": "docs/index.html: .fecho .fundo, PASSOS[6]"
+  },
+  {
+   "id": "plataforma-edificio-administrador",
+   "pagina": "docs/plataforma.html#edificio",
+   "perfil": "admin",
+   "seletor": "#three canvas; #flist [data-unit]",
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)"
+   ],
+   "excluidos": "grupos interior e nucleo (o administrador não vê interiores)",
+   "derivados": [
+    "volumes de escolha invisíveis por fração (POLI_GEO.zona), a fração escolhida a laranja na varanda e numa faixa da empena",
+    "triângulos de alerta (sprites) presos entre a varanda e a empena da fração"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 135,
+    "elevacao": 30,
+    "distancia": 140,
+    "alvo": "centro da caixa envolvente POLI_GEO.limites (com a rampa), y entre a base e o topo",
+    "enquadramento": "serve a volta inteira: a maior largura e altura do edifício vistas de qualquer azimute, mais a relva que cabe (RV entre RV_MIN e 2,6 m)",
+    "movimento": "roda sozinho, uma volta em 45 s; com rato arrasta-se; em ecrãs tácteis não se arrasta e o dedo desliza a página; parado com movimento reduzido"
+   },
+   "luz": "sol da hora simulada (sunAt, Pombal, 1 de dezembro de 2026) com NORTE = 0 (norte em -z, entrada a sul), por confirmar; crepúsculo e noite do módulo (luzDe, NOITE 1,09)",
+   "chao": "POLI_MAT.chao perfil compacto, alcance 2,6 m, relva igual à da landing",
+   "cartaz": [],
+   "sem_webgl": "texto \"Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.\"",
+   "indicativo": [
+    "fotovoltaico (pv-*), com a legenda \"Painéis solares em disposição indicativa.\""
+   ],
+   "codigo": "docs/plataforma.html: build3D, mount3D, VIEWS.edificio"
+  },
+  {
+   "id": "plataforma-edificio-inquilino",
+   "pagina": "docs/plataforma.html#t-edificio",
+   "perfil": "tenant",
+   "seletor": "#three canvas",
+   "nos": [
+    "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
+    "fachada-{frente|tras}-p{n} (paredes brancas recuadas)",
+    "vao-{frente|tras}-p{n}-{i} e porta-entrada (caixilhos e vidro das portas de sacada; 7 por piso e fachada, menos no átrio)",
+    "malha-{frente|tras}-p{n}-{T1|T2} e malha-alpendre (rede das varandas)",
+    "poste-{frente|tras}-{k} (21 postes de 65 x 65 mm por fachada, do chão à cobertura)",
+    "empena-{esq|dir}-p1 a p7 (painéis pré-fabricados das empenas, cegas, com juntas verticais)",
+    "central-{frente|tras}-p{n} e central-{frente|tras}-p{n}-varanda (parede central pré-fabricada)",
+    "laje-cobertura, acabamento-cobertura, nucleo-cobertura",
+    "malha-cobertura-{frente|tras} (a rede é a platibanda, sem guarda acima)",
+    "patamar-entrada, degrau-entrada, rampa-entrada",
+    "pv-{k} (8 painéis, indicativo)",
+    "pv-{k}-apoio-{j} (24 apoios, indicativo)"
+   ],
+   "excluidos": "grupos interior e nucleo; sem triângulos de alerta nem escolha de outras frações",
+   "derivados": [
+    "só a 2.1 a laranja (T2-tras, piso 2)"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 135,
+    "elevacao": 30,
+    "distancia": 140,
+    "alvo": "centro da caixa envolvente POLI_GEO.limites (com a rampa), y entre a base e o topo",
+    "enquadramento": "serve a volta inteira: a maior largura e altura do edifício vistas de qualquer azimute, mais a relva que cabe (RV entre RV_MIN e 2,6 m)",
+    "movimento": "roda sozinho, uma volta em 45 s; com rato arrasta-se; em ecrãs tácteis não se arrasta e o dedo desliza a página; parado com movimento reduzido"
+   },
+   "luz": "sol da hora simulada (sunAt, Pombal, 1 de dezembro de 2026) com NORTE = 0 (norte em -z, entrada a sul), por confirmar; crepúsculo e noite do módulo (luzDe, NOITE 1,09)",
+   "chao": "POLI_MAT.chao perfil compacto; no telemóvel ao alto (quadro quadrado) a relva encurta para caber (alcance cerca de 1,6 m)",
+   "cartaz": [],
+   "sem_webgl": "texto \"Modelo 3D indisponível neste navegador.\"",
+   "indicativo": [
+    "fotovoltaico (pv-*), com a legenda \"Painéis solares em disposição indicativa.\""
+   ],
+   "codigo": "docs/plataforma.html: build3D (role tenant)"
+  },
+  {
+   "id": "plataforma-casa-inquilino",
+   "pagina": "docs/plataforma.html#casa",
+   "perfil": "tenant",
+   "seletor": "#plan canvas",
+   "fracao": "2.1 = T2-tras no piso 2 (fracId: q par T2, q 0 e 1 no tardoz)",
+   "nos": [
+    "POLI_GEO.fracoes(2) T2-tras: contorno (soalho), paredes e tecnicos (divisórias e coretes do pavimento ao teto falso), vaos (portas de sacada)",
+    "laje do piso 2 entre a parede central e a empena, sem o núcleo (derivada de dados.central, dados.interior, dados.nucleo)",
+    "empena-dir-p1 a p7 recortados à fração",
+    "central-tras-p2 e central-tras-p2-varanda",
+    "paredes da escada e do patamar com a porta da fração (dados.nucleo.escada, paredesPatamar, portas)",
+    "malha-tras-p2-T2 e poste-tras-{k} dentro da fração, do bordo da laje ao teto",
+    "POLI_GEO.mobiliario(2, {fracao: \"T2-tras\"}): peças do projeto e indicativas"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": -18,
+    "elevacao": 60,
+    "distancia": 60,
+    "alvo": "(0; 0,55; 0) no referencial da fração",
+    "corte": "a 1,35 m do pavimento (CUT), o cortado pinta-se na cor de secção",
+    "quadro_largo": "num quadro bem mais largo do que o corte (telemóvel deitado) escolhe entre azimute -12 e -6 e elevação 60, 55 e 50 o que dá o corte maior; medido: -6 e 50",
+    "movimento": "com rato arrasta-se 30 graus para cada lado e até 10 graus em elevação; em ecrãs tácteis fica parado e o dedo desliza a página; desenha só quando muda"
+   },
+   "luz": "luz de dia fixa, do lado esquerdo da câmara (azimute da câmara mais 40, elevação 50); o sol da hora fica no modelo do edifício",
+   "derivados": [
+    "véu da cor de perigo sobre a divisão com alerta (Quarto a 82 % HR)",
+    "etiquetas de leitura por divisão (Sala, Quarto, Quarto 2, Banho, Cozinha)"
+   ],
+   "cartaz": [],
+   "sem_webgl": "planta SVG da mesma fração (POLI_GEO.plantaSVG), com as leituras",
+   "indicativo": [
+    "mobiliário que não está no projeto, com a legenda \"Mobiliário indicativo.\"",
+    "altura das peças do projeto"
+   ],
+   "codigo": "docs/plataforma.html: vistaCorte, buildFlat, planSVG"
+  }
+ ]
+}
