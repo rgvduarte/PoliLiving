@@ -66,6 +66,40 @@ function espelho(p) { return p.map(function (q) { return [r(-q[0]), r(q[1])]; })
 var fdParedes = t1f.paredes_interiores.filter(function (w) { return !/septo|remate|entre-fracoes/.test(w.id); })
   .map(function (w) { return {a: [r(-w.a[0]), r(w.a[1])], b: [r(-w.b[0]), r(w.b[1])], e: r(w.espessura)}; });
 var fdTecnicos = (t1f.espacos_tecnicos || []).map(function (d) { return espelho(d.poligono); });
+
+/* Piso 0, frente direita: portas interiores e mobiliário desenhados na folha 2, sem polígonos próprios no JSON mestre.
+   Só os usa o mobiliário do módulo (fracoes(0) continua sem eles, para as plantas ficarem como estão). Por validar.
+   - Portas interiores e louças: espelho das do T1 da frente, como as divisões.
+   - Cozinha: a do T1 da frente espelhada e encostada à face da parede do átrio; tem de coincidir com a zona de cozinha
+     que o JSON mestre dá na nota da sala.
+   - Porta de entrada: a do JSON mestre, na parede do átrio.
+   - Armário de entrada: lido nos vetores da folha 2 (1,63 x 0,225 m, quatro portas viradas para -z, encostado ao remate da cozinha). */
+var t1fMoveis = moveis('T1-frente');
+var COZ = ['máquina de lavar roupa', 'lava-loiça', 'bancada', 'placa', 'frigorífico'];
+var notaCoz = fd.divisoes.filter(function (d) { return /sala/.test(d.nome); })[0].nota;
+var zonaCoz = JSON.parse(/\[\[.*\]\]/.exec(notaCoz)[0]), xZona = Math.min.apply(null, zonaCoz.map(function (q) { return q[0]; }));
+var cozEsp = t1fMoveis.filter(function (m) { return COZ.indexOf(m.n) >= 0; }).map(function (m) { return {n: m.n, p: espelho(m.p)}; });
+var dxCoz = xZona - Math.min.apply(null, [].concat.apply([], cozEsp.map(function (m) { return m.p.map(function (q) { return q[0]; }); })));
+cozEsp.forEach(function (m) { m.p = m.p.map(function (q) { return [r(q[0] + dxCoz), q[1]]; }); });
+(function () {
+  var todos = [].concat.apply([], cozEsp.map(function (m) { return m.p; })), zz = [].concat.apply([], [zonaCoz]);
+  ['min', 'max'].forEach(function (f) {
+    [0, 1].forEach(function (i) {
+      var a = Math[f].apply(null, todos.map(function (q) { return q[i]; })), b = Math[f].apply(null, zz.map(function (q) { return q[i]; }));
+      if (Math.abs(a - b) > 0.002) throw new Error('cozinha do piso 0 fora da zona do JSON mestre');
+    });
+  });
+})();
+var fdMoveis = cozEsp
+  .concat([{n: 'armário de entrada', p: [[1.625, 2.79], [3.255, 2.79], [3.255, 3.015], [1.625, 3.015]]}])
+  .concat(t1fMoveis.filter(function (m) { return COZ.indexOf(m.n) < 0 && m.n !== 'armário de entrada'; }).map(function (m) {
+    return m.c ? {n: m.n, c: [r(-m.c[0]), m.c[1]], r: m.r} : {n: m.n, p: espelho(m.p)};
+  }));
+var fdPortas = t1f.portas_interiores.map(function (p) {
+  return {c: [r(-p.centro[0]), r(p.centro[1])], l: r(p.largura_livre), eixo: /paralela a x/.test(p.parede) ? 'x' : 'z', para: p.para};
+});
+var fdEntrada = {c: [r(fd.porta_entrada.centro[0]), r(fd.porta_entrada.centro[1])], l: r(fd.porta_entrada.largura_livre), eixo: 'z',
+  dobradica: [r(fd.porta_entrada.dobradica[0]), r(fd.porta_entrada.dobradica[1])]};
 var D = {
   versao: G.meta.versao,
   fonte: 'projeto de arquitetura, folhas 2 a 16',
@@ -107,15 +141,18 @@ var D = {
     fracaoFrenteDireita: {id: fd.id, tipoDesenhado: 'T1', tipoCliente: 'T2', estado: fd.estado, contorno: pol(fd.contorno),
       divisoes: fd.divisoes.map(function (d) { return {id: d.id, nome: d.nome, tipo: tipoDiv(d.nome), p: pol(d.poligono), area: d.area_calculada}; }),
       paredes: fdParedes, tecnicos: fdTecnicos, paredesEstado: 'espelho do T1 da frente, por validar',
-      vaos: fd.vaos_fachada.map(function (v) { return [r(v.x0), r(v.x1)]; }), varanda: pol(fd.varanda.poligono)}
+      vaos: fd.vaos_fachada.map(function (v) { return [r(v.x0), r(v.x1)]; }), varanda: pol(fd.varanda.poligono),
+      portasDerivadas: fdPortas, portaEntrada: fdEntrada, moveisDerivados: fdMoveis}
   },
   cobertura: {caleiras: G.cobertura.pendentes.caleiras.map(function (q) { return [q.z0, q.z1]; }), elementoNucleo: pol(G.cobertura.nucleo_acima_da_cobertura.elemento_folha6)},
   areas: areas
 };
 
 var txt = fs.readFileSync(destino, 'utf8');
-var ini = '/* DADOS: início (gerado por tools/geometria/gerar.js, não editar à mão) */', fim = '/* DADOS: fim */';
-var a = txt.indexOf(ini), b = txt.indexOf(fim);
+/* O comentário de abertura não nomeia caminhos internos, porque docs/ é público; o marcador antigo ainda é reconhecido */
+var ini = '/* DADOS: início (gerado a partir da geometria mestre, não editar à mão; ver a documentação do projeto) */', fim = '/* DADOS: fim */';
+var antigo = '/* DADOS: início (gerado por tools/geometria/gerar.js, não editar à mão) */';
+var a = txt.indexOf(ini) >= 0 ? txt.indexOf(ini) : txt.indexOf(antigo), b = txt.indexOf(fim);
 if (a < 0 || b < 0) throw new Error('marcadores DADOS em falta em docs/geometria.js');
 var bloco = ini + '\n  var D = ' + JSON.stringify(D) + ';\n  ' + fim;
 fs.writeFileSync(destino, txt.slice(0, a) + bloco + txt.slice(b + fim.length));
