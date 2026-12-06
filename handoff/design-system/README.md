@@ -23,7 +23,7 @@ Isto não é decoração. O produto PoliLiving é um edifício que se mede, e a 
 - Valores sempre sem IVA, com a nota "acresce IVA à taxa em vigor" em `caption`.
 - Formato português: 1.509,86 m², 42,6 kWp, 4 941 734 €.
 - Não usar a palavra "smart". Não usar "IA" como título; a IA aparece onde faz trabalho concreto.
-- Buildity não aparece em nenhum material PoliLiving.
+- Buildity aparece só na secção das entidades ("Quem faz." na landing), como entidade independente e com o seu papel: inteligência artificial e monitorização. Nunca com palavras de grupo, de marca ou de relação com a Poliune (decisão do cliente a 6 de dezembro de 2026).
 
 ## Cor
 

@@ -5,8 +5,8 @@ Site e plataforma simulada em `docs/`, servidos pelo GitHub Pages em poli.living
 Regras curtas:
 
 - Design system e logótipo PoliLiving intocáveis. Aileron 400, 600 e 700. Sem sombras, sem gradientes, raio 0 (pílulas nos botões).
-- Português europeu, sem travessões nem duplo hífen. Nunca "Vigobloco": dizer "pré-fabricado". Sempre "Baupanel".
-- Nenhuma ferramenta, skill, assistente ou repositório nomeado nas páginas. Único crédito permitido: "Dados meteorológicos: Open-Meteo".
+- Português europeu, sem travessões nem duplo hífen. Nos textos do produto, nunca "Vigobloco": dizer "pré-fabricado"; o nome da empresa só aparece na secção das entidades ("Quem faz." na landing). Sempre "Baupanel".
+- Nenhuma ferramenta, skill, assistente ou repositório nomeado nas páginas. Créditos permitidos: "Dados meteorológicos: Open-Meteo" e a secção das entidades da landing ("Quem faz."), que nomeia Poliune, Buildity, Instituto Politécnico de Leiria e Vigobloco (decisão de 6 dez 2026). A Buildity tem entrada própria, sem palavra de grupo, marca ou relação com a Poliune. A Câmara Municipal de Pombal não se nomeia até decisão do cliente.
 - three.js r128 UMD e GSAP 3.12.5 por cdnjs ficam fixos. Não migrar APIs nem acrescentar bundler ou frameworks.
 - Simples: uma ideia por ecrã. A landing tem orçamento de 300 palavras visíveis a 390 px.
 - Na plataforma, selecionar uma fração ou mudar a hora atualiza no lugar, sem a página saltar. Em ecrãs tácteis o 3D roda sozinho e a lista é o comando.
