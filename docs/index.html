@@ -302,8 +302,38 @@ a{color:var(--ink)}
   .tabela li:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
 
+/* Quem faz: as entidades do projeto, cada uma escrita em texto (sem logótipos) e com o seu papel; as duas que desenvolveram em conjunto
+   a estrutura pré-fabricada partilham uma entrada. Faixa de betão como "Chave na mão": três colunas ao largo, duas e uma por baixo em
+   ecrãs médios, lista centrada no telemóvel */
+.quem{padding:var(--space-64) var(--margem);background:var(--concrete-100)}
+.quem h2{max-width:76rem;margin:0 auto var(--space-48);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
+.entidades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:76rem;margin:0 auto;border-top:1px solid var(--line-strong)}
+.entidades > div{padding:var(--space-24) var(--space-24) 0;border-left:1px solid var(--line)}
+.entidades > div:first-child{padding-left:0;border-left:0}
+.entidades dt{color:var(--ink);font-size:20px;font-weight:600;line-height:1.3}
+.entidades dd{margin:var(--space-8) 0 0;max-width:36ch;font-size:15px;line-height:1.5;text-wrap:balance}
+@media (min-width:900px) and (max-width:1199px){
+  .entidades{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entidades > div:last-child{grid-column:1 / -1;margin-top:var(--space-24);padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:899px){
+  .quem{padding-block:var(--space-48)}
+  .quem h2{margin-bottom:var(--space-24);text-align:center}
+  .entidades{grid-template-columns:minmax(0,1fr);border-top:0;text-align:center}
+  .entidades > div,.entidades > div:first-child{padding:var(--space-24) 0;border-left:0;border-top:1px solid var(--line)}
+  .entidades > div:first-child{padding-top:0;border-top:0}
+  .entidades > div:last-child{padding-bottom:0}
+  .entidades dd{margin-inline:auto}
+}
+/* Três colunas: o nome comprido parte em duas linhas; os papéis ficam todos na mesma linha */
+@media (min-width:1200px){
+  .entidades{grid-template-rows:auto auto}
+  .entidades > div{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+}
+
 /* Fecho: tudo centrado; nos ecrãs largos os blocos esbatidos ficam por trás, no telemóvel é papel limpo */
 .fecho{position:relative;overflow:hidden;padding:var(--space-128) var(--margem);text-align:center;border-top:1px solid var(--line)}
+.quem + .fecho{border-top:0} /* depois da faixa de betão, a mudança de fundo já separa */
 .fecho .fundo{position:absolute;inset:0;margin:0;opacity:.16;pointer-events:none}
 .fecho .fundo :is(canvas,img){display:block;width:100%;height:100%;object-fit:cover}
 .fecho .texto{position:relative;display:flex;flex-direction:column;align-items:center}
@@ -319,8 +349,7 @@ a{color:var(--ink)}
 .rodape .coluna{display:flex;flex-direction:column;align-items:flex-start}
 .rodape .marca{padding:0;font-size:32px}
 .rodape p,.rodape address{margin:0 0 var(--space-4)}
-.rodape .assinatura{margin-top:var(--space-16);font-size:20px;font-weight:600;line-height:1.3;color:var(--ink)}
-.rodape .origem{margin-top:var(--space-4)}
+.rodape .origem{margin-top:var(--space-12)}
 .acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12);margin-top:var(--space-24)}
 .rodape .rotulo{margin:0 0 var(--space-8);font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
 .rodape address{font-style:normal}
@@ -335,11 +364,10 @@ a{color:var(--ink)}
   .rodape-grelha > *,.rodape .coluna > *{flex:0 0 100%}
   .rodape .rotulo{display:none}
   .rodape .marca{order:1;font-size:36px}
-  .rodape .assinatura{order:2}
   .rodape .origem{order:3}
   .acoes{order:4;align-items:stretch;margin-top:var(--space-32);padding-top:var(--space-32);border-top:1px solid var(--line)}
   .rodape address{order:5;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .rodape .www,.rodape .plat{order:6;flex:0 0 auto;margin:var(--space-8) var(--space-12) 0}
+  .rodape .www{order:6;flex:0 0 auto;margin:var(--space-8) var(--space-12) 0}
   .copiar{order:7;min-width:0;margin:var(--space-16) auto 0;padding:0 var(--space-4);border:0;border-radius:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
   .copiar.feito{color:var(--orange-text)}
   .rodape .projeto{order:8;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
@@ -430,21 +458,30 @@ a{color:var(--ink)}
   <section class="como" aria-labelledby="t-como">
     <h2 id="t-como">Chave na mão.</h2>
     <ul role="list">
-      <li><h3>Construção</h3><p>Projeto-tipo, fabrico e montagem, com prazo e custo controlados.</p></li>
+      <li><h3>Construção</h3><p>Projeto-tipo, fabrico e montagem.</p></li>
       <li><h3>Casa pronta</h3><p>Cozinha equipada, acabamentos duráveis e varanda.</p></li>
-      <li><h3>Gestão</h3><p>Energia solar partilhada, sensores e plataforma do edifício.</p></li>
+      <li><h3>Gestão</h3><p>Energia solar partilhada, sensores e plataforma.</p></li>
     </ul>
   </section>
 
   <section class="custos" aria-labelledby="t-custos">
     <h2 id="t-custos">Custos por casa.</h2>
-    <p class="lead">Custo médio por casa, por piso e por edifício, para arrendar ou vender.</p>
+    <p class="lead">Custo médio, para arrendar ou vender.</p>
     <ul class="tabela" role="list">
       <li><span class="tipo">T1</span><span class="rotulo">66 m² úteis</span><span class="estado">Em estudo</span></li>
       <li><span class="tipo">T2</span><span class="rotulo">87 m² úteis</span><span class="estado">Em estudo</span></li>
-      <li><span class="tipo">Piso</span><span class="rotulo">2 T1 + 2 T2</span><span class="estado">Em estudo</span></li>
+      <li><span class="tipo">Piso</span><span class="rotulo">4 casas</span><span class="estado">Em estudo</span></li>
       <li><span class="tipo">Edifício</span><span class="rotulo">16 casas</span><span class="estado">Em estudo</span></li>
     </ul>
+  </section>
+
+  <section class="quem" aria-labelledby="t-quem">
+    <h2 id="t-quem">Quem faz.</h2>
+    <dl class="entidades">
+      <div><dt>Poliune</dt><dd>Promoção, construção e gestão</dd></div>
+      <div><dt>Buildity</dt><dd>Inteligência artificial e monitorização</dd></div>
+      <div><dt>Instituto Politécnico de Leiria <span class="inteira">e Vigobloco</span></dt><dd>Desenvolvimento da estrutura pré-fabricada</dd></div>
+    </dl>
   </section>
 
   <section class="fecho" aria-labelledby="t-fecho">
@@ -463,7 +500,6 @@ a{color:var(--ink)}
   <div class="rodape-grelha">
     <div class="coluna">
       <span class="marca"><b>Poli</b><span>Living</span></span>
-      <p class="assinatura">Casas que duram.</p>
       <p class="origem">Uma marca Poliune</p>
       <div class="acoes">
         <a class="pilula" href="tel:+351261856984">Ligar +351 261 856 984</a>
@@ -479,7 +515,6 @@ a{color:var(--ink)}
       <h2 class="rotulo">Projeto</h2>
       <p class="projeto">Projeto-piloto: Renda Acessível, Pombal.</p>
       <p class="projeto">Conceito em desenvolvimento, dezembro de 2026.</p>
-      <a class="plat" href="plataforma.html">Ver a plataforma</a>
       <button class="copiar" type="button" id="copiar">Copiar ligação</button>
       <span class="sr" id="copia-estado" role="status" aria-live="polite"></span>
     </div>

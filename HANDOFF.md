@@ -17,7 +17,7 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 | `handoff/briefs/` | `brief-v2.txt`, o briefing acumulado com todas as decisões do cliente por ordem (a última secção manda), e `spec.txt`, a especificação de design que serviu de base. Nomes de ferramentas externas foram retirados. |
 | `handoff/imagens/` | Imagem do logótipo para grupos de mensagens, clara e escura. |
 | `handoff/v2/geometria/` | A geometria mestre (`geometria-mestre.json`) lida do projeto de arquitetura, os pressupostos e questões em aberto (`pressupostos.md`) e o manifesto das cenas (`manifesto-cenas.json`: para cada cena da landing e da plataforma, os nós da geometria mestre, a câmara, a luz, o cartaz WebP e o que é indicativo). Os documentos de referência do projeto ficam fora do git, em `privado/`. |
-| `handoff/v2/` | `site-coverage.json`, o inventário de cada vista e estado do site (143 entradas) com a aceitação da v3, a evidência e o comando que a reproduz; `capturas/`, seis folhas WebP antes e depois (v2 publicada contra v3). |
+| `handoff/v2/` | `site-coverage.json`, o inventário de cada vista e estado do site (145 entradas) com a aceitação da v3, a evidência e o comando que a reproduz; `capturas/`, seis folhas WebP antes e depois (v2 publicada contra v3). |
 | `tools/geometria/` | `gerar.js` reescreve o bloco de dados de `docs/geometria.js` a partir da geometria mestre: `node tools/geometria/gerar.js`. |
 | `tools/preview/` | `render.js`, captura de ecrã das páginas a 1x com Playwright, usada para provar que cada alteração não dá erros; `captura.js`, captura à densidade real do aparelho com medidas das telas e tempos de fotograma; `cartazes.js`, que refaz os cartazes de `docs/img/v2/` (ver abaixo). |
 
@@ -26,8 +26,8 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 - Design system e logótipo PoliLiving intocáveis: quadrado laranja, "Poli" a negrito e "Living" normal, fonte Aileron (pesos 400, 600 e 700; nunca 300, nunca monoespaçada), cores papel, betão e laranja Poliune.
 - Simples e fácil de apanhar: uma ideia por ecrã, uma frase por vista, o resto escondido em "Mais". A página de apresentação tem um orçamento de palavras (ver briefing).
 - Tom profissional e operacional, sem frases de efeito.
-- Nunca escrever "Vigobloco": dizer "pré-fabricado". Escrever sempre "Baupanel".
-- Nunca nomear no produto ferramentas, skills, assistentes de IA ou repositórios usados para o construir. O único crédito permitido é "Dados meteorológicos: Open-Meteo".
+- Nos textos do produto, nunca escrever "Vigobloco": dizer "pré-fabricado". O nome da empresa só aparece na secção das entidades da landing ("Quem faz."; decisão do cliente a 6 de dezembro de 2026). Escrever sempre "Baupanel".
+- Nunca nomear no produto ferramentas, skills, assistentes de IA ou repositórios usados para o construir. Créditos permitidos: "Dados meteorológicos: Open-Meteo" e a secção das entidades da landing (ver Entidades do projeto).
 - Português europeu, sem travessões nem duplo hífen. Valores sem IVA com a nota "Acresce IVA à taxa em vigor." onde aparecem valores.
 - Proteção de dados (decisão do cliente a 6 de dezembro de 2026; substitui a regra anterior, em que o administrador só via as leituras do interior com o consentimento do inquilino):
   - As leituras do interior de cada casa (temperatura, humidade, CO2 do quarto, fuga de água, filtro da VMC, energia da fração) vão para o servidor do edifício. Base: cláusula no contrato de arrendamento, com um anexo de informação sobre dados pessoais e finalidade fechada: manutenção e segurança do edifício (humidade e condensação, ventilação, fugas de água, filtro da VMC, avarias de sensores, energia e repartição solar). Nunca para controlar ocupação, presença ou hábitos do inquilino; não há sensores de movimento.
@@ -37,6 +37,12 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
   - O filtro da VMC (vida restante) conta como estado de equipamento e o consumo de cada fração a cada 15 minutos serve a partilha solar: o administrador vê os dois sempre. O detalhe que depende de base é o das divisões.
   - Entre inquilinos a separação é total: os dados de uma fração nunca chegam a outra. Solução técnica em `handoff/docs/deployment-home-assistant.md`, secção 7.
 - Na plataforma, escolher uma fração ou mudar a hora atualiza no lugar, sem a página saltar para o topo. Em ecrãs tácteis o 3D não se arrasta: roda sozinho e a lista é o comando.
+- Entidades do projeto (decisão do cliente a 6 de dezembro de 2026): a landing tem a secção "Quem faz.", entre "Custos por casa." e o fecho, com as entidades por esta ordem e só os papéis que o cliente confirmou:
+  - Poliune: "Promoção, construção e gestão". PoliLiving é "Uma marca Poliune"; no plano de negócio a Poliune entra com capital, construção e gestão.
+  - Buildity: "Inteligência artificial e monitorização". É a empresa por trás da tecnologia de inteligência artificial e de monitorização do edifício (sensores, plataforma e assistente local). Entrada própria e igual às outras: nunca "grupo", "marca Poliune" nem frase de propriedade ou hierarquia entre a Poliune e a Buildity.
+  - Instituto Politécnico de Leiria e Vigobloco, numa só entrada: "Desenvolvimento da estrutura pré-fabricada". Desenvolveram em conjunto a estrutura pré-fabricada (lajes e painéis). Não dizer que o Instituto fabrica, ensaia ou monitoriza, nem que a Vigobloco faz mais do que isto.
+  - Nomes escritos em texto (Aileron 600), sem logótipos. Não estão no repositório e não se vão buscar à internet.
+  - A Câmara Municipal de Pombal apoia o projeto mas não se nomeia, nem como "Município de Pombal", até decisão do cliente. "Projeto-piloto em Pombal" e "Renda Acessível, Pombal" ficam.
 
 ## Como verificar uma alteração
 
@@ -67,7 +73,7 @@ Cada entrada de `handoff/v2/site-coverage.json` tem a aceitação da v3, a evid�
 
 ## Versão 3: o 3D realista
 
-O ramo `gd/site-v3-realista` muda o 3D das duas páginas e o que o acompanha: cartazes, avisos de "indicativo" junto ao modelo, mensagens sem WebGL ou sem JavaScript. Na plataforma mudam também a disposição com o telemóvel deitado e o toque no perfil antes de a página acabar de carregar. Os textos das secções da landing e as vistas da plataforma sem 3D ficam iguais à v2 publicada, salvo o modelo de privacidade de 6 de dezembro de 2026 (ver Proteção de dados): a ficha Privacidade da landing e, na plataforma, o detalhe da fração, a vista Frações e os relatórios de entrada e saída, o assistente local, a escolha de perfil, os acessos no ecrã da casa, as notas de rodapé do Estado e da Partilha solar e a frase da humidade no relatório de cada fração.
+O ramo `gd/site-v3-realista` muda o 3D das duas páginas e o que o acompanha: cartazes, avisos de "indicativo" junto ao modelo, mensagens sem WebGL ou sem JavaScript. Na plataforma mudam também a disposição com o telemóvel deitado e o toque no perfil antes de a página acabar de carregar. Os textos das secções da landing e as vistas da plataforma sem 3D ficam iguais à v2 publicada, salvo o modelo de privacidade de 6 de dezembro de 2026 (ver Proteção de dados): a ficha Privacidade da landing e, na plataforma, o detalhe da fração, a vista Frações e os relatórios de entrada e saída, o assistente local, a escolha de perfil, os acessos no ecrã da casa, as notas de rodapé do Estado e da Partilha solar e a frase da humidade no relatório de cada fração. Também muda a landing com a secção das entidades de 6 de dezembro de 2026 (ver Entidades do projeto): a secção nova "Quem faz." e, para caber no orçamento de palavras, seis cortes de texto repetido em "Chave na mão.", em "Custos por casa." e no rodapé (lista em Medidas da v3).
 
 - Forma e aspeto separados. A forma sai de `docs/geometria.js` (`POLI_GEO`, 433 caixas com ids estáveis, nos grupos estrutura, fachada, núcleo, interior, cobertura, pv e exterior). O aspeto sai de `docs/materiais.js` (`POLI_MAT`, versão 1.1): materiais de parede, painel, rede e alumínio, céu e sol, chão e relva, plano de corte, rede lisa ao longe, resolução e anti-serrilhado. Não desenhar caixas nem materiais à parte nas páginas; a documentação de cada função está no topo de cada módulo.
 - Luz. Céu de ambiente gerado no próprio navegador e sol com direção e sombras. Na landing o sol está fixo (azimute 135, elevação 48; 85 no corte); na plataforma segue a hora simulada e a posição de Pombal, e de noite fica só a luz do céu. O norte não está no projeto: o código usa `NORTE = 0` (entrada virada a sul) até haver confirmação.
@@ -93,13 +99,13 @@ Grava em `docs/img/v2/` 44 ficheiros: 36 cartazes dos passos (6 passos, claro e 
 
 ## Medidas da v3
 
-Medidas a 6 de dezembro de 2026 sobre a árvore de trabalho do ramo `gd/site-v3-realista` (tamanhos de `index.html`, `plataforma.html` e `docs/` medidos de novo depois do modelo de privacidade), com Chromium 158 (Playwright 1.63) e WebGL por software (SwiftShader, ANGLE sobre Vulkan) num Xeon de 2,3 GHz com 4 núcleos virtuais. Os tempos não representam um aparelho real; servem para comparar versões na mesma máquina.
+Medidas a 6 de dezembro de 2026 sobre a árvore de trabalho do ramo `gd/site-v3-realista` (tamanhos de `index.html`, `plataforma.html` e `docs/` medidos de novo depois do modelo de privacidade; `index.html`, `docs/` e a primeira carga da landing, de novo depois da secção das entidades), com Chromium 158 (Playwright 1.63) e WebGL por software (SwiftShader, ANGLE sobre Vulkan) num Xeon de 2,3 GHz com 4 núcleos virtuais. Os tempos não representam um aparelho real; servem para comparar versões na mesma máquina.
 
 Tamanho dos recursos, em bytes (gzip -9 entre parênteses):
 
 | Ficheiro | v3 | v2 publicada |
 | --- | --- | --- |
-| `index.html` | 142 241 (40 283) | 166 632 (43 214) |
+| `index.html` | 144 401 (40 816) | 166 632 (43 214) |
 | `plataforma.html` | 211 625 (70 271) | 178 335 (57 703) |
 | `geometria.js` | 48 025 (13 191) | 31 952 (8 760) |
 | `materiais.js` | 89 749 (30 043) | não existia |
@@ -108,11 +114,16 @@ Tamanho dos recursos, em bytes (gzip -9 entre parênteses):
 | `OrbitControls.js` (só a plataforma) | 26 375 (5 396) | igual |
 | Aileron 400, 600 e 700 | 17 044, 18 008 e 18 204 | igual |
 | Cartazes `docs/img/v2/` (44) | 1 888 972 (720: 311 166; 1280: 651 342; 1600: 926 464) | não existiam |
-| Pasta `docs/` (`du -sb docs`) | 2 596 606 | 592 913 |
+| Pasta `docs/` (`du -sb docs`) | 2 598 766 | 592 913 |
 
-- Primeira carga, comprimida e sem imagens: landing 331 185 bytes (HTML, dois módulos, três bibliotecas e três fontes) mais o esboço da capa (20 a 55 kB conforme a largura); plataforma 320 894 bytes.
+- Primeira carga, comprimida e sem imagens: landing 331 718 bytes (HTML, dois módulos, três bibliotecas e três fontes) mais o esboço da capa (20 a 55 kB conforme a largura); plataforma 320 894 bytes.
 - O maior cartaz é `passo-5-escuro-1600.webp` (79 496 bytes). Ficam publicados sem uso `Aileron-300.woff2` (17 748) e `archivo-wdth.woff2` (90 104): retirá-los é decisão do cliente.
-- Palavras visíveis na landing a 390 px: 298 (v2 publicada: 296; orçamento 300).
+- Palavras visíveis na landing a 390 px: 299, com a secção "Quem faz." (antes dela, 299 pela mesma contagem; v2 publicada: 296; orçamento 300). Contagem: palavras do texto visível do `body` a 390 x 844, menos `.sr` e `.saltar`. A secção soma 22 palavras e os cortes tiram 22, sem perder informação visível:
+  - em "Chave na mão.", "com prazo e custo controlados" (já no passo 1 e no passo 5) e "do edifício";
+  - no lead dos custos, "por casa, por piso e por edifício" (são as colunas da tabela);
+  - "2 T1 + 2 T2" passa a "4 casas" (a composição está no passo 2);
+  - no rodapé, a assinatura "Casas que duram." (já é o título da capa) e a terceira ligação "Ver a plataforma" (ficam a do cabeçalho e a do fecho). Estes dois cortes mudam o rodapé que o cliente fixou a 3 de dezembro de 2026 e ficam pendentes da decisão dele (ver Questões em aberto, Entidades da landing, ponto 4).
+- "66 m² úteis" e "87 m² úteis" ficam até o cliente decidir o critério das áreas.
 
 Telas 3D em píxeis do aparelho (todas com MSAA, salvo indicação):
 
@@ -163,6 +174,11 @@ Só o cliente ou o projeto as resolvem. Até lá, o site marca como indicativo o
 - Decidir o cenário da energia solar: A (solar gratuito para as frações, só o excedente para o fundo) ou B (tarifa solar a metade do preço da rede, a favor do fundo).
 - Modelo de gestão do edifício por definir; a plataforma foi desenhada para servir qualquer um.
 - Design system: fontes publicadas sem uso (Aileron 300 e archivo-wdth) e o raio de 2 px em `.dot`; retirar ou acertar precisa de decisão do cliente.
+- Entidades da landing ("Quem faz."), decisões do cliente:
+  (1) logótipos e forma do nome de cada entidade (Poliune, Buildity, Instituto Politécnico de Leiria, Vigobloco) só com autorização de cada uma; até lá, nomes em texto. O Instituto usa também "Politécnico de Leiria": confirmar a forma com ele;
+  (2) a Câmara Municipal de Pombal apoia o projeto, mas não se nomeia até decisão do cliente;
+  (3) a Buildity está na secção a pedido expresso do cliente (6 de dezembro de 2026), que lhe deu o papel depois de avisado de que fica na mesma página que "Uma marca Poliune" e os contactos da Poliune; se mudar de ideias, retirar a entrada da Buildity e rever a grelha de "Quem faz." para duas entradas;
+  (4) o rodapé perde a assinatura "Casas que duram." e a ligação "Ver a plataforma", que o briefing de 3 de dezembro de 2026 fixava (`brief-v2.txt`, rodapé da v3 e da v4). Se o cliente as quiser de volta, repor as duas e cortar 6 palavras noutro sítio para ficar nas 300.
 
 ## Por fazer ou a confirmar
 
@@ -171,7 +187,7 @@ Só o cliente ou o projeto as resolvem. Até lá, o site marca como indicativo o
 - Landing, passos 2 para 3: troca brusca do interior cortado para a laje fechada a meio da transição. Passos 1 para 2: confirmar se os postes aparecem por cima do corte a meio da transição.
 - Casa do inquilino: a etiqueta "Quarto" fica por cima da cama em algumas vistas; cada troca entre "A minha casa" e "O edifício" cria um contexto WebGL novo.
 - Etiquetas soltas e encaixe inverso lento (3,5 a 6,5 s) vistos só em SwiftShader: confirmar em aparelho real, com a fluidez de todas as transições e da rotação.
-- Apresentação e documento de estratégia já não nomeiam a Vigobloco (decisão do cliente a 3 de dezembro de 2026).
+- Apresentação e documento de estratégia não nomeiam a Vigobloco (decisão do cliente a 3 de dezembro de 2026). Desde 6 de dezembro de 2026, o nome da empresa aparece só na secção das entidades da landing ("Quem faz."); nos textos do produto continua "pré-fabricado".
 - Privacidade (6 de dezembro de 2026): a cláusula de dados, o anexo de informação, o prazo de acesso ao detalhe e o prazo de conservação têm de ser redigidos com o jurídico; os 30 dias da plataforma são valor de simulação. Na simulação, "pedido de manutenção" é uma ordem de trabalho em aberto dessa fração.
 - Privacidade: no Home Assistant, a regra de o administrador só abrir o detalhe com alerta ou pedido é de procedimento (botão, motivo e registo); a separação entre inquilinos é técnica (MQTT com uma conta por fração). Confirmar no servidor real o utilizador interno do Mosquitto e o `context.user_id` no registo.
 - Privacidade: a vista Partilha solar mostra o consumo de cada fração a cada 15 minutos, necessário para a repartição, e a nota da vista di-lo; confirmar com o jurídico se esse detalhe fica na finalidade ou se o administrador deve ver só totais diários.
