@@ -223,6 +223,15 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .figs dt{font-size:14px;color:var(--muted)}
 .figs dd{margin:4px 0 0;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink)}
 .sel-act{margin-top:24px;min-height:44px}
+.sel-act .btns{margin-top:0}
+/* Leituras do interior no detalhe: médias e porquê fechado, pedido do motivo, tabela aberta */
+.lt{margin-top:16px;max-width:60ch}
+.cq{max-width:60ch}
+.cq label{display:block;font-weight:600;color:var(--ink);margin:0 0 8px}
+.cq-r{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.cq-r input[type=text]{flex:1 1 240px;width:auto}
+.cq-r .tbtn{margin-right:0}
+.leit{margin-top:24px}
 /* Causa provável: o que o assistente local verificou e o que propõe, no lugar da fração */
 .dx{margin-top:32px;padding-top:16px;border-top:1px solid var(--line-strong)}
 .dx h3{font-size:14px;font-weight:600;color:var(--muted)}
@@ -389,7 +398,6 @@ main>.sim{display:block}
 .est .v3c{order:-1;margin:-8px 0 16px}
 .est .three{aspect-ratio:auto;height:min(36vh,320px)}
 .est #sel{order:2;margin-top:32px}
-.est #rooms{order:3}
 }
 @media (max-width:899px) and (orientation:landscape) and (max-height:500px){
 .est .three{height:min(66vh,320px)}
@@ -478,7 +486,7 @@ h1{font-size:28px}
     <p id="ld">Escolha um perfil para ver o edifício de renda acessível em Pombal.</p>
     <noscript><p>A demonstração precisa de JavaScript. Ative-o no navegador para escolher um perfil.</p></noscript>
     <div class="who">
-      <button type="button" data-role="admin"><span class="who-t">Administrador do edifício</span><span class="who-d">Estado, energia, fundo, alertas e relatórios. Sem acesso ao interior das casas.</span></button>
+      <button type="button" data-role="admin"><span class="who-t">Administrador do edifício</span><span class="who-d">Estado, energia, fundo, alertas e relatórios. Detalhe das casas só com alerta ou pedido, e motivo registado.</span></button>
       <button type="button" data-role="tenant"><span class="who-t">Inquilino da fração 2.1</span><span class="who-d">A sua casa, a sua energia, o edifício e os avisos.</span></button>
     </div>
     <p><a href="index.html">Voltar ao site</a></p>
@@ -571,18 +579,22 @@ const units = [];
 for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
   const id = `${f}.${q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
   const rooms = ROOMS.filter(r => tipo === 'T2' || r !== 'Quarto 2').map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null}));
-  units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), consent: null, req: false, occupied: true, since: `${MESC[Math.floor(rnd() * 6)]} 2026`, access: []});
+  units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), occupied: true, since: `${MESC[Math.floor(rnd() * 6)]} 2026`, access: []});
 }
 const AREA_T = units.reduce((a, u) => a + u.area, 0);
 units.forEach(u => { u.pm = u.area / AREA_T * 1000; });
 const U = id => units.find(u => u.id === id);
 const ME = '2.1';
-U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380; U('2.1').consent = {until: '31 dez 2026', purpose: 'manutenção da ventilação'};
+U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380;
+/* Registo de acessos às leituras do interior de cada fração: quem, quando e com que motivo. O inquilino vê o da sua casa no ecrã.
+   Modelo de 6 dez 2026: as leituras vão para o servidor do edifício pela cláusula do contrato; o detalhe só abre com alerta ou pedido */
+const ADM = 'Administrador do edifício', AGT = 'Assistente local do edifício';
 U('2.1').access = [
-  {when: '28 nov 2026, 10:12', who: 'Administrador do edifício', what: 'Consulta das leituras do quarto, ao abrigo do consentimento para manutenção da ventilação.'},
-  {when: '14 nov 2026, 09:40', who: 'Inquilino', what: 'Pedido de acesso aceite, válido até 31 dez 2026.'}
+  {when: '1 dez 2026, 03:02', who: AGT, what: 'Consultou as leituras do quarto para procurar a causa provável.', why: 'Alerta ativo nesta fração: humidade alta no quarto desde 25 nov.'},
+  {when: '26 nov 2026, 09:40', who: ADM, what: 'Consultou as leituras do interior.', why: 'Verificar a ventilação do quarto; alerta de humidade alta de 25 nov.'}
 ];
 U('3.2').vmc = 12;
+U('3.2').access = [{when: '1 dez 2026, 03:02', who: AGT, what: 'Leu os dados da VMC da casa para procurar a causa provável.', why: `Alerta ativo nesta fração: filtro da VMC a 12${NB}% desde 29 nov.`}];
 U('0.2').occupied = false; U('0.2').since = '';
 /* O contador da fração 1.3 não comunica desde as 13:30 */
 U('1.3').read = {energy: 13 * 60 + 30};
@@ -725,7 +737,7 @@ function loadWeather() {
 
 
 /* Estado da interface */
-const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, fout: null, aout: null, alertOut: null, dx: {orders: {}, sent: {}, open: false}, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
+const state = {all: {}, unit: '2.1', lang: 'pt', repUnit: '2.1', repKind: 'fracao', alertFilter: 'open', showRooms: null, consult: null, cqTxt: '', fout: null, aout: null, alertOut: null, dx: {orders: {}, sent: {}, open: false}, commMsg: '', draft: {to: 'todos', tpl: 'Manutenção programada', title: 'Manutenção programada', body: 'Na próxima terça-feira, das 9h às 11h, será feita a revisão do elevador. As escadas mantêm-se disponíveis.'}};
 let role = null, moreOpen = false;
 const RMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
 const FINE = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
@@ -1375,15 +1387,18 @@ function ganttSVG(w) {
 }
 
 /* Relatórios */
+/* Alerta de humidade da fração no período (aberto ou resolvido) */
+const humAlert = u => alerts.some(a => a.unit === u.id && /^Humidade/.test(a.what));
 const LANGS = [['pt', 'Português'], ['en', 'English'], ['fr', 'Français'], ['uk', 'Українська']];
 function report(u, lang) {
   const i = units.indexOf(u), occ = units.filter(x => x.occupied), avg = occ.reduce((a, b) => a + b.kwh, 0) / occ.length, diff = Math.round((u.kwh - avg) / avg * 100);
-  const wet = u.rooms.find(r => r.h > 75), sun = Math.round(sunShare(i)), pm = fmt(u.pm, 1) + NB + '‰', n = fmt(u.kwh), ad = Math.abs(diff);
+  /* O relatório usa contadores, médias e alertas da fração, não as leituras por divisão: a humidade vem do alerta do mês */
+  const wet = humAlert(u), sun = Math.round(sunShare(i)), pm = fmt(u.pm, 1) + NB + '‰', n = fmt(u.kwh), ad = Math.abs(diff);
   const L = {
-    pt: [`Fração ${u.id}, relatório de novembro de 2026`, `Este mês a sua casa gastou ${n}${NB}kWh, ${diff <= 0 ? 'menos' : 'mais'} ${ad}${NB}% do que a média do edifício.`, `A sua quota solar é ${pm}. Num dia de sol como hoje, o sol cobre ${sun}${NB}% do seu consumo.`, wet ? 'O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.' : 'A humidade esteve normal em todas as divisões.'],
-    en: [`Flat ${u.id}, November 2026 report`, `This month your home used ${n}${NB}kWh, ${ad}${NB}% ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm}. On a sunny day like today, solar covers ${sun}${NB}% of your use.`, wet ? 'The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.' : 'Humidity was normal in every room.'],
-    fr: [`Logement ${u.id}, rapport de novembre 2026`, `Ce mois-ci, votre logement a consommé ${n}${NB}kWh, ${ad}${NB}% de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm}. Par une journée ensoleillée comme aujourd’hui, le solaire couvre ${sun}${NB}% de votre consommation.`, wet ? 'La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.' : 'L’humidité était normale dans toutes les pièces.'],
-    uk: [`Квартира ${u.id}, звіт за листопад 2026`, `Цього місяця ваша квартира спожила ${n}${NB}кВт·год, на ${ad}${NB}% ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm}. У сонячний день, як сьогодні, сонце покриває ${sun}${NB}% вашого споживання.`, wet ? 'У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.' : 'Вологість була в нормі в усіх кімнатах.']
+    pt: [`Fração ${u.id}, relatório de novembro de 2026`, `Este mês a sua casa gastou ${n}${NB}kWh, ${diff <= 0 ? 'menos' : 'mais'} ${ad}${NB}% do que a média do edifício.`, `A sua quota solar é ${pm}. Num dia de sol como hoje, o sol cobre ${sun}${NB}% do seu consumo.`, wet ? 'O quarto teve humidade alta em 6 noites. A ventilação vai ser verificada; abrir a janela 10 minutos de manhã ajuda.' : 'Sem alertas de humidade em novembro.'],
+    en: [`Flat ${u.id}, November 2026 report`, `This month your home used ${n}${NB}kWh, ${ad}${NB}% ${diff <= 0 ? 'less' : 'more'} than the building average.`, `Your solar share is ${pm}. On a sunny day like today, solar covers ${sun}${NB}% of your use.`, wet ? 'The bedroom had high humidity on 6 nights. The ventilation will be checked; airing for 10 minutes in the morning helps.' : 'No humidity alerts in November.'],
+    fr: [`Logement ${u.id}, rapport de novembre 2026`, `Ce mois-ci, votre logement a consommé ${n}${NB}kWh, ${ad}${NB}% de ${diff <= 0 ? 'moins' : 'plus'} que la moyenne de l’immeuble.`, `Votre quote-part solaire est de ${pm}. Par une journée ensoleillée comme aujourd’hui, le solaire couvre ${sun}${NB}% de votre consommation.`, wet ? 'La chambre a été très humide pendant 6 nuits. La ventilation sera vérifiée ; aérer 10 minutes le matin aide.' : 'Aucune alerte d’humidité en novembre.'],
+    uk: [`Квартира ${u.id}, звіт за листопад 2026`, `Цього місяця ваша квартира спожила ${n}${NB}кВт·год, на ${ad}${NB}% ${diff <= 0 ? 'менше' : 'більше'} за середнє по будинку.`, `Ваша частка сонячної енергії: ${pm}. У сонячний день, як сьогодні, сонце покриває ${sun}${NB}% вашого споживання.`, wet ? 'У спальні 6 ночей була висока вологість. Вентиляцію перевірять; провітрюйте 10 хвилин зранку.' : 'У листопаді не було сповіщень про вологість.']
   };
   return L[lang] || L.pt;
 }
@@ -1403,10 +1418,10 @@ function sheet(lines, lang = 'pt', hid = '') {
 }
 function moveOut(u) {
   const i = units.indexOf(u);
-  return [`Relatório de saída, fração ${u.id}`, `Contadores e energia: ${kwh(u.kwh, 0)} no último mês; solar recebido no último dia ${kwh(DT.units[i].solar)}.`, `Alertas no período: ${alerts.filter(a => a.unit === u.id).length}, dos quais ${alerts.filter(a => a.unit === u.id && !a.done).length} em aberto.`, `Humidade: ${u.rooms.some(r => r.h > 75) ? 'valores altos no quarto; verificar paredes e teto antes da vistoria.' : 'sem valores anómalos no período.'}`, `VMC: filtro a ${pct(u.vmc)}.`, 'As leituras detalhadas do período são apagadas 30 dias após a saída.'];
+  return [`Relatório de saída, fração ${u.id}`, `Contadores e energia: ${kwh(u.kwh, 0)} no último mês; solar recebido no último dia ${kwh(DT.units[i].solar)}.`, `Alertas no período: ${alerts.filter(a => a.unit === u.id).length}, dos quais ${alerts.filter(a => a.unit === u.id && !a.done).length} em aberto.`, `Humidade: ${humAlert(u) ? 'alerta de humidade no quarto no período; verificar paredes e teto antes da vistoria.' : 'sem alertas no período.'}`, `VMC: filtro a ${pct(u.vmc)}.`, `Registo de acessos às leituras do interior: ${u.access.length} ${plural(u.access.length, 'acesso', 'acessos')} no período, entregue ao inquilino que sai e arquivado fora da vista do novo inquilino.`, 'As leituras do período ficam guardadas pelo prazo de conservação do contrato e depois são apagadas.'];
 }
 function moveIn(u) {
-  return [`Relatório de entrada, fração ${u.id}`, `Manual da casa gerado na língua do novo inquilino: ventilação, água quente, quota solar de ${pml(u.pm)}, ecrã da casa e contactos.`, 'Pedido de consentimento enviado para o ecrã da casa.', 'Leituras iniciais registadas para comparação na saída.'];
+  return [`Relatório de entrada, fração ${u.id}`, `Manual da casa gerado na língua do novo inquilino: ventilação, água quente, quota solar de ${pml(u.pm)}, ecrã da casa e contactos.`, 'Ecrã da casa com a regra dos dados do contrato e o registo de acessos, ainda vazio.', 'O detalhe do interior só abre com alertas ou pedidos de manutenção posteriores à entrada.', 'Leituras iniciais registadas para comparação na saída.'];
 }
 
 /* Notificações do inquilino */
@@ -1435,7 +1450,15 @@ function fileFor(kind) {
   }
   if (kind === 'extrato') return ['fundo-do-edificio-extrato.csv', csv([['Mês', 'Movimento', 'Valor sem IVA (€)'], ...fundRows().map(x => [x.m, x.what, csvN(x.v, 2)]), [], ['Saldo', '', csvN(fundBalance(), 2)], [IVA]]), 'text/csv'];
   if (kind === 'plano') return ['plano-de-manutencao.csv', csv([['Trabalho', 'Periodicidade', 'Próxima', 'Estado'], ...maint.map(m => [m.what, m.freq, dLong(nextOf(m)), m.st])]), 'text/csv'];
-  if (kind === 'fracoes') return ['fracoes.csv', csv([['Fração', 'Tipo', 'Área (m²)', 'Permilagem (‰)', 'Ocupação', 'Consentimento'], ...units.map(u => [u.id, u.tipo, u.area, csvN(u.pm, 1), u.occupied ? 'Ocupada desde ' + u.since : 'Vaga', consentTxt(u)])]), 'text/csv'];
+  if (kind === 'fracoes') return ['fracoes.csv', csv([['Fração', 'Tipo', 'Área (m²)', 'Permilagem (‰)', 'Ocupação', 'Acessos registados', 'Acessos arquivados de inquilinos anteriores'], ...units.map(u => [u.id, u.tipo, u.area, csvN(u.pm, 1), u.occupied ? 'Ocupada desde ' + u.since : 'Vaga', u.occupied ? u.access.length : '', (u.past || []).reduce((n, x) => n + x.access.length, 0) || ''])]), 'text/csv'];
+  /* Cópia dos dados da casa, pedida pelo inquilino: leituras, energia do mês e registo de acessos. Só a fração do próprio inquilino */
+  if (kind === 'copia-casa') {
+    const u = U(ME), m = month(units.indexOf(u));
+    return [`dados-da-casa-fracao-${ME}.csv`, csv([[`Cópia dos dados da fração ${ME}`, 'Simulação, dados fictícios'], [],
+      [`Leituras do interior às ${readState(u, 'sensor').txt}`], ['Divisão', 'Temperatura (°C)', 'Humidade (%)', 'CO₂ (ppm)'], ...u.rooms.map(r => [r.r, csvN(r.t, 1), csvN(r.h, 0), r.co2 ? csvN(r.co2, 0) : '']), ['Filtro da VMC (%)', u.vmc], [],
+      ['Energia de novembro', 'kWh'], ['Consumo', csvN(u.kwh, 1)], ['Solar recebido', csvN(m.sun, 1)], ['Energia da rede', csvN(m.grid, 1)], [],
+      ['Registo de acessos'], ['Quando', 'Quem', 'O quê', 'Motivo'], ...u.access.map(a => [a.when, a.who, a.what, a.why || ''])]), 'text/csv'];
+  }
   if (kind === 'extrato-casa') { const m = month(units.indexOf(U(ME))); return ['extrato-energia-fracao-2.1-novembro-2026.csv', csv([['Item', 'Energia (kWh)', 'Valor sem IVA (€)'], ['Energia solar recebida', csvN(m.sun, 1), scenario === 'B' ? csvN(m.cSun, 2) : 'sem custo'], ['Energia da rede', csvN(m.grid, 1), csvN(m.cGrid, 2)], ['Água quente com sobra solar', csvN(m.aqs, 1), ''], ['Poupança face à rede', '', csvN(m.save, 2)], [IVA]]), 'text/csv']; }
   if (kind === 'relatorio') {
     const muni = role === 'admin' && state.repKind === 'muni', lang = muni ? 'pt' : state.lang, u = role === 'tenant' ? U(ME) : U(state.repUnit);
@@ -1451,7 +1474,24 @@ function month(i) {
   return {sun, grid, aqs: DT.units[i].aqs * 30 * NOV_SUN, cSun: scenario === 'B' ? sun * PRICE.solar : 0, cGrid: grid * PRICE.grid, save: sun * (scenario === 'A' ? PRICE.grid : PRICE.grid - PRICE.solar)};
 }
 const nextOf = m => { const now = new Date(2026, 11, 1); const r = m.runs.map(([y, mo, d]) => new Date(y, mo, d)).filter(d => d >= now); return r[0] || new Date(m.runs[0][0], m.runs[0][1], m.runs[0][2]); };
-const consentTxt = u => !u.occupied ? 'Fração vaga' : u.consent ? `Autorizado até ${u.consent.until}` : u.req ? 'Pedido enviado ao inquilino' : 'Sem acesso';
+/* Leituras do interior: base para abrir o detalhe de uma fração. Há base com um alerta ativo nessa fração ou um pedido de manutenção
+   em aberto (ordem de trabalho da fração); sem base, o administrador vê estados, alertas e médias. O acesso dura enquanto houver base,
+   no máximo PRAZO_SIM dias desde o alerta ou o pedido: valor da simulação; no produto real os prazos ficam definidos no contrato.
+   Alertas e pedidos anteriores à entrada do inquilino atual (u.from) não contam: o detalhe da casa nova não abre por um alerta do anterior */
+const PRAZO_SIM = 30, HOJE = new Date(2026, 11, 1);
+const dParse = s => { const [d, m, y] = String(s).split(' '); return new Date(+y, MESC.indexOf(m), +d); };
+const dShort = (d, yr = true) => `${d.getDate()} ${MESC[d.getMonth()]}${yr ? ' ' + d.getFullYear() : ''}`;
+function basis(u) {
+  if (!u || !u.occupied) return null;
+  const o = openAlerts().filter(x => !u.from || dParse(x.since) >= u.from), a = o.find(x => x.unit === u.id) || o.find(x => !x.unit && x.where === `Fração ${u.id}`);
+  if (!a) return null;
+  const end = dParse(a.since); end.setDate(end.getDate() + PRAZO_SIM);
+  const alerta = !!a.unit, since = dShort(dParse(a.since), false);
+  return {alerta, since, until: dShort(end), open: end >= HOJE,
+    motive: alerta ? `Verificar a causa do alerta de ${since}: ${a.what.charAt(0).toLowerCase()}${a.what.slice(1)}.` : `Preparar o pedido de manutenção de ${since}: ${a.what.replace(/^Ordem de trabalho: /, '')}.`};
+}
+/* Médias da casa: o que o administrador vê sempre, sem abrir o detalhe por divisão */
+const avgOf = (u, k) => u.rooms.reduce((s, r) => s + r[k], 0) / u.rooms.length;
 
 /* Vista 3D: o edifício da geometria mestre com o aspeto de materiais.js: paredes brancas recuadas em reboco, empenas e parede central em
    pré-fabricado cinzento com juntas verticais, malha, postes e caixilhos em alumínio natural, vidro escuro, cobertura clara, painéis solares
@@ -1871,17 +1911,38 @@ function selDetail() {
   if (a && a.read) figs.push(a.read(u).concat('sensor'));
   if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar), 'energy'], ['Rede hoje', kwh(t.grid), 'energy']); if (figs.length < 3) figs.push(['Filtro da VMC', pct(u.vmc), 'sensor']); }
   else figs.push(['Permilagem', pml(u.pm)]);
-  const open = state.showRooms === u.id;
-  const act = a ? `<button type="button" class="btn primary" data-done="${a.id}">Marcar resolvido</button>`
-    : !u.occupied ? ''
-    : u.consent ? `<button type="button" class="btn" data-see="${u.id}" aria-expanded="${open}" aria-controls="rooms">${open ? 'Ocultar leituras' : 'Ver leituras'}</button>`
-    : u.req ? '<p class="meta">Pedido de acesso enviado ao inquilino.</p>'
-    : `<button type="button" class="btn" data-req="${u.id}">Pedir acesso</button>`;
-  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>${dxHTML(u)}`;
+  const b = basis(u), live = !!(b && b.open);
+  /* As ações ficam no mesmo sítio: o botão Consultar leituras dá lugar ao pedido do motivo, e depois a Fechar leituras */
+  const done = a ? `<button type="button" class="btn primary" data-done="${a.id}">Marcar resolvido</button>` : '';
+  const act = live && state.consult === u.id ? cqForm(u, b)
+    : live && state.showRooms === u.id ? `<div class="btns">${done}<button type="button" class="btn" data-see="${u.id}" aria-controls="leit" aria-expanded="true">Fechar leituras</button></div>`
+    : live ? `<div class="btns">${done}<button type="button" class="btn" data-cq="${u.id}">Consultar leituras</button></div>` : done;
+  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>${leitHTML(u, b)}${dxHTML(u)}`;
+}
+/* Pedido do motivo, no lugar das ações: o campo começa vazio; a proposta tirada do alerta ou do pedido fica à vista e só entra no campo
+   se o administrador a escolher, para que cada motivo seja escrito ou aceite por ele */
+const cqForm = (u, b) => `<form class="cq" id="cq" novalidate aria-label="Consultar as leituras do interior da fração ${u.id}"><label for="cq-m">Motivo da consulta</label><div class="cq-r"><input id="cq-m" name="motivo" type="text" autocomplete="off" value="${esc(state.cqTxt)}" aria-describedby="cq-e cq-h"><button type="submit" class="btn primary">Abrir leituras</button><button type="button" class="tbtn" data-cqx="${u.id}">Cancelar</button></div><p class="err" id="cq-e" role="alert" hidden></p><p class="cap" id="cq-h">Fica no registo de acessos, que o inquilino vê no ecrã da casa.</p><p class="cap" id="cq-p">Proposta: ${esc(b.motive)}</p><button type="button" class="tbtn" data-cqp="${u.id}" aria-describedby="cq-p">Usar a proposta</button></form>`;
+/* Leituras do interior no detalhe da fração. O administrador vê sempre as médias da casa. O detalhe por divisão só abre com base
+   (alerta ativo ou pedido de manutenção nessa fração), dentro do prazo e com um motivo escrito; cada consulta entra no registo de acessos
+   que o inquilino vê no ecrã da casa. Sem base, o detalhe fica fechado e diz porquê. */
+function leitHTML(u, b) {
+  if (!u.occupied || (b && b.open && state.consult === u.id)) return '';
+  if (b && b.open && state.showRooms === u.id) {
+    const last = u.access.find(x => x.who === ADM), at = last ? last.when.split(', ')[1] : '';
+    return `<div class="leit" id="leit">${roomsTable(u)}<p class="cap">Leituras das ${readState(u, 'sensor').txt}. Consulta registada${at ? ` às ${at}` : ''}, com o motivo; o inquilino vê-a no ecrã da casa.</p></div>`;
+  }
+  const med = `Médias da casa: ${un(avgOf(u, 't'), 1, '°C')} e ${pct(avgOf(u, 'h'))} de humidade.`;
+  const old = !b && u.from && openAlerts().some(x => (x.unit === u.id || (!x.unit && x.where === `Fração ${u.id}`)) && dParse(x.since) < u.from);
+  const why = old ? 'Detalhe por divisão fechado: o alerta ou pedido em aberto é anterior à entrada do inquilino atual.'
+    : !b ? 'Detalhe por divisão fechado: sem alerta nem pedido de manutenção nesta fração.'
+    : !b.open ? `Detalhe por divisão fechado: o prazo ${b.alerta ? 'do alerta' : 'do pedido'} terminou a ${b.until} (prazo de simulação).`
+    : `Com ${b.alerta ? 'o alerta ativo' : 'o pedido de manutenção em aberto'}, o detalhe por divisão abre com motivo escrito até ${b.until} (prazo de simulação).`;
+  return `<p class="meta lt">${med} ${why}</p>`;
 }
 /* Causa provável. O assistente local corre no servidor do edifício, sem internet: cruza o alerta com os dados que pode ler,
    afasta as causas que os dados não suportam e propõe a solução e as mensagens às frações envolvidas. Nada é enviado sem o administrador.
-   Sem consentimento do inquilino não usa leituras do interior: as hipóteses que dependem delas ficam por confirmar. */
+   Só usa as leituras do interior de uma fração quando há um alerta ativo ou um pedido de manutenção nessa fração, diz qual foi o motivo,
+   e essa leitura entra no registo de acessos da fração. */
 const VISITA = 'quarta-feira, 9 de dezembro';
 const MSG = {
   '2.1': {to: '2.1', title: 'Humidade no quarto', body: `A humidade no quarto esteve alta em 6 noites. Na ${VISITA}, entre as 9h e as 10h, o técnico vai limpar a grelha da ventilação do quarto e medir o caudal. Até lá, deixe a porta do quarto entreaberta à noite e abra a janela 10 minutos de manhã.`},
@@ -1890,27 +1951,27 @@ const MSG = {
 function diag(u) {
   if (!u || !u.occupied) return null;
   const a1 = alerts.find(a => a.id === 1 && !a.done), a2 = alerts.find(a => a.id === 2 && !a.done);
-  if (u.id === '2.1' && a1) {
-    const ok = !!u.consent;
+  /* As duas causas com alerta ativo na própria fração: há base para usar as leituras do interior dessa fração, e o texto diz o motivo */
+  const desde = a => dShort(dParse(a.since), false), b = basis(u), ok = !!(b && b.open && b.alerta);
+  if (u.id === '2.1' && a1 && ok) {
     return {
-      cause: ok ? 'Ventilação fraca no quarto durante a noite.' : 'Provavelmente ventilação fraca no quarto; falta confirmar com as leituras do interior.',
-      used: ok ? `Usou as leituras do quarto, com o consentimento do inquilino até ${u.consent.until}, os dados da VMC e os sensores da fachada.` : 'Usou os dados da VMC e os sensores da fachada. Sem consentimento do inquilino, não usou leituras do interior.',
+      cause: 'Ventilação fraca no quarto durante a noite.',
+      used: `Usou as leituras do quarto, os dados da VMC e os sensores da fachada. Motivo para as leituras do quarto: alerta de humidade ativo nesta fração desde ${desde(a1)}.`,
       checks: [
-        ['Ventilação fraca no quarto', ok ? `O CO₂ do quarto chega a ${fmt(1380)}${NB}ppm nas mesmas noites e a extração da VMC está a 55${NB}% do caudal de projeto.` : `A extração da VMC está a 55${NB}% do caudal de projeto. O CO₂ do quarto é uma leitura do interior.`, ok ? 'Provável' : 'Por confirmar'],
-        ['Vapor de banhos ou de roupa a secar', ok ? 'O banho e a sala estão em valores normais.' : 'Precisa das leituras do interior.', ok ? 'Pouco provável' : 'Por confirmar'],
+        ['Ventilação fraca no quarto', `O CO₂ do quarto chega a ${fmt(1380)}${NB}ppm nas mesmas noites e a extração da VMC está a 55${NB}% do caudal de projeto.`, 'Provável'],
+        ['Vapor de banhos ou de roupa a secar', 'O banho e a sala estão em valores normais.', 'Pouco provável'],
         ['Infiltração pela fachada', 'A junta do painel junto ao quarto ficou seca, mesmo com a chuva de 30 de novembro.', 'Afastada'],
         ['Fuga de água', 'Não houve alarme de fuga na 2.1 nem na 3.1, por cima.', 'Afastada'],
         ['Tempo húmido', 'Nenhuma outra fração tem alerta de humidade.', 'Afastada']
       ],
       fix: `Limpar a grelha de extração do quarto e medir o caudal da VMC; abaixo de 80${NB}%, trocar o filtro.${a2 ? ' A troca do filtro da 3.2 fica na mesma visita.' : ''}`,
       order: 'Verificar a VMC do quarto da fração 2.1: limpar a grelha e medir o caudal',
-      ask: !ok && !u.req,
       msgs: a2 ? [MSG['2.1'], MSG['3.2']] : [MSG['2.1']]
     };
   }
-  if (u.id === '3.2' && a2) return {
+  if (u.id === '3.2' && a2 && ok) return {
     cause: 'Filtro da VMC no fim da vida útil.',
-    used: 'Usou os dados da VMC e o plano de manutenção. Não precisou de leituras do interior.',
+    used: `Usou os dados da VMC desta casa e o plano de manutenção, sem as leituras das divisões. Motivo: alerta do filtro ativo nesta fração desde ${desde(a2)}.`,
     checks: [
       ['Filtro gasto', `O filtro tem ${pct(u.vmc)} de vida e o caudal desce cerca de 3${NB}% por semana.`, 'Provável'],
       ['Pó de obras', 'Não há obras registadas no edifício.', 'Afastada'],
@@ -1923,7 +1984,7 @@ function diag(u) {
   const rs = readState(u, 'energy');
   if (rs.stale) return {
     cause: `O contador de energia deixou de comunicar às ${hhmm(rs.at / 60)}.`,
-    used: 'Usou os dados de energia e de comunicação do edifício.',
+    used: 'Usou os dados de comunicação e o consumo total do piso. Não precisou de leituras do interior.',
     checks: [
       ['Corte de energia na fração', `O consumo total do piso ${u.f} não caiu às ${hhmm(rs.at / 60)}.`, 'Afastada'],
       ['Falha da rede de dados do piso', `As outras frações do piso ${u.f} comunicam a cada 15 minutos.`, 'Afastada'],
@@ -1948,7 +2009,6 @@ function dxHTML(u) {
   const fold = `<details class="how" id="dx-ck"${state.dx.open ? ' open' : ''}><summary><svg class="pm" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg>Causas verificadas (${d.checks.length})</summary><div class="how-b">${ck}</div></details>`;
   const ot = state.dx.orders[d.order];
   const acts = [`<li><p><b>Solução.</b> ${d.fix}</p>${ot ? `<p class="meta">Ordem de trabalho criada às ${ot}.</p>` : `<button type="button" class="tbtn" data-dxo="${u.id}">Criar ordem de trabalho</button>`}</li>`];
-  if (d.ask) acts.push(`<li><p><b>Leituras do interior.</b> Com o consentimento do inquilino, o assistente confirma a causa.</p><button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button></li>`);
   d.msgs.forEach(m => {
     const t = state.dx.sent[m.to + '|' + m.title];
     acts.push(`<li><p><b>Mensagem à fração ${m.to}.</b></p><div class="msg"><h4>${esc(m.title)}</h4><p>${esc(m.body)}</p></div>${t ? `<p class="meta">Enviada às ${t}. Aparece nos avisos da fração ${m.to}.</p>` : `<div class="btns"><button type="button" class="btn" data-dxs="${u.id}|${m.to}">Enviar à fração ${m.to}</button><button type="button" class="tbtn" data-dxe="${u.id}|${m.to}">Editar antes de enviar</button></div>`}</li>`);
@@ -1956,7 +2016,6 @@ function dxHTML(u) {
   if (d.note) acts.push(`<li><p class="meta">${d.note}</p></li>`);
   return `<div class="dx"><h3>Causa provável</h3><p class="dx-c">${d.cause}</p><p class="meta">Assistente local, no servidor do edifício, sem internet. ${d.used}</p>${fold}<h3 class="mt24">Proposta</h3><ul class="acts">${acts.join('')}</ul></div>`;
 }
-const roomsPart = () => { const u = U(state.unit); return u && u.consent && state.showRooms === u.id ? `<div class="mt24">${roomsTable(u)}<p class="cap">Cada consulta fica registada e o inquilino vê-a.</p></div>` : ''; };
 function wxLine() {
   const nh = HOL.find(h => h[0] > t0);
   return `<p>${un(wx.now, 0, '°C')}, ${WXT(wx.days[0].code).toLowerCase()}.${nh ? ` Próximo feriado: ${nh[0].getDate()} ${MESC[nh[0].getMonth()]}.` : ''}</p><p class="cap">${wxCredit()}</p>`;
@@ -1969,7 +2028,7 @@ function estMais() {
     </div></section>
     <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Pombal hoje</h2>${part('wx-line', wxLine)}</section>
     <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p><a href="${AGENDA_URL}" rel="noopener">${esc(n)}</a></p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section>
-    <p class="cap sp">As leituras do interior só aparecem com autorização do inquilino, e cada consulta fica registada.</p>`;
+    <p class="cap sp">O detalhe do interior de uma casa só abre com um alerta ou pedido de manutenção nessa fração e um motivo escrito; cada consulta fica registada e o inquilino vê-a.</p>`;
 }
 function energiaStatus() {
   const s = share(hour);
@@ -2022,11 +2081,13 @@ function preview() {
 const cmSent = () => `<ol class="dated">${comms.map(c => `<li><time>${esc(c.date)}</time><div><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p><p class="meta">Para ${toLabel(c.to)}</p></div></li>`).join('')}</ol>`;
 /* Frações: 4 colunas; as ações aparecem só na linha da fração escolhida */
 function frDetail(u) {
-  const act = (u.occupied && !u.consent && !u.req ? `<button type="button" class="tbtn" data-req="${u.id}">Pedir acesso</button>` : '') + (u.occupied ? `<button type="button" class="tbtn" data-out="${u.id}">Registar saída</button>` : `<button type="button" class="tbtn" data-in="${u.id}">Registar entrada</button>`);
-  return `<p>${u.tipo}, ${un(u.area, 0, 'm²')}, ${pml(u.pm)}. ${u.occupied ? `Ocupada desde ${esc(u.since)}.` : 'Vaga.'}${u.consent ? ` Acesso ao interior até ${esc(u.consent.until)}.` : ''}</p>${act}`;
+  const act = u.occupied ? `<button type="button" class="tbtn" data-out="${u.id}">Registar saída</button>` : `<button type="button" class="tbtn" data-in="${u.id}">Registar entrada</button>`, n = u.access.length;
+  return `<p>${u.tipo}, ${un(u.area, 0, 'm²')}, ${pml(u.pm)}. ${u.occupied ? `Ocupada desde ${esc(u.since)}. ${n} ${plural(n, 'acesso registado', 'acessos registados')} às leituras do interior.` : 'Vaga.'}</p>${act}`;
 }
 function frTable() {
-  const acc = u => !u.occupied ? '' : u.consent ? 'Autorizado' : u.req ? 'Pedido enviado' : 'Sem acesso';
+  /* Detalhe do interior: pode abrir, com motivo escrito, só com alerta ou pedido de manutenção na fração e até ao fim do prazo; fechado no resto.
+     As médias veem-se sempre no detalhe da fração */
+  const acc = u => { if (!u.occupied) return ''; const b = basis(u); return b && b.open ? `Com motivo até ${b.until.replace(/ \d{4}$/, '')}` : 'Fechado'; };
   const all = units.map(u => { const on = u.id === state.unit; return {cls: on ? 'sel' : '', row: u.id, cells: [`<button type="button" class="rowbtn" data-unit="${u.id}" aria-expanded="${on}">${u.id}</button>`, u.tipo, u.occupied ? 'Ocupada' : 'Vaga', acc(u)]}; });
   const rows = [];
   cut(all, 'fr-table', x => x.row === state.unit).forEach(r => {
@@ -2035,7 +2096,7 @@ function frTable() {
     rows.push({full: frDetail(U(r.row)), cls: 'det'});
     if (state.fout && state.fout.id === r.row) rows.push({full: `${sheet(state.fout.lines, 'pt', 'fout-h')}<button type="button" class="tbtn" data-close-out>Fechar relatório</button>`});
   });
-  return table([['Fração'], ['Tipo'], ['Ocupação'], ['Acesso']], rows, 'Frações do edifício') + moreRows('fr-table', all.length);
+  return table([['Fração'], ['Tipo'], ['Ocupação'], ['Detalhe do interior']], rows, 'Frações do edifício') + moreRows('fr-table', all.length);
 }
 const agLog = () => table([['Hora'], ['Tarefa'], ['Estado']], runs.map(r => [r.t, esc(r.what), r.st]), 'Registo de execuções');
 function repCtrls() {
@@ -2051,9 +2112,8 @@ function repSheet() {
 
 /* Vistas do inquilino */
 function csLine() {
-  const u = U(ME);
-  const t = u.req ? 'O administrador pede acesso às leituras.' : u.consent ? `O administrador vê as leituras até ${esc(u.consent.until.replace(/ \d{4}$/, ''))}.` : 'Só a sua casa vê estas leituras.';
-  return `${t} <a class="nw" href="#acessos" data-open="acessos">Gerir acessos</a>`;
+  const n = U(ME).access.length;
+  return `As leituras da casa servem só a manutenção e a segurança do edifício. <a class="nw" href="#acessos" data-open="acessos">${n ? `Ver ${n} ${plural(n, 'acesso', 'acessos')}` : 'Ver registo de acessos'}</a>`;
 }
 function hoje() {
   const d0 = wx.days[0], th = holidayOn(t0), nh = HOL.find(h => h[0] > t0), ag = agenda[0];
@@ -2061,12 +2121,10 @@ function hoje() {
   <p class="mt16">Agenda, exemplo: <a href="${AGENDA_URL}" rel="noopener">${esc(ag[1])}</a>, ${dDay(ag[0])}.</p>
   <p class="cap">${wxCredit()}</p>`;
 }
-function consentBlock(u) {
-  if (u.req) return `<p><strong>O administrador pede acesso</strong> às leituras desta casa durante 30 dias, para verificar a ventilação.</p><div class="btns"><button type="button" class="btn primary" data-consent="yes">Autorizar acesso</button><button type="button" class="btn" data-consent="no">Recusar pedido</button></div>`;
-  if (u.consent) return `<p>O administrador pode ver as leituras desta casa até ${esc(u.consent.until)}, para ${esc(u.consent.purpose)}.</p><button type="button" class="tbtn" data-consent="revoke">Retirar autorização</button>`;
-  return '<p>Sem acesso. O administrador vê apenas o estado e os alertas da casa.</p>';
-}
-const accLog = () => { const u = U(ME); return u.access.length ? `<ol class="dated compact">${u.access.map(a => `<li><time>${esc(a.when)}</time><p>${esc(a.what)}</p><p class="meta">${esc(a.who)}</p></li>`).join('')}</ol>` : '<p>Sem acessos registados.</p>'; };
+/* A regra do contrato numa frase, no lugar do antigo bloco de consentimento: não há autorização a dar nem a retirar */
+const RULE = 'Pelo contrato de arrendamento, as leituras da sua casa servem só a manutenção e a segurança do edifício: o administrador vê estados, alertas e médias, e só abre o detalhe com um alerta ou pedido de manutenção nesta casa; cada consulta fica aqui, com o motivo.';
+/* Registo de acessos da casa: quem, quando e com que motivo */
+const accLog = () => { const u = U(ME); return u.access.length ? `<ol class="dated compact">${u.access.map(a => `<li><time>${esc(a.when)}</time><p>${esc(a.what)}</p>${a.why ? `<p>Motivo: ${esc(a.why)}</p>` : ''}<p class="meta">${esc(a.who)}</p></li>`).join('')}</ol>` : '<p>Ninguém consultou ainda as leituras da sua casa.</p>'; };
 function teLine() {
   const i = units.indexOf(U(ME)), r = share(hour).rows[i];
   if (r.quota < 0.05) return `Às ${hhmm(hour)} a cobertura não produz; a casa usa ${kw(r.load)} da rede.`;
@@ -2094,7 +2152,6 @@ const VIEWS = {
           <div class="v3"><div class="three" id="three"></div>${rotBtn()}</div>
           <p class="cap v3c">${PVTXT}</p>
           ${part('sel', selDetail, 'section', 'aria-labelledby="h-sel"')}
-          ${part('rooms', roomsPart)}
         </div>
       </div>
       <p class="vh" role="status" id="sel-say"></p>
@@ -2112,7 +2169,7 @@ const VIEWS = {
       ${mais(`<section aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
       <section class="sp" aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens</h2><p class="legend">${LEG_CHAIN}</p><div id="chain" class="chain"></div>${part('en-pick', enPick, 'p', 'class="pick" aria-live="polite"')}</section>
       <p class="txt sp">A produção segue uma cascata: primeiro a quota de cada fração, pela permilagem; a quota que uma fração não usa passa às outras; depois as partes comuns, a água quente antecipada e, por fim, a venda à rede.</p>
-      <p class="cap">O administrador vê só os totais de energia de cada fração, necessários para a partilha; não vê leituras do interior das casas.</p>`)}`;
+      <p class="cap">O administrador vê o consumo de cada fração a cada 15 minutos, necessário para a partilha; o detalhe do interior só abre com um alerta ou pedido de manutenção e um motivo escrito.</p>`)}`;
     },
     mount() { mountRuler(); paint($('#chain'), w => chainSVG(w, share(hour), state.unit)); },
     hour: ['status', 'en-casc', 'chain', 'en-pick', 'en-table']
@@ -2164,8 +2221,8 @@ const VIEWS = {
         <form id="cf" class="c16" novalidate aria-labelledby="h-cf"><h2 id="h-cf">Nova comunicação</h2>
           <div class="fld"><label for="cto">Para</label><select id="cto" name="para">${opt('todos', 'Todas as frações')}${[0, 1, 2, 3].map(f => opt(`piso ${f}`, `Piso ${f}`)).join('')}${units.filter(u => u.occupied).map(u => opt(u.id, `Fração ${u.id}`)).join('')}</select></div>
           <div class="fld"><label for="ctp">Modelo</label><select id="ctp" name="modelo">${['Livre', 'Manutenção programada', 'Corte de água', 'Reunião de condóminos'].map(t => `<option${d.tpl === t ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-          <div class="fld"><label for="ctt">Título</label><input id="ctt" name="titulo" type="text" autocomplete="off" value="${esc(d.title)}" aria-describedby="ctt-e"><p class="err" id="ctt-e" hidden></p></div>
-          <div class="fld"><label for="ctb">Mensagem</label><textarea id="ctb" name="mensagem" aria-describedby="ctb-e">${esc(d.body)}</textarea><p class="err" id="ctb-e" hidden></p></div>
+          <div class="fld"><label for="ctt">Título</label><input id="ctt" name="titulo" type="text" autocomplete="off" value="${esc(d.title)}" aria-describedby="ctt-e"><p class="err" id="ctt-e" role="alert" hidden></p></div>
+          <div class="fld"><label for="ctb">Mensagem</label><textarea id="ctb" name="mensagem" aria-describedby="ctb-e">${esc(d.body)}</textarea><p class="err" id="ctb-e" role="alert" hidden></p></div>
           <button type="submit" class="btn primary">Enviar comunicação</button>
           ${part('cm-ok', () => state.commMsg, 'p', 'class="okmsg" role="status"')}
         </form>
@@ -2182,7 +2239,7 @@ const VIEWS = {
     },
     dl: ['fracoes', 'Transferir CSV'],
     body() {
-      return `${part('fr-table', frTable)}<p class="cap">Os dados pessoais dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>`;
+      return `${part('fr-table', frTable)}<p class="cap">Nomes, contactos e contratos dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>`;
     }
   },
   agente: {
@@ -2194,10 +2251,10 @@ const VIEWS = {
       return `<div class="g">
         <section class="c16" aria-labelledby="h-nt"><h2 id="h-nt">Registo da noite</h2>${part('ag-log', agLog)}${part('ag-out', () => outLines(state.aout), 'div', 'aria-live="polite"')}</section>
         <section class="c712" aria-labelledby="h-pm"><h2 id="h-pm">Permissões</h2><ol class="ladder">
-          ${rung('on', 'Leitura de sensores e histórico do edifício', 'Ativa')}${rung('on', 'Relatórios, comunicações e ecrãs', 'Ativa')}${rung('on', 'Criação de ordens de trabalho', 'Ativa')}${rung('lk', 'Leituras do interior das casas', 'Só com consentimento')}${rung('lk', 'Atuação em equipamentos e válvulas', 'Bloqueada')}
+          ${rung('on', 'Leitura de sensores e histórico do edifício', 'Ativa')}${rung('on', 'Relatórios, comunicações e ecrãs', 'Ativa')}${rung('on', 'Criação de ordens de trabalho', 'Ativa')}${rung('lk', 'Leituras do interior das casas', 'Só com alerta ou pedido')}${rung('lk', 'Atuação em equipamentos e válvulas', 'Bloqueada')}
         </ol></section>
       </div>
-      ${mais('<p>Equipamentos e válvulas de corte funcionam por regras fixas, fora do assistente.</p><p>O relatório de cada fração só é entregue a essa fração. As leituras do interior só entram com o consentimento do inquilino.</p>')}`;
+      ${mais('<p>Equipamentos e válvulas de corte funcionam por regras fixas, fora do assistente.</p><p>O relatório de cada fração usa contadores, médias e alertas, e só é entregue a essa fração. As leituras do interior de uma fração só entram quando há um alerta ativo ou um pedido de manutenção nessa fração; o assistente diz o motivo e a leitura fica no registo de acessos que o inquilino vê.</p>')}`;
     }
   },
   relatorios: {
@@ -2228,7 +2285,7 @@ const VIEWS = {
           ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
       </div>
-      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2>${part('cs-block', () => consentBlock(U(ME)), 'div', 'class="txt"')}${part('acc-log', accLog, 'div', 'class="mt24"')}</section>
+      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2><p class="txt">${RULE}</p>${part('acc-log', accLog, 'div', 'class="mt24"')}<p class="cap">Os dados nunca servem para saber se está em casa nem os seus hábitos. Não há sensores de movimento.</p><button type="button" class="tbtn" data-dl="copia-casa">Transferir cópia dos seus dados</button></section>
       <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
     mount() { mountPlan(); }
@@ -2293,7 +2350,7 @@ function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body || !$('#main').contains(a)) return null;
   if (a.id) return '#' + a.id;
-  for (const k of ['unit', 'done', 'req', 'see', 'dxo', 'dxs', 'dxe', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'consent', 'dl', 'closeOut', 'all', 'open']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
+  for (const k of ['unit', 'done', 'cq', 'cqx', 'see', 'dxo', 'dxs', 'dxe', 'step', 'scn', 'filter', 'rk', 'out', 'in', 'order', 'dl', 'closeOut', 'all', 'open']) if (a.dataset && a.dataset[k] != null) return `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}${a.dataset[k] ? `="${a.dataset[k]}"` : ''}]`;
   return null;
 }
 function restoreFocus(k, els) {
@@ -2332,18 +2389,18 @@ function markSel(id) {
 /* Escolher uma fração atualiza só o detalhe, a linha escolhida e as cores do modelo; a câmara continua a rodar */
 function selectUnit(id, fromList) {
   if (!U(id) || role !== 'admin') return;
-  state.unit = id; state.showRooms = null; state.fout = null;
+  state.unit = id; state.showRooms = null; state.consult = null; state.fout = null;
   markSel(id);
-  refresh(['sel', 'rooms', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'), u = U(id); if (say && !fromList) say.textContent = `Fração ${id}, ${u.tipo}, ${unitState(u)}`;
   if (live3D()) V3.update();
 }
 /* Escape desfaz a escolha: o detalhe volta ao resumo do edifício */
 function clearUnit() {
   if (role !== 'admin' || !state.unit) return;
-  state.unit = null; state.showRooms = null; state.fout = null;
+  state.unit = null; state.showRooms = null; state.consult = null; state.fout = null;
   markSel(null);
-  refresh(['sel', 'rooms', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'); if (say) say.textContent = 'Edifício';
   if (live3D()) V3.update();
 }
@@ -2423,8 +2480,10 @@ document.addEventListener('click', e => {
     a.done = true; a.doneAt = simNow();
     if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; }
     if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Filtros da VMC'); if (m) { m.st = 'Em dia'; m.note = 'filtro da fração 3.2 trocado'; } }
+    /* Sem alerta nem pedido em aberto, o detalhe do interior dessa fração volta a fechar */
+    ['showRooms', 'consult'].forEach(k => { if (state[k] && !(basis(U(state[k])) || {}).open) state[k] = null; });
     /* O foco fica onde estava: no alerta seguinte da lista ou na ação nova do detalhe */
-    refresh(['status', 'vact', 'flist', 'sel', 'rooms', 'al-seg', 'al-list'], true, () => {
+    refresh(['status', 'vact', 'flist', 'sel', 'al-seg', 'al-list', 'fr-table'], true, () => {
       if (!box) return;
       let f = null;
       if (idx >= 0) { const bs = document.querySelectorAll('#al-list [data-done]'); f = bs[Math.min(idx, bs.length - 1)] || $('#al-list'); }
@@ -2464,22 +2523,25 @@ document.addEventListener('click', e => {
   }
   const fl = q('[data-filter]'); if (fl) { state.alertFilter = fl.dataset.filter; refresh(['al-list'], true, () => setPressed('filter', state.alertFilter)); return; }
   const rk = q('[data-rk]'); if (rk) { state.repKind = rk.dataset.rk; refresh(['rp-ctrls', 'rout'], true, () => setPressed('rk', state.repKind)); return; }
-  const rq = q('[data-req]'); if (rq) { const u = U(rq.dataset.req); if (u) u.req = true; refresh(['sel', 'fr-table', 'status'], true); return; }
-  const see = q('[data-see]'); if (see) {
-    const u = U(see.dataset.see);
-    if (u && u.consent) { if (state.showRooms === u.id) state.showRooms = null; else { state.showRooms = u.id; u.access.unshift({when: simNow(), who: 'Administrador do edifício', what: 'Consulta das leituras do interior, ao abrigo do consentimento.'}); } }
-    refresh(['sel', 'rooms'], true); return;
+  /* Consultar leituras: pede o motivo no lugar, com o campo vazio e a proposta tirada do alerta ou do pedido à vista */
+  const cqb = q('[data-cq]'); if (cqb) {
+    const u = U(cqb.dataset.cq), b = basis(u); if (!b || !b.open) return;
+    state.consult = u.id; state.showRooms = null; state.cqTxt = '';
+    refresh(['sel'], true, () => { const m = $('#cq-m'); if (m) m.focus({preventScroll: true}); });
+    return;
   }
-  const cs = q('[data-consent]'); if (cs) {
-    const u = U(ME), k = cs.dataset.consent, when = simNow();
-    if (k === 'yes') { u.consent = {until: '31 jan 2027', purpose: 'verificação da ventilação'}; u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Autorização dada ao administrador, válida até 31 jan 2027.'}); }
-    if (k === 'no') { u.req = false; u.access.unshift({when, who: 'Inquilino', what: 'Pedido de acesso recusado.'}); }
-    if (k === 'revoke') { u.consent = null; u.access.unshift({when, who: 'Inquilino', what: 'Autorização retirada; o administrador deixou de ver as leituras.'}); }
-    refresh(['cs-block', 'acc-log', 'cs-line'], true); return;
+  /* Usar a proposta: passa o texto para o campo, que o administrador pode reescrever antes de abrir */
+  const cqp = q('[data-cqp]'); if (cqp) {
+    const b = basis(U(cqp.dataset.cqp)), m = $('#cq-m'), er = $('#cq-e'); if (!b || !m) return;
+    m.value = state.cqTxt = b.motive; m.removeAttribute('aria-invalid'); if (er) { er.hidden = true; er.textContent = ''; }
+    m.focus({preventScroll: true}); return;
   }
+  if (q('[data-cqx]')) { cancelConsult(); return; }
+  /* Fechar leituras: o detalhe volta a fechar; uma consulta nova pede outro motivo */
+  if (q('[data-see]')) { state.showRooms = null; refresh(['sel'], true, () => { const c = $('#sel [data-cq]'); if (c) c.focus({preventScroll: true}); }); return; }
   const od = q('[data-order]'); if (od) { const m = maint[+od.dataset.order]; alerts.push({id: Date.now(), pr: 'Média', unit: null, where: 'Manutenção', what: m.what, task: `Ordem criada a partir do plano, para ${dLong(nextOf(m))}.`, since: '1 dez 2026', done: false}); m.st = 'Ordem criada'; refresh(['mt-table', 'status', 'gantt'], true); navBadges(); return; }
-  const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out); state.fout = {id: u.id, lines: moveOut(u)}; u.occupied = false; u.since = ''; u.consent = null; u.req = false; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
-  const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); u.occupied = true; u.since = 'dez 2026'; u.req = true; state.fout = {id: u.id, lines: moveIn(u)}; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
+  const ot = q('[data-out]'); if (ot) { const u = U(ot.dataset.out); state.fout = {id: u.id, lines: moveOut(u)}; u.occupied = false; u.since = ''; u.past = (u.past || []).concat([{ate: simNow(), access: u.access}]); u.access = []; ['showRooms', 'consult'].forEach(k => { if (state[k] === u.id) state[k] = null; }); recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
+  const it = q('[data-in]'); if (it) { const u = U(it.dataset.in); u.occupied = true; u.since = 'dez 2026'; u.from = new Date(HOJE); state.fout = {id: u.id, lines: moveIn(u)}; recalc(); refresh(['fr-table', 'status'], true, () => { const h = $('#fout-h'); if (h) h.focus({preventScroll: true}); }); return; }
   const co = q('[data-close-out]'); if (co) { const id = state.fout && state.fout.id; state.fout = null; refresh(['fr-table'], true, () => { const b = id && $(`#main [data-out="${id}"], #main [data-in="${id}"]`); if (b) b.focus({preventScroll: true}); }); return; }
   const st = q('[data-step]'); if (st) { const s = st.dataset.step; setQ(s === 'now' ? Math.round(NOW_H * 4) : Math.round(hour * 4) + (+s), true); return; }
   const dl = q('[data-dl]'); if (dl) { withLoading(dl, () => { const f = fileFor(dl.dataset.dl); if (f) download(f[0], f[1], f[2]); }); return; }
@@ -2496,7 +2558,19 @@ document.addEventListener('click', e => {
     refresh(['ag-log', 'ag-out'], true);
   }
 });
+/* Abrir leituras: o motivo é obrigatório; a consulta entra no registo de acessos da fração, que o inquilino vê no ecrã da casa */
+function consultSubmit() {
+  const u = U(state.consult), b = basis(u), inp = $('#cq-m'), er = $('#cq-e'); if (!u || !inp) return;
+  if (!b || !b.open) { state.consult = null; refresh(['sel'], true); return; }
+  const m = inp.value.trim();
+  if (m.length < 10) { inp.setAttribute('aria-invalid', 'true'); er.textContent = 'Escreva o motivo, com pelo menos 10 caracteres.'; er.hidden = false; inp.focus({preventScroll: true}); return; }
+  u.access.unshift({when: simNow(), who: ADM, what: 'Consultou as leituras do interior.', why: m});
+  state.consult = null; state.cqTxt = ''; state.showRooms = u.id;
+  refresh(['sel', 'fr-table'], true, () => { const l = $('#sel [data-see]'); if (l) l.focus({preventScroll: true}); const s = $('#sel-say'); if (s) s.textContent = `Leituras do interior da fração ${u.id} abertas. Consulta registada.`; });
+}
+function cancelConsult() { state.consult = null; refresh(['sel'], true, () => { const c = $('#sel [data-cq]'); if (c) c.focus({preventScroll: true}); }); }
 document.addEventListener('submit', e => {
+  if (e.target.id === 'cq') { e.preventDefault(); consultSubmit(); return; }
   if (e.target.id !== 'cf') return; e.preventDefault();
   if (!validate()) return;
   const d = state.draft, n = recipients(d.to), when = simNow();
@@ -2515,7 +2589,9 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => {
-  const id = e.target.id; if (id !== 'ctt' && id !== 'ctb') return;
+  const id = e.target.id;
+  if (id === 'cq-m') { state.cqTxt = e.target.value; if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); const er = $('#cq-e'); if (er) { er.hidden = true; er.textContent = ''; } } return; }
+  if (id !== 'ctt' && id !== 'ctb') return;
   state.draft[id === 'ctt' ? 'title' : 'body'] = e.target.value;
   if (state.commMsg) { state.commMsg = ''; refresh(['cm-ok'], false); }
   $('#cprev').innerHTML = preview();
@@ -2523,6 +2599,7 @@ document.addEventListener('input', e => {
 document.addEventListener('toggle', e => { if (e.target && e.target.id === 'dx-ck') state.dx.open = e.target.open; }, true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
+  if (e.key === 'Escape' && e.target.id === 'cq-m') { cancelConsult(); return; }
   if (e.key === 'Escape' && role === 'admin' && state.unit && ['edificio', 'energia', 'fracoes'].includes(view()) && !(e.target.matches && e.target.matches('input,textarea,select'))) { clearUnit(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); return; }
   /* Lista de frações: setas para cima e para baixo mudam a escolha; Enter e Espaço escolhem */

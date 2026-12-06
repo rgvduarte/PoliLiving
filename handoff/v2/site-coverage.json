@@ -21,12 +21,28 @@
   "nota": "tempos medidos em SwiftShader não representam um aparelho real"
  },
  "resumo_v3": {
-  "aceite": 78,
+  "aceite": 84,
   "aceite com reservas": 22,
   "aceite, a confirmar em aparelho": 15,
-  "aceite, sem alteração na v3": 25,
+  "aceite, sem alteração na v3": 19,
   "em aberto": 3,
   "total": 143
+ },
+ "privacidade_v3": {
+  "data": "2026-12-06",
+  "decisao": "o cliente substitui o consentimento do inquilino: leituras do interior no servidor do edifício pela cláusula do contrato e anexo de dados; finalidade só manutenção e segurança; administrador vê estados, alertas e médias; detalhe só com alerta ativo ou pedido de manutenção na fração e motivo escrito; cada consulta registada e visível ao inquilino; acesso com prazo (30 dias na simulação); conservação pelo prazo do contrato",
+  "entradas_atualizadas": [
+   "P-ADM-edificio-causa-provavel",
+   "P-ADM-edificio-ver-leituras",
+   "P-ADM-fracoes",
+   "P-ADM-agente",
+   "P-NONE-login",
+   "P-INQ-casa-acessos",
+   "P-ADM-relatorios"
+  ],
+  "notas": "nas restantes entradas \"aceite, sem alteração na v3\" a frase \"código fora do 3D igual ao da v2 publicada\" refere-se ao código antes desta decisão; depois dela a plataforma muda também nas entradas acima e nas notas de rodapé de P-ADM-edificio-mais e P-ADM-energia-tabela; a landing muda só o texto da ficha Privacidade (\"Manutenção e segurança\", o mesmo número de palavras visíveis a 390 px)",
+  "verificado": "os comandos render.js e captura.js citados nas entradas atualizadas correram a 6 de dezembro de 2026 depois da alteração, todos sem erros de página; landing a 390 x 844 e 1440 x 900 sem erros, com a ficha Privacidade nova",
+  "revisao": "6 dez 2026, depois da revisão: 1.3 sem contradição depois da ordem de trabalho; motivo vazio com Usar a proposta; coluna Detalhe do interior; saída arquiva o registo e entrada ignora alertas anteriores; relatórios por fração sem leituras por divisão; notas de rodapé de Frações e Partilha solar; erros dos formulários com role alert"
  },
  "entradas": [
   {
@@ -299,40 +315,39 @@
    "rota": "plataforma.html#edificio",
    "perfil": "admin",
    "secao": "Detalhe da fração: causa provável e proposta",
-   "estado": "2.1 com alerta; com consentimento (causas confirmadas) e sem consentimento (por confirmar, botão Pedir acesso); causas verificadas abertas; ordem criada; mensagem enviada",
+   "estado": "2.1 com alerta: causas confirmadas com as leituras do quarto e o motivo (alerta ativo desde 25 nov); 3.2 só com os dados da VMC da casa; 1.3 só com os dados de comunicação e o consumo do piso, sem leituras do interior (texto igual antes e depois de criar a ordem); as causas da 2.1 e da 3.2 só aparecem com base dentro do prazo; causas verificadas abertas; ordem criada; mensagem enviada",
    "ativo_atual": "texto HTML (diag, dxHTML)",
-   "codigo": "docs/plataforma.html:1378-1454; docs/plataforma.html:1928-1947",
+   "codigo": "docs/plataforma.html:1944-2010 (diag e dxHTML)",
    "ativo_alvo": "sem alteração",
    "matriz": "TECH01, EXTRA",
    "captura": "privado/antes/plat-admin-1440-edificio-causas-mais.png; privado/antes/plat-consent-fluxo-2-admin-semconsent-causa.png; privado/antes/plat-consent-fluxo-3-admin-pedido.png",
    "seletor": "#sel .dx; #dx-ck",
    "tempo": "ao escolher 2.1 ou 3.2 ou 1.3",
    "notas": "Texto refere 'junta do painel junto ao quarto' e '3.1, por cima' da 2.1: validar contra a fachada real (quartos da T2 dão para a varanda, juntas do pré-fabricado estão nas empenas); 3.1 por cima mantém-se com qualquer mapa por piso.",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "texto HTML sem alteração",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
-   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto HTML; modelo de privacidade de 6 dez 2026 (leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento): o texto diz o motivo com que o assistente usou leituras do interior; sem botão Pedir acesso",
+   "evidencia_v3": "render.js a 1440 x 900 e captura.js no portátil (2x) e no telemóvel (3x): escolher 2.1, Consultar leituras, Abrir leituras; scroll 0/0 no portátil, 583/583 e 1423/1423 no telemóvel; sem erros (6 dez 2026). Fluxo completo (motivo curto recusado, Cancelar, Escape, Fechar leituras, 3.2 e 1.3, Criar ordem, Marcar resolvido) com o scroll igual antes e depois de cada ação. Revisão da mesma data: 1.3 diz \"Não precisou de leituras do interior.\" antes e depois de Criar ordem de trabalho; depois de Registar saída e Registar entrada na 2.1, o alerta de 25 nov já não abre o detalhe nem a causa com leituras do quarto",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,click:#flist [data-unit='2.1'],click:#sel [data-cq],click:#cq [data-cqp],click:#cq [type=submit],y500\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#flist [data-unit='2.1'],click:#sel [data-cq],click:#cq [data-cqp],click:#cq [type=submit],y500\""
   },
   {
    "id": "P-ADM-edificio-ver-leituras",
    "rota": "plataforma.html#edificio",
    "perfil": "admin",
-   "secao": "Leituras do interior (com consentimento)",
-   "estado": "2.1 sem alerta aberto e com consentimento: botão Ver leituras abre tabela e regista acesso",
+   "secao": "Leituras do interior (médias sempre; detalhe com alerta ou pedido e motivo)",
+   "estado": "fração com alerta ativo ou pedido de manutenção dentro do prazo de simulação (30 dias): Consultar leituras pede o motivo no lugar das ações, com o campo vazio e a proposta tirada do alerta ou do pedido à vista (só entra no campo com Usar a proposta), Abrir leituras regista o acesso e mostra a tabela, Fechar leituras volta ao botão; sem base: médias da casa e \"Detalhe por divisão fechado\" com o porquê",
    "ativo_atual": "tabela HTML por divisão",
-   "codigo": "docs/plataforma.html:1355-1357; docs/plataforma.html:1455; docs/plataforma.html:1958-1962",
+   "codigo": "docs/plataforma.html:1477-1490 (basis); docs/plataforma.html:1900-1935 (selDetail, cqForm, leitHTML); docs/plataforma.html:2519-2560 (eventos e consultSubmit)",
    "ativo_alvo": "sem alteração",
    "matriz": "TECH01",
    "captura": "privado/antes/plat-admin-1440-edificio-verleituras-est.png",
-   "seletor": "#sel [data-see]",
-   "tempo": "clique",
+   "seletor": "#sel [data-cq]; #cq; #sel [data-see]; #leit",
+   "tempo": "clique ou toque",
    "notas": "Nomes de divisão têm de existir na planta mestre do T2 (ver P-DADOS-T2P).",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "tabela HTML por divisão, só com consentimento do inquilino",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
-   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
+   "aceitacao": "aceite",
+   "ativo_v3": "tabela HTML por divisão, só com alerta ou pedido na fração e motivo escrito; cada consulta entra no registo de acessos da fração (modelo de privacidade de 6 dez 2026: leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento)",
+   "evidencia_v3": "render.js a 1440 x 900 e captura.js no portátil (2x) e no telemóvel (3x): escolher 2.1, Consultar leituras, Abrir leituras; scroll 0/0 no portátil, 583/583 e 1423/1423 no telemóvel; sem erros (6 dez 2026). Fluxo completo (motivo curto recusado, Cancelar, Escape, Fechar leituras, 3.2 e 1.3, Criar ordem, Marcar resolvido) com o scroll igual antes e depois de cada ação; tabela visível em y500 no portátil e em #leit no telemóvel. Revisão da mesma data: o motivo começa vazio; Enter com motivo curto mostra o erro em #cq-e (role alert) com o foco no campo; Usar a proposta preenche o campo e põe-lhe o foco; scroll igual antes e depois de cada ação no portátil e no telemóvel",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,click:#flist [data-unit='2.1'],click:#sel [data-cq],click:#cq [data-cqp],click:#cq [type=submit],y500\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#flist [data-unit='2.1'],click:#sel [data-cq],click:#cq [data-cqp],click:#cq [type=submit],y500\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 telemovel admin \"#edificio,tap:#flist [data-unit='2.1'],tap:#sel [data-cq],tap:#cq [data-cqp],tap:#cq [type=submit],ver:#leit\"",
+   "falta": "prazo de 30 dias é valor da simulação; no produto real o prazo de acesso e o de conservação vêm do contrato"
   },
   {
    "id": "P-ADM-edificio-mais",
@@ -351,7 +366,8 @@
    "ativo_v3": "SVG e HTML sem alteração",
    "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
    "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
-   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou",
+   "notas": "A 6 dez 2026 só mudou a nota de rodapé sobre as leituras do interior (modelo de privacidade novo)."
   },
   {
    "id": "P-ADM-energia-regua-hora",
@@ -387,7 +403,8 @@
    "aceitacao": "aceite, sem alteração na v3",
    "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
    "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "notas": "A 6 dez 2026 só mudou a nota de rodapé: o administrador vê o consumo de cada fração a cada 15 minutos, necessário para a partilha; o detalhe do interior só com alerta ou pedido e motivo escrito (modelo de privacidade novo)."
   },
   {
    "id": "P-ADM-energia-cascata",
@@ -534,17 +551,17 @@
    "rota": "plataforma.html#fracoes",
    "perfil": "admin",
    "secao": "Tabela de frações e detalhe",
-   "estado": "linha 1.2 escolhida com ações (Pedir acesso, Registar saída/entrada, relatório de saída)",
+   "estado": "linha escolhida com ações (Registar saída/entrada, relatório de saída) e número de acessos registados; coluna Detalhe do interior (Com motivo até ou Fechado); CSV com as colunas Acessos registados e Acessos arquivados de inquilinos anteriores; Registar saída arquiva o registo de acessos; Registar entrada ignora alertas e pedidos anteriores; nota de rodapé: nomes, contactos e contratos no sistema de contratos",
    "ativo_atual": "tabela HTML com tipo T1/T2, área e permilagem",
    "codigo": "docs/plataforma.html:1519-1535; docs/plataforma.html:1672-1682; docs/plataforma.html:1971-1973",
    "ativo_alvo": "sem alteração visual; tipo por id tem de coincidir com a tipologia real",
    "matriz": "T1, T2, EXTRA",
    "captura": "privado/antes/plat-admin-1440-fracoes.png; privado/antes/plat-admin-1440-fracoes-sel12.png",
    "seletor": "#fr-table .rowbtn",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
+   "aceitacao": "aceite",
+   "ativo_v3": "HTML gerado, sem 3D; modelo de privacidade de 6 dez 2026 (leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento): sem botão Pedir acesso",
+   "evidencia_v3": "render.js nas vistas energia, frações e assistente a 1440 x 900: sem erros; fluxo completo: depois de Abrir leituras a coluna da 2.1 e o CSV fracoes.csv contam o novo acesso (6 dez 2026). Revisão da mesma data: Registar saída na 2.1 deixa 2 acessos arquivados no CSV; Registar entrada mostra Fechado",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"energia,fracoes,agente\""
   },
   {
    "id": "P-ADM-agente",
@@ -558,10 +575,10 @@
    "matriz": "TECH01",
    "captura": "privado/antes/plat-admin-1440-agente.png",
    "seletor": "#run",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
+   "aceitacao": "aceite",
+   "ativo_v3": "HTML gerado, sem 3D; escada de permissões com \"Leituras do interior das casas: Só com alerta ou pedido\"; Mais: o relatório de cada fração usa contadores, médias e alertas e só é entregue a essa fração (modelo de privacidade de 6 dez 2026: leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento)",
+   "evidencia_v3": "render.js nas vistas energia, frações e assistente a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"energia,fracoes,agente\""
   },
   {
    "id": "P-ADM-relatorios",
@@ -578,7 +595,8 @@
    "aceitacao": "aceite, sem alteração na v3",
    "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
    "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "notas": "A 6 dez 2026 a frase da humidade do relatório por fração passou a vir dos alertas (\"Sem alertas de humidade em novembro.\"), sem leituras por divisão, nas 4 línguas (modelo de privacidade novo)."
   },
   {
    "id": "P-NONE-login",
@@ -592,10 +610,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-none-1440-login.png; privado/antes/plat-none-390-login.png",
    "seletor": "#login [data-role]",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "cartão HTML com logótipo e dois perfis; o toque cedo no perfil marca aria-busy e data-cedo enquanto o 3D monta",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js da escolha de perfil a 390 x 844: sem erros",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 none \"y0\""
+   "aceitacao": "aceite",
+   "ativo_v3": "cartão HTML com logótipo e dois perfis; o toque cedo no perfil marca aria-busy e data-cedo enquanto o 3D monta; descrição do administrador: detalhe das casas só com alerta ou pedido, e motivo registado (modelo de privacidade de 6 dez 2026: leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento)",
+   "evidencia_v3": "render.js da escolha de perfil a 390 x 844 e a 1440 x 900: sem erros; a descrição do administrador cabe no cartão a 390 px (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 none \"y0\"; render.js ../../docs plataforma.html /tmp/v3 1440 900 none \"y0\""
   },
   {
    "id": "P-INQ-casa-corte3d",
@@ -730,21 +748,20 @@
    "id": "P-INQ-casa-acessos",
    "rota": "plataforma.html#casa",
    "perfil": "tenant",
-   "secao": "Mais: acessos às leituras (consentimento)",
-   "estado": "autorizado (inicial), retirado, pedido do administrador com Autorizar/Recusar, recusado, autorizado até 31 jan 2027",
+   "secao": "Mais: acessos às leituras (regra do contrato e registo)",
+   "estado": "regra do contrato numa frase; registo de acessos com quem, quando, o quê e motivo; Transferir cópia dos seus dados (CSV); sem botões de autorizar ou retirar",
    "ativo_atual": "texto, botões e registo HTML",
-   "codigo": "docs/plataforma.html:1549-1553; docs/plataforma.html:1560-1565; docs/plataforma.html:1963-1969",
+   "codigo": "docs/plataforma.html:2106-2120 (csLine, RULE, accLog); docs/plataforma.html:2280 (secção Acessos às leituras); docs/plataforma.html:1452-1457 (cópia em CSV)",
    "ativo_alvo": "sem alteração",
    "matriz": "TECH01",
    "captura": "privado/antes/plat-tenant-1440-casa-mais.png; privado/antes/plat-consent-fluxo-1-tenant-retirado.png; privado/antes/plat-consent-fluxo-4-tenant-pedido-simnao.png; privado/antes/plat-consent-fluxo-5-tenant-recusado.png; privado/antes/plat-consent-sim-tenant-autorizado.png",
-   "seletor": "#acessos [data-consent]",
+   "seletor": "#cs-line [data-open]; #acessos; [data-dl=\"copia-casa\"]",
    "tempo": "clique",
-   "notas": "Fluxo cruzado: retirar (inquilino), Pedir acesso (administrador), Autorizar/Recusar (inquilino) na mesma sessão.",
-   "aceitacao": "aceite, sem alteração na v3",
-   "ativo_v3": "texto, botões e registo HTML sem alteração",
-   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
-   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\"",
-   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
+   "notas": "Fluxo cruzado: a consulta do administrador na 2.1 (com motivo) aparece no topo do registo da casa do inquilino na mesma sessão. A nota final separa a finalidade de \"Não há sensores de movimento.\" em duas frases.",
+   "aceitacao": "aceite",
+   "ativo_v3": "texto, registo e botão de cópia em HTML (modelo de privacidade de 6 dez 2026: leituras no servidor do edifício pela cláusula do contrato; detalhe só com alerta ou pedido de manutenção na fração e motivo escrito; registo de acessos visto pelo inquilino; sem botão de consentimento)",
+   "evidencia_v3": "render.js nas 5 vistas do inquilino a 390 x 844, com Ver 2 acessos: sem erros; captura.js no telemóvel (3x): Ver 2 acessos abre Mais e leva ao registo (scroll 310 para 733, a ligação é uma âncora); fluxo cruzado e CSV da cópia conferidos (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,click:#cs-line [data-open],t-energia,t-edificio,avisos,t-relatorio\"; captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,ver:#cs-line,tap:#cs-line [data-open]\""
   },
   {
    "id": "P-INQ-casa-texto",
