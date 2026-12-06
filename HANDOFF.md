@@ -29,7 +29,13 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 - Nunca escrever "Vigobloco": dizer "pré-fabricado". Escrever sempre "Baupanel".
 - Nunca nomear no produto ferramentas, skills, assistentes de IA ou repositórios usados para o construir. O único crédito permitido é "Dados meteorológicos: Open-Meteo".
 - Português europeu, sem travessões nem duplo hífen. Valores sem IVA com a nota "Acresce IVA à taxa em vigor." onde aparecem valores.
-- Proteção de dados: o administrador vê estados e alertas das frações; as leituras do interior de uma casa só com consentimento do inquilino, com prazo e registo de acessos.
+- Proteção de dados (decisão do cliente a 6 de dezembro de 2026; substitui a regra anterior, em que o administrador só via as leituras do interior com o consentimento do inquilino):
+  - As leituras do interior de cada casa (temperatura, humidade, CO2 do quarto, fuga de água, filtro da VMC, energia da fração) vão para o servidor do edifício. Base: cláusula no contrato de arrendamento, com um anexo de informação sobre dados pessoais e finalidade fechada: manutenção e segurança do edifício (humidade e condensação, ventilação, fugas de água, filtro da VMC, avarias de sensores, energia e repartição solar). Nunca para controlar ocupação, presença ou hábitos do inquilino; não há sensores de movimento.
+  - O administrador vê sempre estados, alertas e médias de cada fração. O detalhe das leituras do interior de uma fração só abre quando há um alerta ativo ou um pedido de manutenção nessa fração, com um motivo escrito; o acesso dura um prazo limitado ligado ao alerta ou ao pedido (a plataforma simulada usa 30 dias, marcado como valor de simulação). O prazo de conservação dos dados fica definido no contrato.
+  - Cada consulta fica registada (quem, quando, motivo). O inquilino vê tudo da sua casa e o registo de acessos no ecrã da casa, e pode pedir uma cópia dos seus dados. Não há botão de dar ou retirar consentimento.
+  - O assistente local só usa as leituras do interior de uma fração com alerta ativo ou pedido de manutenção nessa fração, e diz o motivo. Exceção, a confirmar com o cliente: os textos e relatórios para o próprio inquilino, entregues só a essa fração, usam contadores, médias e alertas, sem essa base; a regra do alerta ou pedido fica para o que serve a administração.
+  - O filtro da VMC (vida restante) conta como estado de equipamento e o consumo de cada fração a cada 15 minutos serve a partilha solar: o administrador vê os dois sempre. O detalhe que depende de base é o das divisões.
+  - Entre inquilinos a separação é total: os dados de uma fração nunca chegam a outra. Solução técnica em `handoff/docs/deployment-home-assistant.md`, secção 7.
 - Na plataforma, escolher uma fração ou mudar a hora atualiza no lugar, sem a página saltar para o topo. Em ecrãs tácteis o 3D não se arrasta: roda sozinho e a lista é o comando.
 
 ## Como verificar uma alteração
@@ -61,7 +67,7 @@ Cada entrada de `handoff/v2/site-coverage.json` tem a aceitação da v3, a evid�
 
 ## Versão 3: o 3D realista
 
-O ramo `gd/site-v3-realista` muda o 3D das duas páginas e o que o acompanha: cartazes, avisos de "indicativo" junto ao modelo, mensagens sem WebGL ou sem JavaScript. Na plataforma mudam também a disposição com o telemóvel deitado e o toque no perfil antes de a página acabar de carregar. Os textos das secções da landing e as vistas da plataforma sem 3D ficam iguais à v2 publicada.
+O ramo `gd/site-v3-realista` muda o 3D das duas páginas e o que o acompanha: cartazes, avisos de "indicativo" junto ao modelo, mensagens sem WebGL ou sem JavaScript. Na plataforma mudam também a disposição com o telemóvel deitado e o toque no perfil antes de a página acabar de carregar. Os textos das secções da landing e as vistas da plataforma sem 3D ficam iguais à v2 publicada, salvo o modelo de privacidade de 6 de dezembro de 2026 (ver Proteção de dados): a ficha Privacidade da landing e, na plataforma, o detalhe da fração, a vista Frações e os relatórios de entrada e saída, o assistente local, a escolha de perfil, os acessos no ecrã da casa, as notas de rodapé do Estado e da Partilha solar e a frase da humidade no relatório de cada fração.
 
 - Forma e aspeto separados. A forma sai de `docs/geometria.js` (`POLI_GEO`, 433 caixas com ids estáveis, nos grupos estrutura, fachada, núcleo, interior, cobertura, pv e exterior). O aspeto sai de `docs/materiais.js` (`POLI_MAT`, versão 1.1): materiais de parede, painel, rede e alumínio, céu e sol, chão e relva, plano de corte, rede lisa ao longe, resolução e anti-serrilhado. Não desenhar caixas nem materiais à parte nas páginas; a documentação de cada função está no topo de cada módulo.
 - Luz. Céu de ambiente gerado no próprio navegador e sol com direção e sombras. Na landing o sol está fixo (azimute 135, elevação 48; 85 no corte); na plataforma segue a hora simulada e a posição de Pombal, e de noite fica só a luz do céu. O norte não está no projeto: o código usa `NORTE = 0` (entrada virada a sul) até haver confirmação.
@@ -87,14 +93,14 @@ Grava em `docs/img/v2/` 44 ficheiros: 36 cartazes dos passos (6 passos, claro e 
 
 ## Medidas da v3
 
-Medidas a 6 de dezembro de 2026 sobre a árvore de trabalho do ramo `gd/site-v3-realista`, com Chromium 158 (Playwright 1.63) e WebGL por software (SwiftShader, ANGLE sobre Vulkan) num Xeon de 2,3 GHz com 4 núcleos virtuais. Os tempos não representam um aparelho real; servem para comparar versões na mesma máquina.
+Medidas a 6 de dezembro de 2026 sobre a árvore de trabalho do ramo `gd/site-v3-realista` (tamanhos de `index.html`, `plataforma.html` e `docs/` medidos de novo depois do modelo de privacidade), com Chromium 158 (Playwright 1.63) e WebGL por software (SwiftShader, ANGLE sobre Vulkan) num Xeon de 2,3 GHz com 4 núcleos virtuais. Os tempos não representam um aparelho real; servem para comparar versões na mesma máquina.
 
 Tamanho dos recursos, em bytes (gzip -9 entre parênteses):
 
 | Ficheiro | v3 | v2 publicada |
 | --- | --- | --- |
-| `index.html` | 142 219 (40 277) | 166 632 (43 214) |
-| `plataforma.html` | 202 767 (67 167) | 178 335 (57 703) |
+| `index.html` | 142 241 (40 283) | 166 632 (43 214) |
+| `plataforma.html` | 211 625 (70 271) | 178 335 (57 703) |
 | `geometria.js` | 48 025 (13 191) | 31 952 (8 760) |
 | `materiais.js` | 89 749 (30 043) | não existia |
 | three r128, `three.min.js` | 603 445 (148 737) | igual |
@@ -102,9 +108,9 @@ Tamanho dos recursos, em bytes (gzip -9 entre parênteses):
 | `OrbitControls.js` (só a plataforma) | 26 375 (5 396) | igual |
 | Aileron 400, 600 e 700 | 17 044, 18 008 e 18 204 | igual |
 | Cartazes `docs/img/v2/` (44) | 1 888 972 (720: 311 166; 1280: 651 342; 1600: 926 464) | não existiam |
-| Pasta `docs/` (`du -sb docs`) | 2 587 726 | 592 913 |
+| Pasta `docs/` (`du -sb docs`) | 2 596 606 | 592 913 |
 
-- Primeira carga, comprimida e sem imagens: landing 331 179 bytes (HTML, dois módulos, três bibliotecas e três fontes) mais o esboço da capa (20 a 55 kB conforme a largura); plataforma 317 790 bytes.
+- Primeira carga, comprimida e sem imagens: landing 331 185 bytes (HTML, dois módulos, três bibliotecas e três fontes) mais o esboço da capa (20 a 55 kB conforme a largura); plataforma 320 894 bytes.
 - O maior cartaz é `passo-5-escuro-1600.webp` (79 496 bytes). Ficam publicados sem uso `Aileron-300.woff2` (17 748) e `archivo-wdth.woff2` (90 104): retirá-los é decisão do cliente.
 - Palavras visíveis na landing a 390 px: 298 (v2 publicada: 296; orçamento 300).
 
@@ -166,3 +172,8 @@ Só o cliente ou o projeto as resolvem. Até lá, o site marca como indicativo o
 - Casa do inquilino: a etiqueta "Quarto" fica por cima da cama em algumas vistas; cada troca entre "A minha casa" e "O edifício" cria um contexto WebGL novo.
 - Etiquetas soltas e encaixe inverso lento (3,5 a 6,5 s) vistos só em SwiftShader: confirmar em aparelho real, com a fluidez de todas as transições e da rotação.
 - Apresentação e documento de estratégia já não nomeiam a Vigobloco (decisão do cliente a 3 de dezembro de 2026).
+- Privacidade (6 de dezembro de 2026): a cláusula de dados, o anexo de informação, o prazo de acesso ao detalhe e o prazo de conservação têm de ser redigidos com o jurídico; os 30 dias da plataforma são valor de simulação. Na simulação, "pedido de manutenção" é uma ordem de trabalho em aberto dessa fração.
+- Privacidade: no Home Assistant, a regra de o administrador só abrir o detalhe com alerta ou pedido é de procedimento (botão, motivo e registo); a separação entre inquilinos é técnica (MQTT com uma conta por fração). Confirmar no servidor real o utilizador interno do Mosquitto e o `context.user_id` no registo.
+- Privacidade: a vista Partilha solar mostra o consumo de cada fração a cada 15 minutos, necessário para a repartição, e a nota da vista di-lo; confirmar com o jurídico se esse detalhe fica na finalidade ou se o administrador deve ver só totais diários.
+- Privacidade, decisões do cliente: (1) se qualquer ordem de trabalho da fração abre o detalhe do interior (hoje sim, mesmo a da ligação do contador da 1.3) ou só as de humidade, ventilação, água e VMC; (2) a exceção dos textos e relatórios para o próprio inquilino (ver Proteção de dados); (3) "Cada consulta fica registada" vale para a plataforma, mas para as contas de administração do Home Assistant é garantia de procedimento e auditoria: dizê-lo no anexo do contrato ou escrever "Cada consulta pela plataforma fica registada"; (4) o motivo da consulta começa vazio e a proposta tirada do alerta ou do pedido só entra com "Usar a proposta"; em alternativa, marcar no registo que o motivo é a proposta automática.
+- Privacidade, na simulação: "Registar saída" arquiva o registo de acessos do inquilino que sai (CSV das frações, coluna "Acessos arquivados de inquilinos anteriores") e "Registar entrada" ignora alertas e pedidos anteriores à entrada. No servidor real, o procedimento de saída e entrada está no guia de instalação, secção 7, ponto 6.

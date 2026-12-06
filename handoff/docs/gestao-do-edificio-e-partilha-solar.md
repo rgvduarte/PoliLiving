@@ -2,14 +2,16 @@
 
 Dec 1, 2026 · @Gonçalo Duarte
 
+Atualizado a 6 de dezembro de 2026: novo modelo de proteção de dados (decisão do cliente), na secção Duas vistas, dados separados.
+
 ## Resumo
 
 O edifício produz energia solar como um todo e reparte-a automaticamente pelas frações segundo a permilagem: um T2 recebe mais do que um T1, na proporção da sua área. O que nenhuma fração consegue usar é vendido à rede como um só produtor, e essa receita entra num fundo do edifício para pinturas, reparações e obras.
 
 A mesma plataforma tem duas vistas com dados separados:
 
-- **Administrador do edifício:** vê o edifício inteiro, a energia, o fundo e os alertas. Das frações vê apenas estados e alertas, não o que se passa dentro de cada casa.
-- **Inquilino:** vê o detalhe da sua casa, a sua quota solar e a sua poupança, e os números globais do edifício. Nunca vê dados de outra fração.
+- **Administrador do edifício:** vê o edifício inteiro, a energia, o fundo e os alertas. Das frações vê estados, alertas e médias; o detalhe das leituras de uma casa só abre com um alerta ativo ou um pedido de manutenção nessa fração, com um motivo escrito que fica registado.
+- **Inquilino:** vê tudo da sua casa, a sua quota solar e a sua poupança, os números globais do edifício e o registo de quem consultou as leituras da casa. Nunca vê dados de outra fração.
 
 Tudo corre num servidor local no edifício. A regra de partilha é uma só e é igual para todos: cada um sabe quanto recebe e porquê.
 
@@ -17,7 +19,7 @@ A partilha automática por permilagem e a venda do excedente dependem do regime 
 
 ## Duas vistas, dados separados
 
-Cada pessoa vê o que precisa para o seu papel e nada mais. A separação é feita no servidor do edifício, não no ecrã: os dados de uma fração nunca chegam à vista de outra pessoa.
+Cada pessoa vê o que precisa para o seu papel e nada mais. A separação é feita no servidor do edifício, não no ecrã: os dados de uma fração nunca chegam ao ecrã de outra fração.
 
 | Informação | Administrador do edifício | Inquilino |
 | --- | --- | --- |
@@ -25,20 +27,25 @@ Cada pessoa vê o que precisa para o seu papel e nada mais. A separação é fei
 | Fundo do edifício: receita e despesas | Sim | Sim, saldo e utilização |
 | Envolvente e estrutura (cobertura, juntas, painéis) | Sim | Estado geral |
 | Equipamentos comuns (elevador, VMC, bombas de calor, inversor) | Sim | Avisos que o afetam |
-| Energia da fração: consumo, quota solar, poupança | Totais para faturação e partilha | Sim, a sua fração |
-| Sensores dentro da casa (humidade, CO2, temperatura por divisão) | Só o estado e o alerta (normal, aviso) | Sim, a sua fração |
-| Leituras detalhadas de uma casa com alerta | Só com consentimento do inquilino, por tempo limitado | Sim |
+| Energia da fração: consumo, quota solar, poupança | Consumo a cada 15 minutos e totais, necessários para a partilha e a faturação (a confirmar com o jurídico se basta o total diário) | Sim, a sua fração |
+| Sensores dentro da casa (humidade, CO2, temperatura por divisão, fuga de água, filtro da VMC) | Estado, alerta e médias da fração; o estado do filtro da VMC (vida restante), que serve o plano de manutenção | Sim, a sua fração |
+| Leituras detalhadas de uma casa | Só com alerta ativo ou pedido de manutenção nessa fração, com motivo escrito e por prazo limitado | Sim, e o registo de cada consulta |
 | Dados de outras frações | Não aplicável | Nunca |
 
-Regras de proteção de dados aplicadas:
+Regras de proteção de dados aplicadas (decisão do cliente a 6 de dezembro de 2026; substitui o modelo anterior, em que o detalhe de uma casa dependia do consentimento do inquilino, pedido na plataforma):
 
-- **Minimização:** o administrador recebe estados e alertas, não leituras contínuas de dentro das casas.
-- **Consentimento:** o acesso ao detalhe de uma casa é pedido ao inquilino na plataforma e fica registado, com prazo.
+- **Base e finalidade:** as leituras do interior de cada casa (temperatura, humidade, CO2 do quarto, fuga de água, filtro da VMC, energia da fração) vão para o servidor do edifício ao abrigo de uma cláusula do contrato de arrendamento, com um anexo de informação sobre dados pessoais. A finalidade é fechada: manutenção e segurança do edifício (humidade e condensação, ventilação, fugas de água, filtro da VMC, avarias de sensores, energia e repartição solar).
+- **Nunca para vigiar:** os dados nunca servem para controlar a ocupação, a presença ou os hábitos do inquilino. Não há sensores de movimento.
+- **Minimização:** o administrador vê sempre estados, alertas e médias de cada fração, não as leituras por divisão.
+- **Detalhe só com motivo:** o detalhe das leituras do interior de uma fração abre-se quando há um alerta ativo nessa fração ou um pedido de manutenção, com um motivo escrito. O acesso dura um prazo limitado, ligado ao alerta ou ao pedido; a plataforma simulada usa 30 dias como valor de simulação.
+- **Registo de acessos:** cada consulta fica registada (quem, quando, motivo) e o inquilino vê esse registo no ecrã da casa. Não há botão de dar ou retirar consentimento: o ecrã explica a regra do contrato e mostra o registo.
+- **Direitos do inquilino:** vê tudo da sua casa e pode pedir uma cópia dos seus dados.
+- **Assistente local:** usa as leituras do interior de uma fração só quando há um alerta ativo ou um pedido de manutenção nessa fração, e diz qual foi o motivo. Exceção, a confirmar com o cliente: os textos e relatórios para o próprio inquilino, entregues só a essa fração, usam contadores, médias e alertas, sem precisar dessa base.
+- **Separação entre inquilinos:** total. Os dados de uma fração nunca chegam a outra; os ecrãs das casas não têm conta no servidor de gestão e cada um lê só o tópico da sua fração (ver o guia de instalação, secção 7).
 - **Dados no edifício:** as leituras ficam no servidor local. Para fora sai apenas o necessário: os totais de energia para a repartição e alertas.
-- **Registo de acessos:** quem viu o quê e quando fica guardado e pode ser consultado pelo inquilino.
-- **Contrato:** a recolha de dados e as suas finalidades constam do contrato de arrendamento.
+- **Conservação:** o prazo de conservação dos dados fica definido no contrato.
 
-O inquilino vê tudo num ecrã dentro da casa ou no telemóvel. O administrador usa a plataforma de gestão.
+O inquilino vê tudo num ecrã dentro da casa; o acesso pelo telemóvel fica para uma fase seguinte, sem quebrar a separação entre frações (guia de instalação, secção 7). O administrador usa a plataforma de gestão.
 
 ## Partilha da energia solar por permilagem
 
@@ -119,7 +126,7 @@ Tudo assenta em peças correntes e num servidor local no edifício. A partilha c
 | Servidor local (Home Assistant) | Recolhe dados, calcula a partilha, guarda o histórico, separa as vistas |
 | Comando das bombas de calor de AQS (Modbus) | Aquece os depósitos quando há sobra |
 | Plataforma, vista administrador | Edifício, energia, fundo, alertas, ordens de trabalho, comunicações |
-| Plataforma, vista inquilino | Ecrã na casa e telemóvel: a sua casa, a sua quota, o edifício, o tempo e a agenda de Pombal |
+| Plataforma, vista inquilino | Ecrã na casa: a sua casa, a sua quota, o edifício, o tempo e a agenda de Pombal (telemóvel numa fase seguinte) |
 | Agente local (modelo de linguagem aberto) | Relatório mensal de cada fração com a partilha explicada, resumos para o administrador |
 
 O cálculo corre a cada 15 minutos: lê a produção e os consumos, aplica a regra de partilha, liga a AQS onde há sobra e regista o que foi vendido. No fim do mês, cada fração recebe o seu extrato: solar recebido, energia da rede, poupança e contributo para o fundo.
@@ -131,4 +138,4 @@ O cálculo corre a cada 15 minutos: lê a produção e os consumos, aplica a reg
 - [ ] Quem é a entidade gestora do autoconsumo coletivo.
 - [ ] Quem detém a instalação fotovoltaica e o contrato de venda.
 - [ ] Regras de uso do fundo e quem as aprova.
-- [ ] Texto de consentimento e cláusula de dados no contrato de arrendamento.
+- [ ] Cláusula de dados e anexo de informação sobre dados pessoais no contrato de arrendamento, com a finalidade fechada, o prazo de acesso ao detalhe e o prazo de conservação (o modelo foi decidido a 6 de dezembro de 2026; a redação fica com o jurídico).
