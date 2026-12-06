@@ -1,12 +1,12 @@
 # PoliLiving: guia de instalação em Home Assistant
 
-3 de dezembro de 2026. Versão de referência: Home Assistant 2026.11 em Home Assistant OS; tudo o que aqui se descreve existe desde 2026.10. Em versões anteriores, "Ferramentas" chamava-se "Ferramentas de programador" (até 2026.8) e as "Apps" "add-ons" (até 2026.2).
+3 de dezembro de 2026; secções 1, 2, 5, 6, 7, 8 e 10 revistas a 6 de dezembro de 2026 para o novo modelo de proteção de dados (decisão do cliente). Versão de referência: Home Assistant 2026.11 em Home Assistant OS; tudo o que aqui se descreve existe desde 2026.10. Em versões anteriores, "Ferramentas" chamava-se "Ferramentas de programador" (até 2026.8) e as "Apps" "add-ons" (até 2026.2).
 
 Este guia liga cada vista da plataforma simulada (`docs/plataforma.html`) a uma configuração real para o edifício de Pombal: 16 frações, quatro por piso, pisos 0 a 3, dois T1 e dois T2 por piso, cerca de 38 kWp na cobertura.
 
 ## 1. Arquitetura
 
-Um servidor no edifício corre o Home Assistant OS. Para fora saem só os totais de energia para a repartição e os alertas. Tempo em Pombal pela integração `open_meteo`; agenda e plano de manutenção em `local_calendar`; alertas e ordens de trabalho em `local_todo`.
+Um servidor no edifício corre o Home Assistant OS. As leituras do interior de cada casa chegam a este servidor ao abrigo da cláusula de dados do contrato de arrendamento (secção 7). Para fora saem só os totais de energia para a repartição e os alertas. Tempo em Pombal pela integração `open_meteo`; agenda e plano de manutenção em `local_calendar`; alertas e ordens de trabalho em `local_todo`.
 
 | Origem | Como chega | Integração |
 | --- | --- | --- |
@@ -36,7 +36,10 @@ Nomes, com a fração 2.1 como exemplo; produção, partes comuns e AQS seguem o
 | `sensor.fracao_2_1_energia_15min`, `_mes`, `_ano` | Contadores de 15 minutos, mensal e anual |
 | `sensor.fracao_2_1_solar_15min`, `_rede_15min`, `_sobra_15min`, `_solar_dia` | Resultado da partilha |
 | `binary_sensor.fracao_2_1_aviso` | Estado da fração (normal, aviso), ver secção 6 |
-| `input_boolean.fracao_2_1_consentimento`, `_pedido_acesso` | Autorização do inquilino às leituras do interior; pedido do administrador |
+| `sensor.fracao_2_1_temperatura_media`, `_humidade_media` | Médias da casa (auxiliar `min_max`, tipo média, sobre as divisões): as leituras do interior que a administração vê sempre |
+| `input_boolean.fracao_2_1_alerta`, `input_boolean.fracao_2_1_pedido` | Alerta aberto (ligado ao criar o item em "Alertas", desligado quando a fração deixa de ter alertas abertos) e pedido de manutenção (ordem de trabalho aberta), ver secções 6 e 7 |
+| `binary_sensor.fracao_2_1_base` | Base para abrir o detalhe do interior: alerta ou pedido ligado, ver secção 7 |
+| `input_datetime.fracao_2_1_base_ate`, `input_boolean.fracao_2_1_detalhe` | Fim do prazo de acesso ao detalhe; detalhe aberto durante uma sessão curta depois de uma consulta com motivo |
 
 ## 3. Energia a 15 minutos
 
@@ -100,41 +103,22 @@ A integração publica, por fração, `solar_15min`, `rede_15min` e `sobra_15min
 
 ## 5. Painéis
 
-Três painéis, vistas `sections`, cartões `tile`, `distribution`, `todo-list`, `calendar`, `markdown` e de energia.
+Um painel do Home Assistant para a administração, `painel-admin`, com vistas `sections` e cartões `tile`, `distribution`, `todo-list`, `calendar`, `markdown` e de energia. Os ecrãs das casas e o da entrada não são painéis do Home Assistant: são uma página fixa que lê o Mosquitto (secção 7).
 
 | Vista da plataforma | Painel | Conteúdo |
 | --- | --- | --- |
 | Estado do edifício | `painel-admin`, uma secção por piso | Um `tile` por fração com `binary_sensor.fracao_x_aviso`; `tile` da envolvente |
 | Partilha solar | `painel-admin` | `energy-solar-graph`, `energy-devices-graph`, `distribution` com os cinco destinos da produção |
 | Fundo do edifício | `painel-admin` | `input_number.fundo_saldo` e `markdown`; a contabilidade fica fora do Home Assistant |
-| Alertas | `painel-admin` | `todo-list` da lista "Alertas" |
+| Alertas | `painel-admin` | `todo-list` da lista "Alertas"; resolver um item desliga a base da fração quando ela fica sem alertas abertos (secção 6) |
 | Manutenção | `painel-admin` | `calendar` do calendário "Manutenção"; botão que cria item em "Ordens de trabalho" |
 | Comunicações | `painel-admin` | Um `input_text` por destino (todos, piso, fração) e script de envio |
-| Frações | `painel-admin` | Ocupação (`input_boolean`), estado do consentimento, ligação à área |
+| Frações | `painel-admin` | Ocupação (`input_boolean`), base de consulta (`binary_sensor.fracao_x_base`), ligação à área |
 | Assistente local, Relatórios | `painel-admin` | `logbook` dos scripts da noite; `markdown` dos contadores mensais e anuais |
-| A minha casa, A minha energia, Relatório | `painel-casa`, secção da fração | `tile` por divisão e filtro da VMC, bloco de consentimento, `sensor.fracao_x_solar_dia`, extrato em `markdown` |
-| O edifício, Avisos | `painel-casa` e `painel-entrada` | Totais do edifício, `energy-distribution`, saldo do fundo, `markdown` com os `input_text` do destino |
+| A minha casa, A minha energia, Relatório | Página do ecrã da casa, fora do Home Assistant | Leituras por divisão e filtro da VMC de `fracao/2_1/leituras`, regra do contrato e registo de acessos de `fracao/2_1/acessos/#`, cópia dos dados de `fracao/2_1/copia`, solar do dia, extrato e relatório de `fracao/2_1/relatorio` |
+| O edifício, Avisos | Página do ecrã da casa e do ecrã da entrada | Totais do edifício, saldo do fundo e avisos comuns de `edificio/#`; avisos de uma fração em `fracao/2_1/avisos` |
 
-Ecrã da entrada: utilizador não administrador próprio, navegador em modo quiosque, barra lateral oculta no perfil. Ecrãs das casas: um só `painel-casa`, uma secção por fração, visível apenas ao utilizador dessa fração.
-
-```yaml
-# painel-casa, uma secção por fração
-type: sections
-sections:
-  - type: grid
-    visibility:
-      - condition: user
-        users:
-          - 6b1f3c2e9d8a4f0b9c7e5d3a1b2c4d6e   # utilizador "Fração 2.1"
-    cards:
-      - type: heading
-        heading: Fração 2.1
-      - type: tile
-        entity: sensor.fracao_2_1_solar_dia
-        name: Sol hoje
-      - type: tile
-        entity: sensor.fracao_2_1_quarto_humidade
-```
+Ecrãs das casas e da entrada: página fixa instalada no próprio tablet, navegador em modo quiosque, sem conta no Home Assistant. Uma conta não administradora não separa frações, mesmo com a secção visível só a esse utilizador: lê qualquer entidade pelo histórico ou pela API. A ligação, o tópico de cada ecrã e a rede estão na secção 7.
 
 ## 6. Alertas
 
@@ -179,19 +163,197 @@ actions:
   - action: notify.mobile_app_administrador
     data:
       message: "{{ trigger.to_state.name }} acima de 1200 ppm há 30 minutos."
+  - action: input_boolean.turn_on
+    target:
+      entity_id: >-
+        input_boolean.fracao_{{ trigger.entity_id.split('_')[1] }}_{{ trigger.entity_id.split('_')[2] }}_alerta
 ```
 
 Uma automação por tipo de alerta, com a lista de entidades, `trigger.to_state.name` no texto e `mode: queued`: dois sensores a cruzar o limiar juntos, ou logo após um reinício, criam os dois itens; em `single` o segundo perdia-se.
 
-`binary_sensor.fracao_2_1_aviso`, o estado da fração no `painel-admin`, é um auxiliar `group` de sensores binários (qualquer ligado) sobre auxiliares `threshold` da humidade (75), CO2 (1200) e filtro (15).
+`binary_sensor.fracao_2_1_aviso`, o estado da fração no `painel-admin`, é um auxiliar `group` de sensores binários (qualquer ligado) sobre auxiliares `threshold` da humidade (75), CO2 (1200) e filtro (15). Segue o valor do momento: liga e desliga com a leitura, por isso não serve de base para abrir o detalhe do interior.
 
-## 7. Consentimento e separação de dados
+A base é o alerta aberto. Cada automação de alerta de uma fração liga `input_boolean.fracao_x_alerta` no mesmo passo em que cria o item, como no exemplo acima; o nome de cada sensor de uma fração começa por "Fração 2.1", para o item o levar. O auxiliar fica ligado enquanto houver um item aberto dessa fração na lista "Alertas", resolva-se o item pelo cartão `todo-list` ou por um script:
 
-Utilizadores: um administrador, um não administrador por fração e um para o ecrã da entrada. O `painel-admin` fica marcado "Só administradores"; o `painel-casa` usa a visibilidade por utilizador da secção 5.
+```yaml
+alias: Base de consulta, alertas resolvidos
+mode: queued
+triggers:
+  - trigger: state
+    entity_id: todo.alertas
+actions:
+  - action: todo.get_items
+    target:
+      entity_id: todo.alertas
+    data:
+      status: needs_action
+    response_variable: abertos
+  - repeat:
+      for_each: >-
+        {{ states.input_boolean | selectattr('state', 'eq', 'on')
+           | map(attribute='entity_id') | select('match', 'input_boolean.fracao_')
+           | select('search', '_alerta$') | list }}
+      sequence:
+        - variables:
+            fr: "{{ repeat.item.split('_')[2] ~ '.' ~ repeat.item.split('_')[3] }}"
+        - if:
+            - condition: template
+              value_template: >-
+                {{ abertos['todo.alertas']['items'] | map(attribute='summary')
+                   | select('contains', 'Fração ' ~ fr) | list | count == 0 }}
+          then:
+            - action: input_boolean.turn_off
+              target:
+                entity_id: "{{ repeat.item }}"
+```
 
-Por fração: `input_boolean.fracao_2_1_pedido_acesso`, `input_text.fracao_2_1_consentimento_finalidade`, `input_boolean.fracao_2_1_consentimento` e `input_datetime.fracao_2_1_consentimento_ate`. O script "Pedir acesso" do administrador liga o pedido e escreve a finalidade; ambos aparecem na secção da fração no `painel-casa`, onde só o inquilino liga e desliga o consentimento (ligá-lo desliga o pedido). No `painel-admin`, a secção com as leituras do interior tem a condição de visibilidade `state` sobre o consentimento, e o botão "Consultar leituras" corre um script que chama `logbook.log` sobre essa entidade (o inquilino vê cada consulta num cartão `logbook`) e acrescenta uma linha (data, utilizador, fração, finalidade) a `/share/consentimento/acessos-fracao-2-1.csv` por `shell_command`. O `logbook` vive no `recorder` e apaga-se ao fim de `purge_keep_days` (10 dias por omissão); o CSV é o registo de acessos da passagem de pasta e do relatório de saída, e entra na cópia de segurança (secção 9). Uma automação com `trigger: time` em `input_datetime.fracao_2_1_consentimento_ate` desliga o consentimento e acrescenta o fim do prazo ao mesmo ficheiro.
+O estado de `todo.alertas` é o número de itens por fazer, por isso muda quando um item é resolvido.
 
-A visibilidade é só apresentação. O Home Assistant só distingue administradores de não administradores; qualquer utilizador autenticado lê qualquer entidade pelo histórico ou pela API. Entre administrador e inquilinos a separação é real; entre inquilinos não é. Se o contrato promete que as leituras do interior nunca saem da casa, cada fração precisa de uma caixa própria (um Home Assistant pequeno) que guarda as leituras e publica para o servidor do edifício, por MQTT com credenciais e ACL por fração, só o estado (normal, aviso) e, com o consentimento ligado, as leituras pedidas. A lista de material inclui esta opção.
+## 7. Proteção de dados e separação entre frações
+
+Modelo decidido pelo cliente a 6 de dezembro de 2026. Substitui o da versão de 3 de dezembro, em que a administração só via as leituras do interior com o consentimento do inquilino, ligado e desligado por ele no ecrã.
+
+As leituras do interior de cada casa (temperatura, humidade e CO2 por divisão, fuga de água, filtro da VMC, energia da fração) vêm para este servidor ao abrigo de uma cláusula do contrato de arrendamento, com um anexo de informação sobre dados pessoais. A finalidade é fechada: manutenção e segurança do edifício (humidade e condensação, ventilação, fugas de água, filtro da VMC, avarias de sensores, energia e repartição solar). Nunca servem para controlar ocupação, presença ou hábitos; não há sensores de movimento. O prazo de conservação fica definido no contrato: acertar por ele o `purge_keep_days` do `recorder` e a limpeza do registo de acessos.
+
+| Quem | Vê | Onde |
+| --- | --- | --- |
+| Administração | Estados, alertas e médias de cada fração; o detalhe de uma fração só com base (alerta ativo ou pedido de manutenção nessa fração), motivo escrito e dentro do prazo | `painel-admin`, contas nominativas com dois fatores |
+| Inquilino | Tudo da sua casa, o registo de acessos e a cópia dos seus dados | Ecrã da casa, que lê só o tópico da sua fração |
+| Outra fração | Nada | ACL do Mosquitto e rede dos ecrãs |
+
+O filtro da VMC conta como estado de equipamento: a vida restante, em percentagem, serve o plano de manutenção e a administração vê-a sempre, como na plataforma. A energia de cada fração a cada 15 minutos serve a repartição solar e também se vê sempre (ponto a confirmar com o jurídico, ver `HANDOFF.md`). O detalhe que depende de base é o das divisões: temperatura, humidade e CO2 por divisão e o histórico da fuga de água.
+
+### Separação entre inquilinos
+
+Os ecrãs não têm conta no Home Assistant. Cada ecrã é uma página fixa que liga à App do Mosquitto por MQTT sobre WebSocket (porta 1884, ou 8884 com TLS) e só lê o tópico da sua fração e os dados comuns do edifício.
+
+1. Na App do Mosquitto, um utilizador por fração com o nome do tópico (`2_1`, `2_2`, ...) e um para o ecrã da entrada (`entrada`), cada um com palavra-passe própria, guardada só no seu tablet. Trocar a palavra-passe quando muda o inquilino.
+2. ACL ligada pela pasta de personalização da App (opção `customize`, pasta `/share/mosquitto/`). O padrão `%u` é o utilizador MQTT: o ecrã da 2.1 lê `fracao/2_1/#` e nada de outra fração. A única escrita de um ecrã é o pedido de cópia dos dados.
+
+```
+# /share/mosquitto/acl.conf
+acl_file /share/mosquitto/accesscontrollist
+```
+
+```
+# /share/mosquitto/accesscontrollist
+# Ecrãs: cada um lê só a sua fração e os dados comuns do edifício
+pattern read fracao/%u/#
+pattern read edificio/#
+pattern write fracao/%u/pedidos
+# Home Assistant: publica os valores de cada fração e os dados comuns
+user homeassistant
+topic readwrite #
+```
+
+   O utilizador com que o Home Assistant liga ao broker, e o do servidor LoRaWAN (com escrita só nos seus tópicos), têm de constar do ficheiro: com uma ACL ativa, um utilizador sem linhas não lê nem escreve nada. Confirmar o nome do utilizador interno na documentação da App da versão instalada.
+3. O Home Assistant publica os valores de cada fração no seu tópico, como mensagens retidas, para o ecrã os ter logo ao ligar. Uma automação por fração, ou uma só com a lista das frações:
+
+```yaml
+alias: Ecrã da casa, fração 2.1
+mode: queued
+triggers:
+  - trigger: state
+    entity_id:
+      - sensor.fracao_2_1_quarto_humidade
+      - sensor.fracao_2_1_quarto_co2
+      - sensor.fracao_2_1_solar_dia
+  - trigger: time_pattern
+    minutes: "/15"
+actions:
+  - action: mqtt.publish
+    data:
+      topic: fracao/2_1/leituras
+      retain: true
+      payload: >-
+        {{ {'quarto_humidade': states('sensor.fracao_2_1_quarto_humidade'),
+            'quarto_co2': states('sensor.fracao_2_1_quarto_co2'),
+            'solar_dia': states('sensor.fracao_2_1_solar_dia'),
+            'hora': now().isoformat()} | to_json }}
+```
+
+   Os dados comuns (produção, saldo do fundo, tempo em Pombal pela integração `open_meteo`, comunicações para todo o edifício) vão para `edificio/...`; uma comunicação para um piso publica-se no tópico de cada fração desse piso.
+4. Rede: os ecrãs ficam numa VLAN própria, e a firewall só deixa essa VLAN chegar à porta WebSocket do Mosquitto no servidor: nem ao Home Assistant, nem à internet, nem a outro ecrã. Ligar o isolamento entre clientes nessa rede (no ponto de acesso ou no switch) e, com TLS, instalar o certificado do servidor nos tablets.
+5. Pedido de cópia: o ecrã publica em `fracao/2_1/pedidos`; uma automação com gatilho `mqtt` no tópico `fracao/+/pedidos` regista o pedido numa lista própria, "Pedidos de dados", que nunca liga `input_boolean.fracao_x_pedido` nem dá base para abrir o detalhe. A mesma automação corre o script de cópia, que junta o histórico das entidades dessa fração guardado no `recorder` e as linhas dessa fração no ficheiro de registo de acessos e publica o resultado em `fracao/2_1/copia`, sem retenção; o ecrã, que espera a resposta, oferece-a para transferir. A cópia não passa pela administração. O script de cópia escreve-se e testa-se na instalação; a plataforma simulada gera a cópia logo, com o que o ecrã já recebe.
+6. Saída e entrada de inquilino: antes de entregar o tablet ao inquilino seguinte, arquivar as linhas da fração no ficheiro de registo (entram no relatório de saída e ficam fora da vista do novo inquilino), publicar uma mensagem vazia retida em cada tópico retido da fração (`fracao/2_1/leituras`, `fracao/2_1/avisos` e cada `fracao/2_1/acessos/<data>` do inquilino que sai, com as datas tiradas do ficheiro de registo), trocar a palavra-passe da fração e limpar os dados do navegador do tablet. Confirmar com um cliente MQTT, ligado com a conta nova da fração e subscrito a `fracao/2_1/#`, que não chega nenhuma mensagem do inquilino anterior. Na entrada, desligar `input_boolean.fracao_2_1_alerta` e `input_boolean.fracao_2_1_pedido`: alertas e pedidos anteriores à entrada não abrem o detalhe da casa nova, e um alerta ou uma ordem de trabalho novos voltam a ligá-los.
+7. Telemóvel: o ecrã da casa no telemóvel do inquilino fica para uma fase seguinte. Terá de chegar só ao tópico da fração, com a mesma conta MQTT da fração por um acesso remoto seguro ao Mosquitto, sem conta no Home Assistant e sem abrir a VLAN dos ecrãs.
+
+### Administração
+
+Contas nominativas, uma por pessoa e nunca partilhadas, com autenticação de dois fatores (TOTP, ativada no perfil de cada utilizador). O `painel-admin` fica marcado "Só administradores" e mostra por fração o estado (`binary_sensor.fracao_x_aviso`), os alertas e as médias da casa.
+
+A base de consulta de cada fração é o auxiliar de modelo `binary_sensor.fracao_2_1_base`, ligado com `input_boolean.fracao_2_1_alerta` ou `input_boolean.fracao_2_1_pedido` ligados. O alerta liga-se ao criar o item em "Alertas" e desliga-se quando a fração fica sem alertas abertos (secção 6); o pedido liga-se ao registar uma ordem de trabalho da fração e desliga-se quando ela fecha. Nenhum dos dois segue o valor do momento de um sensor, e os pedidos de cópia de dados não os ligam. Quando a base passa de desligada a ligada (gatilho `state` com `from: "off"` e `to: "on"`, que ignora o arranque), uma automação escreve em `input_datetime.fracao_2_1_base_ate` o fim do prazo de acesso, contado desse momento pelo prazo do contrato; enquanto a base ficar ligada o prazo não se reescreve. Quando a base desliga, ou o prazo acaba, outra automação desliga `input_boolean.fracao_2_1_detalhe`.
+
+O detalhe abre só por uma sessão curta, para cada abertura voltar a pedir motivo e a ficar registada. `input_boolean.fracao_2_1_detalhe` cria-se em YAML com `initial: false`, para fechar depois de um reinício, e uma automação desliga-o 30 minutos depois de ligar:
+
+```yaml
+alias: Detalhe do interior, fim da sessão
+mode: parallel
+triggers:
+  - trigger: state
+    entity_id:
+      - input_boolean.fracao_2_1_detalhe
+      - input_boolean.fracao_2_2_detalhe
+    to: "on"
+    for:
+      minutes: 30
+actions:
+  - action: input_boolean.turn_off
+    target:
+      entity_id: "{{ trigger.entity_id }}"
+```
+
+Durante esses 30 minutos outra conta de administração que abra o painel vê a mesma secção sem linha nova; se o cliente quiser fechar também isso, encurta-se a sessão.
+
+O detalhe por divisão fica numa secção com condição de visibilidade `state` sobre `input_boolean.fracao_2_1_detalhe`. Só o script "Consultar leituras" o liga, e só com base ligada, dentro do prazo e com um motivo escrito. Cada consulta regista-se em três sítios: no diário (`logbook.log`), numa linha do ficheiro de registo de acessos pela integração File (`notify.send_message`; a pasta `/share/acessos/` tem de estar em `allowlist_external_dirs`) e no tópico da fração, que o ecrã da casa mostra.
+
+```yaml
+alias: Consultar leituras
+fields:
+  fracao:
+    name: Fração, por exemplo 2_1
+    required: true
+    selector:
+      text:
+  motivo:
+    name: Motivo da consulta
+    required: true
+    selector:
+      text:
+        multiline: true
+sequence:
+  - condition: template
+    value_template: >-
+      {{ is_state('binary_sensor.fracao_' ~ fracao ~ '_base', 'on')
+         and now().timestamp() < state_attr('input_datetime.fracao_' ~ fracao ~ '_base_ate', 'timestamp') | float(0)
+         and motivo | trim | length >= 10 }}
+  - action: logbook.log
+    data:
+      name: "Fração {{ fracao }}"
+      message: "consulta das leituras do interior. Motivo: {{ motivo }}"
+      entity_id: "binary_sensor.fracao_{{ fracao }}_base"
+  - action: notify.send_message
+    target:
+      entity_id: notify.registo_de_acessos
+    data:
+      message: >-
+        {{ now().isoformat() }};{{ fracao }};{{ context.user_id }};"{{ motivo | replace('"', '""') }}"
+  - action: mqtt.publish
+    data:
+      topic: "fracao/{{ fracao }}/acessos/{{ now().strftime('%Y%m%dT%H%M%S') }}"
+      retain: true
+      payload: >-
+        {{ {'quando': now().isoformat(), 'quem': 'Administrador do edifício', 'motivo': motivo} | to_json }}
+  - action: input_boolean.turn_on
+    target:
+      entity_id: "input_boolean.fracao_{{ fracao }}_detalhe"
+```
+
+O `context.user_id` guarda quem correu o script; confirmar na versão instalada que chega preenchido quando o script corre a partir do painel, e, se não chegar, juntar ao script um campo com o nome de quem consulta.
+
+O ficheiro de registo de acessos é o registo durável: entra na cópia de segurança (secção 9), no relatório de saída e na cópia pedida pelo inquilino. O diário vive no `recorder` e apaga-se ao fim de `purge_keep_days`. As mensagens retidas em `fracao/2_1/acessos/` apagam-se com uma mensagem vazia retida no mesmo tópico: na saída do inquilino (ponto 6 acima) ou no fim do prazo de conservação, o que vier primeiro.
+
+A visibilidade é só apresentação: um administrador do Home Assistant consegue ler qualquer entidade pelo histórico ou pela API. Para a administração, a regra do detalhe é de procedimento e prova-se pelo registo: contas nominativas, dois fatores, o detalhe só pelo script de consulta, e o diário e o ficheiro de registo a mostrar cada consulta com o seu motivo. Rever o registo contra os alertas e os pedidos, por exemplo uma vez por mês. A frase "cada consulta fica registada", que a plataforma e a landing mostram, vale assim para as consultas pela plataforma; para as contas de administração do Home Assistant a garantia é de procedimento e auditoria, e o anexo do contrato deve dizê-lo (decisão do cliente, ver `HANDOFF.md`). Entre inquilinos a separação é técnica: nenhum ecrã tem conta no Home Assistant e cada um só lê o seu tópico.
 
 ## 8. Assistente local
 
@@ -212,7 +374,7 @@ actions:
       {% else %}Hoje a sua casa recebeu {{ states(ents[0]) | float(0) | round(1) }} kWh de energia solar.{% endif %}
 ```
 
-Permissões, como na escada da plataforma: expor ao Assist apenas sensores e contadores (Definições, Assistentes de voz, Expor); nunca válvulas, bombas de calor nem interruptores, que ficam em automações fixas. As tarefas da noite (relatórios mensais, resumo de alertas, textos dos ecrãs) são scripts com gatilho de hora que leem os contadores mensais e escrevem em `/share/relatorios/`; o relatório de cada fração só aparece na secção dessa fração.
+Permissões, como na escada da plataforma: expor ao Assist apenas sensores e contadores do edifício (Definições, Assistentes de voz, Expor); nunca válvulas, bombas de calor nem interruptores, que ficam em automações fixas, e nunca entidades de frações: um satélite responde sobre qualquer entidade exposta. As respostas sobre uma casa usam só o gatilho `conversation` com a área do satélite, como no exemplo. As tarefas da noite que procuram a causa provável de um alerta só leem as leituras do interior das frações com `binary_sensor.fracao_x_base` ligado, dizem esse motivo no texto e registam a leitura como uma consulta (secção 7). As tarefas da noite (relatórios mensais, resumo de alertas, textos dos ecrãs) são scripts com gatilho de hora que leem os contadores mensais e escrevem em `/share/relatorios/`. Os textos e relatórios para o próprio inquilino usam contadores, médias e alertas da fração, não as leituras por divisão, e são entregues só a essa fração, no seu tópico (`fracao/2_1/relatorio`); é a exceção à regra do alerta ou pedido, que fica para o que serve a administração (a confirmar com o cliente, ver `HANDOFF.md`).
 
 ## 9. Cópias de segurança e atualizações
 
@@ -230,7 +392,7 @@ Preços indicativos, sem IVA, sem cablagem, mão de obra de eletricista, inverso
 | --- | --- | --- | --- |
 | Servidor do edifício: mini PC x86, 16 GB, SSD 1 TB, Home Assistant OS | 1 | 450 | 450 |
 | UPS 600 VA para servidor, switch e gateways | 1 | 120 | 120 |
-| Switch PoE 16 portas | 1 | 180 | 180 |
+| Switch PoE 16 portas, gerível (VLAN dos ecrãs, secção 7) | 1 | 180 | 180 |
 | Contadores de energia Modbus RTU monofásicos (frações e partes comuns) | 17 | 45 | 765 |
 | Gateways RS-485 para Modbus TCP | 2 | 70 | 140 |
 | Interface Modbus da bomba de calor de AQS | 1 | 150 | 150 |
@@ -242,6 +404,7 @@ Preços indicativos, sem IVA, sem cablagem, mão de obra de eletricista, inverso
 | Ecrã da entrada: monitor 24" e mini reprodutor | 1 | 420 | 420 |
 | Disco externo para cópias de segurança | 1 | 80 | 80 |
 | **Total** | | | **11.875** |
-| Opcional: caixa por fração para as leituras do interior (secção 7) | 16 | 99 | 1.584 |
+
+A caixa por fração da versão de 3 de dezembro (16 a 99 €, opcional) deixou de ser precisa: a separação entre frações faz-se no Mosquitto e na rede dos ecrãs (secção 7). Confirmar o preço do switch gerível e, se os ecrãs ligarem por Wi-Fi, do ponto de acesso com a rede dos ecrãs numa VLAN própria (não incluído).
 
 Acresce IVA à taxa em vigor.
