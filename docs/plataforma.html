@@ -309,6 +309,10 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .rl b{display:block;font-weight:600;color:var(--ink)}
 .rl .w{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:600;color:var(--danger)}
 .rls.sm .rl .t{display:none}
+/* Quadro estreito (telemóvel em retrato): nome e valor numa só linha e menos enchimento, para a etiqueta tapar menos a divisão;
+   o alerta de humidade fica na linha de baixo */
+.rls.sm .rl{padding:2px 6px;font-size:13px}
+.rls.sm .rl b{display:inline;margin-right:4px}
 /* Quadro baixo (telemóvel deitado): cada leitura numa só linha, para as etiquetas não taparem o corte */
 .rls.lo .rl{padding:2px 6px;font-size:13px}
 .rls.lo .rl b{display:inline;margin-right:4px}
@@ -350,7 +354,8 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .card h1{margin:48px 0 12px;font-size:32px}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 24px}
 .who button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;min-height:44px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:400 16px/1.45 var(--sans);text-align:left;cursor:pointer;transition:background-color 150ms var(--ease)}
-.who button:hover{background:var(--concrete-100)}
+.who button:hover,.who button[aria-busy="true"]{background:var(--concrete-100)}
+.who button[aria-busy="true"]{cursor:progress}
 .who-t{font-size:19px;font-weight:600}
 .who-d{color:var(--steel)}
 .card .sim{margin-top:24px}
@@ -480,6 +485,22 @@ h1{font-size:28px}
     <p class="sim">Simulação. Dados fictícios.</p>
   </div>
 </div>
+<script>
+/* Perfil tocado antes de a página acabar de carregar (rede lenta): o toque guarda-se e o botão fica marcado; quando a página estiver
+   pronta entra nesse perfil (init lê-o). O script da página retira este ouvinte quando põe o seu */
+(function (lg) {
+  if (!lg) return;
+  lg._cedo = function (e) {
+    var b = e.target.closest ? e.target.closest('[data-role]') : null;
+    if (!b) return;
+    var r = b.getAttribute('data-role');
+    lg.setAttribute('data-cedo', r);
+    try { sessionStorage.setItem('plv-role', r); } catch (_) {}
+    [].forEach.call(lg.querySelectorAll('[data-role]'), function (x) { x.setAttribute('aria-busy', x === b ? 'true' : 'false'); });
+  };
+  lg.addEventListener('click', lg._cedo);
+})(document.getElementById('login'));
+</script>
 
 <div class="shell" id="shell" inert>
   <header class="top">
@@ -1056,21 +1077,36 @@ function texturasDe(mats, set) {
 }
 /* Enquadramento do corte, sem desenhar: câmara ortográfica do lado da varanda, à esquerda e de cima. A meia largura (ex) e a meia altura (ey)
    cobrem todos os ângulos permitidos, para nada sair do quadro ao rodar. Calcula-se também antes de montar, para a caixa da planta ter logo
-   a proporção do corte e a página não mexer quando ele chega */
+   a proporção do corte e a página não mexer quando ele chega.
+   aspecto (opcional): a proporção da tela. Num quadro bem mais largo do que o corte (telemóvel deitado) o corte ficava preso à altura, pequeno
+   no meio da tela: aí a câmara roda para a frente da varanda e desce um pouco, até 50°, no ângulo que dá o corte maior no quadro. A caixa não
+   muda (tem a proporção da vista habitual, ou a altura máxima no quadro baixo); nas outras proporções fica a vista habitual */
 const CUT = 1.35;
-function vistaCorte(T, cam) {
+function vistaCorte(T, cam, aspecto) {
   const D = GEO.dados, f = casa(), B = casaBox(f), OX = (B.x[0] + B.x[1]) / 2, OZ = (B.z[0] + B.z[1]) / 2, sgn = f.lado === 'tras' ? 1 : -1;
   const COARSE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches, DRAG = FINE && !COARSE;
-  const TGT = new T.Vector3(0, 0.55, 0), AZ = -18 * RAD, EL = 60 * RAD, DIST = 60, SPAN = 30 * RAD;
+  const TGT = new T.Vector3(0, 0.55, 0), DIST = 60, SPAN = 30 * RAD;
   const at = (az, el) => { cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az) * sgn, TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az) * sgn); cam.lookAt(TGT); cam.updateMatrixWorld(); };
   const corners = [];
   B.x.forEach(x => B.z.forEach(z => [D.malha.banda[0], CUT].forEach(h => corners.push(new T.Vector3(x - OX, h, z - OZ)))));
   const rgt = new T.Vector3(), upv = new T.Vector3(), tmp = new T.Vector3();
-  let ex = 0, ey = 0;
-  (DRAG ? [-SPAN, 0, SPAN] : [0]).forEach(da => (DRAG ? [EL, EL - 10 * RAD] : [EL]).forEach(el => {
-    at(AZ + da, el); rgt.setFromMatrixColumn(cam.matrixWorld, 0); upv.setFromMatrixColumn(cam.matrixWorld, 1);
-    corners.forEach(p => { tmp.copy(p).sub(TGT); ex = Math.max(ex, Math.abs(tmp.dot(rgt))); ey = Math.max(ey, Math.abs(tmp.dot(upv))); });
-  }));
+  const medir = (AZ, EL) => {
+    let ex = 0, ey = 0;
+    (DRAG ? [-SPAN, 0, SPAN] : [0]).forEach(da => (DRAG ? [EL, EL - 10 * RAD] : [EL]).forEach(el => {
+      at(AZ + da, el); rgt.setFromMatrixColumn(cam.matrixWorld, 0); upv.setFromMatrixColumn(cam.matrixWorld, 1);
+      corners.forEach(p => { tmp.copy(p).sub(TGT); ex = Math.max(ex, Math.abs(tmp.dot(rgt))); ey = Math.max(ey, Math.abs(tmp.dot(upv))); });
+    }));
+    return [ex, ey];
+  };
+  let AZ = -18 * RAD, EL = 60 * RAD, [ex, ey] = medir(AZ, EL);
+  if (aspecto && aspecto > 1.4 * ex / ey) {
+    /* Tamanho do corte no quadro: o inverso da meia altura que o quadro precisa para o conter */
+    let best = 1 / Math.max(ey, ex / aspecto);
+    [-12, -6].forEach(az => [60, 55, 50].forEach(el => {
+      const [x, y] = medir(az * RAD, el * RAD), s = 1 / Math.max(y, x / aspecto);
+      if (s > best * 1.001) { best = s; AZ = az * RAD; EL = el * RAD; ex = x; ey = y; }
+    }));
+  }
   at(AZ, EL);
   return {ex, ey, DRAG, TGT, AZ, EL, SPAN, sgn};
 }
@@ -1178,15 +1214,34 @@ function buildFlat(box) {
       const m = new T.Mesh(prismG(Z[n], Y0 + 0.02, Y0 + 0.026), vm); m.visible = false; m.renderOrder = 1; root.add(m); veils[n] = m; meshes.push(m);
     });
     /* Câmara ortográfica do lado da varanda, à esquerda e de cima, já no enquadramento que serve todos os ângulos permitidos */
-    const {ex, ey, DRAG, TGT, AZ, EL, SPAN, sgn} = vistaCorte(T, cam);
+    let {ex, ey, DRAG, TGT, AZ, EL, SPAN, sgn} = vistaCorte(T, cam);
     /* Luz de dia: o sol vem de cima e do lado esquerdo da câmara, para as faces à vista ficarem iluminadas e as sombras caírem para dentro do quadro */
     const azCam = AZ / RAD + (sgn < 0 ? 180 : 0);
     amb = PM.ambiente(T, r, scene, {azimute: azCam + 40, elevacao: 50, tema: dark ? 'escuro' : 'claro', limites: {x: [B.x[0] - OX, B.x[1] - OX], z: [B.z[0] - OZ, B.z[1] - OZ], base: -N.laje - 0.05, topo: CUT + 0.05}});
     const ctl = new T.OrbitControls(cam, r.domElement);
     ctl.target.copy(TGT); ctl.enabled = DRAG; ctl.enablePan = false; ctl.enableZoom = false; ctl.enableDamping = false; ctl.rotateSpeed = 0.5;
-    const th = Math.atan2(cam.position.x - TGT.x, cam.position.z - TGT.z), ph = Math.PI / 2 - EL;
-    ctl.minAzimuthAngle = th - SPAN; ctl.maxAzimuthAngle = th + SPAN; ctl.minPolarAngle = ph; ctl.maxPolarAngle = ph + 10 * RAD;
-    ctl.update();
+    /* Limites da rotação à volta da vista atual; o sol acompanha a câmara (do lado esquerdo dela) */
+    const limites = () => {
+      const th = Math.atan2(cam.position.x - TGT.x, cam.position.z - TGT.z), ph = Math.PI / 2 - EL;
+      ctl.minAzimuthAngle = th - SPAN; ctl.maxAzimuthAngle = th + SPAN; ctl.minPolarAngle = ph; ctl.maxPolarAngle = ph + 10 * RAD;
+      ctl.update();
+    };
+    limites();
+    /* Vista para a proporção da tela: num quadro largo a câmara pode rodar para a frente da varanda (ver vistaCorte). Só se calcula quando a
+       proporção muda, e só muda quando o ângulo muda: com o mesmo ângulo a câmara volta onde a pessoa a deixou (o arrasto não se perde) */
+    const AZ0 = AZ, EL0 = EL, R0 = ex / ey;
+    let aPara = null;
+    const vistaPara = a => {
+      if (a === aPara) return;
+      aPara = a;
+      if (!(a > 1.4 * R0) && AZ === AZ0 && EL === EL0) return;
+      const p0 = cam.position.clone(), q0 = cam.quaternion.clone();
+      const v = vistaCorte(T, cam, a);
+      ex = v.ex; ey = v.ey;
+      if (v.AZ === AZ && v.EL === EL) { cam.position.copy(p0); cam.quaternion.copy(q0); cam.updateMatrixWorld(); return; }
+      AZ = v.AZ; EL = v.EL; limites();
+      amb.definirSol(AZ / RAD + (sgn < 0 ? 180 : 0) + 40, 50);
+    };
     let lay = null, items = [];
     const v = new T.Vector3();
     /* A rede da varanda segue a regra do módulo: abaixo de 3 píxeis do aparelho por losango passa a lisa e deixa a sombra recortada
@@ -1222,6 +1277,7 @@ function buildFlat(box) {
     /* Tamanho CSS do quadro e resolução pelo orçamento de píxeis do módulo: num quadro pequeno, a densidade inteira do ecrã */
     function size(w, h) {
       PM.dimensionar(r, w, h);
+      vistaPara(w / h);
       const a = w / h, m = 1.06; let hw = ex * m, hh = ey * m;
       if (hw / hh < a) hw = hh * a; else hh = hw / a;
       cam.left = -hw; cam.right = hw; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
@@ -1233,12 +1289,13 @@ function buildFlat(box) {
     /* Contexto WebGL perdido (separador em segundo plano, pouca memória): o céu e as sombras perdem-se com ele. Quando volta, o corte
        refaz-se no mesmo sítio, com as texturas da cache */
     const cv = r.domElement;
-    const perdeu = e => e.preventDefault();
-    const voltou = () => setTimeout(() => { if (P3.r !== r) return; drop(P3); if ($('#plan')) mountPlan(); }, 0);
+    let tPerda = 0;
+    const perdeu = e => { e.preventDefault(); clearTimeout(tPerda); tPerda = setTimeout(() => { if (P3.r === r) semContexto(P3); }, PERDA_MS); };
+    const voltou = () => { clearTimeout(tPerda); setTimeout(() => { if (P3.r !== r) return; drop(P3); if ($('#plan')) mountPlan(); }, 0); };
     cv.addEventListener('webglcontextlost', perdeu); cv.addEventListener('webglcontextrestored', voltou);
     /* Desmontar: liberta geometrias, materiais, o ambiente do céu, a cópia das texturas na placa gráfica e o contexto */
     function dispose() {
-      ctl.dispose();
+      ctl.dispose(); clearTimeout(tPerda);
       cv.removeEventListener('webglcontextlost', perdeu); cv.removeEventListener('webglcontextrestored', voltou);
       const tx = texturasDe(Object.keys(M).map(k => M[k]), new Set());
       meshes.forEach(m => m.geometry.dispose());
@@ -1257,16 +1314,19 @@ function buildFlat(box) {
     throw e;
   }
 }
-function mountPlan() {
+function mountPlan(plano) {
   const box = $('#plan'); if (!box) return;
   const u = U(ME);
   /* Sem a geometria do edifício fica a tabela das leituras, com a mesma informação */
   if (!GEO) { box.innerHTML = roomsTable(u); return; }
-  const flat = () => { box.classList.remove('p3'); box.style.aspectRatio = ''; paint(box, w => planSVG(w, u)); };
+  const flat = () => { box._r3 = null; box.classList.remove('p3'); box.style.aspectRatio = ''; const mi = $('#mob-ind'); if (mi) mi.hidden = true; paint(box, w => planSVG(w, u)); };
+  /* plano: a planta de recurso já, sem tentar o 3D (contexto perdido); voltar a esta vista tenta o corte outra vez */
+  if (plano) { flat(); return; }
   /* Bibliotecas ainda a chegar: a caixa guarda o lugar e diz que está a carregar; init() monta o corte quando chegarem */
   if (!can3D()) { if (booted) flat(); else { box.classList.add('p3'); espera(box, LOADTXT); } return; }
   /* Um só contexto WebGL de cada vez: o modelo do edifício, se não está à vista, sai antes de o corte entrar */
   if (V3.r && !mostra(V3)) drop(V3);
+  if (perdido(P3)) drop(P3);
   if (P3.r) { plan3D(box, u); return; }
   /* O corte monta-se depois de a vista aparecer, numa caixa que já tem a proporção final */
   const v = vistaCorte(THREE, new THREE.OrthographicCamera());
@@ -1288,7 +1348,7 @@ function plan3D(box, u) {
   box.style.aspectRatio = P3.aspect.toFixed(3);
   const lay = document.createElement('div'); lay.className = 'rls'; box.appendChild(lay);
   P3.attach(lay, u);
-  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) P3.size(w, h); };
+  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h && P3.size) P3.size(w, h); };
   box._r3();
   if (RO) RO.observe(box);
 }
@@ -1406,16 +1466,11 @@ const PVTXT = 'Painéis solares em disposição indicativa.';
 /* Norte do projeto por confirmar: nenhuma folha o indica. Ângulo, em graus no sentido dos ponteiros, entre o eixo -z do modelo e o norte
    verdadeiro. Com 0 o norte fica em -z e a fachada da entrada (+z) vira a sul, como no cálculo da produção solar. Muda só este valor. */
 const NORTE = 0;
-/* MSAA sempre que a tela é pequena. A 3x o serrilhado não se vê parado, mas os postes finos e as arestas do corte cintilam ao rodar.
-   O MSAA multiplica por quatro a memória da tela: acima de cerca de 1,6 milhões de píxeis (telemóvel deitado, mais de 100 MB)
-   fica desligado para não perder o contexto. A tela prevista sai do orçamento de píxeis do módulo para a caixa onde o modelo entra */
-const MSAA_PX = 1.6e6;
-const msaa = box => {
-  const w = box ? box.clientWidth : 0, h = box ? box.clientHeight : 0;
-  if (!(w && h)) return true;
-  const t = POLI_MAT.resolucao(w, h).teto;
-  return t < 2.5 || w * h * t * t <= MSAA_PX;
-};
+/* MSAA pela regra do módulo (POLI_MAT.msaa): a 3x o serrilhado não se vê parado, mas os postes finos e as arestas do corte cintilam ao
+   rodar. O MSAA multiplica por quatro a memória da tela: num ecrã de 2,5x ou mais a tela com MSAA não passa de POLI_MAT.MSAA_PX píxeis
+   do aparelho. No telemóvel deitado a densidade desce de 3x para cerca de 2,6 a 2,8x e o MSAA fica (roda mais estável); ao rodar o
+   telemóvel, dimensionar() mantém esse teto. A tela prevista sai do orçamento de píxeis do módulo para a caixa onde o modelo entra */
+const msaa = box => POLI_MAT.msaa(box ? box.clientWidth : 0, box ? box.clientHeight : 0).ligar;
 function tok(name) { const d = document.createElement('i'); d.style.color = `var(${name})`; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return new THREE.Color(c); }
 function build3D(box) {
   const T = THREE, G = GEO, PM = POLI_MAT, N = G.niveis, scene = new T.Scene();
@@ -1434,8 +1489,8 @@ function build3D(box) {
     const LIM = G.limites, Y0 = LIM.base - 0.25, TGT = new T.Vector3(0, (Y0 + LIM.topo) / 2, (LIM.z[0] + LIM.z[1]) / 2), AZ = 135 * RAD, EL = 30 * RAD, DIST = 140;
     const posAt = (az, el) => cam.position.set(TGT.x + DIST * Math.cos(el) * Math.sin(az), TGT.y + DIST * Math.sin(el), TGT.z - DIST * Math.cos(el) * Math.cos(az));
     const home = () => { posAt(AZ, EL); cam.lookAt(TGT); };
-    /* Chão do módulo, perfil compacto: pavimento claro à volta e a relva da landing (a mesma luz, cor e forma), numa faixa de 2 m que
-       desvanece suave para o fundo da página, sem aresta. No tema escuro a relva quase não se vê.
+    /* Chão do módulo, perfil compacto: pavimento claro à volta e a relva da landing (a mesma luz, cor e forma), numa faixa de 1,6 a 2,6 m
+       (o enquadramento encurta-a no ecrã quadrado do telemóvel, ver frame) que desvanece suave para o fundo da página, sem aresta. No tema escuro a relva quase não se vê.
        O enquadramento lê do chão a margem do pavimento (CHM) e o fim do desvanecer do tema: CH é o que se vê para lá da pegada */
     const tema = dark ? 'escuro' : 'claro';
     chao = PM.chao(T, {limites: LIM, perfil: 'compacto', tema, alcance: 2.6});
@@ -1460,6 +1515,12 @@ function build3D(box) {
       return [w, up, dn];
     };
     const e0 = extent(EL), ex = e0[0];
+    /* Relva dentro da largura do quadro em qualquer azimute: o chão é o retângulo do pavimento com cantos redondos (RAIO), e a relva acaba
+       RV metros para lá dele. W0 é a maior distância ao alvo, em planta, dos centros dos cantos redondos. Num quadro estreito (o quadrado do
+       telemóvel) a relva encolhe para caber, até RV_MIN; abaixo disso o quadro afasta-se um pouco. Assim a relva nunca toca a borda */
+    const RV = 2.6, RV_MIN = 1.6, RAIO = chao.uniforms.uRaio.value;
+    let W0 = 0, rv = RV;
+    [LIM.x[0] - CHM + RAIO, LIM.x[1] + CHM - RAIO].forEach(x => [LIM.z[0] - CHM + RAIO, LIM.z[1] + CHM - RAIO].forEach(z => { W0 = Math.max(W0, Math.hypot(x - TGT.x, z - TGT.z)); }));
     let eu = e0[1], ed = e0[2], fEl = EL, vw = 0, vh = 0;
     home();
     const ctl = new T.OrbitControls(cam, r.domElement);
@@ -1474,9 +1535,10 @@ function build3D(box) {
     /* O sol fica sempre na cena, com intensidade nula de noite: o número de luzes não muda ao passar o nascer ou o pôr do sol e os
        sombreadores não se recompilam. Depois do pôr do sol a exposição desce para perto de 1 (o módulo sobe-a a 2,4), com o céu azulado:
        a noite lê-se no modelo (o reboco desce de 235 para perto de 175 e a empena à sombra para cerca de 80 % do dia) e o edifício
-       continua legível. O módulo estende a claridade do céu até ao fim do crepúsculo civil: logo depois do pôr do sol o fim da tarde
-       fica entre o dia e a noite */
-    const NOITE = 1.06, kN = Math.min(1, NOITE / PM.luzDe(-90, tema).exp);
+       continua legível. O módulo estende a claridade do céu até ao fim do crepúsculo civil e dá-lhe um clarão morno do lado do sol e
+       luz de céu azulada: logo depois do pôr do sol (17:15 a 1 de dezembro) as faces viradas para poente leem-se mornas e as outras
+       frias, um fim de tarde distinto do dia e da noite */
+    const NOITE = 1.09, kN = Math.min(1, NOITE / PM.luzDe(-90, tema).exp);
     let expK = 1;
     const solDe = s => {
       amb.definirSol(s.azimuth, s.elevation);
@@ -1488,6 +1550,8 @@ function build3D(box) {
     let sunH = hour;
     /* Materiais por papel: uma malha (e uma chamada de desenho) por material; o interior das casas e o núcleo não entram */
     M = PM.materiais(T);
+    /* Cota do terreno: a base das paredes escurece um pouco junto ao chão, como o pavimento junto às paredes (sombra de contacto do módulo) */
+    M.definirSolo(LIM.terreno);
     const bins = {};
     /* Postes, empenas, laje do piso 0 e patamar da entrada assentam no chão: a base desce até 2 cm abaixo do terreno. No desenho os postes
        acabam a -0,205 e a laje e as empenas a -0,33, com o terreno a -0,37. Os postes do átrio, que começam no piso 1, ficam como estão */
@@ -1515,16 +1579,22 @@ function build3D(box) {
       /* Pontos da etiqueta de alerta: centro da faixa da varanda e centro da faixa da empena, a meio do piso */
       const c = centroid(zn), Bz = bbox(zn), ym = y0 + N.teto / 2 + 0.3, sx = fr.tipo === 'T2' ? 1 : -1, sz = fr.lado === 'frente' ? 1 : -1;
       m.visible = false;
-      m.userData = {unit: u.id, n: [sx, sz], c: new T.Vector3(c[0], ym, c[1]), bal: new T.Vector3((Bz.x[0] + Bz.x[1]) / 2, ym, sz * G.dados.pegada.z), emp: new T.Vector3(sx * xE, ym, (Bz.z[0] + Bz.z[1]) / 2)};
+      m.userData = {unit: u.id, n: [sx, sz], c: new T.Vector3(c[0], ym, c[1]), bal: new T.Vector3((Bz.x[0] + Bz.x[1]) / 2, ym, sz * G.dados.pegada.z), emp: new T.Vector3(sx * xE, ym, (Bz.z[0] + Bz.z[1]) / 2), y0, y1: y0 + N.teto};
       scene.add(m); picks.push(m);
     });
     /* A etiqueta de alerta desliza entre a varanda e a empena da fração, conforme a face que está virada para a câmara;
-       com as duas faces do lado de trás, aproxima-se do centro da fração, dentro do edifício */
+       com as duas faces do lado de trás, aproxima-se do centro da fração, dentro do edifício.
+       Na fração escolhida, o triângulo sai de cima da faixa laranja do piso, para o laranja ficar à vista: sobe para lá do bordo de cima
+       (no ecrã, meia altura do cartão e uma folga), ou desce para baixo do bordo de baixo se a fração do piso de cima também tem triângulo */
     const dv = new T.Vector3();
+    const vizinho = (ud, dy) => sprites.some(o => { const q = o.userData; return q !== ud && q.n[0] === ud.n[0] && q.n[1] === ud.n[1] && Math.abs(q.c.x - ud.c.x) < 1 && Math.abs(q.c.z - ud.c.z) < 1 && (q.c.y - ud.c.y) * dy > 0.5 && (q.c.y - ud.c.y) * dy < 4.5; });
     const anchor = sp => {
       const d = dv.copy(cam.position).sub(TGT), hz = Math.hypot(d.x, d.z) || 1, ud = sp.userData;
       const wb = Math.exp(4 * ud.n[1] * d.z / hz), we = Math.exp(4 * ud.n[0] * d.x / hz);
       sp.position.copy(ud.bal).multiplyScalar(wb).addScaledVector(ud.emp, we).add(ud.c).divideScalar(wb + we + 1);
+      if (role !== 'admin' || ud.unit !== state.unit) return;
+      const fora = (sprH / 2 + 0.25) * d.length() / hz;
+      sp.position.y = vizinho(ud, 1) && !vizinho(ud, -1) ? ud.y0 - fora : ud.y1 + fora;
     };
     /* Antes de cada desenho, a rede segue a regra do módulo: de longe (menos de 3 píxeis do aparelho por losango) passa a lisa, sem moiré,
        e o módulo pede de novo o mapa de sombras quando ela muda */
@@ -1538,6 +1608,9 @@ function build3D(box) {
       if (!vw || !vh) return;
       const a = vw / vh, m = 1.05; let hw = ex * m, up = eu * m, dn = ed * m;
       if (hw / ((up + dn) / 2) < a) hw = (up + dn) / 2 * a; else { const k = hw / a / ((up + dn) / 2); up *= k; dn *= k; }
+      const cabe = hw * 0.98 - W0 - RAIO, alc = Math.min(RV, Math.max(RV_MIN, cabe));
+      if (cabe < RV_MIN) { const k = (W0 + RAIO + RV_MIN) / 0.98 / hw; hw *= k; up *= k; dn *= k; }
+      if (alc !== rv) { rv = alc; chao.definirAlcance(alc); }
       cam.left = -hw; cam.right = hw; cam.top = up; cam.bottom = -dn; cam.updateProjectionMatrix();
       sprH = Math.max(1.9, 26 * (up + dn) / vh); sprites.forEach(escala);
     }
@@ -1565,18 +1638,22 @@ function build3D(box) {
       ctl.autoRotate = rotOn && !hover && !touch;
       movimento(ctl.autoRotate || arrasto);
       ctl.update();
+      /* Sem rotação automática nada muda de quadro para quadro (o arrasto desenha pelo evento change): o ciclo pára e volta com o
+         ponteiro a sair, o dedo a levantar, o botão da rotação, a escolha de uma fração ou a hora (start) */
+      if (!ctl.autoRotate) { tAnt = 0; return; }
       raf = requestAnimationFrame(loop);
     };
     const start = () => { if (!raf && canRun()) { tAnt = 0; raf = requestAnimationFrame(loop); } };
     /* Contexto WebGL perdido (separador em segundo plano, pouca memória): o ciclo pára; o céu e as sombras perdem-se com o contexto,
        e quando ele volta o modelo refaz-se no mesmo sítio, com as texturas da cache */
-    const perdeu = e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; };
-    const voltou = () => setTimeout(() => { if (V3.r !== r) return; drop(V3); if ($('#three')) mount3D(); }, 0);
+    let tPerda = 0;
+    const perdeu = e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; clearTimeout(tPerda); tPerda = setTimeout(() => { if (V3.r === r) semContexto(V3); }, PERDA_MS); };
+    const voltou = () => { clearTimeout(tPerda); setTimeout(() => { if (V3.r !== r) return; drop(V3); if ($('#three')) mount3D(); }, 0); };
     el.addEventListener('webglcontextlost', perdeu); el.addEventListener('webglcontextrestored', voltou);
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-    el.addEventListener('pointerleave', () => { hover = false; });
+    el.addEventListener('pointerleave', () => { hover = false; start(); });
     el.addEventListener('touchstart', () => { touch = true; }, {passive: true});
-    ['touchend', 'touchcancel'].forEach(k => el.addEventListener(k, () => { touch = false; }, {passive: true}));
+    ['touchend', 'touchcancel'].forEach(k => el.addEventListener(k, () => { touch = false; start(); }, {passive: true}));
     const io = window.IntersectionObserver ? new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) start(); }) : null;
     if (io) io.observe(el);
     document.addEventListener('visibilitychange', start);
@@ -1657,7 +1734,7 @@ function build3D(box) {
     /* Desmontar: pára o ciclo, retira os ouvintes e liberta geometrias, materiais, o céu (PMREM), o chão, a cópia das texturas na placa
        gráfica e o contexto */
     function dispose() {
-      cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(mvRaf); mvRaf = 0;
+      cancelAnimationFrame(raf); raf = 0; cancelAnimationFrame(mvRaf); mvRaf = 0; clearTimeout(tPerda);
       document.removeEventListener('visibilitychange', start);
       el.removeEventListener('webglcontextlost', perdeu); el.removeEventListener('webglcontextrestored', voltou);
       if (RMQ.removeEventListener) RMQ.removeEventListener('change', onRM); else if (RMQ.removeListener) RMQ.removeListener(onRM);
@@ -1696,13 +1773,32 @@ let gen3 = 0;
 function depois(fn) { const g = gen3; requestAnimationFrame(() => setTimeout(() => { if (g === gen3) fn(); }, 0)); }
 const mostra = o => !!(o.r && o.r.domElement.isConnected);
 function drop(o) { if (o.r) { try { o.dispose(); } catch (_) {} } clear3(o); }
+/* Sem 3D na vista do edifício: o texto de recurso no lugar do modelo, sem o botão da rotação nem a legenda do fotovoltaico */
+function sem3D(box) {
+  const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.' : 'Modelo 3D indisponível neste navegador.';
+  box._r3 = null; box.innerHTML = `<p class="fallback">${fb}</p>`; const b = $('#rot'); if (b) b.remove(); const c = $('.v3c'); if (c) c.remove();
+}
+/* Contexto WebGL perdido e não devolvido: ao fim de PERDA_MS a cena sai e fica o recurso (o texto no edifício, a planta no corte).
+   À segunda perda na mesma sessão o 3D deixa de se tentar. Uma cena cujo contexto se perdeu nunca se reutiliza: refaz-se */
+const PERDA_MS = 3000;
+let perdas = 0;
+function perdido(o) {
+  if (!o.r) return false;
+  try { return o.r.getContext().isContextLost(); } catch (_) { return true; }
+}
+function semContexto(o) {
+  perdas++;
+  if (perdas >= 2) GL = false;
+  drop(o);
+  if (o === V3) { const box = $('#three'); if (box) sem3D(box); } else if ($('#plan')) mountPlan(true);
+}
 function mount3D() {
   const box = $('#three'); if (!box) return;
-  const fb = role === 'admin' ? 'Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.' : 'Modelo 3D indisponível neste navegador.';
-  const off = () => { box.innerHTML = `<p class="fallback">${fb}</p>`; const b = $('#rot'); if (b) b.remove(); const c = $('.v3c'); if (c) c.remove(); };
+  const off = () => sem3D(box);
   if (!can3D()) { if (booted) off(); else espera(box, LOADTXT); return; }
   /* Um só contexto WebGL de cada vez: o corte da casa, se não está à vista, sai antes de o modelo entrar */
   if (P3.r && !mostra(P3)) drop(P3);
+  if (perdido(V3)) drop(V3);
   if (V3.r) { show3D(box); return; }
   espera(box, PREP);
   depois(() => {
@@ -1716,7 +1812,7 @@ function show3D(box) {
   box.appendChild(V3.r.domElement);
   V3.r.domElement.style.cssText = '';
   V3.r.domElement.style.touchAction = 'pan-y';
-  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) V3.size(w, h); };
+  box._r3 = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h && V3.size) V3.size(w, h); };
   box._r3(); V3.update();
   if (RO) RO.observe(box);
 }
@@ -2268,6 +2364,7 @@ function closeMenus() {
 }
 function setRole(r) {
   role = r; try { sessionStorage.setItem('plv-role', r); } catch (_) {}
+  $('#login').removeAttribute('data-cedo'); document.querySelectorAll('#login [aria-busy]').forEach(b => b.removeAttribute('aria-busy'));
   $('#login').hidden = true; $('#shell').inert = false;
   $('#whoami').innerHTML = r === 'admin' ? '<strong>Administrador do edifício</strong>Renda Acessível, Pombal' : `<strong>Inquilino da fração ${ME}</strong>Renda Acessível, Pombal`;
   $('#side-sim').textContent = SIMLINE;
@@ -2297,7 +2394,9 @@ function validate() {
   return ok;
 }
 
-/* Eventos: cada ação atualiza só o que mudou, sem mexer na posição da página */
+/* Eventos: cada ação atualiza só o que mudou, sem mexer na posição da página. O perfil tocado antes deste ponto ficou guardado pelo
+   script do ecrã de entrada; daqui em diante trata-o este ouvinte */
+{ const lg = $('#login'); if (lg && lg._cedo) { lg.removeEventListener('click', lg._cedo); lg._cedo = null; } }
 document.addEventListener('click', e => {
   const t = e.target, q = s => t.closest(s);
   /* O atalho para o conteúdo não muda o endereço: a vista fica a mesma */
@@ -2458,7 +2557,7 @@ function init() {
   loadWeather();
   /* Perfil escolhido antes de as bibliotecas chegarem: só o 3D se monta, no lugar; a página não volta ao topo nem perde o foco */
   if (role) { if ($('#three')) mount3D(); if ($('#plan')) mountPlan(); return; }
-  let saved = null; try { saved = sessionStorage.getItem('plv-role'); } catch (_) {}
+  let saved = $('#login').getAttribute('data-cedo'); try { saved = saved || sessionStorage.getItem('plv-role'); } catch (_) {}
   if (saved === 'admin' || saved === 'tenant') setRole(saved);
   else { const b = $('#login [data-role]'); if (b) b.focus(); }
 }

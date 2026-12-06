@@ -24,6 +24,8 @@
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" fetchpriority="high">
 <script>!function(d,r){d.className+=r?' estatico':' vivo';d.setAttribute('data-state',r?'fallback':'loading')}(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <style>
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -131,7 +133,11 @@ a{color:var(--ink)}
 .vivo .palco{position:sticky;top:0;height:100svh;overflow:hidden}
 .vivo .modelo{display:block;position:absolute;inset:0}
 .modelo > *{position:absolute;inset:0;display:block;width:100%;height:100%}
-.esboco img{position:absolute;max-width:none;height:auto}
+/* Esboço da capa enquanto o 3D carrega, posto só com CSS, antes de qualquer script: a imagem vem recortada à caixa do modelo, com 2 % de
+   folga a toda a volta (a mesma dos cartazes), e fica contida e centrada na área que as margens do passo 0 deixam, as mesmas do
+   guião (PASSOS[0].m e .e): é o enquadramento da câmara do primeiro quadro. scale(1.04) devolve a folga */
+.modelo > .esboco[hidden]{display:none}
+.esboco img{position:absolute;left:50%;top:16%;width:45%;height:76%;max-width:none;object-fit:contain;transform:scale(1.04)}
 .modelo canvas{opacity:0;transition:opacity 300ms var(--ease)}
 /* O que é indicativo (fotovoltaico, mobiliário, sensores): dito por baixo do modelo, do lado do edifício, com o texto do passo (o guião escreve-o) */
 .aviso{display:none;position:absolute;z-index:1;left:var(--margem);bottom:var(--space-24);margin:0;padding:2px 6px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.3;opacity:0;pointer-events:none}
@@ -155,6 +161,7 @@ a{color:var(--ink)}
 @media (max-width:899px) and (orientation:portrait){
   :root{--faixa:52svh;--fs-display:56px;--fs-h2:34px;--fs-lead:18px}
   .vivo .modelo{bottom:auto;height:var(--faixa)}
+  .esboco img{left:7%;top:20%;width:83%;height:76%}
   .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-24)) var(--margem) max(var(--space-24),env(safe-area-inset-bottom));text-align:center}
   .vivo .passo:not(.capa){align-items:center}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -162,14 +169,22 @@ a{color:var(--ink)}
   .vivo .passo .lead{margin-inline:auto}
   .vivo .capa .botao{margin-top:var(--space-24)}
   .vivo .fichas{display:flex}
+  /* As fichas da capa chegam com o script: o lugar fica guardado (duas filas de 44 px no telemóvel, uma num ecrã mais largo), para o
+     botão de baixo não descer quando elas entram */
+  .vivo .capa .fichas:empty{min-height:calc(2 * 44px + var(--space-8))}
   .vivo .marcador{display:flex}
-  .vivo .aviso,.vivo .aviso.dir{bottom:auto;top:calc(var(--faixa) - 30px);left:var(--margem);right:auto}
+  /* O aviso fica logo abaixo da faixa do modelo, sem fundo, no intervalo antes da legenda: assim não tapa a base do edifício */
+  .vivo .aviso,.vivo .aviso.dir{bottom:auto;top:calc(var(--faixa) + 2px);left:var(--margem);right:auto;padding:0;background:none;font-size:12px;line-height:1.2}
+}
+@media (max-width:899px) and (orientation:portrait) and (min-width:480px){
+  .vivo .capa .fichas:empty{min-height:44px}
 }
 /* Telemóvel baixo: o modelo cede altura para a legenda e as fichas caberem no palco */
 @media (max-width:899px) and (orientation:portrait) and (max-height:760px){
   :root{--faixa:44svh;--fs-display:46px;--fs-h2:30px}
   .vivo .passo,.vivo .passo.dir{padding-top:calc(var(--faixa) + var(--space-16))}
   .vivo .capa .botao{margin-top:var(--space-16)}
+  .vivo .aviso,.vivo .aviso.dir{top:calc(var(--faixa) + 1px)}
 }
 /* Pontos de dados sobre o modelo: quadrado laranja, rótulo curto e um cartão em papel ao passar ou tocar */
 .pontos{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 200ms var(--ease)}
@@ -351,7 +366,7 @@ a{color:var(--ink)}
 <main id="conteudo">
   <div class="historia" id="historia">
     <div class="palco" id="palco">
-      <div class="modelo" aria-hidden="true"><div class="esboco"></div><canvas></canvas></div>
+      <div class="modelo" aria-hidden="true"><div class="esboco"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source media="(prefers-color-scheme: dark)" srcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw"><img src="img/v2/esboco-0-1280.webp" srcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" width="1134" height="1032" alt="" decoding="async" fetchpriority="high"></picture></div><canvas></canvas></div>
       <p class="aviso" id="aviso" aria-hidden="true">Fotovoltaico indicativo.</p>
       <ol class="marcador" id="marcador" aria-hidden="true"><li class="atual"></li><li></li><li></li><li></li><li></li><li></li></ol>
 
@@ -848,8 +863,12 @@ a{color:var(--ink)}
     aberto = null; fixo = false;
     realcar();
   }
+  /* O cartão abre para cima só se couber abaixo do cabeçalho enquanto este está à vista (o cabeçalho fica por cima do palco e as letras
+     misturavam-se); senão abre para baixo */
+  var cabecalho = document.querySelector('.topo');
   function encaixar(c, b) {
     var M = 12, vw = window.innerWidth, vh = window.innerHeight, w = b.parentNode, r;
+    var cb = cabecalho ? cabecalho.getBoundingClientRect().bottom : 0, M0 = cb > 0 ? Math.max(M, cb + 8) : M;
     c.classList.remove('acima', 'esq');
     c.style.setProperty('--dx', '0px');
     if (w.getAttribute('data-lado') === 'esq') c.classList.add('esq');
@@ -857,7 +876,7 @@ a{color:var(--ink)}
     if (r.right > vw - M && !c.classList.contains('esq')) { c.classList.add('esq'); r = c.getBoundingClientRect(); }
     if (r.left < M && c.classList.contains('esq')) { c.classList.remove('esq'); r = c.getBoundingClientRect(); }
     if (w.getAttribute('data-acima') === '1' || r.bottom > vh - M) { c.classList.add('acima'); r = c.getBoundingClientRect(); }
-    if (r.top < M && c.classList.contains('acima')) c.classList.remove('acima');
+    if (r.top < M0 && c.classList.contains('acima')) c.classList.remove('acima');
     r = c.getBoundingClientRect();
     var dx = r.left < M ? M - r.left : r.right > vw - M ? vw - M - r.right : 0;
     if (dx) c.style.setProperty('--dx', dx.toFixed(1) + 'px');
@@ -945,7 +964,13 @@ a{color:var(--ink)}
   var semGL = false, glOk = null;
   function temWebGL() {
     if (glOk === null) {
-      try { var c = document.createElement('canvas'); glOk = !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { glOk = false; }
+      /* O contexto de teste solta-se logo: não conta para o limite de contextos do navegador */
+      try {
+        var c = document.createElement('canvas'), g = window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'));
+        glOk = !!g;
+        var lo = g && g.getExtension('WEBGL_lose_context');
+        if (lo) lo.loseContext();
+      } catch (e) { glOk = false; }
     }
     return glOk;
   }
@@ -968,22 +993,17 @@ a{color:var(--ink)}
   }
   function fundoDepois() { clearTimeout(tFundo); tFundo = setTimeout(function () { if (!parado) fundoFecho(); }, 250); }
 
-  /* Enquanto o 3D carrega, o palco mostra já o esboço da capa (o cartaz do passo 0 sem o chão), posto com o mesmo enquadramento do
-     primeiro quadro: as duas vistas são a mesma projeção ortográfica, só mudam a escala e a posição. O chão entra com o 3D.
-     O esboço já mostra o fotovoltaico: o aviso do passo 0 aparece com ele. */
+  /* Enquanto o 3D carrega, o palco mostra já o esboço da capa (o cartaz do passo 0 sem o chão), posto pela folha de estilos com o mesmo
+     enquadramento do primeiro quadro: as duas vistas são a mesma projeção ortográfica, só mudam a escala e a posição. O chão entra com o 3D.
+     O esboço já mostra o fotovoltaico: o aviso do passo 0 aparece com ele, só quando a imagem chega (antes o palco está vazio). */
+  var esbocoImg = esboco.querySelector('img');
+  function avisoEsboco() { if (!motor && !parado && !esboco.hidden) avisoQuadro({s: 0}); }
   function esbocar() {
-    if (!raiz.classList.contains('vivo') || semGL || !temWebGL()) return;
-    var w = modelo.clientWidth, h = modelo.clientHeight;
-    if (!w || !h) return;
-    var est = mqEstreito.matches, a = camara(estado(0, est), w, h, est), sp = estado(0, false);
-    sp.m = MARG_P; sp.foco = 0;
-    var b = camara(sp, CART.w, CART.h, false), s = b.k / a.k, im = cartaz(0, '', 'esboco-');
-    im.loading = 'eager';
-    im.sizes = Math.round(CART.w * s) + 'px';
-    im.style.cssText = 'left:' + ((b.esq - a.esq) / a.k).toFixed(1) + 'px;top:' + ((a.topo - b.topo) / a.k).toFixed(1) + 'px;width:' + (CART.w * s).toFixed(1) + 'px';
-    esboco.textContent = '';
-    esboco.appendChild(im);
-    avisoQuadro({s: 0});
+    if (!raiz.classList.contains('vivo') || semGL || !temWebGL()) { esboco.hidden = true; return; }
+    esboco.hidden = false;
+    if (!esbocoImg) return;
+    if (esbocoImg.complete && esbocoImg.naturalWidth > 1) avisoEsboco();
+    else esbocoImg.addEventListener('load', avisoEsboco, {once: true});
   }
   esbocar();
 
@@ -1176,7 +1196,7 @@ a{color:var(--ink)}
     raiz.classList.remove('vivo');
     raiz.classList.add('estatico');
     raiz.setAttribute('data-state', 'fallback');
-    esboco.textContent = '';
+    esboco.hidden = true;
     listasParadas();
     vistas(true);
   }
@@ -1203,18 +1223,39 @@ a{color:var(--ink)}
      Sol fixo de frente e da direita (o norte do projeto não está indicado). No corte o sol sobe, só para as sombras: dentro das casas
      ficam curtas e a planta lê-se; a luz e o ambiente não se refazem.
      As cores de interface (enchimento, sensores, luz que varre os painéis) saem exatas, sem o tom de filme. */
+  /* Bordas que a relva respeita no ecrã, em píxeis CSS da tela: MARGEM_RELVA de cada borda do quadro e, no ecrã largo, MARGEM_TEXTO
+     antes da coluna de texto do passo (o lado sai das margens do guião, como o do aviso). Entre dois passos as bordas misturam-se com
+     o movimento da câmara: a coluna que sai já está apagada quando a relva lhe chega, e a que entra só aparece com a relva fora dela */
+  var MARGEM_RELVA = 16, MARGEM_TEXTO = 24, colunas = [];
+  function medirColunas() {
+    var m = modelo.getBoundingClientRect();
+    colunas = textos.map(function (t) { var r = t.getBoundingClientRect(); return r.width ? [r.left - m.left, r.right - m.left] : null; });
+  }
+  function bordasRelva(s, w, h, estreito) {
+    function lados(k) {
+      var x0 = MARGEM_RELVA, x1 = w - MARGEM_RELVA, c = !estreito && colunas[k], P = PASSOS[k];
+      if (c && P.m[1] >= 0.4) x1 = Math.min(x1, c[0] - MARGEM_TEXTO);
+      else if (c && P.m[3] >= 0.4) x0 = Math.max(x0, c[1] + MARGEM_TEXTO);
+      return [x0, x1];
+    }
+    var k = Math.max(0, Math.min(ULT - 1, Math.floor(s))), t = suave(s - k), a = lados(k), b = lados(k + 1);
+    return [mix(a[0], b[0], t), mix(a[1], b[1], t), MARGEM_RELVA, h - MARGEM_RELVA];
+  }
   var SOL = {az: 135, el: 48, corte: 85};
   /* O aspeto é todo do módulo, igual na plataforma: cor do painel pré-fabricado, luz e exposição, chão e relva (luz de céu, opacidade
      no tema escuro, cantos do passeio), rede, vidro e eletrodomésticos. A página não afina materiais do módulo. */
   function Motor(canvas) {
     var T = THREE, MAT = POLI_MAT, geos = [], C = {}, W = 1, H = 1, firma = '', anelFirma = '', completo = false, fator = 1;
-    var sombraSuja = false, nSombra = 0, stSombra = null, lisa = false;
-    var ren = new T.WebGLRenderer({canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance'});
+    var sombraSuja = false, sombraJa = false, firmaPecas = '', nSombra = 0, stSombra = null, lisa = false;
+    /* MSAA pela área real da tela (a regra do módulo, a mesma da plataforma): sempre até 2,5x; no telemóvel deitado, a 3x, fica desligado */
+    var ren = new T.WebGLRenderer({canvas: canvas, antialias: canvas === tela ? MAT.msaa(modelo.clientWidth, modelo.clientHeight).ligar : true, alpha: true, powerPreference: 'high-performance'});
     ren.setClearColor(0x000000, 0);
     var P = MAT.configurar(ren, {qualidade: MAT.qualidade(), sombraManual: true});
     var cena = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 1, 700), tema = temaAtual();
     var amb = MAT.ambiente(T, ren, cena, {azimute: SOL.az, elevacao: SOL.el, tema: tema, limites: {x: G.limites.x, z: G.limites.z, base: 0, topo: TOPO}});
     var M = MAT.materiais(T, {papeis: MAT.papeis.exterior});
+    /* Cota do terreno, a do chão: a base das paredes escurece um pouco junto a ele, como o pavimento junto às paredes */
+    M.definirSolo(NV.terreno - G.baseLaje(0));
     var corte = MAT.corte(T);
     /* Chão do módulo com as opções por omissão (relva, tema escuro sem halo, cantos quase retos); o anel do pavimento e o desvanecer
        acertam-se a cada quadro pelo enquadramento (anel) */
@@ -1348,35 +1389,43 @@ a{color:var(--ink)}
       m.scale.y = t.sy;
       if (m.uv0) esticarUV(m, t.sy);
     }
-    /* Chão: pavimento claro e relva à volta da pegada (e dos blocos que já subiram). Nos lados medidos do ecrã (a borda de baixo e os
-       lados da faixa do telemóvel, a direita e a de baixo do ecrã largo, as quatro dos quadros fixos) o anel desvanece antes da borda do
-       quadro, só nos dois lados do chão que dão para essa borda: os outros ficam com a faixa inteira. Quando o enquadramento corta o
-       próprio edifício, a relva acaba no lancil desse lado (alcance 0). lados: e, d, c, b (esquerda, direita, cima, baixo).
+    /* Chão: pavimento claro e relva à volta da pegada (e dos blocos que já subiram). Nos lados medidos do ecrã (os quatro, na página e
+       nos quadros fixos) o anel desvanece antes das bordas bd [esquerda, direita, cima, baixo] (ver bordasRelva: uma margem do quadro e,
+       no ecrã largo, a coluna de texto), só nos dois lados do chão que dão para essa borda. Quando o enquadramento corta o próprio
+       edifício, a relva acaba no lancil desse lado (alcance 0). lados: e, d, c, b (esquerda, direita, cima, baixo).
        Devolve o alcance em metros de cada lado do chão: [-x, +x, -z, +z] */
-    function alcance(cm, w, h, lados) {
+    function alcance(cm, w, h, lados, bd) {
       var t = [6.2, 6.2, 6.2, 6.2], g = (Math.abs(cm.sa) + Math.abs(cm.ca)) / cm.k, cx = cm.caixa, ve = g * Math.max(0.05, cm.se);
+      bd = bd || [0, w, 0, h];
       /* O canto do chão mais à direita no ecrã é o dos lados x e z para onde aponta a direita da câmara (-ca, -sa); o mais abaixo, o
          dos lados virados para a câmara; os outros dois, os opostos */
       var xd = cm.ca > 0 ? 0 : 1, zd = cm.sa > 0 ? 2 : 3, xb = cm.sa > 0 ? 1 : 0, zb = cm.ca > 0 ? 2 : 3;
       function lim(ix, iz, d) { d = Math.max(0, 0.9 * d); t[ix] = Math.min(t[ix], d); t[iz] = Math.min(t[iz], d); }
-      if (lados.indexOf('d') >= 0) lim(xd, zd, (w - cx[1]) / g);
-      if (lados.indexOf('e') >= 0) lim(1 - xd, 5 - zd, cx[0] / g);
-      if (lados.indexOf('b') >= 0) lim(xb, zb, (h - cx[3]) / ve);
-      if (lados.indexOf('c') >= 0) lim(1 - xb, 5 - zb, (cx[2] + cm.b[1][1] * cm.ce / cm.k) / ve);
+      if (lados.indexOf('d') >= 0) lim(xd, zd, (bd[1] - cx[1]) / g);
+      if (lados.indexOf('e') >= 0) lim(1 - xd, 5 - zd, (cx[0] - bd[0]) / g);
+      if (lados.indexOf('b') >= 0) lim(xb, zb, (bd[3] - cx[3]) / ve);
+      if (lados.indexOf('c') >= 0) lim(1 - xb, 5 - zb, (cx[2] + cm.b[1][1] * cm.ce / cm.k - bd[2]) / ve);
       return t;
     }
-    function anel(st, cm, w, h, lados) {
-      var L = G.limites, r = st.rep, lx = [L.x[0], L.x[1] + DX * r], lz = [L.z[0] + DZ * r, L.z[1]], t = alcance(cm, w, h, lados);
+    function anel(st, cm, w, h, lados, bd, estreito) {
+      var L = G.limites, r = st.rep, lx = [L.x[0], L.x[1] + DX * r], lz = [L.z[0] + DZ * r, L.z[1]], t = alcance(cm, w, h, lados, bd);
       /* Na vista de cima do corte o chão desvanece sempre dentro da tela, como nos quadros fixos: sem isso enchia meio ecrã e acabava às riscas na borda */
-      if (st.corte > 0.001 && lados !== 'edcb') { var tq = alcance(cm, w, h, 'edcb'); t = t.map(function (v, i) { return mix(v, tq[i], suave(st.corte)); }); }
+      if (st.corte > 0.001 && lados !== 'edcb') { var tq = alcance(cm, w, h, 'edcb', bd); t = t.map(function (v, i) { return mix(v, tq[i], suave(st.corte)); }); }
       if (tema === 'escuro') t = t.map(function (v) { return v * 0.8; });
+      /* Com o foco na cobertura, no ecrã largo, o quadro corta a base e o lado de fora do edifício: da relva só ficava uma cunha ao pé
+         da empena, com o lancil a fazer de aresta. Aí a relva sai toda, aos poucos com o foco. No telemóvel o foco corta pouco e a relva fica */
+      if (st.foco > 0.001 && !estreito) { var kf = 1 - suave(st.foco); t = t.map(function (v) { return v * kf; }); }
       /* A relva é a do módulo (a mesma da plataforma): a página só lhe diz quanto cabe no quadro para lá do pavimento, de cada lado.
          O pavimento é igual à volta e cabe no lado mais curto */
       var pav = Math.min(1.6, 0.35 * Math.max(0.6, Math.min.apply(null, t))), b = t.map(function (v) { return Math.max(0, v - pav); }), bm = Math.max.apply(null, b);
       var f = [lx[0], lx[1], lz[0], lz[1], pav].concat(b).map(function (v) { return v.toFixed(2); }).join();
       if (f === anelFirma) return;
       anelFirma = f;
-      chao.definirLimites({x: [lx[0] - pav, lx[1] + pav], z: [lz[0] - pav, lz[1] + pav]});
+      /* Pegada de cada bloco (empenas e malha das varandas, sem a rampa), para a sombra de contacto do módulo; um bloco a nascer
+         conta pela parte do piso 0 que já subiu */
+      chao.definirLimites({x: [lx[0] - pav, lx[1] + pav], z: [lz[0] - pav, lz[1] + pav]}, [{x: [-GD.pegada.x, GD.pegada.x], z: [-GD.malha.z, GD.malha.z]}].concat(BLOCOS.map(function (bl) {
+        return {x: [bl.dx - GD.pegada.x, bl.dx + GD.pegada.x], z: [bl.dz - GD.malha.z, bl.dz + GD.malha.z], k: cl(5 * suave((r - bl.i * 0.2) / 0.6))};
+      })));
       chao.definirAlcance(bm, b.map(function (v) { return bm > 0 ? v / bm : 1; }));
     }
     /* Estado da cena: peças no sítio, corte, painéis, luz, sensores. O mapa de sombras só se refaz quando a disposição das peças que fazem
@@ -1406,14 +1455,23 @@ a{color:var(--ink)}
       });
       var f = [st.ex, st.corte, st.rep, completo ? 1 : 0].map(function (v) { return v.toFixed(4); }).join();
       if (f !== firma) { firma = f; sombraSuja = true; }
+      /* Peças que entram ou saem de uma vez (o corte a abrir tira a cobertura, o plano a passar uma laje, um bloco a nascer, o interior):
+         a sombra refaz-se já neste quadro, sem esperar pela alternância do movimento; sem isso o interior aparecia um quadro todo à sombra
+         da laje que já saiu */
+      var yc = corteDe(st), nv = 0, acima = 0;
+      principais.forEach(function (m) { if (m.visible) nv++; });
+      copias.forEach(function (m) { if (m.visible) nv++; });
+      for (var n = 1; n <= 4; n++) if (base(n, st.ex) > yc) acima++;
+      var fp = nv + ':' + acima;
+      if (fp !== firmaPecas) { firmaPecas = fp; sombraSuja = true; sombraJa = true; }
       stSombra = st;
     }
-    /* Mapa de sombras: em movimento refaz-se um quadro sim, um quadro não; parado (e nos quadros fixos) sempre. A página pede um quadro
-       parado quando fica uma sombra por refazer */
+    /* Mapa de sombras: em movimento refaz-se um quadro sim, um quadro não; parado (e nos quadros fixos) sempre, e logo quando as peças
+       mudam (sombraJa, ver posar). A página pede um quadro parado quando fica uma sombra por refazer */
     function sombra(sempre) {
       if (!sombraSuja || !stSombra) return;
-      if (!sempre && (nSombra++ & 1)) return;
-      sombraSuja = false;
+      if (!sempre && !sombraJa && (nSombra++ & 1)) return;
+      sombraSuja = false; sombraJa = false;
       amb.estado.el = mix(SOL.el, SOL.corte, suave(stSombra.corte));
       var b = caixaModelo(stSombra);
       amb.ajustarSombra({x: b[0], y: [0, b[1][1]], z: b[2]});
@@ -1432,7 +1490,7 @@ a{color:var(--ink)}
       apontar(cm, W, H);
       rede();
       sombra(!mov);
-      anel(st, cm, W, H, estreito ? 'edb' : 'db');
+      anel(st, cm, W, H, 'edcb', bordasRelva(s, W, H, estreito), estreito);
       ren.render(cena, cam);
       return st;
     }
@@ -1450,7 +1508,7 @@ a{color:var(--ink)}
       apontar(cm, w, h);
       rede();
       sombra(true);
-      anel(st, cm, w, h, 'edcb');
+      anel(st, cm, w, h, 'edcb', [MARGEM_RELVA, w - MARGEM_RELVA, MARGEM_RELVA, h - MARGEM_RELVA]);
       ren.render(cena, cam);
       var cv = document.createElement('canvas');
       cv.width = ren.domElement.width; cv.height = ren.domElement.height;
@@ -1577,7 +1635,8 @@ a{color:var(--ink)}
     else if (rit.ema < 21) rit.f = Math.min(1, rit.f + 0.125);
   }
   function quadroNitido() { tNitido = 0; if (!motor || pendente) return; nitido = true; quadro(); nitido = false; }
-  /* O aviso do que é indicativo: o texto do passo mais perto, do lado do edifício no ecrã largo; apaga-se a meio de cada transição, onde o texto troca */
+  /* O aviso do que é indicativo: o texto do passo mais perto, do lado do edifício no ecrã largo (do texto, no passo com foco) e logo
+     abaixo da faixa no telemóvel; apaga-se a meio de cada transição, onde o texto troca */
   var avisoK = -1;
   function avisoQuadro(st) {
     if (!aviso) return;
@@ -1585,7 +1644,8 @@ a{color:var(--ink)}
     if (k !== avisoK) {
       avisoK = k;
       aviso.textContent = AVISOS[k];
-      aviso.classList.toggle('dir', PASSOS[k].m[3] >= 0.4);
+      /* Com o foco na cobertura o edifício enche o seu lado até à borda: o aviso passa para o lado do texto */
+      aviso.classList.toggle('dir', PASSOS[k].m[3] >= 0.4 && !PASSOS[k].foco);
     }
     aviso.style.opacity = suave((0.5 - d) / 0.2).toFixed(3);
   }
@@ -1611,7 +1671,7 @@ a{color:var(--ink)}
       modelo.classList.add('pronto');
       palco.classList.add('pronto');
       raiz.setAttribute('data-state', 'ready');
-      setTimeout(function () { if (motor) esboco.textContent = ''; }, 400);
+      setTimeout(function () { if (motor) esboco.hidden = true; }, 400);
       fundoFecho();
       /* Depois do primeiro quadro, em momentos livres: as texturas do interior, uma por tarefa, e depois o interior e os programas do corte */
       depois(function () { if (motor) aquecer(INTERIOR, function () { if (motor) motor.preparar(); }); }, 700);
@@ -1621,7 +1681,7 @@ a{color:var(--ink)}
   }
   function pedir() { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } }
   function remedir() { PT.forEach(function (q) { q.largura = 0; q.alt = 0; }); }
-  function medida() { if (!motor) return; remedir(); motor.tamanho(modelo.clientWidth, modelo.clientHeight); pedir(); }
+  function medida() { if (!motor) return; remedir(); medirColunas(); motor.tamanho(modelo.clientWidth, modelo.clientHeight); pedir(); }
   function ativar(p) {
     var k = passoDe(p * TOTAL), estreito = mqEstreito.matches;
     secoes.forEach(function (c, i) { c.classList.toggle('ativo', i === k); });

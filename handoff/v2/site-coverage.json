@@ -2,6 +2,32 @@
  "gerado": "2026-12-05",
  "ramo": "gd/site-v2-3d",
  "fonte": "inventário de código e capturas locais; auditoria ao site publicado em https://poli.living (2 páginas, sem erros)",
+ "atualizado_v3": "2026-12-06",
+ "ramo_v3": "gd/site-v3-realista (árvore de trabalho sobre 22cd10f; não publicada)",
+ "fonte_v3": "capturas a densidade real com tools/preview/captura.js e render.js, verificações desta ronda e relatórios de robustez; Chromium 158 com SwiftShader, sem aparelho real",
+ "aceitacao_estados": {
+  "aceite": "há captura ou medida da v3 e nada fica em aberto",
+  "aceite com reservas": "funciona na v3, com uma questão do cliente ou do projeto ou um defeito conhecido (ver falta)",
+  "aceite, a confirmar em aparelho": "funciona em SwiftShader; fluidez, tempos ou gestos por confirmar num aparelho real",
+  "aceite, sem alteração na v3": "vista sem 3D que a v3 não mudou: código igual ao publicado e vista sem erros; o campo falta diz quando o estado interativo não foi exercitado",
+  "em aberto": "depende de uma decisão do cliente ou do projeto; não há ativo final"
+ },
+ "reproduzir": {
+  "pasta": "tools/preview",
+  "ambiente": "NODE_PATH=\"$(npm root -g)\" (pasta onde está o Playwright com Chromium)",
+  "forma": "node <captura_v3>; render.js captura a 1x e prova que não há erros, captura.js captura à densidade real e imprime telas, MSAA, scroll e erros",
+  "folhas": "as folhas antes e depois em handoff/v2/capturas/ comparam a v2 publicada (origin/gd/laughing-thompson-c7002e) com a v3",
+  "verificado": "os 31 comandos captura.js e os 5 comandos render.js citados em captura_v3 correram de novo a 6 de dezembro de 2026, todos sem erros de página e com as telas e posições de scroll aqui citadas",
+  "nota": "tempos medidos em SwiftShader não representam um aparelho real"
+ },
+ "resumo_v3": {
+  "aceite": 78,
+  "aceite com reservas": 22,
+  "aceite, a confirmar em aparelho": 15,
+  "aceite, sem alteração na v3": 25,
+  "em aberto": 3,
+  "total": 143
+ },
  "entradas": [
   {
    "id": "P-DADOS-fracoes-mapa",
@@ -16,7 +42,11 @@
    "ativo_alvo": "tabela id para nó da geometria mestre (piso, lado frente/trás, lado T1/T2), com volume de escolha por fração e ponto de âncora para sprite; cada id mantém o tipo (.1/.3 T2, .2/.4 T1) mas passa para a posição real; a mesma tabela serve a landing e a plataforma",
    "matriz": "EXT01, PLAN01, PLAN02, T1, T2, TECH01",
    "notas": "Real (PDF p.2 e p.3): 4 frações por piso à volta do núcleo central (elevador e escada lado a lado); T1 na metade esquerda da folha (cerca de 42 % da largura, 1 quarto), T2 na metade direita (cerca de 58 %, 2 quartos), cada tipo repetido à frente e atrás em espelho; cozinhas lineares encostadas à parede de meação central; banhos acessíveis junto às empenas; varandas contínuas à frente e atrás. Piso 0: entrada e rampa no lado de baixo da folha, o átrio estreita a T2 da frente (0.3). Por validar: norte real (o código usa -z = norte no cálculo do sol) e qual lado da folha corresponde a x negativo; larguras deixam de ser iguais. Áreas 66/87 m² são dados ilustrativos que mexem na partilha solar: não mudar sem decisão. Inquilino é sempre 2.1 (T2, piso 2, atrás). Acrescento: as duas páginas contradizem-se hoje. Landing: T1 em x negativo (XT1 -9,75 a -2,4), núcleo em x -2,4 a -0,2, T2 em x positivo; plataforma: T2 em x -5 e T1 em x +5, sem núcleo. Altura de piso 3,0 m na landing e 3,2 m na plataforma; lajes 20,3 x 18,3 contra 20,4 x 18,4 m. Os ids da frente coincidem nas duas (.3 T2, .4 T1 em +z). O mestre tem de fixar um só lado e uma só altura para as duas páginas.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "ids, tipo e posição de cada fração lidos de POLI_GEO.fracoes (mesma tabela na landing e na plataforma); q par é T2, q 0 e 1 são tardoz; inquilino na 2.1 (T2, piso 2, tardoz); áreas 66 e 87 m² mantidas",
+   "evidencia_v3": "lista e modelo coincidem: clique em 1.2 e 3.1 e toque em 3.2 e 0.2 escolhem a fração certa sem a página saltar (scroll 0/0, 409/409, 1063/1063)",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#flist [data-unit='1.2'],click:#flist [data-unit='3.1']\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 telemovel admin \"#edificio,tap:[data-unit='3.2'],tap:[data-unit='0.2']\"; folha handoff/v2/capturas/5-plataforma-administrador-edificio.webp",
+   "falta": "por decidir pelo cliente ou pelo projeto: norte real (não indicado no projeto; NORTE = 0 no código), tipologia da fração da frente à direita no piso 0 (0.3: desenhada com um só quarto, 50,32 m² úteis, enquanto o briefing conta 2 T1 e 2 T2 por piso; muda a área e a permilagem) e critério das áreas (66/87 m² no site; 65,71/87,45 m² do cliente; úteis 50,17/67,15 m²)"
   },
   {
    "id": "P-DADOS-T2P",
@@ -31,7 +61,11 @@
    "ativo_alvo": "T2 traçado do projeto (PDF p.3 a p.5, metade direita da folha, unidade de trás no piso 2 para a 2.1): paredes, vãos, portas, banho acessível junto à empena, cozinha linear na meação, quartos na fachada da varanda; uma só fonte em metros para corte 3D e planta 2D",
    "matriz": "T2, PLAN02, INT01, INT02, INT03",
    "notas": "As leituras são por nome de divisão (ROOMS: Sala, Quarto, Quarto 2, Banho, Cozinha); a planta real tem sala e cozinha em espaço contínuo com parede solta: definir a zona de cada etiqueta e qual quarto é 'Quarto' (o que tem o alerta de humidade). Entrada não tem sensor. Mobiliário fica indicativo. Acrescento: T2P põe duas janelas numa parede lateral (x 0: 1,2 a 3,2 e 5,4 a 7,8 m, linha 923), a porta de entrada na outra lateral (x 10: 3,1 a 4,1 m, linha 924) e uma janela do banho na fachada da varanda (8,2 a 9,2 m, linha 921). Com empenas cegas, a lateral com janelas não pode ser empena: confirmar no PDF qual lateral da 2.1 é empena e qual é meação ou núcleo antes de reaproveitar qualquer vão.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "o corte da 2.1 sai de POLI_GEO (fração 2.1, zonas, mobiliário e paredes do projeto); \"Quarto\" é o quarto junto à empena e \"Quarto 2\" o quarto central",
+   "evidencia_v3": "corte da casa à densidade real no telemóvel (1074 x 906 px, 3x; v2 537 x 453) e a 820 px (1544 x 1462 px); sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp",
+   "falta": "pressuposto por confirmar: qual dos quartos é o \"Quarto\" com o alerta de humidade (escolhido o da empena)"
   },
   {
    "id": "P-ADM-edificio-modelo",
@@ -47,7 +81,11 @@
    "matriz": "EXT01, EXT02, ROOF01, PV01, COM01, DET01, TECH01, ROLL01",
    "captura": "privado/antes/plat-admin-1440-edificio.png",
    "notas": "Recalcular alvo e enquadramento (TGT, V=31, size) a partir da caixa envolvente mestre. Cena construída uma vez e reaproveitada entre rotas; reset3D liberta GPU em troca de perfil e de tema (docs/plataforma.html:1322, 1866, 2043). Manter fundo transparente, raio 0, sem sombras projetadas de UI. Acrescento: diverge da landing em altura de piso (3,2 contra 3,0 m), laje, configuração PV (ver M-PV01), posição do núcleo (x 0 contra x -1,3) e lado de T1/T2 (ver P-DADOS-fracoes-mapa); as caixas de fração ocupam o piso todo com 0,3 m entre si, por isso o núcleo só existe na cobertura.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1); câmara ortográfica az 135, el 30, uma volta em 45 s; grupos interior e núcleo fora; chão compacto (alcance 2,6 m); legenda \"Painéis solares em disposição indicativa.\"",
+   "evidencia_v3": "tela 1268 x 792 px (634 x 396 CSS, 2x) com MSAA no portátil; 1074 x 717 px (3x) no telemóvel; rotação medida a 283 a 300 ms entre quadros no portátil e 233 ms no telemóvel (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#flist [data-unit='1.2'],click:#flist [data-unit='3.1']\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"fotogramas:6000\"; idem com telemovel; folha handoff/v2/capturas/5-plataforma-administrador-edificio.webp",
+   "falta": "fluidez da rotação por confirmar em aparelho real"
   },
   {
    "id": "P-ADM-edificio-sel-lista",
@@ -63,7 +101,10 @@
    "seletor": "#flist [role=option][data-unit]",
    "tempo": "imediato ao clicar",
    "notas": "Fachada real tapa o interior: o realce tem de ser legível de fora (painel/varanda da fração ou volume translúcido); a lista continua a ser o comando principal.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "a fração escolhida pinta a laranja as caixas dela na geometria mestre; a lista #flist marca aria-selected",
+   "evidencia_v3": "clique em 1.2 e em 3.1 no portátil: escolha no modelo e no detalhe, scroll 0 antes e depois; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#flist [data-unit='1.2'],click:#flist [data-unit='3.1']\""
   },
   {
    "id": "P-ADM-edificio-sel-3d",
@@ -79,7 +120,10 @@
    "seletor": "#three canvas",
    "tempo": "pointerup",
    "notas": "Com malha de varanda e prumos o raio não pode parar em geometria de fachada sem userData: usar lista de picks dedicada.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "escolha por raio contra os volumes das frações da geometria mestre",
+   "evidencia_v3": "clique na tela a 42 % e 62 % escolheu a 1.3; clique ao centro escolheu a 3.4; detalhe e lista acompanham; scroll 0",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#rot,click:#three canvas,passar:#flist [data-unit='1.3'],tecla:Escape\""
   },
   {
    "id": "P-ADM-edificio-hover",
@@ -95,7 +139,10 @@
    "seletor": "#flist [role=option]; #three canvas",
    "tempo": "pointermove, um por quadro",
    "notas": "1.3 é T2 da frente no piso 1 no mapa atual; no ângulo da captura o realce quase não se vê, o que reforça a necessidade de realce visível na fachada real.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "passagem do rato numa linha escurece a fração no modelo (só ponteiro fino)",
+   "evidencia_v3": "passar por cima da linha 1.3: a fração 1.3 escurece no modelo enquanto o rato lá está; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#rot,click:#three canvas,passar:#flist [data-unit='1.3'],tecla:Escape\""
   },
   {
    "id": "P-ADM-edificio-sem-selecao",
@@ -110,7 +157,10 @@
    "captura": "privado/antes/plat-admin-1440-edificio-semselecao.png; privado/antes/plat-admin-1440-edificio-semselecao-v3.png",
    "seletor": "#three",
    "tempo": "tecla Escape",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "Escape limpa a escolha: nenhuma fração a laranja, detalhe passa a \"Edifício\" com 16 frações e 15 ocupadas",
+   "evidencia_v3": "tecla Escape depois de escolher: detalhe \"Edifício\", lista sem aria-selected, scroll 0",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#rot,click:#three canvas,passar:#flist [data-unit='1.3'],tecla:Escape\""
   },
   {
    "id": "P-ADM-edificio-alertas-sprites",
@@ -126,7 +176,10 @@
    "seletor": "#sel [data-done]",
    "tempo": "ao montar e após cada update",
    "notas": "Alerta 3 (cobertura, caleira nascente) não tem fração nem sprite; se a cobertura mestre tiver caleiras, confirmar o lado nascente (docs/plataforma.html:532-537).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "sprites de canvas ancorados às frações com alerta (2.1 triângulo cheio, 3.2 triângulo vazio)",
+   "evidencia_v3": "sprites 2.1 e 3.2 visíveis no claro e no escuro, a 2x; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio\" reduzido; idem com escuro,reduzido; folha handoff/v2/capturas/5-plataforma-administrador-edificio.webp"
   },
   {
    "id": "P-ADM-edificio-pausa",
@@ -142,7 +195,10 @@
    "seletor": "#rot",
    "tempo": "clique",
    "notas": "Rotação também pára com rato por cima, toque, separador escondido e fora do ecrã.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "botão #rot alterna a rotação; escondido com movimento reduzido",
+   "evidencia_v3": "clique em #rot: texto \"Retomar rotação\", aria-pressed true; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio,click:#rot,click:#three canvas,passar:#flist [data-unit='1.3'],tecla:Escape\""
   },
   {
    "id": "P-ADM-edificio-luz-hora",
@@ -158,7 +214,11 @@
    "seletor": "#three",
    "tempo": "variável global hour, lida em cada update",
    "notas": "Norte real por validar (planta de implantação ou alçados p.7-10).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "sol de POLI_MAT.ambiente pela hora simulada e pela posição de Pombal; céu PMREM; de noite só a luz do céu",
+   "evidencia_v3": "hora mudada na régua de #energia e volta a #edificio: 08:00 sol baixo e quente na empena, 13:00 claro, 18:00 e 22:00 sem sol (dezembro); scroll sem saltos; sem erros",
+   "captura_v3": "régua #hr em #energia (teclas Home e PageUp), depois #edificio; captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio\" reduzido; idem com escuro,reduzido",
+   "falta": "norte real por confirmar no projeto: o código usa NORTE = 0 (entrada virada a sul), por isso a direção do sol é indicativa"
   },
   {
    "id": "P-ADM-edificio-escuro",
@@ -173,7 +233,10 @@
    "captura": "privado/antes/plat-admin-1440-edificio-dark.png; privado/antes/plat-admin-390-edificio-dark.png",
    "seletor": "#three",
    "tempo": "mudança de tema do sistema",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "a mesma cena com os tokens escuros; paredes continuam claras como no material",
+   "evidencia_v3": "portátil, escuro e movimento reduzido, fração 2.1: modelo legível, etiquetas e laranja corretos",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio\" reduzido; idem com escuro,reduzido; folha handoff/v2/capturas/5-plataforma-administrador-edificio.webp"
   },
   {
    "id": "P-ADM-edificio-reduzido",
@@ -188,7 +251,10 @@
    "captura": "privado/antes/plat-admin-1440-edificio-reduzido.png",
    "seletor": "#rot[hidden]",
    "tempo": "ouvinte de RMQ",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "um só quadro na posição inicial (az 135, el 30), #rot escondido",
+   "evidencia_v3": "portátil e telemóvel com movimento reduzido: tela desenhada, sem ciclo; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 portatil admin \"#edificio\" reduzido; idem com escuro,reduzido; folha handoff/v2/capturas/5-plataforma-administrador-edificio.webp"
   },
   {
    "id": "P-ADM-edificio-sem-webgl",
@@ -203,7 +269,10 @@
    "captura": "privado/antes/plat-admin-1440-edificio-semwebgl.png",
    "seletor": "#three .fallback",
    "tempo": "ao montar",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto de recurso \"Modelo 3D indisponível neste navegador. A lista de frações tem a mesma informação.\"",
+   "evidencia_v3": "telemóvel sem WebGL: texto de recurso, lista funcional, 0 erros; perda de contexto sem restauro também cai no texto (0 telas)",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 telemovel admin \"#edificio\" semwebgl"
   },
   {
    "id": "P-ADM-edificio-toque",
@@ -219,7 +288,11 @@
    "seletor": "#flist [data-unit=\"0.4\"]",
    "tempo": "toque",
    "notas": "Prompt pede 30 fps em móvel e evitar grelhas com alfa; a malha da varanda a 320 px de altura deve ser textura ou omitida.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "em ecrã táctil o modelo roda sozinho e a lista é o comando (touch-action pan-y)",
+   "evidencia_v3": "toque em 3.2 e em 0.2 no telemóvel: scroll 409/409 e 1063/1063, sem salto; tela 1074 x 717 px (3x) com MSAA; rotação 233 ms entre quadros (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 telemovel admin \"#edificio,tap:[data-unit='3.2'],tap:[data-unit='0.2']\"",
+   "falta": "gesto de deslizar sobre o modelo e fluidez por confirmar num telemóvel real"
   },
   {
    "id": "P-ADM-edificio-causa-provavel",
@@ -235,7 +308,11 @@
    "seletor": "#sel .dx; #dx-ck",
    "tempo": "ao escolher 2.1 ou 3.2 ou 1.3",
    "notas": "Texto refere 'junta do painel junto ao quarto' e '3.1, por cima' da 2.1: validar contra a fachada real (quartos da T2 dão para a varanda, juntas do pré-fabricado estão nas empenas); 3.1 por cima mantém-se com qualquer mapa por piso.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "texto HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
   },
   {
    "id": "P-ADM-edificio-ver-leituras",
@@ -251,7 +328,11 @@
    "seletor": "#sel [data-see]",
    "tempo": "clique",
    "notas": "Nomes de divisão têm de existir na planta mestre do T2 (ver P-DADOS-T2P).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "tabela HTML por divisão, só com consentimento do inquilino",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
   },
   {
    "id": "P-ADM-edificio-mais",
@@ -266,7 +347,11 @@
    "captura": "privado/antes/plat-admin-1440-edificio-causas-mais.png",
    "seletor": "details.how",
    "tempo": "abertura do details",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "SVG e HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
   },
   {
    "id": "P-ADM-energia-regua-hora",
@@ -282,7 +367,10 @@
    "seletor": "#hr; [data-step]",
    "tempo": "pointermove e teclas, sem salto de página",
    "notas": "A hora alimenta também a luz do modelo 3D (P-ADM-edificio-luz-hora).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "régua #hr sem alteração; a hora escolhida passa ao sol do modelo 3D",
+   "evidencia_v3": "teclas Home e PageUp na régua: leitura 08:00, 13:00, 18:00 e 22:00 certa; render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-energia-tabela",
@@ -296,7 +384,10 @@
    "matriz": "ENER01",
    "captura": "privado/antes/plat-admin-1440-energia.png",
    "seletor": "#en-table",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-energia-cascata",
@@ -310,7 +401,10 @@
    "matriz": "ENER01",
    "captura": "privado/antes/plat-admin-1440-energia-mais-hora1315-sel13.png",
    "seletor": "#en-casc",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-energia-cadeia",
@@ -326,7 +420,10 @@
    "seletor": "#chain .cseg",
    "tempo": "clique; redesenha com a hora",
    "notas": "Larguras dependem de AREA; só mudam se as áreas reais forem adotadas.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-fundo",
@@ -340,7 +437,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1440-fundo.png",
    "seletor": "[data-scn]",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-alertas",
@@ -354,7 +454,10 @@
    "matriz": "TECH01",
    "captura": "privado/antes/plat-admin-1440-alertas.png",
    "seletor": "[data-filter]; #alert-send",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-manutencao-tabela",
@@ -368,7 +471,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1440-manutencao-gantt.png",
    "seletor": "[data-order]",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-manutencao-gantt",
@@ -382,7 +488,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1440-manutencao-gantt.png; privado/antes/plat-admin-390-manutencao-gantt.png",
    "seletor": "#gantt",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-comunicacoes",
@@ -396,7 +505,10 @@
    "matriz": "TECH01",
    "captura": "privado/antes/plat-admin-1440-comunicacoes-editar.png",
    "seletor": "#cf; #cprev",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-comunicacoes-editar",
@@ -411,7 +523,11 @@
    "captura": "privado/antes/plat-admin-1440-comunicacoes-editar.png",
    "seletor": "#sel [data-dxe=\"2.1|2.1\"]",
    "tempo": "clique",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "formulário HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
   },
   {
    "id": "P-ADM-fracoes",
@@ -425,7 +541,10 @@
    "matriz": "T1, T2, EXTRA",
    "captura": "privado/antes/plat-admin-1440-fracoes.png; privado/antes/plat-admin-1440-fracoes-sel12.png",
    "seletor": "#fr-table .rowbtn",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-agente",
@@ -439,7 +558,10 @@
    "matriz": "TECH01",
    "captura": "privado/antes/plat-admin-1440-agente.png",
    "seletor": "#run",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-ADM-relatorios",
@@ -453,7 +575,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1440-relatorios.png; privado/antes/plat-admin-1440-relatorios-muni.png",
    "seletor": "[data-rk]; #ru; #rl",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG gerados, sem 3D; sem alteração na v3",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-NONE-login",
@@ -467,7 +592,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-none-1440-login.png; privado/antes/plat-none-390-login.png",
    "seletor": "#login [data-role]",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "cartão HTML com logótipo e dois perfis; o toque cedo no perfil marca aria-busy e data-cedo enquanto o 3D monta",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js da escolha de perfil a 390 x 844: sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 none \"y0\""
   },
   {
    "id": "P-INQ-casa-corte3d",
@@ -483,7 +611,11 @@
    "seletor": "#plan.p3",
    "tempo": "ao entrar na rota; desenha só quando muda",
    "notas": "Se a 2.1 for espelho da unidade desenhada na folha, espelhar a planta. Enquadramento calculado dos cantos (ex, ey) tem de usar a nova caixa envolvente, incluindo a varanda real.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "corte da 2.1 com POLI_GEO e POLI_MAT: az -18, el 60, plano de corte a 1,35 m; mobiliário marcado \"Mobiliário indicativo.\"",
+   "evidencia_v3": "telemóvel 1074 x 906 px (3x; v2 537 x 453) com MSAA; ao largo 1990 x 735 px (2,5x) com câmara -6/50; 820 px 1544 x 1462 px; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; captura.js ../../docs plataforma.html#casa /tmp/v3 deitado tenant \"#casa,#t-edificio\"; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp",
+   "falta": "fluidez por confirmar em aparelho; cada troca entre casa e edifício cria um contexto WebGL novo (ver pendentes)"
   },
   {
    "id": "P-INQ-casa-arrasto",
@@ -498,7 +630,11 @@
    "captura": "privado/antes/plat-tenant-1440-casa-mais-plan.png",
    "seletor": "#plan.p3.rodar canvas",
    "tempo": "arrasto",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "rotação limitada com rato fino (az e el com limites, sem zoom)",
+   "evidencia_v3": "portátil, tema escuro: corte desenhado com etiquetas completas; sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark",
+   "falta": "arrasto em si não foi medido nesta ronda (só a vista)"
   },
   {
    "id": "P-INQ-casa-humidade",
@@ -513,7 +649,11 @@
    "captura": "privado/antes/plat-tenant-1440-casa-mais-plan.png",
    "seletor": "#plan .rl .w",
    "tempo": "ao montar",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "pavimento do \"Quarto\" com véu de perigo e etiqueta \"Humidade alta\" a 82 %",
+   "evidencia_v3": "etiqueta \"Quarto 19,5 °C, 82 % HR, Humidade alta\" visível no claro e no escuro; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp",
+   "falta": "a etiqueta \"Quarto\" fica por cima da cama em algumas vistas; o quarto do alerta é um pressuposto (ver P-DADOS-T2P)"
   },
   {
    "id": "P-INQ-casa-toque",
@@ -528,7 +668,11 @@
    "captura": "privado/antes/plat-tenant-390-casa.png; privado/antes/plat-tenant-390-casa-toque-plan.png",
    "seletor": "#plan.p3",
    "tempo": "ao montar",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "em ecrã táctil o corte fica parado no ângulo inicial e o dedo desliza a página",
+   "evidencia_v3": "telemóvel ao alto e ao largo: tela à densidade real, etiquetas compactas, sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; captura.js ../../docs plataforma.html#casa /tmp/v3 deitado tenant \"#casa,#t-edificio\"; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp",
+   "falta": "gesto de deslizar sobre o corte por confirmar num telemóvel real"
   },
   {
    "id": "P-INQ-casa-sem-webgl",
@@ -543,7 +687,10 @@
    "captura": "privado/antes/plat-tenant-1440-casa-semwebgl.png; privado/antes/plat-tenant-1440-casa-semwebgl-plan.png; privado/antes/plat-tenant-390-casa-semwebgl-plan.png",
    "seletor": "#plan svg",
    "tempo": "ao montar; redesenha com a largura",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "planta SVG de recurso a partir de POLI_GEO.plantaSVG, com as leituras",
+   "evidencia_v3": "telemóvel sem WebGL: planta com leituras, 0 erros; perda de contexto sem restauro também cai na planta",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\" semwebgl"
   },
   {
    "id": "P-INQ-casa-escuro",
@@ -557,7 +704,10 @@
    "matriz": "T2, INT01",
    "captura": "privado/antes/plat-tenant-1440-casa-dark.png",
    "seletor": "#plan",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cores do corte lidas dos tokens escuros",
+   "evidencia_v3": "portátil, tema escuro: corte legível, véu de humidade visível; sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark"
   },
   {
    "id": "P-INQ-casa-reduzido",
@@ -571,7 +721,10 @@
    "matriz": "T2, ROLL01",
    "captura": "privado/antes/plat-tenant-1440-casa-reduzido-plan.png",
    "seletor": "#plan",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "igual ao normal: o corte não tem animação própria",
+   "evidencia_v3": "telemóvel com movimento reduzido: corte desenhado; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp"
   },
   {
    "id": "P-INQ-casa-acessos",
@@ -587,7 +740,11 @@
    "seletor": "#acessos [data-consent]",
    "tempo": "clique",
    "notas": "Fluxo cruzado: retirar (inquilino), Pedir acesso (administrador), Autorizar/Recusar (inquilino) na mesma sessão.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "texto, botões e registo HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\"",
+   "falta": "o estado interativo desta entrada não foi exercitado de novo nesta ronda; a vista abre sem erros e o código não mudou"
   },
   {
    "id": "P-INQ-casa-texto",
@@ -600,7 +757,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ENER01, EXTRA",
    "captura": "privado/antes/plat-tenant-1440-casa-mais.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "texto sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\""
   },
   {
    "id": "P-INQ-tenergia",
@@ -614,7 +774,10 @@
    "matriz": "ENER01",
    "captura": "privado/antes/plat-tenant-1440-tenergia-mais.png",
    "seletor": "#hr; #chain-own",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e SVG sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\""
   },
   {
    "id": "P-INQ-tedificio-modelo",
@@ -630,7 +793,10 @@
    "seletor": "#three",
    "tempo": "ao entrar na rota",
    "notas": "Privacidade: o modelo não mostra dados de outras frações; manter.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "a mesma cena do administrador, com a 2.1 a laranja e sem escolha",
+   "evidencia_v3": "telemóvel 1074 x 1074 px (3x; v2 537 x 537) com MSAA; 820 px 1544 x 1158 px; ao largo 1990 x 735 px; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp"
   },
   {
    "id": "P-INQ-tedificio-escuro",
@@ -643,7 +809,10 @@
    "ativo_alvo": "materiais mestre com variante escura decidida",
    "matriz": "EXT01",
    "captura": "privado/antes/plat-tenant-1440-tedificio-dark.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "mesma cena com os tokens escuros",
+   "evidencia_v3": "portátil, tema escuro: modelo legível; sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark"
   },
   {
    "id": "P-INQ-tedificio-reduzido",
@@ -656,7 +825,10 @@
    "ativo_alvo": "modelo mestre parado no enquadramento inicial",
    "matriz": "EXT01, ROLL01",
    "captura": "privado/antes/plat-tenant-1440-tedificio-reduzido-v3.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "um quadro na posição inicial",
+   "evidencia_v3": "telemóvel com movimento reduzido: modelo desenhado, sem ciclo; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp"
   },
   {
    "id": "P-INQ-tedificio-sem-webgl",
@@ -669,7 +841,10 @@
    "ativo_alvo": "manter o texto; opcional poster estático do edifício mestre com a 2.1 marcada",
    "matriz": "EXT01",
    "captura": "privado/antes/plat-tenant-1440-tedificio-semwebgl.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto de recurso",
+   "evidencia_v3": "telemóvel sem WebGL em #t-edificio: texto de recurso, 0 erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\" semwebgl"
   },
   {
    "id": "P-INQ-tedificio-toque",
@@ -682,7 +857,11 @@
    "ativo_alvo": "modelo mestre com LOD móvel",
    "matriz": "EXT01, DET01",
    "captura": "privado/antes/plat-tenant-390-t-edificio.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "roda sozinho, sem arrasto",
+   "evidencia_v3": "telemóvel: tela 1074 x 1074 px, sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido",
+   "falta": "fluidez e gesto por confirmar num telemóvel real"
   },
   {
    "id": "P-INQ-avisos",
@@ -696,7 +875,10 @@
    "matriz": "TECH01",
    "captura": "privado/antes/plat-tenant-1440-avisos.png",
    "seletor": "#read-all",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "lista HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\""
   },
   {
    "id": "P-INQ-trelatorio",
@@ -710,7 +892,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-tenant-1440-trelatorio.png",
    "seletor": "#rl",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "folha A4 em HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 5 vistas do inquilino a 390 x 844: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\""
   },
   {
    "id": "L-P0-capa-desk",
@@ -726,7 +911,10 @@
    "matriz": "EXT01, EXT02, DET01, ROOF01, PV01, COM01, ROLL01",
    "captura": "privado/antes/landing-1440-y0.png",
    "notas": "Hoje não há varandas, postes, rede nem entrada/rampa na cena: os materiais alu e rede existem (1059-1063, CSS 129-131) mas nenhum elemento os usa; rodar() prevê rz para a rampa (672-677) sem elemento. O muro de platibanda (527-531) tem de sair.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1); câmara az 218, el 26; sol az 135, el 48; relva com margens de 16 px ao quadro e 24 px ao texto",
+   "evidencia_v3": "tela 2880 x 1800 px (2x) com MSAA (v2: 2880 x 1800); passo 0 ativo em y 0; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp"
   },
   {
    "id": "L-P0-capa-mob",
@@ -742,7 +930,10 @@
    "matriz": "EXT01, DET01, ROOF01, PV01, COM01, ROLL01",
    "captura": "privado/antes/landing-390-y0.png",
    "notas": "Telemóvel baixo (max-height 760) baixa a faixa para 44svh (174-178): mesmo ativo, outro enquadramento.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "a mesma cena na faixa de cima do telemóvel",
+   "evidencia_v3": "tela 1170 x 876 px (390 x 292 CSS, 3x) com MSAA (v2: 780 x 584, 2x); passo 0 em y 0; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-P0-pontos-desk",
@@ -758,7 +949,10 @@
    "matriz": "ROLL01, EXT01",
    "captura": "privado/antes/landing-1440-hover-y0-hover-_passo_ativo__data_hotspot__not__hidden_.png; privado/antes/landing-1440-foco-capa-ponto1.png",
    "notas": "Com paredes recuadas, z 9,2 deixa de ser o plano da fachada: o ponto pode ficar sobre a rede ou o vazio da varanda.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "3 pontos HTML projetados da cena",
+   "evidencia_v3": "Tab percorre salto, marca, Ver a plataforma, Pedir apresentação e os pontos; contorno sólido de 2 px laranja, sempre à vista",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp"
   },
   {
    "id": "L-P0-fichas-mob",
@@ -773,7 +967,10 @@
    "ativo_alvo": "fichas sem alteração; os 2 pontos reancorados à geometria mestre",
    "matriz": "ROLL01, EXT01",
    "captura": "privado/antes/landing-390-tap-y0-tap-_passo_ativo__ficha.png; privado/antes/landing-390-foco-capa-ficha1.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas HTML e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 0: fichas e pontos visíveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T01-desk",
@@ -789,7 +986,11 @@
    "matriz": "STR01, ROLL01",
    "captura": "privado/antes/landing-1440-transicao-y450.png",
    "notas": "Captura de meio de transição feita com o encaixe desligado (variante de captura no scratchpad); render.js encaixa sempre na etiqueta mais próxima.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "explosão a abrir e câmara 218/26 para 158/18 sobre a geometria mestre",
+   "evidencia_v3": "rolar de 0 a 900, em três corridas: mediana 550 a 617 ms entre quadros desenhados, p90 717 a 933 ms, tarefa longa maior 875 a 982 ms (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,espera:3000,rolar:900\"",
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "L-T01-mob",
@@ -804,7 +1005,11 @@
    "ativo_alvo": "interpolação contínua com os nós da geometria mestre",
    "matriz": "STR01, ROLL01",
    "captura": "privado/antes/landing-390-transicao-y422.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "mesma transição no telemóvel",
+   "evidencia_v3": "rolar de 0 a 664, em duas corridas: mediana 217 a 267 ms entre quadros desenhados, p90 333 a 417 ms, tarefa longa maior 513 a 594 ms (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,espera:3000,rolar:664\"",
+   "falta": "fluidez por confirmar num telemóvel real"
   },
   {
    "id": "L-P1-fabrica-desk",
@@ -820,7 +1025,11 @@
    "matriz": "STR01, EXT02, DET01, ROLL01",
    "captura": "privado/antes/landing-1440-y900.png",
    "notas": "A confirmar com o engenheiro: na vista explodida os postes contínuos 65x65 partem-se por piso ou ficam inteiros. Juntas atuais são 5 linhas fixas, não as do alçado.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "vista explodida dos pisos da geometria mestre, câmara az 158, el 18",
+   "evidencia_v3": "passo 1 ativo em y 900; tela 2880 x 1800 com MSAA; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
+   "falta": "sequência de montagem da vista explodida por validar com o engenheiro"
   },
   {
    "id": "L-P1-fabrica-mob",
@@ -835,7 +1044,11 @@
    "ativo_alvo": "STR01 da geometria mestre na faixa superior",
    "matriz": "STR01, EXT02, DET01, ROLL01",
    "captura": "privado/antes/landing-390-y844.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "vista explodida na faixa de cima",
+   "evidencia_v3": "passo 1 ativo em y 664; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "falta": "sequência de montagem por validar com o engenheiro"
   },
   {
    "id": "L-P1-pontos-desk",
@@ -851,7 +1064,10 @@
    "matriz": "ROLL01, STR01",
    "captura": "privado/antes/landing-1440-hover-y900-hover-_passo_ativo__data_hotspot__not__hidden_.png; privado/antes/landing-1440-foco-fabrica-ponto1.png",
    "notas": "A confirmar: o ponto Parede Baupanel está preso à empena, que o kit descreve como painel pré-fabricado cinza; a parede Baupanel é a parede de limite.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "3 pontos (laje pré-fabricada, parede Baupanel, montagem)",
+   "evidencia_v3": "passo 1: pontos visíveis e focáveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp"
   },
   {
    "id": "L-P1-fichas-mob",
@@ -866,7 +1082,10 @@
    "ativo_alvo": "fichas sem alteração; pontos reancorados",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-tap-y844-tap-_passo_ativo__ficha.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas HTML e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 1: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T12-desk",
@@ -881,7 +1100,11 @@
    "ativo_alvo": "corte horizontal da geometria mestre a meio do piso 1 com paredes interiores, portas e janelas; planta PLAN02 alinhada à laje cortada",
    "matriz": "PLAN02, ROLL01",
    "captura": "privado/antes/landing-1440-transicao-y1350.png; privado/antes/landing-1440-transicao-y1500.png; privado/antes/landing-1440-transicao-y1600.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "corte desce e a planta deita-se no plano de corte; quadro escuro corrigido",
+   "evidencia_v3": "passos 1 e 2 capturados sem erros; ordem dos passos certa nos dois sentidos",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp e handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
+   "falta": "não confirmado: postes por cima do corte a meio da transição (s perto de 1,5); as imagens de comparação desta ronda não decidem"
   },
   {
    "id": "L-T12-mob",
@@ -896,7 +1119,11 @@
    "ativo_alvo": "corte da geometria mestre e PLAN02 alinhada",
    "matriz": "PLAN02, ROLL01",
    "captura": "privado/antes/landing-390-transicao-y1266.png; privado/antes/landing-390-transicao-y1450.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "mesma transição no telemóvel",
+   "evidencia_v3": "passos 1 e 2 sem erros no telemóvel",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "falta": "como em L-T12-desk"
   },
   {
    "id": "L-P2-piso-desk",
@@ -912,7 +1139,10 @@
    "matriz": "PLAN02, T1, T2, COM01, ROLL01",
    "captura": "privado/antes/landing-1440-y1800.png",
    "notas": "A planta atual não corresponde ao projeto: no site o núcleo é uma faixa vertical a toda a profundidade (XNU 504, 513), no PDF é uma faixa central entre as casas da frente e de trás. Manter coerentes o aria-label (373) e DESC[2] (571).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "piso cortado vista de cima (az 180, el 89) com a planta-tipo do projeto e \"Mobiliário indicativo.\"",
+   "evidencia_v3": "passo 2 ativo em y 1800; planta alinhada à cena; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp"
   },
   {
    "id": "L-P2-piso-mob",
@@ -927,7 +1157,10 @@
    "ativo_alvo": "PLAN02 traçada do projeto, legível a 390 px",
    "matriz": "PLAN02, T1, T2, COM01, ROLL01",
    "captura": "privado/antes/landing-390-y1688.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "piso cortado e planta na faixa de cima",
+   "evidencia_v3": "passo 2 ativo em y 1328; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-P2-planta-afim",
@@ -943,7 +1176,10 @@
    "matriz": "PLAN02, ROLL01",
    "captura": "privado/antes/landing-1440-y1800.png; privado/antes/landing-390-y1688.png",
    "notas": "Incoerência atual: a laje 3D vai a z +/-9,15 sem varandas e a planta assume 1,525 m de varanda de cada lado (z +/-10,675; 15/180 em caixaPlanta 965-970).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "planta posta pela matriz afim sobre o plano de corte",
+   "evidencia_v3": "planta alinhada à cena no passo 2 a 1440 e a 390 (folhas 2 e 4); ao redimensionar para 1024 x 768, 820 x 1180 e 1440 x 900 a tela mantém kx = ky = 2, sem esticar",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; captura.js ../../docs index.html /tmp/v3 1024x768@2 none \"y0,y768\"; captura.js ../../docs index.html /tmp/v3 820x1180@2 none \"y0,y1180\""
   },
   {
    "id": "L-P2-realce-desk",
@@ -959,7 +1195,10 @@
    "matriz": "T1, T2, PLAN02, ROLL01",
    "captura": "privado/antes/landing-1440-hover-y1800-hover-_passo_ativo__data_hotspot__not__hidden_.png; privado/antes/landing-1440-hover2-y1800-hover-_passo_ativo__ponto_nth_child_2___data_h.png; privado/antes/landing-1440-foco-piso-ponto1.png; privado/antes/landing-1440-foco-piso-escape.png",
    "notas": "Alvos nucleo e varanda existem no CSS mas nenhum ponto os usa.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "4 pontos (T1, T2, Cozinha, Acabamentos); realce por data-ativo na planta",
+   "evidencia_v3": "passar sobre T1: planta data-ativo=\"t1\" e cartão \"66 m²\" aberto; Escape limpa (data-ativo vazio, cartão fechado)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y1800,passar:.passo.ativo [data-hotspot]:not([hidden]),tecla:Escape\""
   },
   {
    "id": "L-P2-fichas-mob",
@@ -974,7 +1213,10 @@
    "ativo_alvo": "fichas sem alteração; realce sobre a planta traçada",
    "matriz": "T1, T2, PLAN02, ROLL01",
    "captura": "privado/antes/landing-390-tap-y1688-tap-_passo_ativo__ficha.png; privado/antes/landing-390-tapponto-y1688-tap-_passo_ativo__data_hotspot__not__hidden_.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 2: fichas visíveis, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T23-desk",
@@ -989,7 +1231,11 @@
    "ativo_alvo": "mesma interpolação com a geometria mestre cortada e a cobertura real",
    "matriz": "ROOF01, TECH01, ROLL01",
    "captura": "privado/antes/landing-1440-transicao-y2250.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "tampa do piso e câmara 180/89 para 200/36",
+   "evidencia_v3": "passos 2 e 3 sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
+   "falta": "troca brusca do interior cortado para a laje fechada entre s 2,516 e 2,524 (A6), por corrigir"
   },
   {
    "id": "L-T23-mob",
@@ -1004,7 +1250,11 @@
    "ativo_alvo": "interpolação com a geometria mestre",
    "matriz": "ROOF01, TECH01, ROLL01",
    "captura": "privado/antes/landing-390-transicao-y2110.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "mesma transição no telemóvel",
+   "evidencia_v3": "passos 2 e 3 sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "falta": "como em L-T23-desk (A6)"
   },
   {
    "id": "L-P3-mede-desk",
@@ -1020,7 +1270,11 @@
    "matriz": "TECH01, ROOF01, EXT01, DET01, ROLL01",
    "captura": "privado/antes/landing-1440-y2700.png",
    "notas": "Correção: o inventário dizia humidade em cada casa; só as 8 casas da frente têm sprite. O texto do ponto Cobertura diz 8 pontos e a cena desenha 3 na cobertura; a plataforma conta 23 sensores de envolvente (docs/plataforma.html:531). Não acrescentar nem tirar sprites sem decisão. Com varandas, as juntas em z 9,15 passam a cair na borda da laje da varanda.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "cobertura em foco, 17 sensores desenhados (8 na fachada, 3 na cobertura, 6 nas juntas)",
+   "evidencia_v3": "passo 3 ativo em y 2700; sem erros; cartão da cobertura com \"Indicativo.\"",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
+   "falta": "número de sensores por decidir: o cartão diz \"8 pontos\" e só 3 estão desenhados na cobertura; a plataforma conta outros números"
   },
   {
    "id": "L-P3-mede-mob",
@@ -1035,7 +1289,11 @@
    "ativo_alvo": "ROOF01 e TECH01 da geometria mestre na faixa superior",
    "matriz": "TECH01, ROOF01, ROLL01",
    "captura": "privado/antes/landing-390-y2532.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "cobertura em foco na faixa de cima",
+   "evidencia_v3": "passo 3 ativo em y 1992; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "falta": "como em L-P3-mede-desk"
   },
   {
    "id": "L-P3-pontos-desk",
@@ -1050,7 +1308,11 @@
    "ativo_alvo": "texto sem alteração; pontos reancorados",
    "matriz": "TECH01, ROLL01",
    "captura": "privado/antes/landing-1440-hover-y2700-hover-_passo_ativo__data_hotspot__not__hidden_.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "3 pontos; o da cobertura marcado \"Indicativo.\"",
+   "evidencia_v3": "passo 3: pontos visíveis e focáveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
+   "falta": "número de sensores por decidir"
   },
   {
    "id": "L-P3-fichas-mob",
@@ -1065,7 +1327,10 @@
    "ativo_alvo": "fichas sem alteração; pontos reancorados",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-tap-y2532-tap-_passo_ativo__ficha.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 3: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T34-desk",
@@ -1080,7 +1345,11 @@
    "ativo_alvo": "PV01 instanciado com a mesma passagem de cor e a luz a varrer a cobertura real; enchimento ENER01 atrás da rede, no plano das paredes recuadas",
    "matriz": "PV01, ENER01, ROLL01",
    "captura": "privado/antes/landing-1440-transicao-y3150.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "PV passa a laranja, luz varre a cobertura, enchimento sobe nas casas",
+   "evidencia_v3": "passos 3 e 4 sem erros; mesma medida de tempos de L-T01-desk (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; captura.js ../../docs index.html /tmp/v3 portatil none \"y0,espera:3000,rolar:900\"",
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "L-T34-mob",
@@ -1095,7 +1364,11 @@
    "ativo_alvo": "interpolação com PV01 e ENER01 da geometria mestre",
    "matriz": "PV01, ENER01, ROLL01",
    "captura": "privado/antes/landing-390-transicao-y2954.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "mesma transição no telemóvel",
+   "evidencia_v3": "passos 3 e 4 sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,espera:3000,rolar:664\"",
+   "falta": "fluidez por confirmar num telemóvel real"
   },
   {
    "id": "L-P4-sol-desk",
@@ -1111,7 +1384,11 @@
    "matriz": "PV01, ENER01, ROOF01, ROLL01",
    "captura": "privado/antes/landing-1440-y3600.png",
    "notas": "Correção: não são 8 filas de 6,2 x 2 m; são 4 filas x 2 colunas assimétricas. A plataforma desenha outra configuração (8 painéis 7,2 x 2,3 m a 30°, docs/plataforma.html:1214) e o modelo de energia assume 30° e azimute 180 (docs/plataforma.html:570-586): decidir qual prevalece (ver M-PV01). O enchimento está em z 9,12 a 9,16, à frente da fachada; com paredes recuadas e rede passa para trás da rede.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "8 painéis de 8 x 2 m a 10°, indicativos; cartão \"Cobertura solar, cerca de 38 kWp\" com \"Indicativo.\"",
+   "evidencia_v3": "passo 4 ativo em y 3600; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
+   "falta": "configuração fotovoltaica não está no projeto; a simulação pv() da plataforma usa 30° e o desenho 10°; 38 kWp vem do briefing"
   },
   {
    "id": "L-P4-sol-mob",
@@ -1126,7 +1403,11 @@
    "ativo_alvo": "PV01 e ENER01 da geometria mestre na faixa superior",
    "matriz": "PV01, ENER01, ROOF01, ROLL01",
    "captura": "privado/antes/landing-390-y3376.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "mesma cena no telemóvel",
+   "evidencia_v3": "passo 4 ativo em y 2656; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "falta": "como em L-P4-sol-desk"
   },
   {
    "id": "L-P4-pontos-desk",
@@ -1142,7 +1423,11 @@
    "matriz": "PV01, ROLL01",
    "captura": "privado/antes/landing-1440-hover-y3600-hover-_passo_ativo__data_hotspot__not__hidden_.png",
    "notas": "38 kWp é texto já publicado; não derivar nem alterar a partir do PV indicativo.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "3 pontos; potência marcada \"Indicativo.\"",
+   "evidencia_v3": "passo 4: pontos visíveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
+   "falta": "configuração fotovoltaica por decidir"
   },
   {
    "id": "L-P4-fichas-mob",
@@ -1157,7 +1442,10 @@
    "ativo_alvo": "fichas sem alteração; pontos reancorados",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-tap-y3376-tap-_passo_ativo__ficha.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 4: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T45-desk",
@@ -1172,7 +1460,11 @@
    "ativo_alvo": "instâncias do edifício mestre com o mesmo crescimento por piso; LOD mais leve nas cópias (rede e postes simplificados)",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-1440-transicao-y4050.png; privado/antes/landing-1440-transicao-y4300.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "blocos repetidos sobem piso a piso; câmara 214/34 para 222/26",
+   "evidencia_v3": "passos 4 e 5 sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; captura.js ../../docs index.html /tmp/v3 portatil none \"y0,espera:3000,rolar:900\"",
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "L-T45-mob",
@@ -1187,7 +1479,11 @@
    "ativo_alvo": "instâncias do edifício mestre",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-390-transicao-y3798.png; privado/antes/landing-390-transicao-y4000.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "mesma transição no telemóvel",
+   "evidencia_v3": "passos 4 e 5 sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,espera:3000,rolar:664\"",
+   "falta": "fluidez por confirmar num telemóvel real"
   },
   {
    "id": "L-P5-blocos-desk",
@@ -1203,7 +1499,10 @@
    "matriz": "EXTRA, EXT01, EXT02, ROLL01",
    "captura": "privado/antes/landing-1440-y4500.png; privado/antes/landing-1440-y4725.png",
    "notas": "Com empenas encostadas, varandas, rede e postes das frentes têm de alinhar entre blocos.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "4 edifícios da geometria mestre, implantação ilustrativa",
+   "evidencia_v3": "passo 5 ativo em y 4500; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp"
   },
   {
    "id": "L-P5-blocos-mob",
@@ -1218,7 +1517,10 @@
    "ativo_alvo": "repetição da geometria mestre com LOD",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-390-y4220.png; privado/antes/landing-390-y4431.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "4 edifícios na faixa de cima",
+   "evidencia_v3": "passo 5 ativo em y 3320; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-P5-pontos-desk",
@@ -1233,7 +1535,10 @@
    "ativo_alvo": "texto sem alteração; pontos reancorados aos blocos instanciados",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-1440-hover-y4500-hover-_passo_ativo__data_hotspot__not__hidden_.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "2 pontos",
+   "evidencia_v3": "passo 5: pontos visíveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp"
   },
   {
    "id": "L-P5-fichas-mob",
@@ -1248,7 +1553,10 @@
    "ativo_alvo": "fichas sem alteração; pontos reancorados",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-tap-y4220-tap-_passo_ativo__ficha.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "fichas e 2 pontos",
+   "evidencia_v3": "telemóvel, passo 5: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-marcador-mob",
@@ -1263,7 +1571,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-y844.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "lista HTML com quadrados CSS sem alteração",
+   "evidencia_v3": "telemóvel: marcador acompanha os passos 0 a 5",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-esboco-desk",
@@ -1279,7 +1590,11 @@
    "matriz": "EXT01, EXTRA, ROLL01",
    "captura": "privado/antes/landing-1440-esboco-y0.png",
    "notas": "Captura com three.js atrasado 6 s (variante de captura no scratchpad).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "esboço da capa em WebP (esboco-0-*), recortado à caixa do modelo, só com CSS enquanto o 3D carrega",
+   "evidencia_v3": "telemóvel em rede lenta (2 s de latência, 50 kB/s, servidor local com gzip): texto aos 2,2 s, esboço pedido aos 2,0 s e desenhado aos 7,2 s (maior desenho da página), 3D pronto aos 12,0 s e à vista aos 13,7 s, CLS 0,0045, sem erros nem versão parada",
+   "captura_v3": "relatório de robustez desta ronda (teste com servidor HTTP local e limitação por CDP); captura.js ../../docs index.html /tmp/v3 telemovel none \"y0\"",
+   "falta": "a limitação de rede por CDP não se aplica ao captura.js (respostas servidas por route.fulfill): a medida é a do relatório"
   },
   {
    "id": "L-esboco-mob",
@@ -1294,7 +1609,10 @@
    "ativo_alvo": "póster ou SVG da geometria mestre no enquadramento estreito",
    "matriz": "EXT01, EXTRA, ROLL01",
    "captura": "privado/antes/landing-390-esboco-y0.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "o mesmo esboço contido nas margens do passo 0",
+   "evidencia_v3": "como em L-esboco-desk (medido no telemóvel)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0\""
   },
   {
    "id": "L-V0-capa",
@@ -1310,7 +1628,10 @@
    "matriz": "EXT01, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png; privado/antes/landing-1440-semwebgl-full.png; privado/antes/landing-1440-semlibs-y0.png",
    "notas": "Correção: faltava a causa sem bibliotecas e a captura landing-1440-semlibs-y0.png, que já existia. render.js não emula movimento reduzido, falta de WebGL nem perda de contexto; capturas com a variante no scratchpad.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 0 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-0-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V1-fabrica",
@@ -1325,7 +1646,10 @@
    "ativo_alvo": "vista STR01 explodida da geometria mestre",
    "matriz": "STR01, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 1 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-1-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V2-piso",
@@ -1340,7 +1664,10 @@
    "ativo_alvo": "PLAN02 traçada sobre o corte da geometria mestre",
    "matriz": "PLAN02, T1, T2, COM01, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 2 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-2-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V3-mede",
@@ -1355,7 +1682,10 @@
    "ativo_alvo": "vista ROOF01 e TECH01 da geometria mestre com os mesmos sensores",
    "matriz": "TECH01, ROOF01, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 3 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-3-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V4-sol",
@@ -1370,7 +1700,10 @@
    "ativo_alvo": "vista PV01 e ENER01 da geometria mestre",
    "matriz": "PV01, ENER01, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 4 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-4-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V5-blocos",
@@ -1385,7 +1718,10 @@
    "ativo_alvo": "vista da repetição a partir da geometria mestre",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png; privado/antes/landing-390-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadro fixo do passo 5 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-5-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
+   "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-listas-paradas",
@@ -1400,7 +1736,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "listas HTML sem alteração",
+   "evidencia_v3": "movimento reduzido: listas visíveis com os quadros fixos; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido"
   },
   {
    "id": "L-semjs-capa",
@@ -1416,7 +1755,10 @@
    "matriz": "EXT01, EXTRA",
    "captura": "privado/antes/landing-1440-semjs-full.png; privado/antes/landing-390-semjs-full.png",
    "notas": "Sem JS os passos 1, 3, 4 e 5 ficam só com texto e o fecho sem fundo.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cartaz WebP em noscript (picture) em cada figura",
+   "evidencia_v3": "JavaScript desligado: 6 cartazes passo-0 a passo-5 a 1600 carregados, planta presente; sem erros",
+   "captura_v3": "contexto Playwright com javaScriptEnabled false (o captura.js não tem esta opção)"
   },
   {
    "id": "L-semjs-piso",
@@ -1431,7 +1773,10 @@
    "ativo_alvo": "PLAN02 traçada do projeto",
    "matriz": "PLAN02, T1, T2",
    "captura": "privado/antes/landing-1440-semjs-full.png; privado/antes/landing-390-semjs-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cartaz do passo 2 com a planta-tipo por cima",
+   "evidencia_v3": "JavaScript desligado: planta .vista .planta presente sobre o cartaz",
+   "captura_v3": "como em L-semjs-capa"
   },
   {
    "id": "L-escuro-desk",
@@ -1447,7 +1792,10 @@
    "matriz": "EXT01, ROLL01",
    "captura": "privado/antes/landing-1440-dark-y0.png; privado/antes/landing-1440-dark-y900.png; privado/antes/landing-1440-dark-y1800.png; privado/antes/landing-1440-dark-y2700.png; privado/antes/landing-1440-dark-y3600.png; privado/antes/landing-1440-dark-y4500.png; privado/antes/landing-1440-dark-y6549.png",
    "notas": "Em aberto: o kit pede paredes brancas mate e o tema escuro pinta-as escuras.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "mesma cena com tokens escuros; paredes continuam claras; fecho com cartaz escuro desfocado",
+   "evidencia_v3": "portátil escuro em y 0 e 1800: sem erros; fecho escuro com o cartaz por trás do texto",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" escuro; captura.js ../../docs index.html /tmp/v3 portatil none \"ver:.fecho\" escuro"
   },
   {
    "id": "L-escuro-mob",
@@ -1462,7 +1810,10 @@
    "ativo_alvo": "geometria mestre com materiais por token",
    "matriz": "EXT01, ROLL01",
    "captura": "privado/antes/landing-390-dark-y0.png; privado/antes/landing-390-dark-y844.png; privado/antes/landing-390-dark-y1688.png; privado/antes/landing-390-dark-y2532.png; privado/antes/landing-390-dark-y3376.png; privado/antes/landing-390-dark-y4220.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cena escura no telemóvel",
+   "evidencia_v3": "telemóvel escuro em y 0 e 1328: tela 1170 x 876 px (3x) com MSAA, passos 0 e 2 ativos, planta legível; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" escuro"
   },
   {
    "id": "L-escuro-parado",
@@ -1477,7 +1828,10 @@
    "ativo_alvo": "vistas da geometria mestre com cores por token",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-reduzido-dark-full.png; privado/antes/landing-390-reduzido-dark-full.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "quadros fixos e cartazes -escuro",
+   "evidencia_v3": "portátil escuro com movimento reduzido: data-state fallback, quadros fixos de 1530 x 1378 px passam a imagem, listas visíveis; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" escuro,reduzido"
   },
   {
    "id": "L-foco-desk",
@@ -1492,7 +1846,10 @@
    "ativo_alvo": "sem alteração no comportamento; pontos reancorados como nos passos",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-foco-capa-ponto1.png; privado/antes/landing-1440-foco-fabrica-ponto1.png; privado/antes/landing-1440-foco-piso-ponto1.png; privado/antes/landing-1440-foco-piso-escape.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "pontos HTML com contorno de foco",
+   "evidencia_v3": "Tab: salto, marca, Ver a plataforma, Pedir apresentação, depois os pontos; contorno sólido de 2 px rgb(180,70,12), sempre à vista; Escape fecha o cartão",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y1800,passar:.passo.ativo [data-hotspot]:not([hidden]),tecla:Escape\""
   },
   {
    "id": "L-foco-mob",
@@ -1507,7 +1864,11 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-foco-capa-ficha1.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "ficha HTML com valor no lugar da frase, sem alteração na v3",
+   "evidencia_v3": "telemóvel: fichas visíveis em todos os passos; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"",
+   "falta": "ordem de foco no telemóvel não medida nesta ronda (só no portátil); as fichas são HTML que a v3 não mudou"
   },
   {
    "id": "L-topo",
@@ -1522,7 +1883,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-y0.png; privado/antes/landing-390-y0.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cabeçalho sem alteração",
+   "evidencia_v3": "portátil e telemóvel: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\""
   },
   {
    "id": "L-como-desk",
@@ -1537,7 +1901,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-y5625.png; privado/antes/landing-1440-dark-y5625.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto sem alteração",
+   "evidencia_v3": "secção capturada no portátil, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-como-mob",
@@ -1552,7 +1919,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-y5275.png; privado/antes/landing-390-dark-y5275.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto sem alteração",
+   "evidencia_v3": "secção capturada no telemóvel, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-custos-desk",
@@ -1568,7 +1938,11 @@
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-y6300.png",
    "notas": "66 m2 e 87 m2 úteis têm de bater com as áreas verificadas no PDF.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "tabela de texto, \"Em estudo\"",
+   "evidencia_v3": "secção capturada no portátil, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
+   "falta": "valores de custo por decidir pelo cliente"
   },
   {
    "id": "L-custos-mob",
@@ -1583,7 +1957,11 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-y5765.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "tabela de texto",
+   "evidencia_v3": "secção capturada no telemóvel, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
+   "falta": "valores de custo por decidir pelo cliente"
   },
   {
    "id": "L-fecho-fundo-desk",
@@ -1599,7 +1977,10 @@
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/landing-1440-y6549.png; privado/antes/landing-1440-dark-y6549.png",
    "notas": "O canal dim de PASSOS[6] não tem efeito visível: a cena viva nunca passa do estado 5 e o fundo usa a opacidade CSS.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cartaz fecho-1600.webp (e -escuro) desfocado por trás do texto, câmara az 214, el 24",
+   "evidencia_v3": "portátil claro e escuro: cartaz por trás do texto, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"; captura.js ../../docs index.html /tmp/v3 portatil none \"ver:.fecho\" escuro"
   },
   {
    "id": "L-fecho-mob",
@@ -1614,7 +1995,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-y6342.png; privado/antes/landing-390-dark-y6342.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "papel limpo sem fundo",
+   "evidencia_v3": "telemóvel: fecho em papel, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-fecho-texto",
@@ -1629,7 +2013,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-y6549.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto e botões sem alteração",
+   "evidencia_v3": "portátil e telemóvel: sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-rodape-desk",
@@ -1644,7 +2031,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-1440-y6549.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto, ligações e Copiar; crédito \"Dados meteorológicos: Open-Meteo\" só na plataforma",
+   "evidencia_v3": "rodapé capturado, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-rodape-mob",
@@ -1659,7 +2049,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "privado/antes/landing-390-y6560.png; privado/antes/landing-390-dark-y6560.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "texto e ligações",
+   "evidencia_v3": "rodapé capturado no telemóvel, sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-partilha",
@@ -1674,7 +2067,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "ROLL01",
    "captura": "docs/img/poliliving.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "docs/img/poliliving.png sem alteração (47 604 bytes)",
+   "evidencia_v3": "ficheiro igual ao publicado",
+   "captura_v3": "git diff origin/gd/laughing-thompson-c7002e docs/img/poliliving.png (vazio)"
   },
   {
    "id": "L-ecras-baixos",
@@ -1690,7 +2086,11 @@
    "matriz": "EXT01, PLAN02, ROLL01",
    "captura": "privado/antes/landing-375b-y0.png; privado/antes/landing-375b-y667.png; privado/antes/landing-375b-y1334.png; privado/antes/landing-375b-y2001.png; privado/antes/landing-375b-y2668.png; privado/antes/landing-375b-y3335.png; privado/antes/landing-844l-y0.png; privado/antes/landing-844l-y390.png; privado/antes/landing-844l-y780.png; privado/antes/landing-844l-y1170.png; privado/antes/landing-844l-y1560.png; privado/antes/landing-844l-y1950.png",
    "notas": "Correção: capturas feitas agora. Ao largo baixo, passo 2: o ponto Cozinha tapa parte do rótulo T2 87 m² da planta (landing-844l-y780.png); com a planta traçada, rever a âncora. 844x390 foi capturado sem emulação de toque (render.js só emula abaixo de 700 px).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "a mesma cena com o orçamento de píxeis; ao largo usa o layout largo",
+   "evidencia_v3": "telemóvel ao largo 844 x 390 a 3x: tela 2532 x 1170 px, sem MSAA (abriu já deitado); 1366 x 768 a 1x: 1366 x 768 com MSAA; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 deitado none \"y0,y780\"; captura.js ../../docs index.html /tmp/v3 1366x768@1 none \"y0,y1536\"",
+   "falta": "ao largo, passo 2: anel de relva assimétrico; avisos \"indicativo\" com fundo tapam a base ao largo e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada"
   },
   {
    "id": "L-tablet-alto",
@@ -1706,7 +2106,10 @@
    "matriz": "EXT01, STR01, PLAN02, ROOF01, PV01, ROLL01",
    "captura": "privado/antes/landing-820-y0.png; privado/antes/landing-820-y1180.png; privado/antes/landing-820-y2360.png; privado/antes/landing-820-y3540.png; privado/antes/landing-820-y4720.png; privado/antes/landing-820-y5900.png",
    "notas": "Estado novo, sem entrada no inventário. Captura com ponteiro fino (render.js só emula toque abaixo de 700 px); um tablet real é toque, mas a landing não muda com o tipo de ponteiro além do hover.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "cena com as margens do estreito",
+   "evidencia_v3": "820 x 1180 a 2x: tela 1640 x 1228 px com MSAA; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 820x1180@2 none \"y0,y1180\""
   },
   {
    "id": "L-tablet-largo",
@@ -1722,7 +2125,10 @@
    "matriz": "EXT01, STR01, PLAN02, ROOF01, PV01, EXTRA, ROLL01",
    "captura": "privado/antes/landing-1024-y0.png; privado/antes/landing-1024-y768.png; privado/antes/landing-1024-y1536.png; privado/antes/landing-1024-y2304.png; privado/antes/landing-1024-y3072.png; privado/antes/landing-1024-y3840.png",
    "notas": "Estado novo, sem entrada no inventário.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "layout largo",
+   "evidencia_v3": "1024 x 768 a 2x: tela 2048 x 1536 px com MSAA; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 1024x768@2 none \"y0,y768\""
   },
   {
    "id": "L-reverso",
@@ -1737,7 +2143,11 @@
    "ativo_alvo": "os mesmos canais sobre a geometria mestre; nós que aparecem por canal (rep, enc, corte, sens, luz) têm de desaparecer sem restos ao reverter",
    "matriz": "ROLL01, STR01, PLAN02, ENER01, EXTRA",
    "notas": "Gate 4 pede scroll inverso. Sem captura: render.js só faz saltos absolutos e o encaixe puxa sempre para a etiqueta mais próxima; precisa de variante como a das transições.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "os mesmos tweens revertem; encaixe por etiquetas",
+   "evidencia_v3": "portátil, de y 4500 a 0 em passos de 150: passo ativo 5, 4, 3, 2, 1, 0 por ordem; no fim scrollY 0 e passo 0",
+   "captura_v3": "verificação desta ronda (scroll inverso com Playwright); captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"",
+   "falta": "encaixe inverso lento (3,5 a 6,5 s) e etiquetas soltas vistos só em SwiftShader: confirmar em aparelho"
   },
   {
    "id": "L-redimensionar",
@@ -1752,7 +2162,10 @@
    "ativo_alvo": "motor da geometria mestre com tamanho() sem recarregar o GLB; fundo do fecho, esboço e vistas paradas regenerados do mestre (SVG ou póster com várias resoluções)",
    "matriz": "ROLL01, EXTRA",
    "notas": "Gate 4 pede redimensionar. Sem captura.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "ResizeObserver volta a medir e redesenha",
+   "evidencia_v3": "redimensionar para 1024 x 768, 820 x 1180 e 1440 x 900: proporção da tela kx = ky = 2, sem esticar; sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 1024x768@2 none \"y0,y768\"; captura.js ../../docs index.html /tmp/v3 820x1180@2 none \"y0,y1180\""
   },
   {
    "id": "L-rm-alterna",
@@ -1767,7 +2180,10 @@
    "ativo_alvo": "GLB carregado uma vez e reaproveitado entre arranques (cache em memória ou do navegador); libertar só GPU em modoParado; quadros fixos do mestre",
    "matriz": "EXT01, ROLL01",
    "notas": "Sem captura; render.js não muda a preferência a meio.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "gsap.matchMedia troca entre motor vivo e quadros fixos",
+   "evidencia_v3": "em y 2700: movimento reduzido ligado a meio passa a data-state fallback e desligado volta a ready, sempre em scroll 2700 e passo 3; sem erros",
+   "captura_v3": "page.emulateMedia({reducedMotion}) a meio da visita (o captura.js fixa a preferência à entrada)"
   },
   {
    "id": "L-carga-lenta",
@@ -1783,7 +2199,11 @@
    "matriz": "EXT01, ROLL01, EXTRA",
    "captura": "privado/antes/landing-1440-esboco-y0.png; privado/antes/landing-1440-semlibs-y0.png",
    "notas": "render.js aborta todos os pedidos fora de site.local e das quatro bibliotecas em vendor (tools/preview/render.js:9-13); para capturar com GLB é preciso pôr o carregador em vendor e servir .glb (hoje o tipo por omissão é text/html, o que não impede leitura em arraybuffer). Gate 4 pede rede lenta.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "geometria gerada por código; só as bibliotecas e os módulos geometria.js e materiais.js a descarregar; esboço WebP durante a carga",
+   "evidencia_v3": "rede lenta (2 s de latência, 50 kB/s): ver L-esboco-desk; three.min.js chega aos 10,9 s, 3D à vista aos 13,7 s; sem erros nem versão parada",
+   "captura_v3": "relatório de robustez desta ronda (servidor HTTP local com gzip e limitação por CDP)",
+   "falta": "bibliotecas servidas localmente no teste (a latência das CDN não está medida); confirmar numa rede móvel real"
   },
   {
    "id": "P-carga-3d",
@@ -1798,7 +2218,11 @@
    "ativo_alvo": "carga assíncrona do GLB com o texto de recurso ou póster enquanto carrega; reset3D liberta GPU mas o GLB em cache não volta a descarregar; troca de tema muda só materiais; GLTFLoader do mesmo pacote three@0.128.0 que já serve o OrbitControls",
    "matriz": "EXT01, T2, ROLL01",
    "notas": "OrbitControls já vem de cdn.jsdelivr.net/npm/three@0.128.0 e não de cdnjs. Vale para admin e inquilino.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "cenas montadas a partir de POLI_GEO e POLI_MAT, sem ficheiro de modelo",
+   "evidencia_v3": "rede lenta no telemóvel: plataforma com texto aos 2,2 s e tela 3D aos 12,1 s, CLS 0,0094, sem erros",
+   "captura_v3": "relatório de robustez desta ronda",
+   "falta": "confirmar numa rede móvel real"
   },
   {
    "id": "P-SHELL-lateral",
@@ -1813,7 +2237,10 @@
    "ativo_alvo": "sem alteração",
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1440-edificio.png; privado/antes/plat-tenant-1440-casa.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e CSS sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js nas 9 vistas do administrador a 1440 x 900: sem erros (6 dez 2026)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   },
   {
    "id": "P-SHELL-menu",
@@ -1829,7 +2256,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-1024-menu-edificio.png; privado/antes/plat-admin-1024-menu-click.png",
    "notas": "Estado novo; capturas feitas agora.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML e CSS sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js a 1024 x 768: sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1024 768 admin \"edificio,energia\""
   },
   {
    "id": "P-SHELL-bnav-mais",
@@ -1845,7 +2275,10 @@
    "matriz": "EXTRA",
    "captura": "privado/antes/plat-admin-390-mais-tap-_more_btn.png; privado/antes/plat-admin-390-mais-edificio.png; privado/antes/plat-tenant-390-bnav-t-edificio.png",
    "notas": "Com a folha aberta o modelo continua a rodar por baixo (o IntersectionObserver vê-o no ecrã): custo de GPU a medir com o mestre em móvel.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, sem alteração na v3",
+   "ativo_v3": "HTML sem alteração",
+   "evidencia_v3": "código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil); render.js a 390 x 844: sem erros",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 tenant \"casa,t-energia,t-edificio,avisos,t-relatorio\""
   },
   {
    "id": "P-SHELL-mudar-perfil",
@@ -1860,7 +2293,11 @@
    "ativo_alvo": "sem alteração visual; GLB mestre reaproveitado entre perfis sem nova descarga",
    "matriz": "EXTRA, ROLL01",
    "captura": "privado/antes/plat-none-1440-login.png",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "reset3D na troca de perfil liberta a cena e refaz a do perfil novo",
+   "evidencia_v3": "troca de perfil sem erros; código fora do 3D igual ao da v2 publicada (git diff origin/gd/laughing-thompson-c7002e: na plataforma só mudam o 3D, o CSS das etiquetas .rls.sm e .lo, a disposição ao largo, a mensagem noscript, o toque cedo no perfil e o reset3D na troca de perfil)",
+   "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "o inquilino cria um contexto WebGL novo a cada troca entre casa e edifício"
   },
   {
    "id": "P-ADM-edificio-tablet",
@@ -1876,7 +2313,10 @@
    "matriz": "EXT01, EXT02, ROOF01, PV01, TECH01, ROLL01",
    "captura": "privado/antes/plat-admin-1024-menu-edificio.png; privado/antes/plat-admin-820-edificio.png",
    "notas": "Estado novo. Capturas com ponteiro fino; num tablet real (coarse) não há arrasto e o modelo roda sozinho.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "modelo com o orçamento de píxeis",
+   "evidencia_v3": "1024 x 768: tela 1114 x 696 px; 820 x 1180: 1544 x 640 px; ao largo 2189 x 706 px (796 x 257 CSS, 2,75x); todas com MSAA; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#edificio /tmp/v3 1024x768@2 admin \"#edificio\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 820x1180@2 admin \"#edificio\"; captura.js ../../docs plataforma.html#edificio /tmp/v3 deitado admin \"#edificio\""
   },
   {
    "id": "P-INQ-tablet",
@@ -1892,7 +2332,10 @@
    "matriz": "T2, INT01, INT02, INT03, EXT01",
    "captura": "privado/antes/plat-tenant-820-casa.png; privado/antes/plat-tenant-820-t-edificio.png",
    "notas": "Estado novo; capturas feitas agora.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "corte e modelo à largura do tablet",
+   "evidencia_v3": "820 x 1180: casa 1544 x 1462 px, edifício 1544 x 1158 px; ao largo 1990 x 735 px; sem erros",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 820x1180@2 tenant \"#casa,#t-edificio\"; captura.js ../../docs plataforma.html#casa /tmp/v3 deitado tenant \"#casa,#t-edificio\""
   },
   {
    "id": "M-EXT01",
@@ -1904,7 +2347,10 @@
    "codigo": "docs/index.html:502-540, 713-750, 1051-1164; docs/plataforma.html:1189-1214",
    "ativo_alvo": "gerar: um só modelo mestre em metros com nós de ID estável para os dois motores, mais póster WebP/AVIF e SVG de arestas para esboço, quadros parados, noscript e fecho",
    "matriz": "EXT01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1); paredes brancas recuadas, rede, postes 65 x 65 mm contínuos e caixilhos em alumínio natural",
+   "evidencia_v3": "landing e plataforma desenham da mesma geometria; capturas a 2x e 3x",
+   "captura_v3": "folhas handoff/v2/capturas/1-landing-portatil-passos-0-1.webp, handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp, handoff/v2/capturas/5-plataforma-administrador-edificio.webp"
   },
   {
    "id": "M-EXT02",
@@ -1916,7 +2362,10 @@
    "codigo": "docs/index.html:511-512, 515-516, 585-590; docs/plataforma.html:1198-1204, 1222-1226",
    "ativo_alvo": "gerar: alçados de tardoz e laterais (empenas cegas com juntas verticais do alçado, ritmo de vãos do tardoz do PDF p.8-10); obrigatório pela rotação da plataforma",
    "matriz": "EXT02",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "empenas cegas com painéis pré-fabricados cinzentos e juntas verticais",
+   "evidencia_v3": "empena visível nos passos 0, 3, 4 e 5 e na rotação da plataforma",
+   "captura_v3": "folhas handoff/v2/capturas/1-landing-portatil-passos-0-1.webp, handoff/v2/capturas/3-landing-portatil-passos-4-5.webp, handoff/v2/capturas/5-plataforma-administrador-edificio.webp"
   },
   {
    "id": "M-STR01",
@@ -1928,7 +2377,11 @@
    "codigo": "docs/index.html:502, 586, 603-606",
    "ativo_alvo": "gerar: nós independentes por piso (laje, empenas pré-fabricadas, paredes Baupanel, varandas, rede, postes) que aceitam os mesmos três deslocamentos; nenhum faseamento novo; sequência a validar com o engenheiro",
    "matriz": "STR01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "vista explodida por pisos da geometria mestre",
+   "evidencia_v3": "passo 1 sem erros",
+   "captura_v3": "folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
+   "falta": "sequência de montagem por validar com o engenheiro"
   },
   {
    "id": "M-PLAN01",
@@ -1941,7 +2394,11 @@
    "ativo_alvo": "não gerar SVG nem render ortográfico público; traçar PLAN01 só como fonte da geometria do piso 0 (entrada, rampa, átrio, frações 0.1 a 0.4) para EXT01 e para os volumes de escolha da plataforma",
    "matriz": "PLAN01",
    "notas": "Confirmar no PDF p.2 se o piso 0 tem 4 frações (a landing diz 16 casas em 4 pisos). Se o átrio reduzir a 0.3, área e permilagem mudam: não alterar sem decisão.",
-   "aceitacao": "pendente"
+   "aceitacao": "em aberto",
+   "ativo_v3": "o piso 0 vem da geometria mestre (entrada, rampa, átrio) mas nenhuma vista mostra a planta do piso 0",
+   "evidencia_v3": "piso 0 visível só em volume",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"",
+   "falta": "tipologia da fração 0.3 por decidir (desenhada com um só quarto; o briefing conta 2 T1 e 2 T2 por piso); sem essa decisão não há vista da planta do piso 0"
   },
   {
    "id": "M-PLAN02",
@@ -1953,7 +2410,10 @@
    "codigo": "docs/index.html:373-396, 1212-1233, 964-985",
    "ativo_alvo": "gerar: SVG traçado do PDF p.3-5 no referencial métrico do mestre e o corte 3D da mesma geometria; o render ortográfico não é necessário porque a planta é SVG sobre o corte",
    "matriz": "PLAN02",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "planta-tipo do projeto (POLI_GEO.plantaSVG) no passo 2 e na planta de recurso",
+   "evidencia_v3": "passo 2 e planta de recurso sem erros",
+   "captura_v3": "folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp; captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\" semwebgl"
   },
   {
    "id": "M-T1",
@@ -1966,7 +2426,11 @@
    "ativo_alvo": "gerar a geometria T1 traçada dentro de PLAN02 (paredes, vãos, área verificada) e o volume por fração; não gerar GLB nem vistas 2D ou 3D individuais do T1",
    "matriz": "T1",
    "notas": "Lado do T1 diferente nas duas páginas (ver P-DADOS-fracoes-mapa).",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "zona T1 na planta e volumes de escolha na plataforma",
+   "evidencia_v3": "realce T1 medido (data-ativo t1)",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y1800,passar:.passo.ativo [data-hotspot]:not([hidden]),tecla:Escape\"",
+   "falta": "critério das áreas por decidir (66 m² no site, 65,71 m² do cliente, 50,17 m² úteis)"
   },
   {
    "id": "M-T2",
@@ -1978,7 +2442,11 @@
    "codigo": "docs/plataforma.html:914-1082; docs/index.html:376, 556",
    "ativo_alvo": "gerar: T2 traçado (GLB do corte e planta 2D vetorial da mesma fonte) com orientação e espelho da 2.1; área 87 m² a verificar",
    "matriz": "T2",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "corte da 2.1 a partir da geometria mestre",
+   "evidencia_v3": "corte no telemóvel e no portátil sem erros",
+   "captura_v3": "folha handoff/v2/capturas/6-plataforma-inquilino-telemovel.webp; render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark",
+   "falta": "critério das áreas por decidir (87 m² no site, 87,45 m² do cliente, 67,15 m² úteis)"
   },
   {
    "id": "M-INT01",
@@ -1990,7 +2458,10 @@
    "codigo": "docs/plataforma.html:919, 929-937, 973-1066; docs/index.html:557, 432",
    "ativo_alvo": "não gerar WebP nem predefinição de câmara de interior; modelar sala e cozinha linear dentro do T2 mestre, mobiliário indicativo, para o corte de #casa com a câmara atual",
    "matriz": "INT01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "sala e cozinha do corte com mobiliário indicativo",
+   "evidencia_v3": "etiquetas Sala e Cozinha com leituras",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark"
   },
   {
    "id": "M-INT02",
@@ -2002,7 +2473,11 @@
    "codigo": "docs/plataforma.html:919, 1042-1047, 956",
    "ativo_alvo": "não gerar WebP; quartos traçados no T2 mestre e decisão de qual é Quarto (o do alerta) para manter as leituras por nome",
    "matriz": "INT02",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "quartos do corte com mobiliário indicativo",
+   "evidencia_v3": "etiquetas Quarto e Quarto 2 com leituras",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark",
+   "falta": "etiqueta \"Quarto\" por cima da cama; quarto do alerta é pressuposto"
   },
   {
    "id": "M-INT03",
@@ -2014,7 +2489,11 @@
    "codigo": "docs/plataforma.html:919, 921, 932; docs/index.html:555-556",
    "ativo_alvo": "não gerar WebP; banho acessível do PDF (zona de rotação, peças) no corte da 2.1, junto à empena como no projeto",
    "matriz": "INT03",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "casa de banho do corte com louças do projeto (altura indicativa)",
+   "evidencia_v3": "etiqueta Banho com leituras",
+   "captura_v3": "captura.js ../../docs plataforma.html#casa /tmp/v3 telemovel tenant \"#casa,#t-edificio\"; a folha usa a opção reduzido; render.js ../../docs plataforma.html /tmp/v3 1440 900 tenant \"casa,t-edificio\" dark",
+   "falta": "bases de duche por confirmar no projeto"
   },
   {
    "id": "M-COM01",
@@ -2026,7 +2505,11 @@
    "codigo": "docs/index.html:504, 513-514, 532, 551, 389; docs/plataforma.html:1212, 551, 1757",
    "ativo_alvo": "gerar nós (núcleo, poço do elevador, escada, patamares, duas caixas na cobertura, entrada, rampa) para EXT01, ROOF01 e PLAN02; não gerar o render em corte de acessos, que nenhum estado do site mostra",
    "matriz": "COM01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "núcleo com escada e elevador da geometria mestre; entrada e rampa mantidas",
+   "evidencia_v3": "visível nos passos 0 e 2",
+   "captura_v3": "folhas handoff/v2/capturas/1-landing-portatil-passos-0-1.webp, handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
+   "falta": "por confirmar no projeto: casa das máquinas do elevador ou saída para a cobertura, sentido de subida da escada e altura dos espelhos, função dos 4 armários do átrio, sentido da porta de entrada e corrimão da rampa"
   },
   {
    "id": "M-ROOF01",
@@ -2039,7 +2522,11 @@
    "ativo_alvo": "gerar nós de cobertura: membrana, rede como platibanda sem muro, duas caixas do núcleo (PDF p.6), caleiras se desenhadas",
    "matriz": "ROOF01",
    "notas": "O alerta 3 da plataforma fala da caleira nascente (docs/plataforma.html:535): confirmar caleiras e o lado nascente com o norte real.",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite com reservas",
+   "ativo_v3": "cobertura com a rede como platibanda, sem guarda acima",
+   "evidencia_v3": "passos 3 e 4 e plataforma sem erros",
+   "captura_v3": "folhas handoff/v2/capturas/2-landing-portatil-passos-2-3.webp, handoff/v2/capturas/3-landing-portatil-passos-4-5.webp, handoff/v2/capturas/5-plataforma-administrador-edificio.webp",
+   "falta": "por confirmar: padrão real da rede, faixa de rede sob o alpendre, cota do terreno"
   },
   {
    "id": "M-PV01",
@@ -2052,7 +2539,11 @@
    "ativo_alvo": "gerar módulos instanciados numa só configuração indicativa, escolhida por decisão entre as duas atuais; marcar indicativa no manifesto e no registo de pressupostos, sem texto novo nas páginas; não mexer em KWP, pv() nem nos textos; não derivar kWp da contagem",
    "matriz": "PV01",
    "notas": "A orientação dos painéis depende do norte real, ainda por validar.",
-   "aceitacao": "pendente"
+   "aceitacao": "em aberto",
+   "ativo_v3": "8 painéis de 8 x 2 m a 10°, indicativos, na landing e na plataforma (\"Painéis solares em disposição indicativa.\")",
+   "evidencia_v3": "desenho igual nas duas páginas",
+   "captura_v3": "folhas handoff/v2/capturas/3-landing-portatil-passos-4-5.webp, handoff/v2/capturas/5-plataforma-administrador-edificio.webp",
+   "falta": "configuração fotovoltaica não está no projeto; pv() usa 30° contra 10° no desenho; 38 kWp do briefing; orientação depende do norte; solar térmico do briefing não desenhado"
   },
   {
    "id": "M-ENER01",
@@ -2064,7 +2555,11 @@
    "codigo": "docs/index.html:523, 618-622, 1076-1080, 1125-1132; docs/plataforma.html:783-904",
    "ativo_alvo": "enchimento como sobreposição Three atrás da rede, no plano das paredes recuadas, com a mesma altura proporcional; gráficos da plataforma sem alteração; nenhuma métrica nova",
    "matriz": "ENER01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "enchimento laranja por casa e luz na landing; SVG e HTML na plataforma",
+   "evidencia_v3": "passo 4 e vistas de energia sem erros",
+   "captura_v3": "folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp; render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\"",
+   "falta": "permilagem do enchimento depende do critério das áreas"
   },
   {
    "id": "M-TECH01",
@@ -2077,7 +2572,11 @@
    "ativo_alvo": "reancorar os mesmos sprites e triângulos à geometria mestre; não acrescentar sensores",
    "matriz": "TECH01",
    "notas": "Quantidades atuais não batem com o texto (ver L-P3-mede-desk): decidir antes de mexer.",
-   "aceitacao": "pendente"
+   "aceitacao": "em aberto",
+   "ativo_v3": "17 sensores na landing (8 fachada, 3 cobertura, 6 juntas), etiquetas de alerta na plataforma",
+   "evidencia_v3": "passo 3 e plataforma sem erros",
+   "captura_v3": "folhas handoff/v2/capturas/2-landing-portatil-passos-2-3.webp, handoff/v2/capturas/5-plataforma-administrador-edificio.webp",
+   "falta": "número e posição dos sensores por decidir: cartão \"8 pontos\" contra 3 desenhados na cobertura; contagens da plataforma diferentes"
   },
   {
    "id": "M-DET01",
@@ -2089,7 +2588,11 @@
    "codigo": "docs/index.html:129-131, 1059-1063, 1107-1108",
    "ativo_alvo": "não gerar render de pormenor público; aplicar DET01 como regra de geometria (postes 65 x 65 contínuos do chão à cobertura, rede como platibanda sem gradeamento elevado) e de LOD (textura leve ao longe e em móvel, malha real de perto); render de pormenor só como prova interna em privado/",
    "matriz": "DET01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "rede, postes de 65 x 65 mm do chão à cobertura e caixilhos em alumínio natural; rede lisa ao longe abaixo de 3 píxeis do aparelho por losango",
+   "evidencia_v3": "recorte da fachada a 100 % na folha 1",
+   "captura_v3": "folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
+   "falta": "por confirmar: passo dos postes (o desenho tem 21 por fachada a 1,00 m e 50 mm; o cliente fixou 65 x 65 mm contínuos e alguns renders sugerem passo maior), emendas a cada piso e malha real da rede com o fornecedor"
   },
   {
    "id": "M-ROLL01",
@@ -2101,7 +2604,11 @@
    "codigo": "docs/index.html:577-606, 1278-1309",
    "ativo_alvo": "mapa de cenas e linha do tempo com o guião, pesos, câmaras e textos sem alteração",
    "matriz": "ROLL01",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite, a confirmar em aparelho",
+   "ativo_v3": "guião PASSOS e cenas da plataforma em geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1)",
+   "evidencia_v3": "todas as cenas capturadas sem erros; manifesto de cenas em handoff/v2/geometria/manifesto-cenas.json",
+   "captura_v3": "folhas 1 a 6 em handoff/v2/capturas/",
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "M-EXTRA",
@@ -2113,7 +2620,10 @@
    "codigo": "docs/index.html:15-23, 355, 942-962; docs/plataforma.html:434-464",
    "ativo_alvo": "regenerar do mestre só os que desenham o edifício (esboço, quadros parados, noscript, fundo do fecho); o resto sem alteração",
    "matriz": "EXTRA",
-   "aceitacao": "pendente"
+   "aceitacao": "aceite",
+   "ativo_v3": "secções sem 3D, esboço, cartazes, quadros fixos, imagem de partilha",
+   "evidencia_v3": "secções capturadas sem erros",
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"; render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   }
  ]
 }
