@@ -8,17 +8,23 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://poli.living/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://poli.living/">
+<meta property="og:site_name" content="PoliLiving">
 <meta property="og:title" content="PoliLiving. Casas que duram.">
 <meta property="og:description" content="Habitação acessível para municípios, feita em fábrica. Projeto-piloto em Pombal.">
-<meta property="og:image" content="img/poliliving.png">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Logótipo PoliLiving com a assinatura Casas que duram.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://poli.living/img/partilha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving. Casas que duram.">
-<meta name="twitter:image" content="img/poliliving.png">
+<meta name="twitter:description" content="Habitação acessível para municípios, feita em fábrica. Projeto-piloto em Pombal.">
+<meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,9 +49,10 @@
   --line:rgba(20,20,20,.12);--line-strong:#141414;
   --sombra:var(--ink);
   --enchimento:.32;
-  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-64:64px;--space-96:96px;--space-128:128px;
+  /* Espaços com os nomes do design system (tokens.json): space-N vale N vezes 4 px */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;
   --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
-  --margem:max(var(--space-48),env(safe-area-inset-left),env(safe-area-inset-right));
+  --margem:max(var(--space-12),env(safe-area-inset-left),env(safe-area-inset-right));
   --topo:72px;
   --faixa:55svh;
   --fs-display:clamp(48px,5vw + 28px,112px);
@@ -54,6 +61,8 @@
   --fs-lead:clamp(18px,.25vw + 17px,21px);
   --ease:cubic-bezier(.16,1,.3,1);
 }
+/* Navegador sem svh: a faixa do modelo em vh (a altura da história e do palco tem o recurso na própria regra) */
+@supports not (height:1svh){:root{--faixa:55vh}}
 @media (prefers-color-scheme:dark){
   :root{
     --surface:#121211;--concrete-100:#1c1b1a;--concrete-300:#3a3836;--concrete-600:#77736d;
@@ -75,21 +84,21 @@ p{margin:0;text-wrap:pretty}
 a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--orange-text);outline-offset:3px}
 .inteira{white-space:nowrap}
-.saltar{position:absolute;left:var(--space-16);top:calc(-1 * var(--space-64));z-index:9;padding:var(--space-12) var(--space-16);background:var(--surface);color:var(--ink);font-weight:600;border:1px solid var(--line-strong)}
-.saltar:focus{top:var(--space-8)}
+.saltar{position:absolute;left:var(--space-4);top:calc(-1 * var(--space-16));z-index:9;padding:var(--space-3) var(--space-4);background:var(--surface);color:var(--ink);font-weight:600;border:1px solid var(--line-strong)}
+.saltar:focus{top:var(--space-2)}
 
 /* Logótipo: quadrado laranja a 0,55 da altura das maiúsculas, Poli em 700 e Living em 400 */
-.marca{display:inline-block;padding:var(--space-12) 0;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.marca{display:inline-block;padding:var(--space-3) 0;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
 .marca b{font-weight:700}
 .marca span{font-weight:400}
 
 /* Cabeçalho: 72px sobre o palco, sai com o primeiro movimento */
-.topo{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);height:var(--topo);padding-inline:var(--margem)}
+.topo{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:var(--topo);padding-inline:var(--margem)}
 .topo-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:color 150ms var(--ease)}
 
 /* Botões: o principal em tinta, o secundário só com o contorno */
-.botao,.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-24);border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;touch-action:manipulation}
+.botao,.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-6);border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;touch-action:manipulation}
 .botao{background:var(--ink);color:var(--surface);transition:background-color 150ms var(--ease)}
 .botao:active{background:var(--orange-text);color:var(--surface)}
 .pilula{border:1px solid var(--line-strong);background:none;color:var(--ink);transition:color 150ms var(--ease),border-color 150ms var(--ease)}
@@ -106,15 +115,15 @@ a{color:var(--ink)}
 
 /* Texto: uma ideia por ecrã */
 .capa h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.035em;max-width:9ch}
-.capa .botao{margin-top:var(--space-32)}
+.capa .botao{margin-top:var(--space-8)}
 .passo h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
 /* A frase de cada passo; no telemóvel, a ficha tocada escreve-se no lugar dela */
-.frase{position:relative;margin-top:var(--space-24)}
+.frase{position:relative;margin-top:var(--space-6)}
 .passo .lead{font-size:var(--fs-lead);line-height:1.45;max-width:30ch}
 
 /* Sem guião (movimento reduzido, sem WebGL ou sem JavaScript): os passos empilhados, cada um com o seu desenho quando existe */
-.passo{padding:var(--space-96) var(--margem)}
-.capa{padding-top:calc(var(--topo) + var(--space-96))}
+.passo{padding:var(--space-24) var(--margem)}
+.capa{padding-top:calc(var(--topo) + var(--space-24))}
 .modelo{display:none}
 .vista{margin:0}
 .vivo .vista{display:none}
@@ -125,12 +134,12 @@ a{color:var(--ink)}
 :root:not(.vivo) .vista .quadro{aspect-ratio:10/9}
 .vista picture{display:block}
 .vista :is(img,canvas){display:block;width:100%;height:auto}
-.aviso-fig{margin-top:var(--space-8);font-size:13px;line-height:1.4;color:var(--muted)}
-:root:not(.vivo) .passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-32);align-items:center}
+.aviso-fig{margin-top:var(--space-2);font-size:13px;line-height:1.4;color:var(--muted)}
+:root:not(.vivo) .passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:center}
 
 /* Guião: um palco preso da capa ao quinto passo, só o conteúdo muda */
-.vivo .historia{position:relative;height:625svh}
-.vivo .palco{position:sticky;top:0;height:100svh;overflow:hidden}
+.vivo .historia{position:relative;height:625vh;height:625svh}
+.vivo .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .vivo .modelo{display:block;position:absolute;inset:0}
 .modelo > *{position:absolute;inset:0;display:block;width:100%;height:100%}
 /* Esboço da capa enquanto o 3D carrega, posto só com CSS, antes de qualquer script: a imagem vem recortada à caixa do modelo, com 2 % de
@@ -140,11 +149,11 @@ a{color:var(--ink)}
 .esboco img{position:absolute;left:50%;top:16%;width:45%;height:76%;max-width:none;object-fit:contain;transform:scale(1.04)}
 .modelo canvas{opacity:0;transition:opacity 300ms var(--ease)}
 /* O que é indicativo (fotovoltaico, mobiliário, sensores): dito por baixo do modelo, do lado do edifício, com o texto do passo (o guião escreve-o) */
-.aviso{display:none;position:absolute;z-index:1;left:var(--margem);bottom:var(--space-24);margin:0;padding:2px 6px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.3;opacity:0;pointer-events:none}
-.aviso.dir{left:auto;right:var(--margem)}
+.aviso{display:none;position:absolute;z-index:1;left:calc(var(--margem) - var(--space-2));bottom:var(--space-6);margin:0;padding:var(--space-1) var(--space-2);background:var(--surface);color:var(--muted);font-size:13px;line-height:1.3;opacity:0;pointer-events:none}
+.aviso.dir{left:auto;right:calc(var(--margem) - var(--space-2))}
 .vivo .aviso{display:block}
 .modelo.pronto canvas{opacity:1}
-.vivo .passo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding:var(--topo) var(--margem) var(--space-48);pointer-events:none}
+.vivo .passo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding:var(--topo) var(--margem) var(--space-12);pointer-events:none}
 .vivo .passo:not(.capa) .texto{opacity:0}
 .vivo .passo.dir{justify-content:flex-end}
 .vivo .passo .texto{width:min(44%,40rem)}
@@ -152,26 +161,27 @@ a{color:var(--ink)}
 .vivo .passo.ativo :is(a,button){pointer-events:auto}
 
 @media (max-width:899px){
-  :root{--margem:max(var(--space-16),env(safe-area-inset-left),env(safe-area-inset-right))}
-  .passo{padding-block:var(--space-64)}
-  :root:not(.vivo) .passo{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}
+  :root{--margem:max(var(--space-4),env(safe-area-inset-left),env(safe-area-inset-right))}
+  .passo{padding-block:var(--space-16)}
+  :root:not(.vivo) .passo{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
   :root:not(.vivo) .passo .vista{order:-1}
 }
 /* Telemóvel ao alto: modelo na faixa de cima, legenda centrada em baixo com ar à volta */
 @media (max-width:899px) and (orientation:portrait){
   :root{--faixa:52svh;--fs-display:56px;--fs-h2:34px;--fs-lead:18px}
+  @supports not (height:1svh){:root{--faixa:52vh}}
   .vivo .modelo{bottom:auto;height:var(--faixa)}
   .esboco img{left:7%;top:20%;width:83%;height:76%}
-  .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-24)) var(--margem) max(var(--space-24),env(safe-area-inset-bottom));text-align:center}
+  .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-6)) var(--margem) max(var(--space-6),env(safe-area-inset-bottom));text-align:center}
   .vivo .passo:not(.capa){align-items:center}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
-  .vivo .frase{width:100%;min-height:calc(2 * 1.45 * var(--fs-lead));margin-top:var(--space-16)}
+  .vivo .frase{width:100%;min-height:calc(2 * 1.45 * var(--fs-lead));margin-top:var(--space-4)}
   .vivo .passo .lead{margin-inline:auto}
-  .vivo .capa .botao{margin-top:var(--space-24)}
+  .vivo .capa .botao{margin-top:var(--space-6)}
   .vivo .fichas{display:flex}
   /* As fichas da capa chegam com o script: o lugar fica guardado (duas filas de 44 px no telemóvel, uma num ecrã mais largo), para o
      botão de baixo não descer quando elas entram */
-  .vivo .capa .fichas:empty{min-height:calc(2 * 44px + var(--space-8))}
+  .vivo .capa .fichas:empty{min-height:calc(2 * 44px + var(--space-2))}
   .vivo .marcador{display:flex}
   /* O aviso fica logo abaixo da faixa do modelo, sem fundo, no intervalo antes da legenda: assim não tapa a base do edifício */
   .vivo .aviso,.vivo .aviso.dir{bottom:auto;top:calc(var(--faixa) + 2px);left:var(--margem);right:auto;padding:0;background:none;font-size:12px;line-height:1.2}
@@ -182,29 +192,33 @@ a{color:var(--ink)}
 /* Telemóvel baixo: o modelo cede altura para a legenda e as fichas caberem no palco */
 @media (max-width:899px) and (orientation:portrait) and (max-height:760px){
   :root{--faixa:44svh;--fs-display:46px;--fs-h2:30px}
-  .vivo .passo,.vivo .passo.dir{padding-top:calc(var(--faixa) + var(--space-16))}
-  .vivo .capa .botao{margin-top:var(--space-16)}
+  @supports not (height:1svh){:root{--faixa:44vh}}
+  .vivo .passo,.vivo .passo.dir{padding-top:calc(var(--faixa) + var(--space-4))}
+  .vivo .capa .botao{margin-top:var(--space-4)}
   .vivo .aviso,.vivo .aviso.dir{top:calc(var(--faixa) + 1px)}
 }
 /* Pontos de dados sobre o modelo: quadrado laranja, rótulo curto e um cartão em papel ao passar ou tocar */
 .pontos{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 200ms var(--ease)}
 .palco.pronto .passo.ativo .pontos{opacity:1}
 .ponto{position:absolute;left:50%;top:50%;width:0;height:0}
-.ponto-b{position:absolute;left:-14px;top:-22px;display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;margin:0;padding:0 var(--space-8);border:0;background:none;color:var(--ink);font:600 14px/1.2 var(--font-sans);white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.ponto-b{position:absolute;left:-14px;top:-22px;display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;margin:0;padding:0 var(--space-2);border:0;background:none;color:var(--ink);font:600 14px/1.2 var(--font-sans);white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .ponto.inv .ponto-b{left:auto;right:-14px;flex-direction:row-reverse}
+/* Com o foco do teclado o ponto passa por cima do seu cartão e fica sobre papel, com o anel por dentro da caixa: o anel lê-se inteiro e
+   com contraste sobre qualquer fundo do modelo */
+.ponto-b:focus-visible{z-index:4;background:var(--surface);outline-offset:-2px}
 .ponto-q,.ficha::before,.lista-pontos li::before{content:"";flex:none;display:inline-block;background:var(--orange)}
 .ponto-q{width:12px;height:12px}
-.ponto-l{padding:2px 6px;background:var(--surface);transition:color 150ms var(--ease)}
+.ponto-l{padding:var(--space-1) var(--space-2);background:var(--surface);transition:color 150ms var(--ease)}
 .ponto-b[aria-expanded="true"] .ponto-l{color:var(--orange-text)}
-.cartao{position:absolute;z-index:3;width:max-content;max-width:min(28ch,calc(100vw - 2 * var(--space-16)));padding:var(--space-12) var(--space-16);border:1px solid var(--line-strong);background:var(--surface);color:var(--steel);font-size:15px;font-weight:400;line-height:1.4;text-align:left;text-wrap:pretty;pointer-events:auto;opacity:0;transition:opacity 150ms var(--ease)}
+.cartao{position:absolute;z-index:3;width:max-content;max-width:min(28ch,calc(100vw - 2 * var(--space-4)));padding:var(--space-3) var(--space-4);border:1px solid var(--line-strong);background:var(--surface);color:var(--steel);font-size:15px;font-weight:400;line-height:1.4;text-align:left;text-wrap:pretty;pointer-events:auto;opacity:0;transition:opacity 150ms var(--ease)}
 .cartao.aberto{opacity:1}
-.cartao .valor,.cartao-fila .valor{display:block;margin-bottom:var(--space-4);color:var(--ink);font-size:20px;font-weight:600;line-height:1.25}
+.cartao .valor,.cartao-fila .valor{display:block;margin-bottom:var(--space-1);color:var(--ink);font-size:20px;font-weight:600;line-height:1.25}
 .ponto .cartao{left:calc(-14px + var(--dx,0px));top:22px}
 .ponto .cartao.acima{top:auto;bottom:22px}
 .ponto .cartao.esq{left:auto;right:calc(-14px - var(--dx,0px))}
 /* Fichas: os mesmos dados em fila, para o telemóvel */
-.fichas{display:none;flex-wrap:wrap;justify-content:center;gap:var(--space-8);margin-top:var(--space-16)}
-.ficha{display:inline-flex;align-items:center;gap:var(--space-8);min-height:44px;margin:0;padding:0 var(--space-16);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font-sans);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
+.fichas{display:none;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-4)}
+.ficha{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;margin:0;padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font-sans);white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
 .ficha::before{width:12px;height:12px}
 .ficha[aria-expanded="true"]{color:var(--orange-text);border-color:var(--orange-text)}
 /* A ficha tocada escreve o seu valor no lugar da frase do passo, sem tapar nada nem mexer no resto */
@@ -214,12 +228,12 @@ a{color:var(--ink)}
 .frase.dados > .lead{visibility:hidden}
 .frase.dados > .cartao-fila{display:block}
 /* Marcador de passos, só no telemóvel, a meio da faixa do modelo */
-.marcador{display:none;position:absolute;right:max(var(--space-12),env(safe-area-inset-right));top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-12);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
+.marcador{display:none;position:absolute;right:max(var(--space-3),env(safe-area-inset-right));top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
 .marcador li{width:8px;height:8px;background:var(--concrete-600);outline:2px solid var(--surface);transition:background-color 200ms var(--ease)}
 .marcador li.atual{background:var(--orange)}
 /* Sem guião: os mesmos dados numa lista por baixo de cada legenda */
-.lista-pontos{display:grid;gap:var(--space-8);margin:var(--space-24) 0 0;padding:0;list-style:none;font-size:15px;line-height:1.4;color:var(--steel)}
-.lista-pontos li{display:grid;grid-template-columns:12px minmax(0,10em) minmax(0,1fr);align-items:center;column-gap:var(--space-8)}
+.lista-pontos{display:grid;gap:var(--space-2);margin:var(--space-6) 0 0;padding:0;list-style:none;font-size:15px;line-height:1.4;color:var(--steel)}
+.lista-pontos li{display:grid;grid-template-columns:12px minmax(0,10em) minmax(0,1fr);align-items:center;column-gap:var(--space-2)}
 .lista-pontos li::before{width:12px;height:12px}
 .lista-pontos b{color:var(--ink);font-weight:600}
 :root:not(.vivo) .pontos,:root:not(.vivo) .marcador,:root:not(.vivo) .fichas,.vivo .lista-pontos{display:none}
@@ -261,22 +275,22 @@ a{color:var(--ink)}
 /* Ecrãs baixos ao largo */
 @media (max-height:560px) and (orientation:landscape){
   :root{--fs-display:44px;--fs-h2:30px;--fs-fecho:34px;--fs-lead:16px}
-  .vivo .passo{padding-top:56px;padding-bottom:var(--space-16)}
-  .vivo .frase{margin-top:var(--space-12)}
-  .vivo .capa .botao{margin-top:var(--space-16)}
+  .vivo .passo{padding-top:var(--space-16);padding-bottom:var(--space-4)}
+  .vivo .frase{margin-top:var(--space-3)}
+  .vivo .capa .botao{margin-top:var(--space-4)}
 }
 
 /* Como funciona: três passos numa faixa de betão, só título e frase */
-.como{padding:var(--space-64) var(--margem);background:var(--concrete-100)}
-.como h2{max-width:76rem;margin:0 auto var(--space-48);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
-.como ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-32) var(--space-64);max-width:76rem;margin:0 auto;padding:0;list-style:none}
-.como h3{display:flex;align-items:center;gap:var(--space-12);font-size:20px;line-height:1.3}
-.como p{margin-top:var(--space-8);max-width:30ch;font-size:15px;line-height:1.5;text-wrap:balance}
+.como{padding:var(--space-16) var(--margem);background:var(--concrete-100)}
+.como h2{max-width:76rem;margin:0 auto var(--space-12);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
+.como ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8) var(--space-16);max-width:76rem;margin:0 auto;padding:0;list-style:none}
+.como h3{display:flex;align-items:center;gap:var(--space-3);font-size:20px;line-height:1.3}
+.como p{margin-top:var(--space-2);max-width:30ch;font-size:15px;line-height:1.5;text-wrap:balance}
 @media (max-width:899px){
-  .como{padding-block:var(--space-48)}
-  .como h2{margin-bottom:var(--space-24);text-align:center}
+  .como{padding-block:var(--space-12)}
+  .como h2{margin-bottom:var(--space-6);text-align:center}
   .como ul{grid-template-columns:minmax(0,1fr);gap:0}
-  .como li{padding:var(--space-24) 0;border-top:1px solid var(--line);text-align:center}
+  .como li{padding:var(--space-6) 0;border-top:1px solid var(--line);text-align:center}
   .como li:first-child{padding-top:0;border-top:0}
   .como li:last-child{padding-bottom:0}
   .como h3{justify-content:center}
@@ -284,20 +298,20 @@ a{color:var(--ink)}
 }
 
 /* Custos: a ficha do edifício-tipo, como numa brochura; cada valor fica "Em estudo" até haver orçamento fechado */
-.custos{display:flex;flex-direction:column;align-items:center;padding:var(--space-128) var(--margem);text-align:center}
+.custos{display:flex;flex-direction:column;align-items:center;padding:var(--space-32) var(--margem);text-align:center}
 .custos h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em;max-width:15ch}
-.custos .lead{margin-top:var(--space-24);font-size:var(--fs-lead);line-height:1.45;max-width:34ch}
-.tabela{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:64rem;margin:var(--space-64) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-strong)}
-.tabela li{display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:var(--space-32) var(--space-16) 0;border-left:1px solid var(--line)}
+.custos .lead{margin-top:var(--space-6);font-size:var(--fs-lead);line-height:1.45;max-width:34ch}
+.tabela{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:64rem;margin:var(--space-16) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-strong)}
+.tabela li{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-8) var(--space-4) 0;border-left:1px solid var(--line)}
 .tabela li:first-child{border-left:0}
 .tabela .tipo{color:var(--ink);font-size:32px;font-weight:600;line-height:1.1;white-space:nowrap}
 .tabela .rotulo{font-size:14px;line-height:1.3;color:var(--muted)}
-.tabela .estado{display:inline-flex;align-items:center;gap:var(--space-8);margin-top:var(--space-16);font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+.tabela .estado{display:inline-flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
 .tabela .estado::before{content:"";flex:none;width:12px;height:12px;background:var(--orange)}
 @media (max-width:899px){
-  .custos{padding-block:var(--space-64)}
-  .tabela{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--space-48);max-width:26rem}
-  .tabela li{padding:var(--space-24) var(--space-12);border-left:0}
+  .custos{padding-block:var(--space-16)}
+  .tabela{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--space-12);max-width:26rem}
+  .tabela li{padding:var(--space-6) var(--space-3);border-left:0}
   .tabela li:nth-child(odd){border-right:1px solid var(--line)}
   .tabela li:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
@@ -305,72 +319,74 @@ a{color:var(--ink)}
 /* Parceiros: as entidades do projeto, cada uma escrita em texto (sem logótipos) e com o seu papel; as duas que desenvolveram em conjunto
    a estrutura pré-fabricada partilham uma entrada. Faixa de betão como "Chave na mão": três colunas ao largo, duas e uma por baixo em
    ecrãs médios, lista centrada no telemóvel */
-.quem{padding:var(--space-64) var(--margem);background:var(--concrete-100)}
-.quem h2{max-width:76rem;margin:0 auto var(--space-48);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
+.quem{padding:var(--space-16) var(--margem);background:var(--concrete-100)}
+.quem h2{max-width:76rem;margin:0 auto var(--space-12);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
 .entidades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:76rem;margin:0 auto;border-top:1px solid var(--line-strong)}
-.entidades > div{padding:var(--space-24) var(--space-24) 0;border-left:1px solid var(--line)}
+.entidades > div{padding:var(--space-6) var(--space-6) 0;border-left:1px solid var(--line)}
 .entidades > div:first-child{padding-left:0;border-left:0}
 .entidades dt{color:var(--ink);font-size:20px;font-weight:600;line-height:1.3}
-.entidades dd{margin:var(--space-8) 0 0;max-width:36ch;font-size:15px;line-height:1.5;text-wrap:balance}
+.entidades dd{margin:var(--space-2) 0 0;max-width:36ch;font-size:15px;line-height:1.5;text-wrap:balance}
 @media (min-width:900px) and (max-width:1199px){
   .entidades{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .entidades > div:last-child{grid-column:1 / -1;margin-top:var(--space-24);padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .entidades > div:last-child{grid-column:1 / -1;margin-top:var(--space-6);padding-left:0;border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:899px){
-  .quem{padding-block:var(--space-48)}
-  .quem h2{margin-bottom:var(--space-24);text-align:center}
+  .quem{padding-block:var(--space-12)}
+  .quem h2{margin-bottom:var(--space-6);text-align:center}
   .entidades{grid-template-columns:minmax(0,1fr);border-top:0;text-align:center}
-  .entidades > div,.entidades > div:first-child{padding:var(--space-24) 0;border-left:0;border-top:1px solid var(--line)}
+  .entidades > div,.entidades > div:first-child{padding:var(--space-6) 0;border-left:0;border-top:1px solid var(--line)}
   .entidades > div:first-child{padding-top:0;border-top:0}
   .entidades > div:last-child{padding-bottom:0}
   .entidades dd{margin-inline:auto}
 }
 /* Três colunas: o nome comprido parte em duas linhas; os papéis ficam todos na mesma linha */
 @media (min-width:1200px){
-  .entidades{grid-template-rows:auto auto}
-  .entidades > div{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+  .entidades{grid-template-rows:auto auto;column-gap:var(--space-16)}
+  .entidades > div{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;padding-left:0;border-left:0}
+  /* As colunas caem nas de "Chave na mão" (o mesmo intervalo de 64 px); a régua fica a meio do intervalo */
+  .entidades > div + div::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--space-8));border-left:1px solid var(--line)}
 }
 
 /* Fecho: tudo centrado; nos ecrãs largos os blocos esbatidos ficam por trás, no telemóvel é papel limpo */
-.fecho{position:relative;overflow:hidden;padding:var(--space-128) var(--margem);text-align:center;border-top:1px solid var(--line)}
+.fecho{position:relative;overflow:hidden;padding:var(--space-32) var(--margem);text-align:center;border-top:1px solid var(--line)}
 .quem + .fecho{border-top:0} /* depois da faixa de betão, a mudança de fundo já separa */
 .fecho .fundo{position:absolute;inset:0;margin:0;opacity:.16;pointer-events:none}
 .fecho .fundo :is(canvas,img){display:block;width:100%;height:100%;object-fit:cover}
 .fecho .texto{position:relative;display:flex;flex-direction:column;align-items:center}
 .fecho h2{font-size:var(--fs-fecho);line-height:1;letter-spacing:-.03em;max-width:16ch}
-.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-12);margin-top:var(--space-32)}
+.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3);margin-top:var(--space-8)}
 @media (max-width:899px){
-  .fecho{padding-block:var(--space-64)}
+  .fecho{padding-block:var(--space-16)}
 }
 
 /* Rodapé: faixa em betão; três colunas ao largo, uma coluna centrada no telemóvel */
-.rodape{padding:var(--space-64) var(--margem) max(var(--space-32),env(safe-area-inset-bottom));background:var(--concrete-100);color:var(--steel);font-size:15px;line-height:1.5}
-.rodape-grelha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-48) var(--space-64)}
+.rodape{padding:var(--space-16) var(--margem) max(var(--space-8),env(safe-area-inset-bottom));background:var(--concrete-100);color:var(--steel);font-size:15px;line-height:1.5}
+.rodape-grelha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-12) var(--space-16)}
 .rodape .coluna{display:flex;flex-direction:column;align-items:flex-start}
 .rodape .marca{padding:0;font-size:32px}
-.rodape p,.rodape address{margin:0 0 var(--space-4)}
-.rodape .origem{margin-top:var(--space-12)}
-.acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-12);margin-top:var(--space-24)}
-.rodape .rotulo{margin:0 0 var(--space-8);font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
+.rodape p,.rodape address{margin:0 0 var(--space-1)}
+.rodape .origem{margin-top:var(--space-3)}
+.acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);margin-top:var(--space-6)}
+.rodape .rotulo{margin:0 0 var(--space-2);font-size:14px;font-weight:600;line-height:1.4;color:var(--muted)}
 .rodape address{font-style:normal}
 .rodape a:not(.pilula){display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color 150ms var(--ease),text-decoration-thickness 150ms var(--ease)}
-.copiar{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:11em;margin-top:var(--space-8);padding:0 var(--space-16);border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 var(--font-sans);cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
+.copiar{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:11em;margin-top:var(--space-2);padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--ink);font:600 15px/1 var(--font-sans);cursor:pointer;touch-action:manipulation;transition:color 150ms var(--ease),border-color 150ms var(--ease)}
 .copiar.feito{color:var(--orange-text);border-color:var(--orange-text)}
-.rodape .nota{margin-top:var(--space-32);padding-top:var(--space-16);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.rodape .nota{margin-top:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media (max-width:899px){
-  .rodape{padding-top:var(--space-48);text-align:center}
+  .rodape{padding-top:var(--space-12);text-align:center}
   .rodape-grelha{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
   .rodape .coluna{display:contents}
   .rodape-grelha > *,.rodape .coluna > *{flex:0 0 100%}
   .rodape .rotulo{display:none}
   .rodape .marca{order:1;font-size:36px}
   .rodape .origem{order:3}
-  .acoes{order:4;align-items:stretch;margin-top:var(--space-32);padding-top:var(--space-32);border-top:1px solid var(--line)}
-  .rodape address{order:5;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .rodape .www{order:6;flex:0 0 auto;margin:var(--space-8) var(--space-12) 0}
-  .copiar{order:7;min-width:0;margin:var(--space-16) auto 0;padding:0 var(--space-4);border:0;border-radius:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .acoes{order:4;align-items:stretch;margin-top:var(--space-8);padding-top:var(--space-8);border-top:1px solid var(--line)}
+  .rodape address{order:5;margin:var(--space-8) 0 0;padding-top:var(--space-8);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .rodape .www{order:6;flex:0 0 auto;margin:var(--space-2) var(--space-3) 0}
+  .copiar{order:7;min-width:0;margin:var(--space-4) auto 0;padding:0 var(--space-1);border:0;border-radius:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
   .copiar.feito{color:var(--orange-text)}
-  .rodape .projeto{order:8;margin:var(--space-32) 0 0;padding-top:var(--space-32);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .rodape .projeto{order:8;margin:var(--space-8) 0 0;padding-top:var(--space-8);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   .rodape .projeto + .projeto{margin-top:0;padding-top:0;border-top:0}
   .rodape .nota{margin-top:0;padding-top:0;border-top:0;font-size:13px}
 }
@@ -1280,7 +1296,7 @@ a{color:var(--ink)}
   /* O aspeto é todo do módulo, igual na plataforma: cor do painel pré-fabricado, luz e exposição, chão e relva (luz de céu, opacidade
      no tema escuro, cantos do passeio), rede, vidro e eletrodomésticos. A página não afina materiais do módulo. */
   function Motor(canvas) {
-    var T = THREE, MAT = POLI_MAT, geos = [], C = {}, W = 1, H = 1, firma = '', anelFirma = '', completo = false, fator = 1;
+    var T = THREE, MAT = POLI_MAT, geos = [], C = {}, W = 1, H = 1, firma = '', anelFirma = '', completo = false, fator = 1, fMov = 1;
     var sombraSuja = false, sombraJa = false, firmaPecas = '', nSombra = 0, stSombra = null, lisa = false;
     /* MSAA pela área real da tela (a regra do módulo, a mesma da plataforma): sempre até 2,5x; no telemóvel deitado, a 3x, fica desligado */
     var ren = new T.WebGLRenderer({canvas: canvas, antialias: canvas === tela ? MAT.msaa(modelo.clientWidth, modelo.clientHeight).ligar : true, alpha: true, powerPreference: 'high-performance'});
@@ -1407,12 +1423,20 @@ a{color:var(--ink)}
     }
     cores();
     /* Resolução da tela: a do orçamento de píxeis do módulo para o tamanho da tela (a densidade inteira do ecrã numa tela pequena,
-       até 3x no telemóvel; uma tela grande desce até caber no orçamento). fator: fração dessa resolução que o guião pede em movimento
-       quando os quadros demoram; nunca abaixo de 1x do ecrã, e parado volta a 1 (resolução inteira) */
+       até 3x no telemóvel; uma tela grande desce até caber no orçamento). fator: fração dessa resolução que o guião pede; em movimento
+       (mov) parte do orçamento de movimento do módulo (fMov, a mesma regra da plataforma) e desce mais quando os quadros demoram;
+       nunca abaixo de 1x do ecrã, e parado volta a 1 (resolução inteira) */
     function dimensionar() { MAT.dimensionar(ren, W, H, fator < 1 ? {movimento: fator} : null); }
-    function tamanho(w, h) { W = Math.max(1, w); H = Math.max(1, h); dimensionar(); }
-    function resolucao(f) {
+    function tamanho(w, h) {
+      W = Math.max(1, w); H = Math.max(1, h);
+      /* A folga de 1e-6 protege o arredondamento: a fração dá de novo a resolução de movimento do módulo, não o passo de 1/8 abaixo */
+      var r = MAT.resolucao(W, H);
+      fMov = Math.min(1, (r.mov + 1e-6) / r.teto);
+      dimensionar();
+    }
+    function resolucao(f, mov) {
       f = Math.max(0.5, Math.min(1, Math.round(f * 8) / 8));
+      if (mov) f = Math.min(f, fMov);
       if (f === fator) return;
       fator = f;
       dimensionar();
@@ -1551,10 +1575,28 @@ a{color:var(--ink)}
       return cv;
     }
     function medir(w, h) { tamanho(w, h); anelFirma = ''; }
-    /* Num momento livre: o interior e os programas das duas variantes do corte, para o primeiro corte não engasgar */
+    /* Num momento livre: o interior e os programas das duas variantes do corte, para o primeiro corte não engasgar. Depois, as peças que
+       só entram mais tarde (interior, blocos repetidos, luz da cobertura e marcadores dos sensores) desenham-se uma vez, com o mapa de
+       sombras, num recorte da tela sem píxeis: os programas (também os da sombra), a geometria e as texturas sobem já para a placa e a
+       primeira passagem por cada passo não engasga. Nada aparece: quem chama desenha o quadro certo na mesma tarefa */
+    var recorte = new T.Vector4();
     function preparar() {
       completar();
       try { corte.preparar(ren, cena, cam); } catch (e) { /* sem compilação antecipada, compila no primeiro quadro */ }
+      var pecas = principais.concat(copias, [luz], spr), era = pecas.map(function (m) { return [m.visible, m.frustumCulled]; });
+      ren.getScissor(recorte);
+      try {
+        pecas.forEach(function (m) { m.visible = true; m.frustumCulled = false; });
+        ren.shadowMap.needsUpdate = true;
+        ren.setScissor(0, 0, 0, 0);
+        ren.setScissorTest(true);
+        ren.render(cena, cam);
+      } catch (e) { /* sem aquecimento: sobe no primeiro quadro que precisar */ }
+      ren.setScissorTest(false);
+      ren.setScissor(recorte);
+      pecas.forEach(function (m, i) { m.visible = era[i][0]; m.frustumCulled = era[i][1]; });
+      /* O mapa de sombras ficou com todas as peças: o quadro seguinte refá-lo logo */
+      firma = ''; firmaPecas = ''; sombraSuja = true; sombraJa = true;
     }
     var vec = new T.Vector3();
     function projetar(p) {
@@ -1691,8 +1733,10 @@ a{color:var(--ink)}
     var t0 = performance.now(), mov = !nitido && !primeiro && Math.abs(o.s - sAntes) > 1e-6;
     sAntes = o.s;
     if (nitido || primeiro) { rit.ini = t0; rit.s = o.s; rit.n = 0; } else ritmo(t0);
-    /* Um quadro parado (tema, tamanho, letra carregada) sai logo à resolução inteira; rit.f fica para o movimento seguinte */
-    motor.resolucao(nitido || primeiro || !mov ? 1 : rit.f);
+    /* Em movimento, a resolução parte do orçamento de movimento e desce com rit.f quando os quadros demoram. Um quadro sem movimento
+       (tema, tamanho, letra carregada, troca de passo) fica na resolução em que está: o quadro nítido logo a seguir repõe a inteira */
+    if (nitido || primeiro) motor.resolucao(1);
+    else if (mov) motor.resolucao(rit.f, true);
     var st = motor.desenhar(o.s, mqEstreito.matches, mov);
     clearTimeout(tNitido);
     /* Parado: um quadro nítido à resolução inteira e com a sombra em dia */
@@ -1708,8 +1752,10 @@ a{color:var(--ink)}
       raiz.setAttribute('data-state', 'ready');
       setTimeout(function () { if (motor) esboco.hidden = true; }, 400);
       fundoFecho();
-      /* Depois do primeiro quadro, em momentos livres: as texturas do interior, uma por tarefa, e depois o interior e os programas do corte */
-      depois(function () { if (motor) aquecer(INTERIOR, function () { if (motor) motor.preparar(); }); }, 700);
+      /* Depois do primeiro quadro, em momentos livres: as texturas do interior, uma por tarefa, e depois o interior, os programas do corte e
+         as peças que entram mais tarde. O aquecimento desenha num recorte vazio da tela: o quadro certo sai na mesma tarefa (ou no pedido
+         que já está à espera), para a tela não mostrar um quadro em branco */
+      depois(function () { if (motor) aquecer(INTERIOR, function () { if (!motor) return; motor.preparar(); if (!pendente) quadro(); }); }, 700);
       /* Com o modelo e a tela prontos, as posições do guião medem-se uma vez */
       ScrollTrigger.refresh();
     }
@@ -1723,6 +1769,8 @@ a{color:var(--ink)}
     if (k === passoAtivo) return;
     var velho = passoAtivo;
     passoAtivo = k;
+    /* Os pontos do passo novo seguem o modelo: um quadro põe-nos no lugar (com o modelo parado, o guião já não pede quadros) */
+    if (k >= 0) pedir();
     fechar();
     PT.forEach(function (q) { if (q.k === velho && q.b.hidden && !(estreito && q.i > 1)) q.b.hidden = false; });
     [].forEach.call(marcador.children, function (li, i) { li.classList.toggle('atual', i === k); });
@@ -1762,7 +1810,8 @@ a{color:var(--ink)}
         onUpdate: function (st) { ativar(st.progress); },
         onRefresh: function (st) { ativar(st.progress); }
       },
-      onUpdate: pedir
+      /* Só a câmara lê o.s: o quadro 3D só se pede quando o.s muda. A legenda a entrar e a sair anima-se sozinha, sem redesenhar o modelo */
+      onUpdate: function () { if (Math.abs(o.s - sAntes) > 1e-6) pedir(); }
     });
     for (var k = 1; k < secoes.length; k++) {
       var t = T[k - 1], d = PASSOS[k - 1].peso;
