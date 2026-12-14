@@ -8,17 +8,23 @@
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <title>PoliLiving, plataforma</title>
 <meta name="description" content="Demonstração da plataforma PoliLiving com dados fictícios: estado do edifício, partilha solar por permilagem, fundo, alertas, manutenção, frações e relatórios, nas vistas de administrador e de inquilino.">
+<link rel="canonical" href="https://poli.living/plataforma.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://poli.living/plataforma.html">
+<meta property="og:site_name" content="PoliLiving">
 <meta property="og:title" content="PoliLiving, plataforma">
 <meta property="og:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
-<meta property="og:image" content="img/poliliving.png">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Logótipo PoliLiving: quadrado laranja e o nome, com a assinatura Casas que duram.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://poli.living/img/partilha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving, plataforma">
-<meta name="twitter:image" content="img/poliliving.png">
+<meta name="twitter:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
+<meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +50,7 @@
 --line:rgba(242,241,238,.14);--line-strong:#f2f1ee}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;overflow-anchor:none;scroll-padding-top:24px;view-transition-name:none;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;overflow-anchor:none;scroll-padding-top:24px;scroll-padding-bottom:16px;view-transition-name:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--surface);color:var(--steel);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
 ::selection{background:var(--concrete-300);color:var(--ink)}
 button,input,select,textarea{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums;touch-action:manipulation}
@@ -77,12 +83,13 @@ a:hover{text-decoration-thickness:2px}
 .btn.primary:hover{background:var(--steel);border-color:var(--steel)}
 .btn:disabled,.btn[aria-disabled=true]{background:transparent;border-color:var(--line);color:var(--muted);cursor:not-allowed}
 .btn[aria-busy=true]{cursor:progress}
-.tbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-right:24px;border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;text-align:left}
+.tbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;margin-right:24px;border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;text-align:left;white-space:nowrap}
 .tbtn:hover{text-decoration-thickness:2px}
 .tbtn:last-child{margin-right:0}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--ink);border-radius:999px}
-.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.2 var(--sans);white-space:nowrap;cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+@media (max-width:359px){.seg button{padding:0 8px}}
 .seg button:hover{background:var(--concrete-100)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .fld{margin:0 0 24px}
@@ -95,8 +102,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:0 24px;margin-top:24px}
 
 /* estrutura */
-.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
-.side{height:100vh;overflow-y:auto;overscroll-behavior:contain;background:var(--concrete-100);padding:32px 16px 24px;display:flex;flex-direction:column}
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.side{height:100vh;height:100svh;overflow-y:auto;overscroll-behavior:contain;background:var(--concrete-100);padding:32px 16px 24px;display:flex;flex-direction:column}
 .side>.logo{margin:-12px 12px;padding:12px 0}
 .whoami{font-size:15px;color:var(--steel);margin:24px 12px 0;line-height:1.4}
 .whoami strong{display:block}
@@ -150,11 +157,13 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .tri{width:14px;height:14px;flex:none}
 .mk.alta .tri{color:var(--danger)}
 .mk.media .tri{color:var(--ink)}
-.dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:2px;background:var(--turquoise)}
+.dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:0;background:var(--turquoise)}
 .dot.vaga{background:none;border:1.5px solid var(--muted)}
 
 /* tabelas */
 .tw{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
+@media (min-width:640px){.tw{margin-left:-8px}}
+.flist{margin-inline:-8px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}
 .tbl th{font-size:14px;font-weight:600;color:var(--muted);text-align:left;vertical-align:bottom;padding:12px 16px 12px 0;background:var(--concrete-100);border-bottom:1px solid var(--line-strong)}
 .tbl td{height:48px;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -209,7 +218,8 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .fr:focus-visible{outline-offset:-2px}
 .fr .id{font-weight:600}
 .fr .ty{color:var(--steel)}
-.fr .st{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.fr .st{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:8px;font-weight:600}
+.fr .st .dot{justify-self:center}
 .fr .fg{text-align:right;white-space:nowrap}
 .fr.alerta .tri{color:var(--danger)}
 .fr.hov{background:var(--concrete-100)}
@@ -275,14 +285,14 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .tick{position:relative;height:20px;margin:0 0 8px;font-size:13px;line-height:20px;color:var(--muted)}
 .tick span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .ruler{margin:0}
-.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin:0 0 8px}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin:0 0 8px}
 .rhead h2{margin:0}
 .readout{font-size:28px;font-weight:600;color:var(--ink);line-height:1.1}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .steps .btn{min-height:44px;padding:0 16px;font-size:14px}
 .track{display:block;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .track svg{display:block}
-.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:var(--muted);margin:8px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .ln{display:inline-block;width:20px;border-top:2.5px solid var(--orange)}
 .ln.con{border-top:1.5px solid var(--ink)}
@@ -293,6 +303,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .cseg{cursor:pointer}
 .cseg:focus{outline:none}
 .cseg:focus-visible .hit{stroke:var(--orange-text);stroke-width:2}
+.cseg[aria-pressed=true]:focus-visible .hit{stroke-width:4}
 .chain{margin-top:12px}
 .casc{display:flex;height:32px;border:1px solid var(--ink);background:var(--surface)}
 .casc i{display:block;height:100%;border-right:1px solid var(--ink)}
@@ -345,7 +356,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .plan .pl-etiqueta{fill:var(--surface)}
 
 /* folha A4 e ecrã */
-.a4{display:flex;flex-direction:column;width:100%;max-width:560px;aspect-ratio:210/297;padding:40px;background:var(--surface);border:1px solid var(--line);color:var(--steel)}
+.a4{display:flex;flex-direction:column;width:100%;max-width:560px;aspect-ratio:210/297;padding:48px;background:var(--surface);border:1px solid var(--line);color:var(--steel)}
 .a4h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
 .a4h .logo{font-size:17px}
 .a4 h3{font-size:22px;margin:32px 0 16px}
@@ -358,7 +369,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 
 /* entrada */
 #login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:var(--concrete-100)}
-.card{width:min(680px,100%);padding:56px;background:var(--surface);color:var(--steel)}
+.card{width:min(680px,100%);padding:48px;background:var(--surface);color:var(--steel)}
 .card .logo{font-size:30px;padding:12px 0;margin:-12px 0}
 .card h1{margin:48px 0 12px;font-size:32px}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 24px}
@@ -381,7 +392,7 @@ html{scroll-padding-top:80px}
 .top{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;height:64px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line);view-transition-name:pl-top}
 .top .logo{padding:12px 0;font-size:20px;margin-right:auto}
 .est-r{top:88px}
-.side{display:none;position:fixed;top:64px;left:0;right:0;z-index:29;height:auto;max-height:calc(100vh - 64px);padding:8px 24px 24px;border-bottom:1px solid var(--line-strong)}
+.side{display:none;position:fixed;top:64px;left:0;right:0;z-index:29;height:auto;max-height:calc(100vh - 64px);max-height:calc(100svh - 64px);padding:8px 12px 24px;border-bottom:1px solid var(--line-strong)}
 .side.open{display:block}
 .side>.logo,.side>.whoami,.side-foot{display:none}
 .side.open .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
@@ -406,9 +417,10 @@ main>.sim{display:block}
 .menu-btn{display:none}
 .side.open{display:none}
 .top{padding:0 16px;height:56px}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 2px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+.bnav a:focus-visible,.bnav button:focus-visible{outline-offset:-2px}
 .bnav svg{width:20px;height:20px;flex:none}
 .bnav [aria-current=page],.bnav .on,.bnav [aria-expanded=true]{background:var(--concrete-100)}
 .more{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:31;padding:8px 16px 16px;background:var(--surface);border-top:1px solid var(--line-strong);overscroll-behavior:contain}
@@ -444,10 +456,14 @@ h1{font-size:28px}
 .tbl:not(.keep) td::before{content:attr(data-label);font-size:14px;font-weight:600;color:var(--muted)}
 .tbl:not(.keep) td[colspan]{display:block;padding:16px 0}
 .tbl:not(.keep) td[colspan]::before{content:none}
+.tbl:not(.keep) td:has(>.tbtn){grid-template-columns:minmax(0,1fr)}
+.tbl:not(.keep) td:has(>.tbtn)::before{content:none}
 .tbl:not(.keep) th:first-child,.tbl:not(.keep) td:first-child{padding-left:0}
-.tbl:not(.keep) tr.sel{position:relative;background:var(--concrete-100);padding-left:12px}
+.tw{margin-inline:-12px;padding-inline:12px}
+.tbl:not(.keep) tr.sel{position:relative;background:var(--concrete-100);width:auto;margin-inline:-12px;padding-inline:12px}
 .tbl:not(.keep) tr.sel::before{content:"";position:absolute;left:0;top:14px;width:3px;height:20px;background:var(--orange)}
-.tbl:not(.keep) tr.det{padding:8px}
+.tbl:not(.keep) tr.det{width:auto;margin-inline:-12px;padding:8px 0}
+.tbl:not(.keep) tr.det td[colspan]{padding:16px 12px}
 .tbl:not(.keep) .n{text-align:left;white-space:normal}
 .tbl:not(.keep) tr.total td{border-top:0}
 .tbl:not(.keep) td:empty{display:none}
@@ -919,7 +935,6 @@ function chainSVG(W, s, sel) {
       const u = r.u, x = cum / 1000 * W + 1.5, ww = u.pm / 1000 * W - 3, on = u.id === sel, q = r.quota * k, ex = r.extra * k, ly = base - r.load * k;
       cum += u.pm;
       g += `<g class="cseg" data-unit="${u.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(lab(r))}">`;
-      g += `<rect class="hit" x="${x}" y="${top - 8}" width="${ww}" height="${H - top + 6}" fill="transparent"/>`;
       if (q > 0.4) g += `<rect x="${x + 3}" y="${base - q}" width="${ww - 6}" height="${q}" fill="var(--orange)"/>`;
       if (ex > 0.4) g += `<rect x="${x + 3}" y="${base - q - ex}" width="${ww - 6}" height="${ex}" fill="url(#hz-or)" stroke="var(--orange)"/>`;
       g += `<line x1="${x + 1}" x2="${x + ww - 1}" y1="${ly}" y2="${ly}" stroke="var(--ink)" stroke-width="2"/>`;
@@ -927,6 +942,7 @@ function chainSVG(W, s, sel) {
       g += `<text x="${x + ww / 2}" y="${base + lh + 20}" text-anchor="middle" class="${on ? 't15b' : 't15'}">${u.id}</text>`;
       if (!u.occupied) g += `<text x="${x + ww / 2}" y="${base + lh + 40}" text-anchor="middle" class="t14">Vaga</text>`;
       if (on) g += `<rect x="${x - 0.5}" y="${top - 8}" width="${ww + 1}" height="${H - top + 6}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+      g += `<rect class="hit" x="${x}" y="${top - 8}" width="${ww}" height="${H - top + 6}" fill="transparent"/>`;
       g += '</g>';
     });
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
@@ -936,13 +952,13 @@ function chainSVG(W, s, sel) {
     const u = r.u, y = 4 + cum * kk + 1.5, hh = u.pm * kk - 3, on = u.id === sel, q = r.quota * k, ex = r.extra * k, lx = lw + 16 + r.load * k;
     cum += u.pm;
     g += `<g class="cseg" data-unit="${u.id}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(lab(r))}">`;
-    g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${hh}" fill="transparent"/>`;
     g += `<text x="4" y="${y + hh / 2 + (u.occupied ? 5 : -3)}" class="${on ? 't15b' : 't15'}">${u.id}</text>${u.occupied ? '' : `<text x="4" y="${y + hh / 2 + 15}" class="t14">Vaga</text>`}`;
     g += `<rect x="${lw}" y="${y}" width="10" height="${hh}" fill="${on ? 'var(--ink)' : 'var(--surface)'}" stroke="var(--ink)"/>`;
     if (q > 0.4) g += `<rect x="${lw + 16}" y="${y + 5}" width="${q}" height="${hh - 10}" fill="var(--orange)"/>`;
     if (ex > 0.4) g += `<rect x="${lw + 16 + q}" y="${y + 5}" width="${ex}" height="${hh - 10}" fill="url(#hz-or)" stroke="var(--orange)"/>`;
     g += `<line x1="${lx}" x2="${lx}" y1="${y + 2}" y2="${y + hh - 2}" stroke="var(--ink)" stroke-width="2"/>`;
     if (on) g += `<rect x="1.25" y="${y - 1}" width="${W - 2.5}" height="${hh + 2}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    g += `<rect class="hit" x="0" y="${y}" width="${W}" height="${hh}" fill="transparent"/>`;
     g += '</g>';
   });
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
@@ -1367,23 +1383,27 @@ function plan3D(box, u) {
 /* Diagrama de Gantt do plano anual, em formato horizontal: cada barra ocupa o tempo que cobre, com dias de largura igual; a cor é o estado e o rótulo é o trabalho */
 const LEG_GANTT = `<span>${swatch(3)}Em dia, agendada ou com ordem criada</span><span>${swatch(5)}Pendente</span>`;
 function ganttSVG(w) {
-  const W = Math.max(760, w), L = 196, top = 60, rh = 44, H = top + maint.length * rh + 30;
+  /* Abaixo de 760 px desenha-se à largura do bloco, sem deslizar para o lado: o nome da tarefa por cima da barra e os meses de 2 em 2 */
+  const nar = w < 760, W = w, L = nar ? 0 : 196, top = 60, rh = nar ? 64 : 44, H = top + maint.length * rh + 30;
   const a0 = new Date(2026, 10, 1), a1 = new Date(2027, 11, 1), x = d => L + (d - a0) / (a1 - a0) * (W - L - 8);
-  let g = '';
+  let g = '', nm = '';
   for (let m = 0; m <= 13; m++) {
-    const d = new Date(2026, 10 + m, 1), xx = x(d).toFixed(1);
+    const d = new Date(2026, 10 + m, 1), xx = x(d).toFixed(1), tx = (+xx + (nar ? 4 : 6)).toFixed(1);
     g += `<line x1="${xx}" x2="${xx}" y1="${top - 14}" y2="${H - 30}" stroke="var(--line)"/>`;
-    if (m < 13) { g += `<text x="${(+xx + 6).toFixed(1)}" y="${top - 22}" class="t14">${MESC[d.getMonth()]}</text>`; if (m === 0 || d.getMonth() === 0) g += `<text x="${(+xx + 6).toFixed(1)}" y="${top - 42}" class="t14">${d.getFullYear()}</text>`; }
+    if (m < 13 && (!nar || m % 2 === 0)) { g += `<text x="${tx}" y="${top - 22}" class="t14">${MESC[d.getMonth()]}</text>`; if (m === 0 || d.getMonth() === 0) g += `<text x="${tx}" y="${top - 42}" class="t14">${d.getFullYear()}</text>`; }
   }
   g += `<line x1="0" x2="${W}" y1="${top - 6}" y2="${top - 6}" stroke="var(--ink)"/>`;
   maint.forEach((mt, i) => {
-    const y = top + i * rh;
-    g += `<text x="0" y="${y + rh / 2 + 5}" class="t15">${esc(mt.short)}</text><line x1="0" x2="${W}" y1="${y + rh}" y2="${y + rh}" stroke="var(--line)"/>`;
-    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${y + 12}" width="${wb.toFixed(1)}" height="${rh - 24}" fill="${mt.st === 'Pendente' ? 'url(#hz-mu)' : 'var(--concrete-300)'}" stroke="var(--ink)"/>`; });
+    const y = top + i * rh, by = nar ? y + 30 : y + 12, bh = nar ? 22 : rh - 24;
+    /* No estreito o nome fica por cima das linhas, com um contorno da cor do fundo */
+    const name = `<text x="0" y="${nar ? y + 22 : y + rh / 2 + 5}" class="t15"${nar ? ' stroke="var(--surface)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"' : ''}>${esc(mt.short)}</text>`;
+    if (nar) nm += name; else g += name;
+    g += `<line x1="0" x2="${W}" y1="${y + rh}" y2="${y + rh}" stroke="var(--line)"/>`;
+    mt.runs.forEach(([yy, mm, dd, n]) => { if (new Date(yy, mm, dd + n) < a0) return; const xa = Math.max(L, x(new Date(yy, mm, dd))), wb = Math.max(6, x(new Date(yy, mm, dd + n)) - xa); g += `<rect x="${xa.toFixed(1)}" y="${by}" width="${wb.toFixed(1)}" height="${bh}" fill="${mt.st === 'Pendente' ? 'url(#hz-mu)' : 'var(--concrete-300)'}" stroke="var(--ink)"/>`; });
   });
   const xt = x(new Date(2026, 11, 1, 14, 15)).toFixed(1);
   g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="var(--ink)" stroke-width="2"/><text x="${(+xt + 6).toFixed(1)}" y="${H - 8}" class="t15">Hoje, 1 de dezembro</text>`;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}${nm}</svg>`;
 }
 
 /* Relatórios */
