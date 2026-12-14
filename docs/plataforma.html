@@ -19,12 +19,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving, plataforma">
 <meta name="twitter:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
 <meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
-<meta name="twitter:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -56,7 +56,7 @@ body{margin:0;background:var(--surface);color:var(--steel);font:400 16px/1.5 var
 button,input,select,textarea{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums;touch-action:manipulation}
 h1,h2,h3{margin:0;color:var(--ink);font-weight:600;text-wrap:balance}
 h1{font-size:36px;line-height:1.12;letter-spacing:-.012em}
-h1:focus{outline:none}
+:root:not([data-teclado]) h1:focus{outline:none}
 h2{font-size:20px;line-height:1.3;margin:0 0 16px}
 h3{font-size:16px;line-height:1.35}
 p{margin:0}
@@ -173,7 +173,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 @media (min-width:640px){.tbl tr.sel td:first-child{position:relative}.tbl tr.sel td:first-child::before{content:"";position:absolute;left:0;top:50%;width:3px;height:20px;margin-top:-10px;background:var(--orange)}}
 .tbl th:first-child,.tbl td:first-child{padding-left:8px}
 .tbl tr.total td{font-weight:600;border-top:1px solid var(--line-strong);border-bottom:0}
-.tbl .sub{display:block;color:var(--steel);font-size:14px;margin-top:2px}
+.tbl .sub{display:block;color:var(--steel);font-size:14px;margin-top:4px}
 .tbl .tbtn{font-size:15px;min-height:44px}
 @media (min-width:640px){.tbl tr:not(.det) td>.tbtn,.tbl td>.rowbtn{margin-top:-10px;margin-bottom:-10px}}
 .rowbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
@@ -189,8 +189,8 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 /* listas */
 .dated,.ladder,.cl{list-style:none;margin:0;padding:0}
 .dated{border-top:1px solid var(--line-strong)}
-.dated li{display:grid;grid-template-columns:176px minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
-.dated time{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
+.dated li{display:grid;grid-template-columns:176px minmax(0,1fr) auto;align-items:baseline;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dated time{font-size:14px;font-weight:600;color:var(--muted)}
 .dated p{margin:4px 0 0;max-width:66ch}
 .dated .new{font-size:14px;font-weight:600;color:var(--ink)}
 .dated.compact li{grid-template-columns:minmax(0,1fr);gap:0;padding:12px 0}
@@ -251,7 +251,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .dx .how summary{min-height:44px}
 .dx .how-b{padding:0 0 8px}
 .ck{list-style:none;margin:0;padding:0}
-.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .ck b{font-weight:600;color:var(--ink)}
 .ck .v{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 .ck .v.x{font-weight:400;color:var(--muted)}
@@ -290,6 +290,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .readout{font-size:28px;font-weight:600;color:var(--ink);line-height:1.1}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
 .steps .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media (max-width:359px){.steps .btn{padding:0 8px}}
 .track{display:block;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .track svg{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:var(--muted);margin:8px 0 0}
@@ -331,12 +332,12 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .rls.sm .rl .t{display:none}
 /* Quadro estreito (telemóvel em retrato): nome e valor numa só linha e menos enchimento, para a etiqueta tapar menos a divisão;
    o alerta de humidade fica na linha de baixo */
-.rls.sm .rl{padding:2px 6px;font-size:13px}
+.rls.sm .rl{padding:0 8px;font-size:13px}
 .rls.sm .rl b{display:inline;margin-right:4px}
 /* Quadro baixo (telemóvel deitado): cada leitura numa só linha, para as etiquetas não taparem o corte */
-.rls.lo .rl{padding:2px 6px;font-size:13px}
+.rls.lo .rl{padding:0 8px;font-size:13px}
 .rls.lo .rl b{display:inline;margin-right:4px}
-.rls.lo .rl .w{display:inline-flex;margin-left:6px}
+.rls.lo .rl .w{display:inline-flex;margin-left:8px}
 .plan svg.sm .t14,.plan svg.sm .t15,.plan svg.sm .tcr{font-size:12.5px}
 /* Planta de recurso, da geometria do edifício: a casa a branco, o resto a betão claro, paredes a aço */
 .plan .pl *{vector-effect:non-scaling-stroke;stroke-width:1}
@@ -419,7 +420,7 @@ main>.sim{display:block}
 .top{padding:0 16px;height:56px}
 html{scroll-padding-top:72px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 2px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
 .bnav a:focus-visible,.bnav button:focus-visible{outline-offset:-2px}
 .bnav svg{width:20px;height:20px;flex:none}
 .bnav [aria-current=page],.bnav .on,.bnav [aria-expanded=true]{background:var(--concrete-100)}
@@ -443,7 +444,7 @@ h1{font-size:28px}
 .est .v3{margin:0 0 16px}
 .btn.rot{position:static;display:flex;width:max-content;margin:8px 0 0 auto}
 .figs dd{font-size:20px}
-.rl{padding:2px 6px;font-size:13px}
+.rl{padding:0 8px;font-size:13px}
 .steps{margin-left:0}
 .screen{padding:24px}
 }
@@ -2617,6 +2618,9 @@ document.addEventListener('input', e => {
   $('#cprev').innerHTML = preview();
 });
 document.addEventListener('toggle', e => { if (e.target && e.target.id === 'dx-ck') state.dx.open = e.target.open; }, true);
+/* O título de cada vista recebe o foco quando a vista muda. O anel vê-se a quem está a usar o teclado; com rato, toque ou ao abrir a página, não */
+document.addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) document.documentElement.setAttribute('data-teclado', ''); }, true);
+document.addEventListener('pointerdown', () => document.documentElement.removeAttribute('data-teclado'), true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && (moreOpen || $('#side').classList.contains('open'))) { const mb = moreOpen ? $('#more-btn') : $('#menu-btn'); closeMenus(); if (mb) mb.focus(); return; }
   if (e.key === 'Escape' && e.target.id === 'cq-m') { cancelConsult(); return; }

@@ -19,12 +19,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving. Casas que duram.">
 <meta name="twitter:description" content="Habitação acessível para municípios, feita em fábrica. Projeto-piloto em Pombal.">
 <meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
-<meta name="twitter:image:alt" content="Logótipo PoliLiving, a frase Casas que duram. e o edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo.">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +49,7 @@
   --line:rgba(20,20,20,.12);--line-strong:#141414;
   --sombra:var(--ink);
   --enchimento:.32;
-  /* Espaços com os nomes do design system (tokens.json): space-N vale N vezes 4 px */
+  /* Escala de espaços do sistema de design: space-N vale N vezes 4 px */
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;
   --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
   --margem:max(var(--space-12),env(safe-area-inset-left),env(safe-area-inset-right));
@@ -188,6 +188,11 @@ a{color:var(--ink)}
 }
 @media (max-width:899px) and (orientation:portrait) and (min-width:480px){
   .vivo .capa .fichas:empty{min-height:44px}
+}
+/* Grupo de quatro fichas onde não cabe numa só fila: duas e duas, nunca três e uma sozinha. Abaixo de 355 px a segunda fila não cabe e parte
+   em duas, sem sair da janela */
+@media (max-width:639px) and (orientation:portrait){
+  .vivo .fichas:has(>:nth-child(4):last-child){max-width:calc(3 * var(--space-32))}
 }
 /* Telemóvel baixo: o modelo cede altura para a legenda e as fichas caberem no palco */
 @media (max-width:899px) and (orientation:portrait) and (max-height:760px){
