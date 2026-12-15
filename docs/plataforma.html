@@ -134,6 +134,10 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .stack>*+*{margin-top:48px}
 .mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
 .cap{font-size:14px;line-height:1.45;color:var(--muted);margin:8px 0 0;max-width:60ch}
+/* Textos no mesmo lugar: o primeiro à vista, os outros escondidos, a reservar a largura e a altura do maior */
+.stk{display:grid}
+.stk>span{grid-area:1/1}
+.stk>span+span{visibility:hidden}
 .hero{font-size:48px;line-height:1.05;font-weight:600;color:var(--ink);letter-spacing:-.015em}
 .lbl{font-weight:600;color:var(--ink)}
 .big{font-size:20px;line-height:1.45;color:var(--steel);max-width:32ch;text-wrap:pretty}
@@ -317,7 +321,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px;margin-top:16px}
 .cl li{display:grid;grid-template-columns:20px 16px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--line);color:var(--ink)}
 .cl .k{font-size:14px;font-weight:600;color:var(--muted)}
-.cl .v{white-space:nowrap;font-size:15px}
+.cl .v{white-space:nowrap;font-size:15px;justify-items:end}
 .gantt{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
 .gantt svg,.plan svg{display:block}
 /* Corte 3D da casa: o modelo por baixo, as leituras de cada divisão por cima, em texto */
@@ -468,6 +472,8 @@ h1{font-size:28px}
 .tbl:not(.keep) .n{text-align:left;white-space:normal}
 .tbl:not(.keep) tr.total td{border-top:0}
 .tbl:not(.keep) td:empty{display:none}
+/* Em cartões, a 7.ª linha tem sempre a altura de um cartão de 4 campos (8 + 8 de margem, 4 x 32 e o filete), mesmo numa fração vaga */
+.tbl:not(.keep) tr.slot{min-height:calc(16px + 4 * 32px + 1px)}
 }
 /* Telemóvel deitado: o 3D cabe na altura visível, entre o cabeçalho e a barra inferior, e nunca fica cortado nem tapado. A largura
    fica inteira (o corte perde a proporção fixa) e a câmara centra o modelo; menos altura é também menos píxeis a desenhar */
@@ -986,8 +992,11 @@ function cascade(s) {
   const parts = [['Quota das frações', own], ['Sobra entre frações', extra], ['Partes comuns', s.common.solar], ['Água quente antecipada', s.aqs], ['Venda à rede', s.exp]];
   const fill = i => i === 1 ? '<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#hz-or)"/></svg>' : i === 4 ? '<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#hz-mu)"/></svg>' : '';
   const bar = s.P > 0.01 ? parts.map(([n, v], i) => v / s.P > 0.002 ? `<i class="k${i + 1}" style="width:${(v / s.P * 100).toFixed(2)}%">${fill(i)}</i>` : '').join('') : '';
-  const li = parts.map(([n, v], i) => `<li><span class="k">${i + 1}</span>${swatch(i + 1)}<span>${n}</span><span class="v">${s.P > 0.01 ? pct(v / s.P * 100) : kw(v, 1)}</span></li>`).join('');
-  return `<div class="casc" role="img" aria-label="Repartição da produção de ${kw(s.P)}: ${parts.map(([n, v]) => `${n} ${kw(v, 1)}`).join(', ')}">${bar}</div>${s.P > 0.01 ? '' : '<p class="cap">Sem produção solar a esta hora: as frações usam a rede.</p>'}<ol class="cl">${li}</ol>`;
+  /* Cada valor reserva a largura do mais largo, de dia (100 %) e de noite (0,0 kW): o nome ao lado parte sempre no mesmo sítio e a lista não muda de altura com a hora */
+  const li = parts.map(([n, v], i) => `<li><span class="k">${i + 1}</span>${swatch(i + 1)}<span>${n}</span><span class="v stk"><span>${s.P > 0.01 ? pct(v / s.P * 100) : kw(v, 1)}</span><span aria-hidden="true">${kw(0, 1)}</span><span aria-hidden="true">${pct(100)}</span></span></li>`).join('');
+  /* A nota da noite fica por baixo da lista; de dia o lugar fica vazio, com a mesma altura, para a cadeia por baixo não se mover ao mudar a hora */
+  const night = 'Sem produção solar a esta hora: as frações usam a rede.';
+  return `<div class="casc" role="img" aria-label="Repartição da produção de ${kw(s.P)}: ${parts.map(([n, v]) => `${n} ${kw(v, 1)}`).join(', ')}">${bar}</div><ol class="cl">${li}</ol><p class="cap stk"><span>${s.P > 0.01 ? '' : night}</span><span aria-hidden="true">${night}</span></p>`;
 }
 /* Linha de energia do dia, sem eixos */
 function spark() {
@@ -2052,14 +2061,21 @@ function estMais() {
     <p class="cap sp">O detalhe do interior de uma casa só abre com um alerta ou pedido de manutenção nessa fração e um motivo escrito; cada consulta fica registada e o inquilino vê-a.</p>`;
 }
 function energiaStatus() {
-  const s = share(hour);
-  if (s.P < 0.01) return `Às <strong>${hhmm(hour)}</strong> a cobertura não produz.`;
-  return `Às <strong>${hhmm(hour)}</strong>, <strong>${pct((s.P - s.exp) / s.P * 100)}</strong> do sol fica no edifício.`;
+  const s = share(hour), at = `Às <strong>${hhmm(hour)}</strong>`, day = p => `${at}, <strong>${p}</strong> do sol fica no edifício.`, night = `${at} a cobertura não produz.`;
+  /* A frase da noite e a mais larga do dia ficam escondidas no mesmo lugar: a linha mantém a altura ao mudar a hora e a régua por baixo não se move */
+  return `<span class="stk"><span>${s.P < 0.01 ? night : day(pct((s.P - s.exp) / s.P * 100))}</span><span aria-hidden="true">${night}</span><span aria-hidden="true">${day(pct(100))}</span></span>`;
 }
 function energiaTable() {
   const s = share(hour);
   const all = s.rows.map(r => ({cls: r.u.id === state.unit ? 'sel' : '', row: r.u.id, cells: [r.u.id + (r.u.occupied ? '' : ', vaga'), fmt(r.load, 1), fmt(r.solar, 1), r.load > 0.005 ? fmt(r.solar / r.load * 100) : '']}));
-  return table([['Fração'], ['Consumo (kW)', 1], ['Solar (kW)', 1], ['Cobertura (%)', 1]], cut(all, 'en-table', x => x.row === state.unit), `Partilha por fração às ${hhmm(hour)}`) + moreRows('en-table', all.length);
+  const rows = cut(all, 'en-table', x => x.row === state.unit);
+  /* A tabela curta tem sempre 7 linhas: as 6 primeiras e, na 7.ª, a fração escolhida ou, sem escolha fora delas, a fração seguinte.
+     Escolher, mudar ou desmarcar na cadeia não muda a altura da tabela */
+  if (rows.length < all.length) {
+    if (rows.length > MAXR) rows[MAXR] = {...rows[MAXR], cls: 'sel slot'};
+    else rows.push({...all[MAXR], cls: 'slot'});
+  }
+  return table([['Fração'], ['Consumo (kW)', 1], ['Solar (kW)', 1], ['Cobertura (%)', 1]], rows, `Partilha por fração às ${hhmm(hour)}`) + moreRows('en-table', all.length);
 }
 function enPick() {
   const u = U(state.unit); if (!u) return '';
