@@ -518,9 +518,17 @@ h1{font-size:28px}
 </div>
 <script>
 /* Perfil tocado antes de a página acabar de carregar (rede lenta): o toque guarda-se e o botão fica marcado; quando a página estiver
-   pronta entra nesse perfil (init lê-o). O script da página retira este ouvinte quando põe o seu */
+   pronta entra nesse perfil (init lê-o). O script da página retira este ouvinte quando põe o seu.
+   ?perfil=administrador ou ?perfil=inquilino (o botão "Experimentar a plataforma" da landing usa o primeiro) entra pelo mesmo caminho,
+   como um toque cedo: a página abre já nesse perfil, sem o cartão de entrada. O parâmetro sai logo do endereço, por isso recarregar
+   ou partilhar a ligação não força o perfil; um toque noutro perfil antes de a página carregar escreve por cima e ganha */
 (function (lg) {
   if (!lg) return;
+  try {
+    var pq = new URLSearchParams(location.search), pf = {administrador: 'admin', inquilino: 'tenant'}[pq.get('perfil')];
+    if (pq.has('perfil')) { pq.delete('perfil'); var qs = pq.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
+    if (pf) { lg.setAttribute('data-cedo', pf); var pb = lg.querySelector('[data-role="' + pf + '"]'); if (pb) pb.setAttribute('aria-busy', 'true'); }
+  } catch (_) {}
   lg._cedo = function (e) {
     var b = e.target.closest ? e.target.closest('[data-role]') : null;
     if (!b) return;
@@ -608,6 +616,8 @@ const AREA_T = units.reduce((a, u) => a + u.area, 0);
 units.forEach(u => { u.pm = u.area / AREA_T * 1000; });
 const U = id => units.find(u => u.id === id);
 const ME = '2.1';
+/* A landing mostra este alerta no passo Plataforma incluída (ecrã em index.html: 2.1, humidade, 82 %; e a tarefa da 3.2, alerta 2):
+   mudar os dois ficheiros juntos */
 U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380;
 /* Registo de acessos às leituras do interior de cada fração: quem, quando e com que motivo. O inquilino vê o da sua casa no ecrã.
    Modelo de 6 dez 2026: as leituras vão para o servidor do edifício pela cláusula do contrato; o detalhe só abre com alerta ou pedido */

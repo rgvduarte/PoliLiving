@@ -1,12 +1,13 @@
 {
  "gerado": "2026-12-06",
  "ramo": "gd/site-v3-realista (22cd10f e as alterações por gravar desta ronda)",
+ "atualizado": "2026-12-18: passo 4 \"Plataforma incluída.\" (ecrã da plataforma em HTML, sem cartaz); a energia passa a passo 5, os blocos a passo 6 e o fecho a s 7; avisos de cada passo atualizados",
  "forma": "docs/geometria.js (POLI_GEO), gerado de handoff/v2/geometria/geometria-mestre.json por tools/geometria/gerar.js; pressupostos em handoff/v2/geometria/pressupostos.md",
  "aspeto": "docs/materiais.js (POLI_MAT, versão 1.1): materiais, luz, céu, chão e relva, corte, rede, resolução e MSAA",
  "unidades": "metros; x ao longo das fachadas com varandas (T1 em x negativo, T2 em x positivo), y para cima, z positivo para a fachada da entrada; ângulos em graus",
  "convencao_nos": "ids estáveis de POLI_GEO.caixas(): {n} piso 0 a 3, {k} e {i} índices, {j} apoio; \"…\" resume os ids de um grupo. 433 caixas: 4 lajes, 8 fachadas, 55 vãos, 17 malhas, 16 troços centrais, 40 do núcleo, 197 interiores, 2 lajes e 2 malhas de cobertura, 1 caixa do núcleo na cobertura, 8 painéis e 24 apoios PV, 14 painéis de empena, 42 postes, 3 peças da entrada.",
  "exportacoes": "Não há ficheiros GLB nem .blend: as duas páginas constroem a cena no navegador a partir de POLI_GEO e POLI_MAT (three r128), e os cartazes WebP são capturas dessa cena (tools/preview/cartazes.js). A geometria mestre em JSON é a fonte única.",
- "camadas_landing": "ex (vista explodida), corte (corte a meio do piso 1, visto de cima), foco (aproxima a cobertura), sens (sensores), pv (painéis acesos), luz (luz que varre os painéis), enc (casas preenchidas pela permilagem), rep (blocos repetidos), dim (esbatido do fecho); de 0 a 1, interpoladas entre passos",
+ "camadas_landing": "ex (vista explodida), corte (corte a meio do piso 1, visto de cima), foco (aproxima a cobertura), sens (sensores), pv (painéis acesos), luz (luz que varre os painéis), enc (casas preenchidas pela permilagem), rep (blocos repetidos), dim (esbatido do fecho), ecra (ecrã da plataforma no passo 4: zoom ao ponto Plataforma, janela e conteúdo); de 0 a 1, interpoladas entre passos",
  "cenas": [
   {
    "id": "landing-esboco-0",
@@ -187,7 +188,7 @@
      1440
     ]
    },
-   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "aviso_na_pagina": null,
    "indicativo": [
     "fotovoltaico (pv-*)"
    ],
@@ -302,7 +303,7 @@
      1440
     ]
    },
-   "aviso_na_pagina": "Mobiliário e fotovoltaico indicativos.",
+   "aviso_na_pagina": "Mobiliário indicativo.",
    "indicativo": [
     "fotovoltaico (pv-*)",
     "mobiliário que não está no projeto (camas, sofá, mesas, cadeiras, plantas; userData.indicativo)"
@@ -438,7 +439,15 @@
      "foco": 1,
      "sens": 1
     },
-    "peso": 1
+    "peso": 1.5,
+    "ritmo": [
+     0.08,
+     0.1,
+     0.8,
+     "none",
+     0.72
+    ],
+    "notas": "ritmo da transição para o passo 4, em frações do peso: [saída do texto, início da câmara, duração da câmara, curva, entrada do texto]; a câmara não roda, aproxima-se do ponto Plataforma em linha reta"
    },
    "nos": [
     "laje-p{n} (estrutura, laje dos pisos 0 a 3)",
@@ -533,9 +542,9 @@
      1440
     ]
    },
-   "aviso_na_pagina": "Sensores e fotovoltaico indicativos.",
+   "aviso_na_pagina": "sem aviso: a legenda dos sensores (amostras e \"Humidade\", \"Juntas das lajes\") no lugar dele",
    "indicativo": [
-    "sensores (número e posição: o cartão da cobertura diz \"8 pontos\" com \"Indicativo.\")",
+    "sensores: número e posição por decidir (a página desenha 17 marcadores e não diz quantos são)",
     "fotovoltaico (pv-*)"
    ],
    "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
@@ -543,10 +552,73 @@
   {
    "id": "landing-passo-4",
    "pagina": "docs/index.html",
+   "seletor": "section.passo (t-plat); #ecra-camada .ecra na versão viva, figure.vista.ecra-fig[data-estado=\"4\"][data-ecra] .ecra na versão parada e sem JavaScript",
+   "titulo": "Plataforma incluída.",
+   "guiao": {
+    "s": 4,
+    "camadas": {
+     "foco": 1,
+     "sens": 1,
+     "ecra": 1
+    },
+    "peso": 1,
+    "ritmo": [
+     0.1,
+     0.15,
+     0.7,
+     "power1.inOut",
+     0.6
+    ],
+    "notas": "pedido do cliente de 18 de dezembro de 2026 (destaque à plataforma no scroll, só uma imagem e um clique para a abrir); etiquetas do guião 0, 1, 2, 3, 4,5, 5,5 e 6,5; história com 750svh"
+   },
+   "nos": [
+    "os do passo 3 (a mesma cena, com a câmara a aproximar-se do ponto Plataforma); com a janela do ecrã aberta o 3D não se desenha"
+   ],
+   "camara": {
+    "tipo": "ortográfica",
+    "azimute": 200,
+    "elevacao": 36,
+    "alvo": "o ponto Plataforma do passo 3 (PONTOS[3]), deslocado do enquadramento do passo 3 até ao centro do retângulo do ecrã, com o zoom 3x (2x na qualidade baixa); o zoom vai de 0 a 1 na primeira parte do canal ecra (até 0,55)",
+    "margens_ecra_largo": [
+     0.1,
+     0.08,
+     0.06,
+     0.5
+    ],
+    "margens_telemovel_alto": [
+     0.05,
+     0.1,
+     0.05,
+     0.07
+    ],
+    "notas": "as margens são as do passo 3; o zoom é aplicado por cima delas em camara()"
+   },
+   "luz": "sol fixo, azimute 135 e elevação 48 graus, de frente e da direita (o norte do projeto não está indicado)",
+   "chao": "POLI_MAT.chao: pavimento claro e relva (RELVA, igual à da plataforma), a 16 px CSS das bordas do quadro e a 24 px da coluna de texto (bordasRelva)",
+   "pontos": [],
+   "ecra": {
+    "tipo": "HTML e CSS por cima do palco (não é captura nem iframe), aria-hidden, pointer-events none, sem nada focável",
+    "retangulo": "alvoEcra(): ecrã largo 48 px depois da coluna de texto e 48 px antes da borda, entre 10 % da altura e 88 px do fundo, 16:10, até 960 px (1440 x 900: 687, 231, 705 x 440); telemóvel ao alto 16 px da esquerda e 32 da direita, 12 px em cima e em baixo da faixa, altura até 0,78 da largura (390 x 844: 16, 86, 342 x 267)",
+    "fases": "v = canal ecra: zoom suave(v / 0,55); janela a = suave((v - 0,35) / 0,4), recorte clip-path inset da semente de 12 px ao retângulo, curva 1 - (1 - a)^3, filete de 1 px em line-strong; conteúdo c = (v - 0,72) / 0,28: pisos de baixo para cima, alerta e tarefa, leitura",
+    "conteudo": "barra lateral (quadrado laranja e quatro ícones da plataforma), 16 casas em 4 pisos (3 a 0, .1 a .4), 2.1 em alerta e selecionada, 3.2 com tarefa, leitura \"2.1, humidade, 82 %\"",
+    "dados": "seguem os alertas 1 e 2 de docs/plataforma.html (2.1 humidade alta no quarto, rooms[1].h = 82; 3.2 tarefa do filtro da VMC); mudar os dois ficheiros juntos",
+    "chamada": "a.botao \"Experimentar a plataforma\", plataforma.html?perfil=administrador#edificio, mesma janela; único elemento interativo do passo"
+   },
+   "cartaz": [],
+   "dimensoes": null,
+   "aviso_na_pagina": "Dados fictícios.",
+   "indicativo": [
+    "dados do ecrã fictícios"
+   ],
+   "codigo": "docs/index.html: PASSOS (ecra, ritmo), AVISOS, DESC, K_ECRA, ZOOM, nomeCartaz(), camara(), pontoEcra(), alvoEcra(), ecraNoPalco(), ecraNaFigura(), ecraMedir(), ecraQuadro(), quadro() (tapado), legendas() (ritmoDe); CSS .ecra-camada, .ecra e .ecra-fig"
+  },
+  {
+   "id": "landing-passo-5",
+   "pagina": "docs/index.html",
    "seletor": "section.passo (t-sol); .palco .modelo canvas",
    "titulo": "Eficiente de raiz.",
    "guiao": {
-    "s": 4,
+    "s": 5,
     "camadas": {
      "pv": 1,
      "luz": 1,
@@ -647,20 +719,21 @@
      1440
     ]
    },
-   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "aviso_na_pagina": null,
    "indicativo": [
     "fotovoltaico (pv-*); o cartão \"Cobertura solar, cerca de 38 kWp\" abre com \"Indicativo.\" (potência do briefing, não do projeto)",
     "permilagem do enchimento: sai das áreas do cliente (T1 65,71 m², T2 87,45 m²), por validar (critério das áreas)"
    ],
-   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor",
+   "cartaz_nome": "passo-4-* (numeração de antes do passo da plataforma: nomeCartaz(k) dá passo-(k-1) aos passos depois do 4)"
   },
   {
-   "id": "landing-passo-5",
+   "id": "landing-passo-6",
    "pagina": "docs/index.html",
    "seletor": "section.passo (t-blocos); .palco .modelo canvas",
    "titulo": "Repete-se onde for preciso.",
    "guiao": {
-    "s": 5,
+    "s": 6,
     "camadas": {
      "luz": 1,
      "rep": 1
@@ -759,12 +832,13 @@
      1440
     ]
    },
-   "aviso_na_pagina": "Fotovoltaico indicativo.",
+   "aviso_na_pagina": null,
    "indicativo": [
     "fotovoltaico (pv-*)",
     "implantação dos blocos repetidos (ilustrativa: lado a lado e em fila)"
    ],
-   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor"
+   "codigo": "docs/index.html: PASSOS, PONTOS, AVISOS, DESC, camara(), Motor",
+   "cartaz_nome": "passo-5-* (numeração de antes do passo da plataforma)"
   },
   {
    "id": "landing-fecho",
@@ -772,7 +846,7 @@
    "seletor": ".fecho .fundo",
    "titulo": "Um edifício-tipo para o seu município.",
    "guiao": {
-    "s": 6,
+    "s": 7,
     "camadas": {
      "luz": 1,
      "rep": 1,
@@ -792,7 +866,7 @@
     "patamar-entrada, degrau-entrada, rampa-entrada",
     "pv-{k} (8 painéis, indicativo)",
     "pv-{k}-apoio-{j} (24 apoios, indicativo)",
-    "os mesmos blocos repetidos do passo 5"
+    "os mesmos blocos repetidos do passo 6"
    ],
    "camara": {
     "tipo": "ortográfica",
@@ -833,7 +907,7 @@
    "indicativo": [
     "fotovoltaico (pv-*)"
    ],
-   "codigo": "docs/index.html: .fecho .fundo, PASSOS[6]"
+   "codigo": "docs/index.html: .fecho .fundo, PASSOS[7]"
   },
   {
    "id": "plataforma-edificio-administrador",
