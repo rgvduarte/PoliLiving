@@ -918,7 +918,7 @@
    "id": "L-P0-capa-desk",
    "rota": "index.html",
    "perfil": "none",
-   "secao": "Capa, passo 0: Casas que duram.",
+   "secao": "Capa, passo 0: Acessível. Inteligente. Para durar.",
    "seletor": "section.passo.capa; .palco .modelo canvas",
    "estado": "passo 0 ativo, cena viva WebGL, tema claro, 1440x900",
    "tempo": "assente em y 0 (etiqueta passo0); ativo de y 0 a 179; legenda sai a partir de y 180",
@@ -931,13 +931,15 @@
    "aceitacao": "aceite",
    "ativo_v3": "geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1); câmara az 218, el 26; sol az 135, el 48; relva com margens de 16 px ao quadro e 24 px ao texto",
    "evidencia_v3": "tela 2880 x 1800 px (2x) com MSAA (v2: 2880 x 1800); passo 0 ativo em y 0; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp"
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
+   "alteracao_18dez": "Pedido do cliente de 18 dez 2026 (capa vazia no ecrã grande e claim fraco). Título \"Acessível. Inteligente. Para durar.\" em três linhas (span.l em bloco), peso 600, line-height .95, --fs-display clamp(56px, min(8.8vw - 12px, 15vh), 200px): 78 px a 1024, 115 a 1440, 157 a 1920, 200 a 2560. Frase \"Habitação para municípios. Projeto-piloto em Pombal.\" com clamp(18px, .6vw + 13px, 26px). Coluna de texto à medida (width auto, até min(46%, 64rem)). PASSOS[0].m de [0.16, 0.05, 0.08, 0.5] para [0.12, 0.03, 0.07, 0.5]; esboço em left 50%, top 12%, 47% x 81% e sizes 47vw. Medido a 1920x1200: texto 749 x 643 px (era 605 x 384), 266 px livres por baixo do botão. Esboço e primeiro quadro 3D com as mesmas bordas de cima e de baixo (1440, 1920, 1024, 390).",
+   "captura_18dez": "finais.js no scratchpad desta ronda: capa a 1440x900, 1920x1200 e 2560x1440, claro e escuro, 2x; render.js ../../docs index.html <saida> 1440 900 none y0 [dark]: no errors"
   },
   {
    "id": "L-P0-capa-mob",
    "rota": "index.html",
    "perfil": "none",
-   "secao": "Capa, passo 0: Casas que duram.",
+   "secao": "Capa, passo 0: Acessível. Inteligente. Para durar.",
    "seletor": "section.passo.capa; .palco .modelo canvas",
    "estado": "passo 0 ativo, telemóvel ao alto 390x844, modelo na faixa de cima (52svh, 439 px), legenda centrada em baixo com fichas e botão, marcador à direita",
    "tempo": "assente em y 0; ativo de y 0 a 168",
@@ -950,7 +952,8 @@
    "aceitacao": "aceite",
    "ativo_v3": "a mesma cena na faixa de cima do telemóvel",
    "evidencia_v3": "tela 1170 x 876 px (390 x 292 CSS, 3x) com MSAA (v2: 780 x 584, 2x); passo 0 em y 0; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
+   "alteracao_18dez": "O mesmo título em três linhas centradas, --fs-display clamp(36px, min(12.4vw, 5.8svh), 64px) (48 px a 390x844, 38,5 a 390x664); capa com padding-top faixa + space-4, frase e fichas a space-3, botão a space-4. 15 px livres por baixo do botão a 390x844. O botão Página seguinte fica no canto de baixo à direita, ao lado do botão Pedir apresentação, sem lhe tocar."
   },
   {
    "id": "L-P0-pontos-desk",
@@ -1509,7 +1512,7 @@
    "secao": "Passo 5: Repete-se onde for preciso.",
    "seletor": "section.passo[aria-labelledby=t-blocos]; .palco .modelo canvas",
    "estado": "passo 5 ativo; 4 edifícios, lado a lado pela empena e em fila atrás",
-   "tempo": "assente em y 4500; ativo de y 4320 até ao fim do palco em y 4725 (peso 0,25, 225 px)",
+   "tempo": "assente em y 4500; ativo de y 4320; o palco acaba no passo 5 (peso 0 desde 18 dez 2026; antes 0,25 e mais 225 px sem mudança no ecrã)",
    "ativo_atual": "edifício procedural e 3 cópias de caixas; az 222 el 26",
    "codigo": "docs/index.html:544-545, 590 (PASSOS[5]), 1307",
    "ativo_alvo": "repetição a partir da geometria mestre: empenas cegas encostadas, fila atrás depois do arruamento, entrada e rampa em cada bloco; LOD",
@@ -1528,7 +1531,7 @@
    "secao": "Passo 5: Repete-se onde for preciso.",
    "seletor": "section.passo[aria-labelledby=t-blocos]",
    "estado": "passo 5 ativo, telemóvel ao alto",
-   "tempo": "assente em y 4220; ativo de y 4051 até ao fim do palco em y 4431",
+   "tempo": "assente em y 4220 (390x844); ativo até ao fim do palco, que desde 18 dez 2026 coincide com o passo 5 (peso 0)",
    "ativo_atual": "4 edifícios procedurais na faixa de cima",
    "codigo": "docs/index.html:590",
    "ativo_alvo": "repetição da geometria mestre com LOD",
@@ -1912,7 +1915,7 @@
    "secao": "Chave na mão.",
    "seletor": "section.como",
    "estado": "tema claro e escuro",
-   "tempo": "início em 5625 px; entra no ecrã a partir de y 4725",
+   "tempo": "início em 5400 px (1440x900, desde 18 dez 2026: história com 600svh); entra no ecrã a partir de y 4500",
    "ativo_atual": "texto em três colunas numa faixa de betão",
    "codigo": "docs/index.html:428-435, 245-249",
    "ativo_alvo": "sem alteração",
@@ -2090,7 +2093,7 @@
    "ativo_v3": "texto, ligações e Copiar; crédito \"Dados meteorológicos: Open-Meteo\" só na plataforma; desde 6 de dezembro de 2026, sem a assinatura nem a terceira ligação à plataforma",
    "evidencia_v3": "rodapé capturado, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "decisão do cliente sobre os dois cortes do rodapé (assinatura \"Casas que duram.\" e ligação \"Ver a plataforma\"), que o briefing de 3 de dezembro de 2026 fixava"
+   "falta": "decisão do cliente sobre os dois cortes do rodapé (a assinatura, que o briefing de 3 de dezembro de 2026 fixava como \"Casas que duram.\", e a ligação \"Ver a plataforma\"); se voltarem, a assinatura a repor é a nova, \"Acessível. Inteligente. Para durar.\" (claim de 18 dez 2026): mais 7 palavras, 292 de 300"
   },
   {
    "id": "L-rodape-mob",
@@ -2109,7 +2112,7 @@
    "ativo_v3": "texto e ligações; desde 6 de dezembro de 2026, sem a assinatura nem a terceira ligação à plataforma",
    "evidencia_v3": "rodapé capturado no telemóvel, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "decisão do cliente sobre os dois cortes do rodapé (assinatura \"Casas que duram.\" e ligação \"Ver a plataforma\"), que o briefing de 3 de dezembro de 2026 fixava"
+   "falta": "decisão do cliente sobre os dois cortes do rodapé (a assinatura, que o briefing de 3 de dezembro de 2026 fixava como \"Casas que duram.\", e a ligação \"Ver a plataforma\"); se voltarem, a assinatura a repor é a nova, \"Acessível. Inteligente. Para durar.\" (claim de 18 dez 2026): mais 7 palavras, 292 de 300"
   },
   {
    "id": "L-partilha",
@@ -2125,10 +2128,11 @@
    "matriz": "ROLL01",
    "captura": "docs/img/poliliving.png",
    "aceitacao": "aceite",
-   "ativo_v3": "docs/img/partilha.jpg 1200x630 JPEG (72 785 bytes): logótipo PoliLiving, edifício-tipo de quatro pisos em pré-fabricado com fotovoltaico indicativo e a frase Casas que duram. Nas duas páginas: og:image e twitter:image em https://poli.living/img/partilha.jpg, og:image:type image/jpeg, og:image:width 1200, og:image:height 630, twitter:card summary_large_image, og:image:alt e twitter:image:alt com o mesmo texto; canonical e og:url em https://poli.living/ (landing) e https://poli.living/plataforma.html (plataforma)",
+   "ativo_v3": "docs/img/partilha.jpg 1200x630 JPEG (80 660 bytes desde 18 dez 2026): logótipo PoliLiving, edifício-tipo de quatro pisos em pré-fabricado com fotovoltaico indicativo e a frase Acessível. Inteligente. Para durar. (refeita a 18 dez 2026 sobre a imagem anterior: a coluna da esquerda redesenhada em Aileron 600 de 84 px e 400 de 22 px, frase \"Habitação para municípios, feita em fábrica.\"; logótipo, edifício, \"Projeto-piloto em Pombal.\" e \"Fotovoltaico indicativo.\" iguais) Nas duas páginas: og:image e twitter:image em https://poli.living/img/partilha.jpg, og:image:type image/jpeg, og:image:width 1200, og:image:height 630, twitter:card summary_large_image, og:image:alt e twitter:image:alt com o mesmo texto; canonical e og:url em https://poli.living/ (landing) e https://poli.living/plataforma.html (plataforma)",
    "evidencia_v3": "head das duas páginas e o ficheiro da imagem",
    "captura_v3": "grep -n 'canonical\\|og:\\|twitter:' docs/index.html docs/plataforma.html; file docs/img/partilha.jpg",
-   "notas": "O ícone do ecrã principal (apple-touch-icon) continua a ser docs/img/poliliving.png, sem alteração. As URL absolutas só respondem depois de o ramo ser publicado em poli.living."
+   "notas": "O ícone do ecrã principal (apple-touch-icon) continua a ser docs/img/poliliving.png, sem alteração. As URL absolutas só respondem depois de o ramo ser publicado em poli.living. Desde 18 dez 2026 o og:description e o twitter:description da landing são \"Habitação para municípios, feita em fábrica. Projeto-piloto em Pombal.\", a frase da imagem, para \"acessível\" não se repetir logo a seguir ao og:title.",
+   "falta": "docs/img/poliliving.png (apple-touch-icon, imagem aprovada do logótipo) e as imagens dos grupos de mensagens handoff/imagens/poliliving-whatsapp-claro.png (igual byte a byte ao ícone) e poliliving-whatsapp-escuro.png ainda têm \"Casas que duram.\" por baixo do logótipo: ficam como estão até o cliente decidir se mudam."
   },
   {
    "id": "L-ecras-baixos",
@@ -2148,7 +2152,8 @@
    "ativo_v3": "a mesma cena com o orçamento de píxeis; ao largo usa o layout largo",
    "evidencia_v3": "telemóvel ao largo 844 x 390 a 3x: tela 2532 x 1170 px, sem MSAA (abriu já deitado); 1366 x 768 a 1x: 1366 x 768 com MSAA; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 deitado none \"y0,y780\"; captura.js ../../docs index.html /tmp/v3 1366x768@1 none \"y0,y1536\"",
-   "falta": "ao largo, passo 2: anel de relva assimétrico; avisos \"indicativo\" com fundo tapam a base ao largo e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada"
+   "falta": "ao largo, passo 2: anel de relva assimétrico; avisos \"indicativo\" com fundo tapam a base ao largo e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada",
+   "alteracao_18dez": "Capa deitada com o título de três linhas: abaixo de 560 px de altura --fs-display min(44px, 8.8vw) (42 px a 480 de largura, \"Inteligente.\" dentro da coluna); abaixo de 340 px de altura 40 px e botão a space-3, para o bloco centrado não encostar à marca. A 568x320 e em todas as larguras de 480 a 3440 com 320 de altura, o título começa 9 px abaixo da marca (top 68, como o título antigo)."
   },
   {
    "id": "L-tablet-alto",
@@ -2205,7 +2210,22 @@
    "ativo_v3": "os mesmos tweens revertem; encaixe por etiquetas",
    "evidencia_v3": "portátil, de y 4500 a 0 em passos de 150: passo ativo 5, 4, 3, 2, 1, 0 por ordem; no fim scrollY 0 e passo 0",
    "captura_v3": "verificação desta ronda (scroll inverso com Playwright); captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"",
-   "falta": "encaixe inverso lento (3,5 a 6,5 s) e etiquetas soltas vistos só em SwiftShader: confirmar em aparelho"
+   "falta": "etiquetas soltas vistas só em SwiftShader: confirmar em aparelho (o encaixe inverso lento, de 3,5 a 6,5 s, era do encaixe do ScrollTrigger, que saiu a 18 dez 2026)",
+   "alteracao_18dez": "O encaixe labelsDirectional do ScrollTrigger saiu (decidia pelo último píxel do gesto: um recuo de 1 a 4 px ao largar fazia voltar a página, e a inércia saltava duas páginas). Agora o encaixe é da própria página (bloco Páginas): 150 ms depois de o scroll parar, com o dedo fora do ecrã, vai para a página do sentido do gesto inteiro (de onde o dedo pousou ou da soma da roda) mais perto de onde parou; nunca com o dedo no ecrã. Ver L-paginas."
+  },
+  {
+   "id": "L-paginas",
+   "rota": "index.html",
+   "perfil": "none",
+   "secao": "Scroll por páginas: teclado, botões, toque e roda",
+   "seletor": "nav#paginas (#pag-ant, #pag-seg, #pag-voz); .palco; #conteudo > section",
+   "estado": "Pedido do cliente de 18 dez 2026. Páginas: os seis passos da história e, depois do palco, Chave na mão, Custos por casa, Parceiros e o fecho com o rodapé (secções a menos de 0,35 ecrãs da anterior juntam-se; a última página é o fundo; entre páginas de secções mais afastadas do que um ecrã há paragens intermédias). Teclado: seta para baixo, PageDown e Espaço para a seguinte; seta para cima, PageUp e Shift+Espaço para a anterior; Home e End nativos; toques seguidos somam-se; com a tecla presa, uma página de cada vez (as repetições a meio de um salto não contam). Ignora Alt, Ctrl, Meta, Shift com seta, campos, caixas com scroll próprio e Espaço em botões. Botões: dois círculos de contorno de 48 px (44 no telemóvel), seta SVG em currentColor, aria-label e title Página anterior e Página seguinte, só com a história no ecrã; no ecrã largo em baixo, deslocados 8vw do centro para o lado do texto; no telemóvel ao alto um em cada canto de baixo, com safe-area. Cada um some onde não há página nesse sentido e no passo em que tocaria no texto, nas fichas, nos pontos, num cartão aberto, no aviso ou no marcador (abrir e fechar um cartão mede de novo); se os dois somem com o foco num deles, o foco passa ao título do passo. A caixa do nav não recebe cliques (pointer-events none, só os botões): escondidos, não tapam o conteúdo que passa por baixo. Um botão a sumir não conta cliques: cliques rápidos param na primeira página depois do palco. Toque e roda: encaixe só com o dedo fora do ecrã, no sentido do gesto inteiro; um gesto que começa num dos botões também conta; um toque que para a inércia de um gesto ainda por encaixar segue o sentido desse gesto; um recuo deliberado antes de largar (4 % do ecrã, pelo menos 24 px, a contar do ponto mais longe) muda o sentido. Rato: só o botão principal conta; o menu de contexto, a perda de foco da janela e a roda sem botão carregado acabam o gesto. Versão parada e sem JavaScript: sem botões, scroll nativo.",
+   "tempo": "salto de min(0,9 s, 0,4 s + 0,25 s por ecrã), power2.inOut; encaixe 150 ms depois de o scroll parar",
+   "codigo": "docs/index.html: CSS .paginas e .pag; HTML nav#paginas a seguir ao cabeçalho; JS bloco Páginas (paginas, irPara, passar, botoesNav, ladoNav, medirTapa, aoParar)",
+   "aceitacao": "aceite, a confirmar em aparelho (iPhone com Safari)",
+   "evidencia_18dez": "Playwright com as bibliotecas locais, história viva em todos os testes. Teclado e botões: todas as paragens certas, para baixo e para cima (1440x900 seta, PageDown, Espaço e botões claro e escuro 18 de 18; 1920x1200 14; 2560x1440 12; 1024x768 18; 768x1024 18; 844x390 12; 390x844 12; 390x664 22). Toque (iPhone 13 390x664 e Pixel 7 412x839, toques reais e inércia simulada): 0 px contra o dedo com o dedo no ecrã; recuo de 2 a 4 px ao largar já não desfaz o gesto; inércia de 500, 700 e 1250 px acaba numa só página no sentido do gesto; um toque a meio de um salto acaba na página para onde ia. Botões sem tocar em texto, fichas, pontos, aviso, marcador, Pedir apresentação nem rodapé em 17 tamanhos de 320x568 a 3440x1440 (escondidos nos passos 4 e 5 a 320x568 e no passo 2 a 375x548). Revisão da mesma data (scripts no scratchpad, pasta topo/fix): clique real em Pedir apresentação por baixo da caixa do nav a 1440x900 chega à ligação (antes ficava no nav); 8 cliques rápidos no seguinte a partir do passo 3 param em Chave na mão (antes iam ao fundo); arrasto a começar num botão a 390x664 não mexe na página com o dedo no ecrã e segue o sentido do gesto (avançar 20, 30 e 45 % de página: 1328 para 1992 dentro e fora do botão); toque para parar a inércia segue o gesto (iPhone 13: 1328 para 1992 e 1992 para 1328; Pixel 7: 1678 para 2517); subir 200 e descer 60 antes de largar volta a 1328; botão direito sem pointerup: a roda volta a encaixar (1800 para 2700 e 3600); cartões abertos sem botão por cima em 12 tamanhos; 320x568 passo 4: foco no título t-sol; teclado e botões de novo em 12 percursos (1440x900 seta, PageDown, Espaço e botões escuro; 1920x1200; 2560x1440; 1024x768 escuro; 768x1024; 844x390; 390x844 escuro; 390x664; 320x568), com as mesmas paragens de antes da revisão.",
+   "captura_18dez": "scripts toque.js, pag.js, rapido.js, tapa.js e outros.js no scratchpad desta ronda; revisão: t4, t9, t11, t12, t13, t15, t18, t19, t21, t22, t23, pag.js, roda.js, toque.js, linhas.js e largura.js",
+   "falta": "iPhone real: inércia nativa do Safari e barra do navegador"
   },
   {
    "id": "L-redimensionar",

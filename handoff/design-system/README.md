@@ -11,7 +11,7 @@ Isto não é decoração. O produto PoliLiving é um edifício que se mede, e a 
 ## Nome e assinatura
 
 - Escrever sempre `PoliLiving`, numa palavra, P e L maiúsculos.
-- Assinatura de trabalho: "Casas que duram." Provisória até aprovação. Usar só na capa, nunca repetida em cada folha.
+- Assinatura: "Acessível. Inteligente. Para durar." Aprovada pelo cliente a 18 dez 2026 (substitui "Casas que duram."). Usar só na capa, nunca repetida em cada folha.
 - Endosso: "Uma marca Poliune" com o logótipo `assets/Logos/poliune-solid-works.png` pequeno no cartucho ou na contracapa. Nunca no topo da capa.
 
 ## Voz e conteúdo
