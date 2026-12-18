@@ -10,6 +10,7 @@ Regras curtas:
 - three.js r128 UMD e GSAP 3.12.5 por cdnjs ficam fixos. Não migrar APIs nem acrescentar bundler ou frameworks.
 - Simples: uma ideia por ecrã. A landing tem orçamento de 300 palavras visíveis a 390 px.
 - Na plataforma, selecionar uma fração ou mudar a hora atualiza no lugar, sem a página saltar. Em ecrãs tácteis o 3D roda sozinho e a lista é o comando.
+- Na landing o scroll é por páginas (decisão de 18 dez 2026): setas, PageUp/PageDown e Espaço levam ao passo ou secção seguinte ou anterior, os dois botões fixos só aparecem com a história no ecrã e nunca tapam texto, e o encaixe ao toque nunca mexe na página com o dedo no ecrã. Claim da capa: "Acessível. Inteligente. Para durar."
 - Privacidade (decisão de 6 dez 2026, substitui o consentimento do inquilino): as leituras do interior vão para o servidor do edifício pela cláusula do contrato, só para manutenção e segurança, nunca para ocupação ou hábitos. O administrador vê estados, alertas e médias; o detalhe de uma fração só abre com alerta ativo ou pedido de manutenção nessa fração, motivo escrito e prazo limitado, e cada consulta fica no registo que o inquilino vê. Entre inquilinos, separação total.
 - Verificar com `tools/preview/render.js` (ver `HANDOFF.md`) antes de fazer commit. Cada push publica.
 

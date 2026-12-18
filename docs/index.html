@@ -13,25 +13,25 @@
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://poli.living/">
 <meta property="og:site_name" content="PoliLiving">
-<meta property="og:title" content="PoliLiving. Casas que duram.">
-<meta property="og:description" content="Habitação acessível para municípios, feita em fábrica. Projeto-piloto em Pombal.">
+<meta property="og:title" content="PoliLiving. Acessível. Inteligente. Para durar.">
+<meta property="og:description" content="Habitação para municípios, feita em fábrica. Projeto-piloto em Pombal.">
 <meta property="og:image" content="https://poli.living/img/partilha.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
+<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Acessível. Inteligente. Para durar.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PoliLiving. Casas que duram.">
-<meta name="twitter:description" content="Habitação acessível para municípios, feita em fábrica. Projeto-piloto em Pombal.">
+<meta name="twitter:title" content="PoliLiving. Acessível. Inteligente. Para durar.">
+<meta name="twitter:description" content="Habitação para municípios, feita em fábrica. Projeto-piloto em Pombal.">
 <meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
-<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Acessível. Inteligente. Para durar.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 47vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" imagesizes="(max-width: 899px) and (orientation: portrait) 83vw, 47vw" media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" fetchpriority="high">
 <script>!function(d,r){d.className+=r?' estatico':' vivo';d.setAttribute('data-state',r?'fallback':'loading')}(document.documentElement,matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
 <style>
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -55,7 +55,8 @@
   --margem:max(var(--space-12),env(safe-area-inset-left),env(safe-area-inset-right));
   --topo:72px;
   --faixa:55svh;
-  --fs-display:clamp(48px,5vw + 28px,112px);
+  /* Título da capa: três batidas empilhadas que crescem com o ecrã (largura e altura), de 56 px até 200 px nos ecrãs grandes */
+  --fs-display:clamp(56px,min(8.8vw - 12px,15vh),200px);
   --fs-h2:clamp(34px,2.8vw + 24px,72px);
   --fs-fecho:clamp(40px,3.6vw + 26px,80px);
   --fs-lead:clamp(18px,.25vw + 17px,21px);
@@ -109,12 +110,14 @@ a{color:var(--ink)}
   .botao:hover{background:var(--orange-text);color:var(--surface)}
   .pilula:hover{color:var(--orange-text);border-color:var(--orange-text)}
   .ponto-b:hover .ponto-l,.ficha:hover,.copiar:hover{color:var(--orange-text)}
+  .pag:hover{color:var(--orange-text);border-color:var(--orange-text)}
   .ficha:hover,.copiar:hover{border-color:var(--orange-text)}
   .rodape a:hover{color:var(--orange-text);text-decoration-thickness:2px}
 }
 
 /* Texto: uma ideia por ecrã */
-.capa h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.035em;max-width:9ch}
+.capa h1{font-size:var(--fs-display);line-height:.95;letter-spacing:-.035em}
+.capa h1 .l{display:block} /* uma batida por linha: "Acessível.", "Inteligente.", "Para durar." */
 .capa .botao{margin-top:var(--space-8)}
 .passo h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
 /* A frase de cada passo; no telemóvel, a ficha tocada escreve-se no lugar dela */
@@ -138,7 +141,7 @@ a{color:var(--ink)}
 :root:not(.vivo) .passo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:center}
 
 /* Guião: um palco preso da capa ao quinto passo, só o conteúdo muda */
-.vivo .historia{position:relative;height:625vh;height:625svh}
+.vivo .historia{position:relative;height:600vh;height:600svh}
 .vivo .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .vivo .modelo{display:block;position:absolute;inset:0}
 .modelo > *{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -146,7 +149,7 @@ a{color:var(--ink)}
    folga a toda a volta (a mesma dos cartazes), e fica contida e centrada na área que as margens do passo 0 deixam, as mesmas do
    guião (PASSOS[0].m e .e): é o enquadramento da câmara do primeiro quadro. scale(1.04) devolve a folga */
 .modelo > .esboco[hidden]{display:none}
-.esboco img{position:absolute;left:50%;top:16%;width:45%;height:76%;max-width:none;object-fit:contain;transform:scale(1.04)}
+.esboco img{position:absolute;left:50%;top:12%;width:47%;height:81%;max-width:none;object-fit:contain;transform:scale(1.04)}
 .modelo canvas{opacity:0;transition:opacity 300ms var(--ease)}
 /* O que é indicativo (fotovoltaico, mobiliário, sensores): dito por baixo do modelo, do lado do edifício, com o texto do passo (o guião escreve-o) */
 .aviso{display:none;position:absolute;z-index:1;left:calc(var(--margem) - var(--space-2));bottom:var(--space-6);margin:0;padding:var(--space-1) var(--space-2);background:var(--surface);color:var(--muted);font-size:13px;line-height:1.3;opacity:0;pointer-events:none}
@@ -160,6 +163,16 @@ a{color:var(--ink)}
 .vivo .passo :is(a,button){pointer-events:none}
 .vivo .passo.ativo :is(a,button){pointer-events:auto}
 
+/* Capa no ecrã largo: a coluna fica à medida do título (a relva pára 24 px depois dela) e a frase e o botão crescem com ele */
+@media (min-width:900px),(orientation:landscape){
+  .vivo .capa .texto{width:auto;max-width:min(46%,64rem)}
+  .capa .lead{font-size:clamp(18px,.6vw + 13px,26px);max-width:27ch}
+  .capa .frase{margin-top:clamp(24px,1.6vw,40px)}
+  .capa .botao{margin-top:clamp(32px,2.4vw,48px)}
+}
+/* Sem guião, o título vive na coluna 5fr da grelha: escala própria, para "Inteligente." caber nela */
+@media (min-width:900px){:root:not(.vivo) .capa h1{font-size:clamp(48px,8.4vw - 12px,160px)}}
+
 @media (max-width:899px){
   :root{--margem:max(var(--space-4),env(safe-area-inset-left),env(safe-area-inset-right))}
   .passo{padding-block:var(--space-16)}
@@ -168,16 +181,20 @@ a{color:var(--ink)}
 }
 /* Telemóvel ao alto: modelo na faixa de cima, legenda centrada em baixo com ar à volta */
 @media (max-width:899px) and (orientation:portrait){
-  :root{--faixa:52svh;--fs-display:56px;--fs-h2:34px;--fs-lead:18px}
-  @supports not (height:1svh){:root{--faixa:52vh}}
+  :root{--faixa:52svh;--fs-display:clamp(36px,min(12.4vw,5.8svh),64px);--fs-h2:34px;--fs-lead:18px}
+  @supports not (height:1svh){:root{--faixa:52vh;--fs-display:clamp(36px,min(12.4vw,5.8vh),64px)}}
   .vivo .modelo{bottom:auto;height:var(--faixa)}
   .esboco img{left:7%;top:20%;width:83%;height:76%}
   .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-6)) var(--margem) max(var(--space-6),env(safe-area-inset-bottom));text-align:center}
   .vivo .passo:not(.capa){align-items:center}
+  /* A capa, com o título em três linhas, aperta os espaços para o botão caber no palco */
+  .vivo .capa{padding-top:calc(var(--faixa) + var(--space-4))}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
   .vivo .frase{width:100%;min-height:calc(2 * 1.45 * var(--fs-lead));margin-top:var(--space-4)}
+  .vivo .capa .frase{margin-top:var(--space-3)}
+  .vivo .capa .fichas{margin-top:var(--space-3)}
   .vivo .passo .lead{margin-inline:auto}
-  .vivo .capa .botao{margin-top:var(--space-6)}
+  .vivo .capa .botao{margin-top:var(--space-4)}
   .vivo .fichas{display:flex}
   /* As fichas da capa chegam com o script: o lugar fica guardado (duas filas de 44 px no telemóvel, uma num ecrã mais largo), para o
      botão de baixo não descer quando elas entram */
@@ -196,7 +213,7 @@ a{color:var(--ink)}
 }
 /* Telemóvel baixo: o modelo cede altura para a legenda e as fichas caberem no palco */
 @media (max-width:899px) and (orientation:portrait) and (max-height:760px){
-  :root{--faixa:44svh;--fs-display:46px;--fs-h2:30px}
+  :root{--faixa:44svh;--fs-h2:30px}
   @supports not (height:1svh){:root{--faixa:44vh}}
   .vivo .passo,.vivo .passo.dir{padding-top:calc(var(--faixa) + var(--space-4))}
   .vivo .capa .botao{margin-top:var(--space-4)}
@@ -236,6 +253,25 @@ a{color:var(--ink)}
 .marcador{display:none;position:absolute;right:max(var(--space-3),env(safe-area-inset-right));top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
 .marcador li{width:8px;height:8px;background:var(--concrete-600);outline:2px solid var(--surface);transition:background-color 200ms var(--ease)}
 .marcador li.atual{background:var(--orange)}
+/* Páginas: duas setas fixas, para a página anterior e a seguinte (as mesmas do teclado), em círculo de contorno como as pílulas, sem
+   sombra. Só aparecem com a história no ecrã (nas secções de baixo tapariam o texto; aí as páginas ficam no teclado) e cada uma some
+   onde não há página nesse sentido ou onde tocaria no texto do passo. No ecrã largo ficam em baixo, no intervalo entre o edifício e o
+   texto, um pouco para o lado do texto (o lado muda com o passo); no telemóvel ao alto, uma em cada canto de baixo, ao alcance do
+   polegar, por baixo das fichas. Só com o script vivo (o atributo hidden sai). A caixa do nav não recebe cliques, só os botões
+   visíveis: escondidos, não tapam nada do que passa por baixo */
+.paginas{position:fixed;z-index:5;left:50%;bottom:max(var(--space-4),env(safe-area-inset-bottom));display:flex;gap:var(--space-2);transform:translateX(calc(-50% - 8vw));transition:transform 300ms var(--ease);pointer-events:none}
+.paginas[data-lado="d"]{transform:translateX(calc(-50% + 8vw))}
+.pag{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;pointer-events:auto;transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s linear 200ms}
+.pag:not(.fora){transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s}
+.pag.fora{opacity:0;visibility:hidden}
+.pag svg{display:block;width:20px;height:20px}
+.pag:active{color:var(--orange-text);border-color:var(--orange-text)}
+@media (max-width:899px) and (orientation:portrait){
+  .paginas,.paginas[data-lado="d"]{left:0;right:0;bottom:max(var(--space-3),env(safe-area-inset-bottom));justify-content:space-between;padding:0 max(var(--space-3),env(safe-area-inset-right)) 0 max(var(--space-3),env(safe-area-inset-left));transform:none}
+  .pag{width:44px;height:44px}
+}
+/* O título que recebe o foco depois de um salto (tabindex -1) não leva anel: o anel é dos controlos */
+:is(h1,h2)[tabindex="-1"]:focus{outline:none}
 /* Sem guião: os mesmos dados numa lista por baixo de cada legenda */
 .lista-pontos{display:grid;gap:var(--space-2);margin:var(--space-6) 0 0;padding:0;list-style:none;font-size:15px;line-height:1.4;color:var(--steel)}
 .lista-pontos li{display:grid;grid-template-columns:12px minmax(0,10em) minmax(0,1fr);align-items:center;column-gap:var(--space-2)}
@@ -275,10 +311,17 @@ a{color:var(--ink)}
 
 /* Ecrãs baixos ao largo */
 @media (max-height:560px) and (orientation:landscape){
-  :root{--fs-display:44px;--fs-h2:30px;--fs-fecho:34px;--fs-lead:16px}
+  :root{--fs-display:min(44px,8.8vw);--fs-h2:30px;--fs-fecho:34px;--fs-lead:16px}
   .vivo .passo{padding-top:var(--space-16);padding-bottom:var(--space-4)}
   .vivo .frase{margin-top:var(--space-3)}
+  .capa .lead{font-size:var(--fs-lead)}
+  .capa .frase{margin-top:var(--space-3)}
   .vivo .capa .botao{margin-top:var(--space-4)}
+}
+/* Deitado com 320 px de altura: o título de três linhas desce para 40 px e o botão sobe, para o bloco centrado não encostar à marca */
+@media (max-height:340px) and (orientation:landscape){
+  :root{--fs-display:40px}
+  .vivo .capa .botao{margin-top:var(--space-3)}
 }
 
 /* Como funciona: três passos numa faixa de betão, só título e frase */
@@ -423,7 +466,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
 }
 @media (prefers-reduced-motion:reduce){
   /* Movimento reduzido: as transições de opacidade, cor e foco ficam, curtas; o deslocamento das legendas e o guião por scroll saem com a versão parada */
-  .modelo canvas,.pontos,.marcador,.marcador li{transition-duration:150ms}
+  .modelo canvas,.pontos,.marcador,.marcador li,.pag{transition-duration:150ms}
 }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -437,18 +480,23 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   <a class="marca" href="./" aria-label="PoliLiving, início"><b>Poli</b><span>Living</span></a>
   <a class="topo-link" href="plataforma.html">Ver a plataforma</a>
 </header>
+<nav class="paginas" id="paginas" aria-label="Páginas" data-lado="e" hidden>
+  <button class="pag fora" type="button" id="pag-ant" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16.5V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="pag fora" type="button" id="pag-seg" aria-label="Página seguinte" title="Página seguinte"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5V16M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <span class="sr" id="pag-voz" role="status" aria-live="polite"></span>
+</nav>
 
 <main id="conteudo">
   <div class="historia" id="historia">
     <div class="palco" id="palco">
-      <div class="modelo" aria-hidden="true"><div class="esboco"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source media="(prefers-color-scheme: dark)" srcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw"><img src="img/v2/esboco-0-1280.webp" srcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 45vw" width="1134" height="1032" alt="" decoding="async" fetchpriority="high"></picture></div><canvas></canvas></div>
+      <div class="modelo" aria-hidden="true"><div class="esboco"><picture><source media="(prefers-reduced-motion: reduce)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><source media="(prefers-color-scheme: dark)" srcset="img/v2/esboco-0-escuro-720.webp 638w, img/v2/esboco-0-escuro-1280.webp 1134w, img/v2/esboco-0-escuro-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 47vw"><img src="img/v2/esboco-0-1280.webp" srcset="img/v2/esboco-0-720.webp 638w, img/v2/esboco-0-1280.webp 1134w, img/v2/esboco-0-1600.webp 1418w" sizes="(max-width: 899px) and (orientation: portrait) 83vw, 47vw" width="1134" height="1032" alt="" decoding="async" fetchpriority="high"></picture></div><canvas></canvas></div>
       <p class="aviso" id="aviso" aria-hidden="true">Fotovoltaico indicativo.</p>
       <ol class="marcador" id="marcador" aria-hidden="true"><li class="atual"></li><li></li><li></li><li></li><li></li><li></li></ol>
 
       <section class="passo capa ativo" aria-labelledby="t-capa">
         <div class="texto">
-          <h1 id="t-capa">Casas que duram.</h1>
-          <div class="frase"><p class="lead">Habitação acessível para municípios. Projeto-piloto em Pombal.</p><p class="cartao-fila" id="fila-0" role="status" aria-live="polite"></p></div>
+          <h1 id="t-capa"><span class="l">Acessível.</span> <span class="l">Inteligente.</span> <span class="l">Para durar.</span></h1>
+          <div class="frase"><p class="lead">Habitação para municípios. <span class="inteira">Projeto-piloto em Pombal.</span></p><p class="cartao-fila" id="fila-0" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="0"></div>
           <a class="botao" href="mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o">Pedir apresentação</a>
         </div>
@@ -755,15 +803,16 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
      m: margens do enquadramento [cima, direita, baixo, esquerda] no ecrã largo, em fração da altura (cima, baixo) e da largura (lados);
      e: as mesmas margens no telemóvel ao alto. Ecrã largo: o edifício troca de lado com a legenda. Ecrã estreito: ocupa a faixa de cima.
      ex, foco, sens, pv, luz, enc, rep, dim: camadas da cena, de 0 a 1 (rep: os blocos repetidos sobem). corte: o edifício cortado a meio do primeiro piso, visto de cima,
-     com a planta-tipo a aparecer por cima. peso: a fração do guião que o passo ocupa até ao seguinte. */
+     com a planta-tipo a aparecer por cima. peso: a fração do guião que o passo ocupa até ao seguinte; o último tem peso 0: o palco
+     solta-se logo depois dele, sem um trecho em que o scroll anda e nada muda. */
   var CANAIS = ['ex', 'az', 'el', 'foco', 'sens', 'pv', 'luz', 'enc', 'rep', 'dim', 'corte'];
   var PASSOS = [
-    {az: 218, el: 26, m: [0.16, 0.05, 0.08, 0.5], e: [0.2, 0.1, 0.04, 0.07], peso: 1},
+    {az: 218, el: 26, m: [0.12, 0.03, 0.07, 0.5], e: [0.2, 0.1, 0.04, 0.07], peso: 1},
     {az: 158, el: 18, ex: 1, m: [0.1, 0.5, 0.06, 0.06], e: [0.06, 0.1, 0.04, 0.07], peso: 1},
     {az: 180, el: 89, corte: 1, m: [0.08, 0.5, 0.06, 0.05], e: [0.05, 0.1, 0.04, 0.07], peso: 1},
     {az: 200, el: 36, foco: 1, sens: 1, m: [0.1, 0.08, 0.06, 0.5], e: [0.05, 0.1, 0.05, 0.07], peso: 1},
     {az: 214, el: 34, pv: 1, luz: 1, enc: 1, m: [0.14, 0.5, 0.1, 0.08], e: [0.06, 0.1, 0.04, 0.07], peso: 1},
-    {az: 222, el: 26, luz: 1, rep: 1, m: [0.12, 0.05, 0.08, 0.5], e: [0.08, 0.06, 0.04, 0.06], peso: 0.25},
+    {az: 222, el: 26, luz: 1, rep: 1, m: [0.12, 0.05, 0.08, 0.5], e: [0.08, 0.06, 0.04, 0.06], peso: 0},
     {az: 214, el: 24, luz: 1, rep: 1, dim: 1, m: [0.3, 0.2, 0.06, 0.2], e: [0.12, 0.1, 0.06, 0.1]}
   ];
   /* Margens dos quadros fixos: o edifício e o anel do chão cabem no quadro */
@@ -946,6 +995,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     }
     aberto = null; fixo = false;
     realcar();
+    if (navEl) medirTapa();
   }
   /* O cartão abre para cima só se couber abaixo do cabeçalho enquanto este está à vista (o cabeçalho fica por cima do palco e as letras
      misturavam-se); senão abre para baixo */
@@ -984,6 +1034,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       b.setAttribute('aria-expanded', 'true');
       aberto = b;
       realcar();
+      if (navEl) medirTapa();
     }
     if (fixar) fixo = true;
   }
@@ -1275,8 +1326,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     raiz.classList.add('estatico');
     raiz.setAttribute('data-state', 'fallback');
     esboco.hidden = true;
+    pararNav();
     listasParadas();
     vistas(true);
+    /* Sem palco não há páginas: os botões saem e o teclado fica nativo */
+    if (navEl) navEl.hidden = true;
   }
   var tVistas;
   window.addEventListener('resize', function () { if (parado) { clearTimeout(tVistas); tVistas = setTimeout(vistas, 200); } });
@@ -1288,6 +1342,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     raiz.classList.remove('estatico');
     raiz.classList.add('vivo');
     raiz.setAttribute('data-state', 'loading');
+    if (navEl) navEl.hidden = true;
     plantaNoPalco();
     document.querySelectorAll('.vista').forEach(function (fig) { fig.textContent = ''; fig.removeAttribute('data-pronto'); });
     vistasFirma = '';
@@ -1796,6 +1851,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     if (k === passoAtivo) return;
     var velho = passoAtivo;
     passoAtivo = k;
+    if (k >= 0) ladoNav(k);
     /* Os pontos do passo novo seguem o modelo: um quadro põe-nos no lugar (com o modelo parado, o guião já não pede quadros) */
     if (k >= 0) pedir();
     fechar();
@@ -1816,8 +1872,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     avaria = true;
     modoParado();
   }
-  /* Cena, pontos e guião. O guião tem uma etiqueta por passo, onde o scroll encaixa, e em cada passo a saída
-     da legenda, o movimento do modelo e a entrada da legenda seguinte. */
+  /* Cena, pontos e guião. O guião tem uma etiqueta por passo e em cada passo a saída da legenda, o movimento do modelo e a entrada da
+     legenda seguinte. O encaixe nas etiquetas não é da biblioteca: é das páginas (ver Páginas), que olham para o gesto inteiro. */
   function arrancar() {
     clearTimeout(espera);
     avisoK = -1; sAntes = 0; vistaMedida = ''; ultimo = null;
@@ -1833,7 +1889,6 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       defaults: {immediateRender: false},
       scrollTrigger: {
         trigger: historia, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true,
-        snap: {snapTo: 'labelsDirectional', inertia: false, duration: {min: 0.2, max: 0.6}, ease: 'power1.inOut'},
         onUpdate: function (st) { ativar(st.progress); },
         onRefresh: function (st) { ativar(st.progress); }
       },
@@ -1847,10 +1902,10 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
         .fromTo(o, {s: k - 1}, {s: k, duration: 0.5 * d, ease: 'power2.inOut'}, t + 0.2 * d)
         .fromTo(textos[k], {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.22 * d, ease: 'power2.out'}, t + 0.58 * d);
     }
-    /* O último passo fica parado tanto tempo como os outros antes de o palco se soltar; a etiqueta do fim
-       é para o encaixe não puxar para trás quem já chegou à saída */
-    tl.addLabel('passo' + (secoes.length - 1), T[secoes.length - 1]).addLabel('fim', TOTAL).set({}, {}, TOTAL);
+    /* O último passo assenta no fim do guião: o palco solta-se logo a seguir */
+    tl.addLabel('passo' + (secoes.length - 1), T[secoes.length - 1]).set({}, {}, TOTAL);
     ativar(tl.scrollTrigger.progress);
+    mostrarPaginas();
   }
 
   /* Quem chega a uma legenda, a uma ficha ou a um ponto pelo teclado é levado ao passo deles */
@@ -1858,9 +1913,248 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     c.addEventListener('focusin', function () {
       var gat = guiao && guiao.scrollTrigger;
       if (!gat || c.classList.contains('ativo')) return;
+      pararNav();
       window.scrollTo(0, gat.start + (gat.end - gat.start) * T[i] / TOTAL);
     });
   });
+
+  /* Páginas: os seis passos do guião e, depois do palco, as secções (Chave na mão, Custos por casa, Parceiros, e o fecho com o rodapé,
+     que acaba no fundo da página). Uma secção a menos de 0,35 ecrãs da página anterior junta-se a ela; a última página é sempre o fundo;
+     entre duas páginas de secções mais afastadas do que um ecrã há paragens intermédias, para nenhuma parte ficar por ver.
+     Teclado: seta para baixo, PageDown e Espaço levam à página seguinte; seta para cima, PageUp e Shift+Espaço à anterior; Home e End
+     ficam nativos. Os dois botões fixos fazem o mesmo, enquanto a história está no ecrã. Toques seguidos somam-se: três setas, três páginas;
+     com a tecla presa, uma página de cada vez (as repetições a meio de um salto não contam).
+     Toque, roda e trackpad: a história encaixa numa página quando o scroll pára e o dedo já saiu do ecrã, no sentido do gesto inteiro
+     (de onde o dedo pousou ou a roda começou), nunca no do último movimento: um recuo de um píxel ao largar não desfaz o gesto e o
+     encaixe nunca volta para trás do sítio onde o gesto começou. Só um recuo deliberado antes de largar (mais do que 4 % do ecrã, e pelo
+     menos 24 px, a contar do ponto mais longe) muda o sentido. Um gesto mais curto do que isso volta à página onde estava; um toque que
+     para a inércia de um gesto ainda por encaixar segue o sentido desse gesto.
+     Depois do palco o scroll é livre; as secções têm as suas páginas no teclado.
+     Versão parada (movimento reduzido, sem WebGL): sem palco não há páginas; os botões saem e o teclado e o toque ficam nativos. */
+  var navEl = document.getElementById('paginas'), btAnt = document.getElementById('pag-ant'), btSeg = document.getElementById('pag-seg'), navVoz = document.getElementById('pag-voz');
+  var SECS = [].slice.call(document.querySelectorAll('#conteudo > section'));
+  var nav = {y: 0}, navT = null, navAlvo = null, navUlt = 0, dedo = false, rato = false, partida = null, partidaAntes = null, pico = null, retomarY = null, roda = {soma: 0, t: 0}, tPara = 0, tMov = 0, rafNav = 0;
+  var tapa = {ant: false, seg: false}, tTapa = 0;
+  function fundoY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function paginas() {
+    var g = guiao && guiao.scrollTrigger, vh = window.innerHeight, y0 = window.scrollY, mx = fundoY(), L = [], R = [];
+    secoes.forEach(function (c, k) {
+      var y = g ? g.start + (g.end - g.start) * T[k] / TOTAL : k ? c.getBoundingClientRect().top + y0 : 0;
+      L.push({y: y, el: c, passo: true});
+    });
+    SECS.forEach(function (c) { L.push({y: c.getBoundingClientRect().top + y0, el: c}); });
+    L.forEach(function (p) {
+      var u = R[R.length - 1];
+      p.y = Math.round(Math.min(mx, Math.max(0, p.y)));
+      if (!u || p.y - u.y >= 0.35 * vh) R.push(p);
+    });
+    var u = R[R.length - 1];
+    if (u.y < mx - 1) {
+      if (!u.passo && mx - u.y < 0.35 * vh) u.y = mx;
+      else R.push({y: mx, el: SECS[SECS.length - 1]});
+    }
+    for (var i = R.length - 1; i > 0; i--) {
+      var a = R[i - 1], gap = R[i].y - a.y;
+      if (a.passo || gap <= vh) continue;
+      for (var j = Math.ceil(gap / (0.85 * vh)) - 1, n = j + 1; j > 0; j--) R.splice(i, 0, {y: Math.round(a.y + gap * j / n), el: a.el, meio: true});
+    }
+    return R;
+  }
+  /* O mínimo para um gesto contar: 4 % do ecrã, pelo menos 24 px */
+  function limiar() { return Math.max(24, 0.04 * window.innerHeight); }
+  function limparGesto() { partida = partidaAntes = pico = retomarY = null; roda.soma = 0; }
+  function focarTitulo(h) { if (!h) return; h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
+  function pertoDe(L, y) { var k = 0; L.forEach(function (p, i) { if (Math.abs(p.y - y) < Math.abs(L[k].y - y)) k = i; }); return k; }
+  function vivoNav() { return !!guiao && !parado; }
+  function pararNav() { if (navT) { navT.kill(); navT = null; } navAlvo = null; }
+  /* Salto animado para a página i, sem o plugin de scroll da biblioteca: um objeto animado escreve a posição a cada quadro.
+     Se outro scroll mexer na página a meio (o dedo, a roda, a barra), o salto pára e esse scroll manda. */
+  function irPara(L, i, doTeclado) {
+    var p = L[i];
+    pararNav();
+    /* Um salto pedido começa um gesto novo; o do encaixe guarda a partida do gesto até chegar, para um encaixe interrompido (a inércia
+       ainda a correr) voltar a decidir com o mesmo sentido */
+    if (doTeclado) partida = null;
+    partidaAntes = pico = retomarY = null; roda.soma = 0;
+    var focoAntes = document.activeElement;
+    function fim() { navT = null; navAlvo = null; partida = partidaAntes = null; depoisDoSalto(p, doTeclado, focoAntes); botoesNav(); }
+    if (!vivoNav() || !window.gsap || !raiz.classList.contains('vivo')) { window.scrollTo(0, p.y); fim(); return; }
+    nav.y = window.scrollY;
+    var d = Math.abs(p.y - nav.y) / window.innerHeight;
+    if (d < 0.002) { window.scrollTo(0, p.y); fim(); return; }
+    navAlvo = p.y; navUlt = Math.round(nav.y);
+    navT = gsap.to(nav, {y: p.y, duration: Math.min(0.9, 0.4 + 0.25 * d), ease: 'power2.inOut',
+      onUpdate: function () {
+        if (Math.abs(window.scrollY - navUlt) > 3) { pararNav(); botoesNav(); return; }
+        navUlt = Math.round(nav.y);
+        window.scrollTo(0, navUlt);
+      },
+      onComplete: fim});
+    botoesNav();
+  }
+  /* Depois de um salto pedido (tecla ou botão): o leitor de ecrã ouve o título da página nova; e se o foco estava numa página que ficou
+     para trás (um ponto, uma ficha, uma ligação), passa ao título da nova. O foco nos próprios botões fica onde está, menos quando o
+     salto sai da história (os botões somem): passa ao título da secção. */
+  function depoisDoSalto(p, doTeclado, a) {
+    if (!doTeclado) return;
+    var h = p.el && !p.meio && p.el.querySelector('h1,h2'), noNav = !!(a && navEl.contains(a));
+    if (navVoz) navVoz.textContent = h ? h.textContent : '';
+    if (!h || !a || a === document.body || (noNav && p.passo) || p.el.contains(a)) return;
+    if (noNav || palco.contains(a) || SECS.some(function (c) { return c.contains(a); })) focarTitulo(h);
+  }
+  function passar(dir) {
+    var L = paginas(), y = window.scrollY, i = -1, k;
+    if (navT && navAlvo != null) i = pertoDe(L, navAlvo) + dir;
+    else if (dir > 0) { for (k = 0; k < L.length; k++) if (L[k].y > y + 2) { i = k; break; } }
+    else { for (k = L.length - 1; k >= 0; k--) if (L[k].y < y - 2) { i = k; break; } }
+    if (i < 0 || i >= L.length) return;
+    irPara(L, i, true);
+  }
+  /* Os botões: cada um some (opacidade e depois visibilidade) onde não há página nesse sentido; se tinha o foco, o foco passa ao outro.
+     Um botão a sumir já não conta cliques: cliques rápidos seguidos param na primeira página depois do palco */
+  function botoesNav() {
+    if (!navEl || navEl.hidden) return;
+    var g = guiao && guiao.scrollTrigger, y = navAlvo != null ? navAlvo : window.scrollY, dentro = !!g && y <= g.end + 2, L = dentro ? paginas() : null;
+    mostrarBotao(btAnt, dentro && !tapa.ant && L[0].y < y - 2);
+    mostrarBotao(btSeg, dentro && !tapa.seg && L[L.length - 1].y > y + 2);
+  }
+  /* O lado dos botões no ecrã largo segue o texto do passo; e um botão que tocaria no texto, nas fichas, nos pontos, num cartão aberto,
+     no aviso ou no marcador desse passo some enquanto o passo está ativo (num telemóvel muito baixo, onde as fichas chegam ao fundo, ou
+     num telemóvel deitado com um cartão aberto); abrir e fechar um cartão mede de novo */
+  function ladoNav(k) {
+    if (!navEl) return;
+    var l = secoes[k].classList.contains('dir') ? 'd' : 'e';
+    if (navEl.getAttribute('data-lado') !== l) navEl.setAttribute('data-lado', l);
+    clearTimeout(tTapa); tTapa = setTimeout(medirTapa, 360);
+  }
+  function medirTapa() {
+    tapa.ant = tapa.seg = false;
+    if (navEl && !navEl.hidden && passoAtivo >= 0) {
+      var els = [].slice.call(secoes[passoAtivo].querySelectorAll('h1,h2,p,.ficha,.botao,.ponto-b,.cartao.aberto'));
+      if (aviso && aviso.textContent) els.push(aviso);
+      els.push(marcador);
+      [[btAnt, 'ant'], [btSeg, 'seg']].forEach(function (par) {
+        var r = par[0].getBoundingClientRect();
+        tapa[par[1]] = els.some(function (el) {
+          var q = el.getBoundingClientRect();
+          return q.width > 0 && q.height > 0 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
+        });
+      });
+    }
+    botoesNav();
+  }
+  function mostrarBotao(b, sim) {
+    if (b.classList.contains('fora') !== sim) return;
+    var o = b === btAnt ? btSeg : btAnt;
+    if (!sim && document.activeElement === b) {
+      if (!o.classList.contains('fora')) o.focus({preventScroll: true});
+      /* Os dois somem num passo em que tocariam no texto: o foco passa ao título desse passo (a meio de um salto, decide o fim dele) */
+      else if (!navT && passoAtivo >= 0) focarTitulo(secoes[passoAtivo].querySelector('h1,h2'));
+    }
+    b.classList.toggle('fora', !sim);
+  }
+  function pedirBotoes() { if (!rafNav) rafNav = requestAnimationFrame(function () { rafNav = 0; botoesNav(); }); }
+  function mostrarPaginas() { if (!navEl) return; navEl.hidden = false; if (passoAtivo >= 0) ladoNav(passoAtivo); botoesNav(); }
+  if (navEl) {
+    btAnt.addEventListener('click', function () { if (!btAnt.classList.contains('fora')) passar(-1); });
+    btSeg.addEventListener('click', function () { if (!btSeg.classList.contains('fora')) passar(1); });
+  }
+  /* Teclado: só com o guião vivo, sem modificadores, fora de campos e de caixas com scroll próprio; Espaço num botão clica-o */
+  function campo(t) {
+    return !!(t && t.closest && t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"],[role="listbox"],[role="menu"],[role="tablist"],[role="spinbutton"],[role="combobox"]'));
+  }
+  function scrollProprio(t) {
+    for (; t && t.nodeType === 1 && t !== document.body && t !== document.documentElement; t = t.parentElement) {
+      var oy = getComputedStyle(t).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && t.scrollHeight > t.clientHeight + 1) return true;
+    }
+    return false;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey || !vivoNav()) return;
+    var k = e.key, dir = 0, t = e.target;
+    if (k === 'ArrowDown' || k === 'PageDown') dir = 1;
+    else if (k === 'ArrowUp' || k === 'PageUp') dir = -1;
+    else if (k === ' ' || k === 'Spacebar') dir = e.shiftKey ? -1 : 1;
+    if (!dir || (e.shiftKey && dir && k !== ' ' && k !== 'Spacebar')) return;
+    if (campo(t) || scrollProprio(t)) return;
+    if ((k === ' ' || k === 'Spacebar') && t && t.closest && t.closest('button,[role="button"],summary')) return;
+    e.preventDefault();
+    if (e.repeat && navT) return;
+    passar(dir);
+  });
+  /* Toque, roda e trackpad: onde o gesto começou, o ponto mais longe a que chegou e se o dedo ainda está no ecrã */
+  function naNav(t) { return !!(navEl && t && t.nodeType === 1 && navEl.contains(t)); }
+  /* Ao largar: um recuo deliberado (mais do que o limiar, a contar do ponto mais longe do gesto) muda o sentido; o gesto passa a contar
+     desse ponto. Um recuo de poucos píxeis ao largar não conta */
+  function soltar(e) {
+    if (e && e.touches && e.touches.length) return;
+    var y = window.scrollY;
+    if (dedo && partida != null && pico != null && Math.abs(y - pico) >= limiar() && (pico - partida) * (y - pico) < 0) partida = pico;
+    dedo = rato = false; pico = null;
+    esperarParagem();
+  }
+  /* Um toque a meio de um salto para-o; se o dedo sair sem arrastar, o salto acaba na página para onde ia, sem voltar para trás. Um toque
+     que para a inércia de um gesto ainda por encaixar guarda a partida desse gesto: se o dedo sair sem arrastar, a página segue no sentido
+     dele. Um dedo pousado num dos botões também conta como gesto (um arrasto pode começar ali), mas não para o salto: os toques seguidos
+     nos botões somam-se */
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length > 1) return;
+    partidaAntes = !navT && partida != null && Date.now() - tMov < 400 ? partida : null;
+    retomarY = navT ? navAlvo : null;
+    if (!naNav(e.target)) pararNav();
+    dedo = true; partida = pico = window.scrollY; roda.soma = 0;
+  }, {passive: true});
+  document.addEventListener('touchend', soltar, {passive: true});
+  document.addEventListener('touchcancel', soltar, {passive: true});
+  /* O rato só conta com o botão principal (o direito abre o menu, que pode engolir o pointerup); se o menu, outra janela ou a roda
+     mostrarem que o botão já não está carregado, o gesto acaba */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || e.button !== 0 || naNav(e.target)) return;
+    dedo = rato = true;
+    if (e.target === document.documentElement) { pararNav(); limparGesto(); partida = pico = window.scrollY; }
+  }, {passive: true});
+  document.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') soltar(); }, {passive: true});
+  document.addEventListener('pointercancel', function (e) { if (e.pointerType !== 'touch') soltar(); }, {passive: true});
+  function soltarRato() { if (rato) soltar(); }
+  document.addEventListener('contextmenu', soltarRato);
+  window.addEventListener('blur', soltarRato);
+  /* Na roda, o gesto mede-se pela soma dos movimentos da própria roda, não pela posição quando o evento chega: o scroll da roda pode
+     já ter acontecido antes de o evento chegar ao script */
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey) return;
+    if (rato && !e.buttons) soltar();
+    var t = Date.now(), d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+    if (t - roda.t > 250) roda.soma = 0;
+    roda.soma += d; roda.t = t; partida = partidaAntes = pico = retomarY = null;
+    pararNav();
+  }, {passive: true});
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    tMov = Date.now();
+    if (dedo && partida != null && pico != null && Math.abs(y - partida) > Math.abs(pico - partida)) pico = y;
+    esperarParagem(); pedirBotoes();
+  }, {passive: true});
+  window.addEventListener('resize', function () { pedirBotoes(); clearTimeout(tTapa); tTapa = setTimeout(medirTapa, 250); });
+  function esperarParagem() { clearTimeout(tPara); tPara = setTimeout(aoParar, 150); }
+  /* O scroll parou (150 ms sem mexer) e o dedo saiu: dentro da história, encaixa na página do sentido do gesto mais perto de onde parou */
+  function aoParar() {
+    if (!vivoNav() || navT || dedo) return;
+    var L = paginas(), y = window.scrollY, y0 = partida != null ? partida : roda.soma ? Math.max(0, Math.min(fundoY(), y - roda.soma)) : y, fimH = Infinity, i, k = -1, lim = limiar();
+    for (i = 0; i < L.length; i++) if (!L[i].passo) { fimH = L[i].y; break; }
+    if (y >= fimH - 1) { limparGesto(); return; }
+    var dir = Math.abs(y - y0) < lim ? 0 : y > y0 ? 1 : -1;
+    /* O toque que parou a inércia sem arrastar: conta o gesto de antes dele (e o encaixe guarda essa partida até chegar) */
+    if (!dir && partidaAntes != null && Math.abs(y - partidaAntes) >= lim) { y0 = partida = partidaAntes; dir = y > y0 ? 1 : -1; }
+    if (!dir && retomarY != null) k = pertoDe(L, retomarY);
+    else for (i = 0; i < L.length; i++) {
+      if ((dir > 0 && !(L[i].y > y0 + 2)) || (dir < 0 && !(L[i].y < y0 - 2))) continue;
+      if (k < 0 || Math.abs(L[i].y - y) < Math.abs(L[k].y - y)) k = i;
+    }
+    if (k < 0) k = pertoDe(L, y);
+    if (Math.abs(L[k].y - y) > 1) irPara(L, k, false);
+    else limparGesto();
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!motor) return; remedir(); ScrollTrigger.refresh(); pedir(); });
   if (mqEscuro.addEventListener) mqEscuro.addEventListener('change', function () {
     if (motor) { motor.cores(); pedir(); fundoDepois(); }
@@ -1896,6 +2190,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     vistaMedida = janela();
     if (q) window.scrollTo(0, Math.round(q.el ? window.scrollY + q.el.getBoundingClientRect().top - q.dy : g.start + q.p * (g.end - g.start)));
     anotarProgresso();
+    pedirBotoes();
   }
   window.addEventListener('scroll', anotarProgresso, {passive: true});
   /* A biblioteca adia a nova medição para o fim de um scroll, que depois de rodar o ecrã pode não vir: se a largura mudou
