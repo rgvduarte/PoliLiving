@@ -2355,6 +2355,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   function focarTitulo(h) { if (!h) return; h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
   function pertoDe(L, y) { var k = 0; L.forEach(function (p, i) { if (Math.abs(p.y - y) < Math.abs(L[k].y - y)) k = i; }); return k; }
   function vivoNav() { return !!guiao && !parado; }
+  var mqToque = window.matchMedia('(pointer: coarse)');
   function alturaVista() { return Math.round((window.visualViewport ? window.visualViewport.height : 0) * 10) + window.innerHeight; }
   function pararNav() { if (navT) { navT.kill(); navT = null; } navAlvo = null; }
   /* Salto animado para a página i, sem o plugin de scroll da biblioteca: um objeto animado escreve a posição a cada quadro.
@@ -2373,6 +2374,23 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     var d = Math.abs(p.y - nav.y) / window.innerHeight;
     if (d < 0.002) { window.scrollTo(0, p.y); fim(); return; }
     navAlvo = p.y; navUlt = Math.round(nav.y);
+    /* Ecrãs tácteis: o salto é o scroll suave do próprio navegador. No Safari do iPhone o scrollTo a cada quadro do script lutava com a
+       barra do navegador e com a inércia e o salto não chegava. Um dedo no ecrã para-o (o navegador e o touchstart); se ao fim de 1,5 s
+       ainda não chegou, vai direto */
+    if (mqToque.matches && 'scrollBehavior' in document.documentElement.style) {
+      var t0 = Date.now(), tm = 0;
+      navT = {kill: function () { clearTimeout(tm); }};
+      window.scrollTo({top: p.y, behavior: 'smooth'});
+      (function ver() {
+        tm = setTimeout(function () {
+          var yv = window.scrollY;
+          if (Math.abs(yv - p.y) < 2 || Date.now() - t0 > 1500) { if (Math.abs(yv - p.y) >= 2) window.scrollTo(0, p.y); fim(); return; }
+          ver();
+        }, 80);
+      })();
+      botoesNav();
+      return;
+    }
     var hNav = alturaVista();
     navT = gsap.to(nav, {y: p.y, duration: Math.min(0.9, 0.4 + 0.25 * d), ease: 'power2.inOut',
       onUpdate: function () {
@@ -2463,8 +2481,19 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   function pedirBotoes() { if (!rafNav) rafNav = requestAnimationFrame(function () { rafNav = 0; botoesNav(); }); }
   function mostrarPaginas() { if (!navEl) return; navEl.hidden = false; if (passoAtivo >= 0) ladoNav(passoAtivo); botoesNav(); }
   if (navEl) {
-    btAnt.addEventListener('click', function () { if (!btAnt.classList.contains('fora')) passar(-1); });
-    btSeg.addEventListener('click', function () { if (!btSeg.classList.contains('fora')) passar(1); });
+    /* No toque o salto parte do pointerup (um toque curto, sem arrastar), sem esperar pelo click, que o Safari do iPhone pode não mandar;
+       o click que vem logo a seguir é ignorado. Rato e teclado continuam pelo click */
+    var toqueNav = {t: 0, x: 0, y: 0};
+    [[btAnt, -1], [btSeg, 1]].forEach(function (par) {
+      var b = par[0], dir = par[1];
+      b.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') { toqueNav.x = e.clientX; toqueNav.y = e.clientY; } });
+      b.addEventListener('pointerup', function (e) {
+        if (e.pointerType !== 'touch' || Math.abs(e.clientX - toqueNav.x) > 12 || Math.abs(e.clientY - toqueNav.y) > 12) return;
+        toqueNav.t = Date.now();
+        if (!b.classList.contains('fora')) passar(dir);
+      });
+      b.addEventListener('click', function () { if (Date.now() - toqueNav.t < 700) return; if (!b.classList.contains('fora')) passar(dir); });
+    });
   }
   /* Teclado: só com o guião vivo, sem modificadores, fora de campos e de caixas com scroll próprio; Espaço num botão clica-o */
   function campo(t) {
