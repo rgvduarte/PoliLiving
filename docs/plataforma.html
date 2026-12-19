@@ -19,12 +19,12 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Acessível. Inteligente. Para durar.">
+<meta property="og:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving, plataforma">
 <meta name="twitter:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
 <meta name="twitter:image" content="https://poli.living/img/partilha.jpg">
-<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Acessível. Inteligente. Para durar.">
+<meta name="twitter:image:alt" content="Logótipo PoliLiving e edifício-tipo de quatro pisos em pré-fabricado, com fotovoltaico indicativo, ao lado da frase Casas que duram.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -504,7 +504,7 @@ h1{font-size:28px}
 <div id="login" role="dialog" aria-modal="true" aria-labelledby="lt" aria-describedby="ld">
   <div class="card">
     <a class="logo" href="index.html" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></a>
-    <p class="tagline">Acessível. Inteligente. Para durar.</p>
+    <p class="tagline">Casas que duram.</p>
     <h1 id="lt">Entrar na demonstração</h1>
     <p id="ld">Escolha um perfil para ver o edifício de renda acessível em Pombal.</p>
     <noscript><p>A demonstração precisa de JavaScript. Ative-o no navegador para escolher um perfil.</p></noscript>
@@ -518,17 +518,9 @@ h1{font-size:28px}
 </div>
 <script>
 /* Perfil tocado antes de a página acabar de carregar (rede lenta): o toque guarda-se e o botão fica marcado; quando a página estiver
-   pronta entra nesse perfil (init lê-o). O script da página retira este ouvinte quando põe o seu.
-   ?perfil=administrador ou ?perfil=inquilino (o botão "Experimentar a plataforma" da landing usa o primeiro) entra pelo mesmo caminho,
-   como um toque cedo: a página abre já nesse perfil, sem o cartão de entrada. O parâmetro sai logo do endereço, por isso recarregar
-   ou partilhar a ligação não força o perfil; um toque noutro perfil antes de a página carregar escreve por cima e ganha */
+   pronta entra nesse perfil (init lê-o). O script da página retira este ouvinte quando põe o seu */
 (function (lg) {
   if (!lg) return;
-  try {
-    var pq = new URLSearchParams(location.search), pf = {administrador: 'admin', inquilino: 'tenant'}[pq.get('perfil')];
-    if (pq.has('perfil')) { pq.delete('perfil'); var qs = pq.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
-    if (pf) { lg.setAttribute('data-cedo', pf); var pb = lg.querySelector('[data-role="' + pf + '"]'); if (pb) pb.setAttribute('aria-busy', 'true'); }
-  } catch (_) {}
   lg._cedo = function (e) {
     var b = e.target.closest ? e.target.closest('[data-role]') : null;
     if (!b) return;
@@ -616,8 +608,6 @@ const AREA_T = units.reduce((a, u) => a + u.area, 0);
 units.forEach(u => { u.pm = u.area / AREA_T * 1000; });
 const U = id => units.find(u => u.id === id);
 const ME = '2.1';
-/* A landing mostra este alerta no passo Plataforma incluída (ecrã em index.html: 2.1, humidade, 82 %; e a tarefa da 3.2, alerta 2):
-   mudar os dois ficheiros juntos */
 U('2.1').rooms[1].h = 82; U('2.1').rooms[1].co2 = 1380;
 /* Registo de acessos às leituras do interior de cada fração: quem, quando e com que motivo. O inquilino vê o da sua casa no ecrã.
    Modelo de 6 dez 2026: as leituras vão para o servidor do edifício pela cláusula do contrato; o detalhe só abre com alerta ou pedido */
