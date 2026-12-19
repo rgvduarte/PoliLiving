@@ -224,8 +224,6 @@ a{color:var(--ink)}
   /* O texto do passo fica ao centro do espaço por baixo da faixa; se não couber, começa no topo desse espaço e nunca sobe para cima do
      aviso nem da faixa (safe center; sem suporte, centrado como antes) */
   .vivo .passo:not(.capa){align-items:center;align-items:safe center}
-  /* O fundo de cada passo guarda o lugar da cápsula das páginas (2 x 44 px e as bordas), e o texto centra-se por cima dela */
-  .vivo .passo:not(.capa),.vivo .passo.dir:not(.capa){padding-bottom:calc(max(var(--space-4),env(safe-area-inset-bottom)) + 90px + var(--space-3))}
   /* A capa, com o título em três linhas, aperta os espaços para o botão caber no palco */
   .vivo .capa{padding-top:calc(var(--faixa) + var(--space-4))}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -325,9 +323,13 @@ a{color:var(--ink)}
 .pag.fora{opacity:.3;cursor:default;pointer-events:none}
 .pag svg{display:block;width:20px;height:20px}
 .pag:active{color:var(--orange-text)}
+/* Telemóvel ao alto: as setas juntam-se ao marcador dos passos, uma por cima e outra por baixo dele, na mesma coluna da margem
+   direita, a meio da faixa do modelo: sem caixa nem contorno, só a seta, e o marcador entre elas diz onde se está. Não ocupam lugar
+   no fundo do ecrã. O intervalo entre as duas é a altura do marcador (--marc-h, escrita pelo script) */
 @media (max-width:899px) and (orientation:portrait){
-  .pag{width:44px;height:44px}
-  .pag + .pag::before{left:12px;right:12px}
+  .paginas{right:max(0px,calc(var(--margem) - 16px));bottom:auto;top:calc(var(--faixa) / 2);gap:var(--marc-h,128px);border:0;border-radius:0;background:none;transform:translateY(-50%)}
+  .pag{width:40px;height:44px}
+  .pag + .pag::before{content:none}
 }
 /* O título que recebe o foco depois de um salto (tabindex -1) não leva anel: o anel é dos controlos */
 :is(h1,h2)[tabindex="-1"]:focus{outline:none}
@@ -2453,15 +2455,19 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   }
   function medirTapa() {
     tapa.ant = tapa.seg = false;
+    marcadorNav();
     if (navEl && !navEl.hidden && passoAtivo >= 0) {
       var els = [].slice.call(secoes[passoAtivo].querySelectorAll('h1,h2,p,.ficha,.botao,.ponto-b,.cartao.aberto'));
       if (aviso && !aviso.hidden) els.push(aviso);
-      els.push(marcador);
-      /* A cápsula conta inteira: se tocar em alguma coisa do passo, somem as duas setas */
-      var r = navEl.getBoundingClientRect();
-      tapa.ant = tapa.seg = r.width > 0 && els.some(function (el) {
-        var q = el.getBoundingClientRect();
-        return q.width > 0 && q.height > 0 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
+      /* No telemóvel ao alto as setas estão no marcador (contam uma a uma, sem ele); no resto a cápsula conta inteira. Se alguma tocar
+         em alguma coisa do passo, somem as duas */
+      var noMarcador = mqEstreito.matches, rs = noMarcador ? [btAnt.getBoundingClientRect(), btSeg.getBoundingClientRect()] : [navEl.getBoundingClientRect()];
+      if (!noMarcador) els.push(marcador);
+      tapa.ant = tapa.seg = rs.some(function (r) {
+        return r.width > 0 && els.some(function (el) {
+          var q = el.getBoundingClientRect();
+          return q.width > 0 && q.height > 0 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
+        });
       });
     }
     botoesNav();
@@ -2479,7 +2485,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     if (sim) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
   }
   function pedirBotoes() { if (!rafNav) rafNav = requestAnimationFrame(function () { rafNav = 0; botoesNav(); }); }
-  function mostrarPaginas() { if (!navEl) return; navEl.hidden = false; if (passoAtivo >= 0) ladoNav(passoAtivo); botoesNav(); }
+  function marcadorNav() { if (navEl && marcador && marcador.offsetHeight) navEl.style.setProperty('--marc-h', marcador.offsetHeight + 'px'); }
+  function mostrarPaginas() { if (!navEl) return; marcadorNav(); navEl.hidden = false; if (passoAtivo >= 0) ladoNav(passoAtivo); botoesNav(); }
   if (navEl) {
     /* No toque o salto parte do pointerup (um toque curto, sem arrastar), sem esperar pelo click, que o Safari do iPhone pode não mandar;
        o click que vem logo a seguir é ignorado. Rato e teclado continuam pelo click */
