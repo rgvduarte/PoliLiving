@@ -112,7 +112,7 @@ a{color:var(--ink)}
   .botao:hover{background:var(--orange-text);color:var(--surface)}
   .pilula:hover{color:var(--orange-text);border-color:var(--orange-text)}
   .ponto-b:hover .ponto-l,.ficha:hover,.copiar:hover{color:var(--orange-text)}
-  .pag:hover{color:var(--orange-text);border-color:var(--orange-text)}
+  .pag:hover{color:var(--orange-text)}
   .ficha:hover,.copiar:hover{border-color:var(--orange-text)}
   .rodape a:hover{color:var(--orange-text);text-decoration-thickness:2px}
 }
@@ -175,6 +175,9 @@ a{color:var(--ink)}
 .modelo.pronto canvas{opacity:1}
 .vivo .passo{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding:var(--topo) var(--margem) var(--space-12);pointer-events:none}
 .vivo .passo:not(.capa) .texto{opacity:0}
+/* Cada legenda numa camada própria do compositor, sempre: a opacidade e a subida do guião passam a ser da camada e não pedem pintura.
+   No Safari do iPhone, sem isto, a legenda que saía ficava pintada a meio da saída por baixo do texto ativo */
+.vivo .passo .texto{will-change:opacity,transform}
 .vivo .passo.dir{justify-content:flex-end}
 .vivo .passo .texto{width:min(44%,40rem)}
 .vivo .passo :is(a,button){pointer-events:none}
@@ -221,6 +224,8 @@ a{color:var(--ink)}
   /* O texto do passo fica ao centro do espaço por baixo da faixa; se não couber, começa no topo desse espaço e nunca sobe para cima do
      aviso nem da faixa (safe center; sem suporte, centrado como antes) */
   .vivo .passo:not(.capa){align-items:center;align-items:safe center}
+  /* O fundo de cada passo guarda o lugar da cápsula das páginas (2 x 44 px e as bordas), e o texto centra-se por cima dela */
+  .vivo .passo:not(.capa),.vivo .passo.dir:not(.capa){padding-bottom:calc(max(var(--space-4),env(safe-area-inset-bottom)) + 90px + var(--space-3))}
   /* A capa, com o título em três linhas, aperta os espaços para o botão caber no palco */
   .vivo .capa{padding-top:calc(var(--faixa) + var(--space-4))}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -307,23 +312,22 @@ a{color:var(--ink)}
 .marcador{display:none;position:absolute;right:var(--margem);top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
 .marcador li{width:8px;height:8px;background:var(--concrete-600);outline:2px solid var(--surface);transition:background-color 200ms var(--ease)}
 .marcador li.atual{background:var(--orange)}
-/* Páginas: duas setas fixas, para a página anterior e a seguinte (as mesmas do teclado), em círculo de contorno como as pílulas, sem
-   sombra. Só aparecem com a história no ecrã (nas secções de baixo tapariam o texto; aí as páginas ficam no teclado) e cada uma some
-   onde não há página nesse sentido ou onde tocaria no texto do passo. No ecrã largo ficam em baixo, centradas no eixo da página, no
-   mesmo lugar em todos os passos (o texto e o edifício trocam de lado à volta desse eixo e a seta seguinte fica debaixo do cursor de
-   passo para passo), com o fundo na linha do aviso (space-4); nos ecrãs baixos ao largo (telemóvel deitado), dentro da coluna de
-   texto do passo (ver "Ecrãs baixos ao largo"); no telemóvel ao alto, uma em cada canto de baixo, na margem, ao alcance do polegar,
-   por baixo das fichas. Só com o script vivo (o atributo hidden sai). A caixa do nav não recebe cliques, só os botões visíveis:
-   escondidos, não tapam nada do que passa por baixo */
-.paginas{position:fixed;z-index:5;left:50%;bottom:max(var(--space-4),env(safe-area-inset-bottom));display:flex;gap:var(--space-2);transform:translateX(-50%);pointer-events:none}
-.pag{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;pointer-events:auto;transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s linear 200ms}
-.pag:not(.fora){transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s}
-.pag.fora{opacity:0;visibility:hidden}
+/* Páginas: uma cápsula fixa com as duas setas, uma por cima da outra (a de cima para a página anterior, a de baixo para a seguinte, as
+   mesmas do teclado), em contorno como as pílulas, sem sombra, no canto de baixo à direita, na margem, ao alcance do polegar, igual
+   no telemóvel e no computador (nos ecrãs baixos ao largo, do lado do edifício). Só aparece com a história no ecrã (nas secções de
+   baixo taparia o texto; aí as páginas ficam no teclado) e some inteira onde tocaria no texto, nas fichas, nos pontos, num cartão, no
+   aviso ou no marcador do passo. Onde não há página num sentido, essa seta fica esbatida e sem toque, e a cápsula não muda de forma.
+   Só com o script vivo (o atributo hidden sai). A caixa do nav não recebe toques, só as setas ativas */
+.paginas{position:fixed;z-index:5;right:var(--margem);bottom:max(var(--space-4),env(safe-area-inset-bottom));display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);pointer-events:none;transition:opacity 200ms var(--ease),visibility 0s}
+.paginas.sem{opacity:0;visibility:hidden;transition:opacity 200ms var(--ease),visibility 0s 200ms}
+.pag{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:color 150ms var(--ease),opacity 200ms var(--ease)}
+.pag + .pag::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--line-strong)}
+.pag.fora{opacity:.3;cursor:default;pointer-events:none}
 .pag svg{display:block;width:20px;height:20px}
-.pag:active{color:var(--orange-text);border-color:var(--orange-text)}
+.pag:active{color:var(--orange-text)}
 @media (max-width:899px) and (orientation:portrait){
-  .paginas{left:0;right:0;bottom:max(var(--space-4),env(safe-area-inset-bottom));justify-content:space-between;padding:0 var(--margem);transform:none}
   .pag{width:44px;height:44px}
+  .pag + .pag::before{left:12px;right:12px}
 }
 /* O título que recebe o foco depois de um salto (tabindex -1) não leva anel: o anel é dos controlos */
 :is(h1,h2)[tabindex="-1"]:focus{outline:none}
@@ -421,14 +425,14 @@ a{color:var(--ink)}
   .capa .frase{margin-top:var(--space-3)}
   .vivo .capa .botao{margin-top:var(--space-4)}
   .passo:not(.capa) .botao{margin-top:var(--space-4)}
-  /* Setas das páginas: aqui o edifício e a planta enchem a altura e chegam ao fundo junto ao eixo da página, por isso as setas saem do
-     eixo para dentro da coluna de texto do passo (a relva pára 24 px antes dela), no canto de baixo do lado do edifício, com a borda
-     na borda da coluna: a do título nos passos com o texto à direita. A coluna é a de .texto, min(44 %, 40rem) da caixa do passo. A
-     troca de lado entre passos é uma translação, que não conta como deslocamento de layout. As duas regras medem a mesma largura, a da
-     janela sem a barra de deslocamento: 100 % no left e --vw, que o script escreve (clientWidth), na translação; com 100vw, que conta a
-     barra clássica, a seta saía até 15 px da borda da coluna */
-  .paginas{left:calc(var(--margem) + min(.44 * (100% - 2 * var(--margem)), 40rem));transform:translateX(-100%);transition:transform 300ms var(--ease)}
+  /* Setas das páginas: aqui o edifício e a planta enchem a altura e chegam ao fundo, por isso a cápsula fica deitada (seta para cima à
+     esquerda, para baixo à direita) dentro da coluna de texto do passo, no canto de baixo do lado do edifício, com a borda na borda da
+     coluna. A coluna é a de .texto, min(44 %, 40rem) da caixa do passo; a troca de lado entre passos é uma translação. As duas regras
+     medem a largura da janela sem a barra de deslocamento: 100 % no left e --vw (clientWidth, escrito pelo script) na translação */
+  .paginas{right:auto;left:calc(var(--margem) + min(.44 * (100% - 2 * var(--margem)), 40rem));flex-direction:row;transform:translateX(-100%);transition:transform 300ms var(--ease),opacity 200ms var(--ease),visibility 0s}
   .paginas[data-lado="d"]{transform:translateX(calc(var(--vw,100vw) - 2 * var(--margem) - 2 * min(.44 * (var(--vw,100vw) - 2 * var(--margem)), 40rem)))}
+  .paginas.sem{transition:transform 300ms var(--ease),opacity 200ms var(--ease),visibility 0s 200ms}
+  .pag + .pag::before{left:0;right:auto;top:14px;bottom:14px;width:1px;height:auto}
 }
 /* Deitado com 320 px de altura: o título de três linhas desce para 40 px e o botão sobe, para o bloco centrado não encostar à marca */
 @media (max-height:340px) and (orientation:landscape){
@@ -583,9 +587,9 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   <a class="marca" href="./" aria-label="PoliLiving, início"><b>Poli</b><span>Living</span></a>
   <a class="topo-link" href="plataforma.html">Ver a plataforma</a>
 </header>
-<nav class="paginas" id="paginas" aria-label="Páginas" data-lado="e" hidden>
-  <button class="pag fora" type="button" id="pag-ant" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16.5V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  <button class="pag fora" type="button" id="pag-seg" aria-label="Página seguinte" title="Página seguinte"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5V16M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+<nav class="paginas sem" id="paginas" aria-label="Páginas" data-lado="e" hidden>
+  <button class="pag fora" type="button" id="pag-ant" tabindex="-1" aria-disabled="true" aria-label="Página anterior" title="Página anterior"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 16.5V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button class="pag fora" type="button" id="pag-seg" tabindex="-1" aria-disabled="true" aria-label="Página seguinte" title="Página seguinte"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5V16M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <span class="sr" id="pag-voz" role="status" aria-live="polite"></span>
 </nav>
 
@@ -2351,6 +2355,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   function focarTitulo(h) { if (!h) return; h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
   function pertoDe(L, y) { var k = 0; L.forEach(function (p, i) { if (Math.abs(p.y - y) < Math.abs(L[k].y - y)) k = i; }); return k; }
   function vivoNav() { return !!guiao && !parado; }
+  function alturaVista() { return Math.round((window.visualViewport ? window.visualViewport.height : 0) * 10) + window.innerHeight; }
   function pararNav() { if (navT) { navT.kill(); navT = null; } navAlvo = null; }
   /* Salto animado para a página i, sem o plugin de scroll da biblioteca: um objeto animado escreve a posição a cada quadro.
      Se outro scroll mexer na página a meio (o dedo, a roda, a barra), o salto pára e esse scroll manda. */
@@ -2368,13 +2373,23 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     var d = Math.abs(p.y - nav.y) / window.innerHeight;
     if (d < 0.002) { window.scrollTo(0, p.y); fim(); return; }
     navAlvo = p.y; navUlt = Math.round(nav.y);
+    var hNav = alturaVista();
     navT = gsap.to(nav, {y: p.y, duration: Math.min(0.9, 0.4 + 0.25 * d), ease: 'power2.inOut',
       onUpdate: function () {
-        if (Math.abs(window.scrollY - navUlt) > 3) { pararNav(); botoesNav(); return; }
+        /* Outro scroll a mexer na página (a barra de deslocamento, o teclado nativo) para o salto; o dedo e a roda já o param nos seus
+           ouvintes. No Safari do iPhone a barra do navegador a recolher ou a voltar muda a altura da janela e pode mexer no scrollY sem
+           ninguém tocar: nesse quadro não se compara, e uma diferença pequena (menos de 8 px) também não conta */
+        var h = alturaVista();
+        if (h === hNav && Math.abs(window.scrollY - navUlt) > 8) { pararNav(); botoesNav(); return; }
+        hNav = h;
         navUlt = Math.round(nav.y);
         window.scrollTo(0, navUlt);
       },
-      onComplete: fim});
+      onComplete: function () {
+        /* O Safari do iPhone ignora o scrollTo durante a inércia: o último quadro confirma a posição */
+        if (Math.abs(window.scrollY - p.y) > 1) window.scrollTo(0, p.y);
+        fim();
+      }});
     botoesNav();
   }
   /* Depois de um salto pedido (tecla ou botão): o leitor de ecrã ouve o título da página nova; e se o foco estava numa página que ficou
@@ -2404,6 +2419,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     var g = guiao && guiao.scrollTrigger, yv = window.scrollY, y = navAlvo != null ? navAlvo : yv, dentro = !!g && y <= g.end + 2 && yv <= g.end + 2, L = dentro ? paginas() : null;
     mostrarBotao(btAnt, dentro && !tapa.ant && L[0].y < y - 2);
     mostrarBotao(btSeg, dentro && !tapa.seg && L[L.length - 1].y > y + 2);
+    /* Sem nenhuma seta ativa (fora da história ou a tocar no passo) a cápsula some inteira; com uma só, a outra fica esbatida */
+    navEl.classList.toggle('sem', btAnt.classList.contains('fora') && btSeg.classList.contains('fora'));
   }
   /* O lado do texto do passo k fica no nav (data-lado): só os ecrãs baixos ao largo o usam, para pôr as setas dentro da coluna de
      texto; no ecrã largo ficam centradas no eixo e no telemóvel ao alto nos cantos, iguais em todos os passos. Um botão que tocaria no
@@ -2422,12 +2439,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       var els = [].slice.call(secoes[passoAtivo].querySelectorAll('h1,h2,p,.ficha,.botao,.ponto-b,.cartao.aberto'));
       if (aviso && !aviso.hidden) els.push(aviso);
       els.push(marcador);
-      [[btAnt, 'ant'], [btSeg, 'seg']].forEach(function (par) {
-        var r = par[0].getBoundingClientRect();
-        tapa[par[1]] = els.some(function (el) {
-          var q = el.getBoundingClientRect();
-          return q.width > 0 && q.height > 0 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
-        });
+      /* A cápsula conta inteira: se tocar em alguma coisa do passo, somem as duas setas */
+      var r = navEl.getBoundingClientRect();
+      tapa.ant = tapa.seg = r.width > 0 && els.some(function (el) {
+        var q = el.getBoundingClientRect();
+        return q.width > 0 && q.height > 0 && q.left < r.right + 4 && q.right > r.left - 4 && q.top < r.bottom + 4 && q.bottom > r.top - 4;
       });
     }
     botoesNav();
@@ -2441,6 +2457,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       else if (!navT && passoAtivo >= 0) focarTitulo(secoes[passoAtivo].querySelector('h1,h2'));
     }
     b.classList.toggle('fora', !sim);
+    b.tabIndex = sim ? 0 : -1;
+    if (sim) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
   }
   function pedirBotoes() { if (!rafNav) rafNav = requestAnimationFrame(function () { rafNav = 0; botoesNav(); }); }
   function mostrarPaginas() { if (!navEl) return; navEl.hidden = false; if (passoAtivo >= 0) ladoNav(passoAtivo); botoesNav(); }
