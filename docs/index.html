@@ -96,7 +96,9 @@ a{color:var(--ink)}
 
 /* Cabeçalho: 72px sobre o palco, sai com o primeiro movimento */
 .topo{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);height:var(--topo);padding-inline:var(--margem)}
-.topo-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:color 150ms var(--ease)}
+/* A ligação desce o texto 2 px dentro do alvo de 44 px (o alvo fica no mesmo sítio), para a linha de base ficar na do logótipo (no
+   píxel: 42 a 1440 e a 390; antes 40) */
+.topo-link{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding-top:4px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:color 150ms var(--ease)}
 
 /* Botões: o principal em tinta, o secundário só com o contorno */
 .botao,.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--space-6);border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;touch-action:manipulation}
@@ -164,8 +166,9 @@ a{color:var(--ink)}
 /* O aviso por baixo do modelo, do lado do edifício, com o texto do passo (o guião escreve-o): "Mobiliário indicativo." nos passos 1 e 2 e
    a legenda dos sensores no passo 3. Sem aviso de fotovoltaico nem de sensores (decisão do cliente de 18 dez 2026); nos outros passos
    o aviso está escondido, sem lugar guardado. Linha de 17 px (15 px no telemóvel), em píxeis inteiros: a caixa fica no píxel inteiro e o
-   texto do aviso e o da legenda na mesma linha de base */
-.aviso{display:none;position:absolute;z-index:1;left:calc(var(--margem) - var(--space-2));bottom:var(--space-6);margin:0;padding:var(--space-1) var(--space-2);background:var(--surface);color:var(--muted);font-size:13px;line-height:17px;opacity:0;pointer-events:none}
+   texto do aviso e o da legenda na mesma linha de base. No ecrã largo o texto fica na margem (a caixa de papel sai space-2 para fora) e
+   o fundo da caixa na linha do fundo das setas das páginas (space-4) */
+.aviso{display:none;position:absolute;z-index:1;left:calc(var(--margem) - var(--space-2));bottom:var(--space-4);margin:0;padding:var(--space-1) var(--space-2);background:var(--surface);color:var(--muted);font-size:13px;line-height:17px;opacity:0;pointer-events:none}
 .aviso.dir{left:auto;right:calc(var(--margem) - var(--space-2))}
 .vivo .aviso{display:block}
 .vivo .aviso.legenda{display:flex}
@@ -177,13 +180,28 @@ a{color:var(--ink)}
 .vivo .passo :is(a,button){pointer-events:none}
 .vivo .passo.ativo :is(a,button){pointer-events:auto}
 
-/* Capa no ecrã largo: a coluna fica à medida do título (a relva pára 24 px depois dela) e a frase e o botão crescem com ele */
+/* Capa no ecrã largo: a coluna fica à medida do título (a relva pára 24 px depois dela) e a frase e o botão crescem com ele. Os espaços
+   crescem em passos de 4 px, a escala do sistema de design (round; sem suporte, contínuos como antes) */
 @media (min-width:900px),(orientation:landscape){
   .vivo .capa .texto{width:auto;max-width:min(46%,64rem)}
   .capa .lead{font-size:clamp(18px,.6vw + 13px,26px);max-width:27ch}
-  .capa .frase{margin-top:clamp(24px,1.6vw,40px)}
-  .capa .botao{margin-top:clamp(32px,2.4vw,48px)}
+  .capa .frase{margin-top:clamp(24px,1.6vw,40px);margin-top:round(clamp(24px,1.6vw,40px),4px)}
+  .capa .botao{margin-top:clamp(32px,2.4vw,48px);margin-top:round(clamp(32px,2.4vw,48px),4px)}
 }
+/* Alinhamento ótico: a tinta da primeira letra na margem, onde o texto encosta à esquerda (no telemóvel ao alto o texto da história é
+   centrado e isto não se aplica). A Aileron deixa lado antes da letra, proporcional ao tamanho: antes das hastes (I, P, F, E, R, H, L, D,
+   B) 0,095 em no peso 600 e 0,1 em no 400, antes das curvas (O, Q, C, S) cerca de 0,05 em e antes do A 0,023 em (medido por
+   rasterização a 1000 px). No título da capa a 1920 px a haste do I ficava 15 px para dentro do quadrado do logótipo e da frase. Cada
+   texto recua o lado da sua primeira letra (--lado, em em); as linhas seguintes de um título partido recuam o mesmo, por isso as hastes
+   ficam alinhadas. Mudar a primeira letra de um destes textos pede o valor da letra nova */
+.passo :is(h1 .l,h2,.lead){margin-left:calc(-1em * var(--lado,0))}
+.capa h1 .l{--lado:.095} /* "Inteligente." e "Para durar." */
+.capa h1 .l:first-child{--lado:.023} /* "Acessível." */
+#t-fabrica,#t-plat,#t-sol,#t-blocos{--lado:.095}
+#t-piso,#t-mede{--lado:.049}
+.passo .lead{--lado:.1} /* "Habitação", "Lajes", "Dois", "Isolamento", "Blocos" */
+[aria-labelledby="t-mede"] .lead{--lado:.052} /* "Sensores" */
+[aria-labelledby="t-plat"] .lead{--lado:.029} /* "Alertas" */
 /* Sem guião, o título vive na coluna 5fr da grelha: escala própria, para "Inteligente." caber nela */
 @media (min-width:900px){:root:not(.vivo) .capa h1{font-size:clamp(48px,8.4vw - 12px,160px)}}
 
@@ -200,7 +218,9 @@ a{color:var(--ink)}
   .vivo .modelo{bottom:auto;height:var(--faixa)}
   .esboco img{left:7%;top:20%;width:83%;height:76%}
   .vivo .passo,.vivo .passo.dir{align-items:flex-start;justify-content:center;padding:calc(var(--faixa) + var(--space-6)) var(--margem) max(var(--space-6),env(safe-area-inset-bottom));text-align:center}
-  .vivo .passo:not(.capa){align-items:center}
+  /* O texto do passo fica ao centro do espaço por baixo da faixa; se não couber, começa no topo desse espaço e nunca sobe para cima do
+     aviso nem da faixa (safe center; sem suporte, centrado como antes) */
+  .vivo .passo:not(.capa){align-items:center;align-items:safe center}
   /* A capa, com o título em três linhas, aperta os espaços para o botão caber no palco */
   .vivo .capa{padding-top:calc(var(--faixa) + var(--space-4))}
   .vivo .passo .texto{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -208,6 +228,7 @@ a{color:var(--ink)}
   .vivo .capa .frase{margin-top:var(--space-3)}
   .vivo .capa .fichas{margin-top:var(--space-3)}
   .vivo .passo .lead{margin-inline:auto}
+  .vivo .passo :is(h1 .l,h2){margin-left:0} /* texto centrado: sem alinhamento ótico */
   .vivo .capa .botao{margin-top:var(--space-4)}
   .passo:not(.capa) .botao{margin-top:var(--space-4)}
   .vivo .fichas{display:flex}
@@ -215,8 +236,10 @@ a{color:var(--ink)}
      botão de baixo não descer quando elas entram */
   .vivo .capa .fichas:empty{min-height:calc(2 * 44px + var(--space-2))}
   .vivo .marcador{display:flex}
-  /* O aviso fica logo abaixo da faixa do modelo, sem fundo, no intervalo antes da legenda: assim não tapa a base do edifício */
-  .vivo .aviso,.vivo .aviso.dir{bottom:auto;top:calc(var(--faixa) + 2px);left:var(--margem);right:auto;padding:0;background:none;font-size:12px;line-height:15px}
+  /* O aviso fica logo abaixo da faixa do modelo, na margem, sem fundo, no intervalo antes da legenda: assim não tapa a base do edifício.
+     Acaba space-2 antes do sítio onde o texto do passo pode começar (a faixa e space-6; o texto nunca sobe acima disso, ver "safe
+     center"), por isso nunca fica por cima do título, nem nos telemóveis baixos */
+  .vivo .aviso,.vivo .aviso.dir{bottom:auto;top:calc(var(--faixa) + var(--space-6) - var(--space-2) - 15px);left:var(--margem);right:auto;padding:0;background:none;font-size:12px;line-height:15px}
 }
 @media (max-width:899px) and (orientation:portrait) and (min-width:480px){
   .vivo .capa .fichas:empty{min-height:44px}
@@ -231,12 +254,28 @@ a{color:var(--ink)}
   :root{--faixa:44svh;--fs-h2:30px}
   @supports not (height:1svh){:root{--faixa:44vh}}
   .vivo .passo,.vivo .passo.dir{padding-top:calc(var(--faixa) + var(--space-4))}
+  .vivo .passo:not(.capa){padding-top:calc(var(--faixa) + var(--space-6))} /* o lugar do aviso por cima do texto, como nos outros telemóveis */
   .vivo .capa .botao{margin-top:var(--space-4)}
-  .vivo .aviso,.vivo .aviso.dir{top:calc(var(--faixa) + 1px)}
+}
+/* Capa nos telemóveis até 860 px de altura: o título fica space-2 abaixo da faixa (a relva acaba pelo menos 16 px antes dela) e o botão
+   space-3 abaixo das fichas, para o botão acabar pelo menos space-4 acima do fundo, na linha do fundo das setas. Antes, 4,6 px a 360 x 800,
+   5,1 a 375 x 812, 9,9 a 390 x 664 e 11,1 a 375 x 667 */
+@media (max-width:899px) and (orientation:portrait) and (max-height:860px){
+  .vivo .capa,.vivo .capa.dir{padding-top:calc(var(--faixa) + var(--space-2))}
+  .vivo .capa .botao{margin-top:var(--space-3)}
+}
+/* Telemóvel muito baixo (até 600 px de altura): a faixa cede mais 2 % da altura, para o texto do passo, que começa space-6 abaixo dela
+   (o lugar do aviso), acabar space-4 acima do fundo (a 320 x 568 a última ficha do passo 1 ficava a 4,6 px) */
+@media (max-width:899px) and (orientation:portrait) and (max-height:600px){
+  :root{--faixa:42svh}
+  @supports not (height:1svh){:root{--faixa:42vh}}
 }
 /* Pontos de dados sobre o modelo: quadrado laranja, rótulo curto e um cartão em papel ao passar ou tocar */
 .pontos{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 200ms var(--ease)}
 .palco.pronto .passo.ativo .pontos{opacity:1}
+/* Ao sair de passo ativo os pontos somem logo, sem transição: o passo ativo segue o guião e deixa de o ser quando o texto começa a sair,
+   por isso os pontos nunca ficam por cima do texto do passo seguinte, nem num salto longo */
+.passo:not(.ativo) .pontos{transition:none}
 .ponto{position:absolute;left:50%;top:50%;width:0;height:0}
 .ponto-b{position:absolute;left:-14px;top:-22px;display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;margin:0;padding:0 var(--space-2);border:0;background:none;color:var(--ink);font:600 14px/1.2 var(--font-sans);white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .ponto.inv .ponto-b{left:auto;right:-14px;flex-direction:row-reverse}
@@ -264,25 +303,26 @@ a{color:var(--ink)}
 .cartao-fila .valor{margin-bottom:0}
 .frase.dados > .lead{visibility:hidden}
 .frase.dados > .cartao-fila{display:block}
-/* Marcador de passos, só no telemóvel, a meio da faixa do modelo */
-.marcador{display:none;position:absolute;right:max(var(--space-3),env(safe-area-inset-right));top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
+/* Marcador de passos, só no telemóvel, a meio da faixa do modelo, com a borda direita na margem, a da ligação do cabeçalho */
+.marcador{display:none;position:absolute;right:var(--margem);top:calc(var(--faixa) / 2);z-index:1;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;transform:translateY(-50%);transition:opacity 200ms var(--ease)}
 .marcador li{width:8px;height:8px;background:var(--concrete-600);outline:2px solid var(--surface);transition:background-color 200ms var(--ease)}
 .marcador li.atual{background:var(--orange)}
 /* Páginas: duas setas fixas, para a página anterior e a seguinte (as mesmas do teclado), em círculo de contorno como as pílulas, sem
    sombra. Só aparecem com a história no ecrã (nas secções de baixo tapariam o texto; aí as páginas ficam no teclado) e cada uma some
-   onde não há página nesse sentido ou onde tocaria no texto do passo. No ecrã largo ficam em baixo, no intervalo entre o edifício e o
-   texto, um pouco para o lado do texto (o lado muda com o passo); no telemóvel ao alto, uma em cada canto de baixo, ao alcance do
-   polegar, por baixo das fichas. Só com o script vivo (o atributo hidden sai). A caixa do nav não recebe cliques, só os botões
-   visíveis: escondidos, não tapam nada do que passa por baixo */
-.paginas{position:fixed;z-index:5;left:50%;bottom:max(var(--space-4),env(safe-area-inset-bottom));display:flex;gap:var(--space-2);transform:translateX(calc(-50% - 8vw));transition:transform 300ms var(--ease);pointer-events:none}
-.paginas[data-lado="d"]{transform:translateX(calc(-50% + 8vw))}
+   onde não há página nesse sentido ou onde tocaria no texto do passo. No ecrã largo ficam em baixo, centradas no eixo da página, no
+   mesmo lugar em todos os passos (o texto e o edifício trocam de lado à volta desse eixo e a seta seguinte fica debaixo do cursor de
+   passo para passo), com o fundo na linha do aviso (space-4); nos ecrãs baixos ao largo (telemóvel deitado), dentro da coluna de
+   texto do passo (ver "Ecrãs baixos ao largo"); no telemóvel ao alto, uma em cada canto de baixo, na margem, ao alcance do polegar,
+   por baixo das fichas. Só com o script vivo (o atributo hidden sai). A caixa do nav não recebe cliques, só os botões visíveis:
+   escondidos, não tapam nada do que passa por baixo */
+.paginas{position:fixed;z-index:5;left:50%;bottom:max(var(--space-4),env(safe-area-inset-bottom));display:flex;gap:var(--space-2);transform:translateX(-50%);pointer-events:none}
 .pag{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0;padding:0;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation;pointer-events:auto;transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s linear 200ms}
 .pag:not(.fora){transition:color 150ms var(--ease),border-color 150ms var(--ease),opacity 200ms var(--ease),visibility 0s}
 .pag.fora{opacity:0;visibility:hidden}
 .pag svg{display:block;width:20px;height:20px}
 .pag:active{color:var(--orange-text);border-color:var(--orange-text)}
 @media (max-width:899px) and (orientation:portrait){
-  .paginas,.paginas[data-lado="d"]{left:0;right:0;bottom:max(var(--space-3),env(safe-area-inset-bottom));justify-content:space-between;padding:0 max(var(--space-3),env(safe-area-inset-right)) 0 max(var(--space-3),env(safe-area-inset-left));transform:none}
+  .paginas{left:0;right:0;bottom:max(var(--space-4),env(safe-area-inset-bottom));justify-content:space-between;padding:0 var(--margem);transform:none}
   .pag{width:44px;height:44px}
 }
 /* O título que recebe o foco depois de um salto (tabindex -1) não leva anel: o anel é dos controlos */
@@ -299,7 +339,9 @@ a{color:var(--ink)}
    movem a página como no resto da história. Na versão viva vive na camada do palco, por cima do modelo, no retângulo que alvoEcra() lhe
    dá (o guião escreve a caixa), e abre-se por recorte (clip-path) a partir do quadrado laranja do ponto "Plataforma": nada escala, nem o
    texto nem os ícones. O filete de 1 px é o rect da camada. Na versão parada e sem JavaScript fica inteiro na figura do passo, com a
-   borda. Os tamanhos seguem a largura do ecrã (cqw), cada um com o seu valor em px antes, para quem não tem unidades de contentor.
+   borda. Os tamanhos seguem a largura do ecrã (cqw), cada um com o seu valor em px antes, para quem não tem unidades de contentor; os
+   espaços (intervalos, enchimentos, margens e a largura da barra) arredondam a passos de 4 px, a escala do sistema de design (round;
+   sem suporte, contínuos). As letras e os ícones crescem contínuos, como numa imagem, e as casas guardam a proporção das áreas.
    Os micro-momentos da entrada são propriedades no próprio ecrã (--p0 a --p3, os pisos; --m2, os alertas; --m3, a leitura), que
    valem 1 quando ninguém as escreve */
 .ecra-camada{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -312,15 +354,15 @@ a{color:var(--ink)}
 .vivo .ecra-camada .ecra{position:absolute;left:0;top:0;border:0}
 .ecra-fig .ecra{position:relative;border:1px solid var(--line-strong);aspect-ratio:16/10}
 @media (max-width:899px){.ecra-fig .ecra{aspect-ratio:4/3}}
-.ecra-barra{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;gap:clamp(12px,2.4cqw,20px);width:32px;width:clamp(32px,7cqw,56px);padding-top:12px;padding-top:clamp(12px,4cqw,40px);background:var(--concrete-100);color:var(--muted)}
-.ecra-q{flex:none;width:12px;height:12px;margin-bottom:4px;margin-bottom:clamp(4px,1.6cqw,12px);background:var(--orange)}
+.ecra-barra{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;gap:clamp(12px,2.4cqw,20px);gap:round(clamp(12px,2.4cqw,20px),4px);width:32px;width:clamp(32px,7cqw,56px);width:round(clamp(32px,7cqw,56px),4px);padding-top:12px;padding-top:clamp(12px,4cqw,40px);padding-top:round(clamp(12px,4cqw,40px),4px);background:var(--concrete-100);color:var(--muted)}
+.ecra-q{flex:none;width:12px;height:12px;margin-bottom:4px;margin-bottom:clamp(4px,1.6cqw,12px);margin-bottom:round(clamp(4px,1.6cqw,12px),4px);background:var(--orange)}
 .ecra .ecra-ic{flex:none;display:block;width:16px;height:16px;width:clamp(16px,2.8cqw,20px);height:clamp(16px,2.8cqw,20px);overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .ecra .ecra-ic.ativo{color:var(--ink)}
-.ecra-corpo{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:12px;gap:clamp(12px,4cqw,40px);padding:12px;padding:clamp(12px,4cqw,40px)}
+.ecra-corpo{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:12px;gap:clamp(12px,4cqw,40px);gap:round(clamp(12px,4cqw,40px),4px);padding:12px;padding:clamp(12px,4cqw,40px);padding:round(clamp(12px,4cqw,40px),4px)}
 /* As 16 casas, como a lista da plataforma: piso 3 em cima, frações .1 a .4; .1 e .3 são T2 (87 m²) e .2 e .4 T1 (66 m²). Sem estados,
    ocupação nem leituras: só o alerta da 2.1 e a tarefa da 3.2 */
-.ecra-pisos{align-self:stretch;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:4px;gap:clamp(4px,1cqw,8px)}
-.ecra-piso{display:grid;grid-template-columns:87fr 66fr 87fr 66fr;gap:4px;gap:clamp(4px,1cqw,8px);opacity:var(--pf,1)}
+.ecra-pisos{align-self:stretch;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:4px;gap:clamp(4px,1cqw,8px);gap:round(clamp(4px,1cqw,8px),4px)}
+.ecra-piso{display:grid;grid-template-columns:87fr 66fr 87fr 66fr;gap:4px;gap:clamp(4px,1cqw,8px);gap:round(clamp(4px,1cqw,8px),4px);opacity:var(--pf,1)}
 .ecra-piso:nth-child(1){--pf:var(--p3,1)}
 .ecra-piso:nth-child(2){--pf:var(--p2,1)}
 .ecra-piso:nth-child(3){--pf:var(--p1,1)}
@@ -337,9 +379,9 @@ a{color:var(--ink)}
 .ecra-piso .alerta .ecra-tri{transform:scale(calc(.6 + .4 * var(--m2,1)))}
 .ecra-leitura{min-width:0;opacity:var(--m3,1);transform:translateY(calc(8px - 8px * var(--m3,1)))}
 .ecra-leitura p{white-space:nowrap}
-.ecra-id{display:flex;align-items:center;gap:8px;gap:clamp(8px,1.2cqw,12px);font-size:16px;font-size:max(16px,3.4cqw);font-weight:600;line-height:1.2;color:var(--ink)}
-.ecra-fl{margin-top:8px;margin-top:clamp(8px,2.4cqw,24px);font-size:12px;font-size:max(12px,2cqw);font-weight:400;color:var(--muted)}
-.ecra-v{margin-top:4px;margin-top:clamp(4px,.6cqw,8px);font-size:28px;font-size:max(28px,8cqw);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.ecra-id{display:flex;align-items:center;gap:8px;gap:clamp(8px,1.2cqw,12px);gap:round(clamp(8px,1.2cqw,12px),4px);font-size:16px;font-size:max(16px,3.4cqw);font-weight:600;line-height:1.2;color:var(--ink)}
+.ecra-fl{margin-top:8px;margin-top:clamp(8px,2.4cqw,24px);margin-top:round(clamp(8px,2.4cqw,24px),4px);font-size:12px;font-size:max(12px,2cqw);font-weight:400;color:var(--muted)}
+.ecra-v{margin-top:4px;margin-top:clamp(4px,.6cqw,8px);margin-top:round(clamp(4px,.6cqw,8px),4px);font-size:28px;font-size:max(28px,8cqw);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink)}
 
 /* Planta do piso 1, desenhada pela geometria mestre em metros, por cima do corte realista do mesmo piso: o corte já mostra as paredes
    cortadas, os pavimentos e o mobiliário, por isso a planta só junta o contorno leve da estrutura, os rótulos de cada casa com auréola em papel
@@ -379,6 +421,14 @@ a{color:var(--ink)}
   .capa .frase{margin-top:var(--space-3)}
   .vivo .capa .botao{margin-top:var(--space-4)}
   .passo:not(.capa) .botao{margin-top:var(--space-4)}
+  /* Setas das páginas: aqui o edifício e a planta enchem a altura e chegam ao fundo junto ao eixo da página, por isso as setas saem do
+     eixo para dentro da coluna de texto do passo (a relva pára 24 px antes dela), no canto de baixo do lado do edifício, com a borda
+     na borda da coluna: a do título nos passos com o texto à direita. A coluna é a de .texto, min(44 %, 40rem) da caixa do passo. A
+     troca de lado entre passos é uma translação, que não conta como deslocamento de layout. As duas regras medem a mesma largura, a da
+     janela sem a barra de deslocamento: 100 % no left e --vw, que o script escreve (clientWidth), na translação; com 100vw, que conta a
+     barra clássica, a seta saía até 15 px da borda da coluna */
+  .paginas{left:calc(var(--margem) + min(.44 * (100% - 2 * var(--margem)), 40rem));transform:translateX(-100%);transition:transform 300ms var(--ease)}
+  .paginas[data-lado="d"]{transform:translateX(calc(var(--vw,100vw) - 2 * var(--margem) - 2 * min(.44 * (var(--vw,100vw) - 2 * var(--margem)), 40rem)))}
 }
 /* Deitado com 320 px de altura: o título de três linhas desce para 40 px e o botão sobe, para o bloco centrado não encostar à marca */
 @media (max-height:340px) and (orientation:landscape){
@@ -386,21 +436,27 @@ a{color:var(--ink)}
   .vivo .capa .botao{margin-top:var(--space-3)}
 }
 
-/* Como funciona: três passos numa faixa de betão, só título e frase */
-.como{padding:var(--space-16) var(--margem);background:var(--concrete-100)}
-.como h2{max-width:76rem;margin:0 auto var(--space-12);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em}
-.como ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8) var(--space-16);max-width:76rem;margin:0 auto;padding:0;list-style:none}
-.como h3{display:flex;align-items:center;gap:var(--space-3);font-size:20px;line-height:1.3}
-.como p{margin-top:var(--space-2);max-width:30ch;font-size:15px;line-height:1.5;text-wrap:balance}
+/* Como funciona: três passos numa faixa de betão, só título e frase. Lista centrada e, quando a secção tem pelo menos 744 px úteis,
+   três colunas encostadas à margem, como o cabeçalho, o texto da história e o rodapé. A medida é a mesma consulta de contentor de
+   "Parceiros.", a faixa seguinte: as duas mudam juntas (no telemóvel deitado, de 776 a 899 px, já não fica uma centrada e a outra
+   encostada à esquerda). Sem consultas de contentor, a lista em todas as larguras */
+.como{container:como / inline-size;padding:var(--space-16) var(--margem);background:var(--concrete-100)}
+.como h2{margin:0 0 var(--space-6);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em;text-align:center}
+.como ul{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+.como li{padding:var(--space-6) 0;border-top:1px solid var(--line);text-align:center}
+.como li:first-child{padding-top:0;border-top:0}
+.como li:last-child{padding-bottom:0}
+.como h3{display:flex;align-items:center;justify-content:center;gap:var(--space-3);font-size:20px;line-height:1.3}
+.como p{margin:var(--space-2) auto 0;max-width:30ch;font-size:15px;line-height:1.5;text-wrap:balance}
+@container como (width >= 744px){
+  .como h2{--lado:.049;margin-left:calc(-1em * var(--lado));margin-bottom:var(--space-12);text-align:start} /* "Chave": alinhamento ótico, como os títulos da história */
+  .como ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8) var(--space-16)}
+  .como li,.como li:first-child,.como li:last-child{padding:0;border-top:0;text-align:start}
+  .como h3{justify-content:flex-start}
+  .como p{margin-inline:0}
+}
 @media (max-width:899px){
   .como{padding-block:var(--space-12)}
-  .como h2{margin-bottom:var(--space-6);text-align:center}
-  .como ul{grid-template-columns:minmax(0,1fr);gap:0}
-  .como li{padding:var(--space-6) 0;border-top:1px solid var(--line);text-align:center}
-  .como li:first-child{padding-top:0;border-top:0}
-  .como li:last-child{padding-bottom:0}
-  .como h3{justify-content:center}
-  .como p{margin-inline:auto}
 }
 
 /* Parceiros: as entidades do projeto, cada uma com o seu logótipo e o seu papel; as três que desenvolveram a estrutura pré-fabricada
@@ -412,8 +468,8 @@ a{color:var(--ink)}
    medida é a largura útil da secção, sem a barra de deslocamento, que nos ecrãs com barras clássicas come 15 a 17 px da janela */
 .quem{container:quem / inline-size;padding:var(--space-16) var(--margem);background:var(--concrete-100)}
 .como + .quem{border-top:1px solid var(--line)} /* duas faixas de betão seguidas: o filete separa as duas ideias */
-.quem h2{max-width:76rem;margin:0 auto var(--space-6);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em;text-align:center}
-.entidades{display:grid;grid-template-columns:minmax(0,1fr);max-width:76rem;margin:0 auto;text-align:center}
+.quem h2{margin:0 0 var(--space-6);font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.025em;text-align:center}
+.entidades{display:grid;grid-template-columns:minmax(0,1fr);margin:0;text-align:center}
 .entidades > div{padding:var(--space-6) 0;border-top:1px solid var(--line)}
 .entidades > div:first-child{padding-top:0;border-top:0}
 .entidades > div:last-child{padding-bottom:0}
@@ -453,7 +509,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
    folgado para os três logótipos numa linha (160 + 154 + 76 e dois intervalos de 24). A partir de 1173 px úteis, todos os papéis
    numa linha. Sem barra de deslocamento, uma janela de 776 px; com uma barra clássica de 15 px, 791 px */
 @container quem (width >= 744px){
-  .quem h2{margin-bottom:var(--space-12);text-align:start}
+  .quem h2{--lado:.095;margin-left:calc(-1em * var(--lado));margin-bottom:var(--space-12);text-align:start} /* "Parceiros": alinhamento ótico */
   .entidades{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);text-align:start}
   /* dt e dd de cada cartão nas faixas da sua fila (subgrid): os logótipos ficam centrados numa faixa da mesma altura e os papéis na
      mesma linha */
@@ -481,7 +537,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
 
 /* Rodapé: faixa em betão; três colunas ao largo, uma coluna centrada no telemóvel */
 .rodape{padding:var(--space-16) var(--margem) max(var(--space-8),env(safe-area-inset-bottom));background:var(--concrete-100);color:var(--steel);font-size:15px;line-height:1.5}
-.rodape-grelha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-12) var(--space-16)}
+/* As três colunas alinham pela primeira linha de base: o rótulo pequeno de Contactos e de Projeto na linha do logótipo, não no topo dele */
+.rodape-grelha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:var(--space-12) var(--space-16)}
 .rodape .coluna{display:flex;flex-direction:column;align-items:flex-start}
 .rodape .marca{padding:0;font-size:32px}
 .rodape p,.rodape address{margin:0 0 var(--space-1)}
@@ -547,7 +604,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="fichas" data-beat="0"></div>
           <a class="botao" href="mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o">Pedir apresentação</a>
         </div>
-        <figure class="vista" data-estado="0"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-0-escuro-720.webp 720w, img/v2/passo-0-escuro-1280.webp 1280w, img/v2/passo-0-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-0-1280.webp" srcset="img/v2/passo-0-720.webp 720w, img/v2/passo-0-1280.webp 1280w, img/v2/passo-0-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício de habitação com painéis solares indicativos na cobertura." decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="0"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-0-escuro-720.webp 720w, img/v2/passo-0-escuro-1280.webp 1280w, img/v2/passo-0-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-0-1280.webp" srcset="img/v2/passo-0-720.webp 720w, img/v2/passo-0-1280.webp 1280w, img/v2/passo-0-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício de habitação com painéis solares indicativos na cobertura." decoding="async"></picture></noscript></div></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-fabrica">
@@ -556,7 +613,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="frase"><p class="lead">Lajes e painéis pré-fabricados, paredes Baupanel. Menos tempo em obra, custo controlado.</p><p class="cartao-fila" id="fila-1" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="1"></div>
         </div>
-        <figure class="vista" data-estado="1"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-1-escuro-720.webp 720w, img/v2/passo-1-escuro-1280.webp 1280w, img/v2/passo-1-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-1-1280.webp" srcset="img/v2/passo-1-720.webp 720w, img/v2/passo-1-1280.webp 1280w, img/v2/passo-1-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Vista explodida: lajes e painéis pré-fabricados e paredes Baupanel, piso a piso. Mobiliário e painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário e fotovoltaico indicativos.</p></noscript></figure>
+        <figure class="vista" data-estado="1"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-1-escuro-720.webp 720w, img/v2/passo-1-escuro-1280.webp 1280w, img/v2/passo-1-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-1-1280.webp" srcset="img/v2/passo-1-720.webp 720w, img/v2/passo-1-1280.webp 1280w, img/v2/passo-1-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Vista explodida: lajes e painéis pré-fabricados e paredes Baupanel, piso a piso. Mobiliário e painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig" aria-hidden="true">Mobiliário indicativo.</p></noscript></figure>
       </section>
 
       <section class="passo dir" aria-labelledby="t-piso">
@@ -565,7 +622,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="frase"><p class="lead">Dois T1 e dois T2, entregues prontos a habitar.</p><p class="cartao-fila" id="fila-2" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="2"></div>
         </div>
-        <figure class="vista" data-estado="2"><div class="quadro"><svg class="planta" style="left:10.67%;top:7.02%;width:78.66%;height:79.32%" viewBox="-9.8 -8.895 19.6 17.79" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes."><rect class="pl-laje" x="-9.6" y="-8.8" width="19.2" height="17.6"></rect><g class="pl-fracao" data-fracao="T1-tras" data-tipo="T1" data-lado="tras"><path class="pl-varanda" d="M-9.6 -8.8L-1.6 -8.8L-1.6 -7.645L-9.6 -7.645Z"></path><path class="pl-area" d="M-9.6 -7.315L-1.6 -7.315L-1.6 -1.4L-5.3 -1.4L-5.3 0L-9.6 0Z"></path><path class="pl-div" d="M-9.6 -7.315L-6.6 -7.315L-6.6 -2.6L-9.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 -2.5L-7.815 -2.5L-7.815 -0.105L-9.6 -0.105Z" data-div="is"></path><path class="pl-div" d="M-6.9 -1.3L-5.3 -1.3L-5.3 -0.105L-6.9 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 -7.315L-1.6 -7.315L-1.6 -1.4L-7.7 -1.4L-7.7 -2.5L-6.5 -2.5Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 -7.315L-1.6 -7.315L-1.6 -6.715L-2.2 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -6.715L-1.6 -6.715L-1.6 -5.515L-2.2 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 -5.515L-1.6 -5.515L-1.6 -4.915L-2.2 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.915L-1.6 -4.915L-1.6 -4.315L-2.2 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.315L-1.6 -4.315L-1.6 -3.715L-2.2 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -3.715L-1.6 -3.715L-1.6 -3.115L-2.2 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 -3.03L-1.6 -3.03L-1.6 -1.4L-1.805 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 -2.5L-9.15 -2.5L-9.15 -1.4L-9.6 -1.4Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 -0.634L-8.951 -0.634L-8.951 -0.12L-9.318 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-tras" data-tipo="T2" data-lado="tras"><path class="pl-varanda" d="M-1.4 -8.8L9.6 -8.8L9.6 -7.645L-1.4 -7.645Z"></path><path class="pl-area" d="M-1.4 -7.315L9.6 -7.315L9.6 0L5.3 0L5.3 -1.4L-1.4 -1.4Z"></path><path class="pl-div" d="M6.6 -7.315L9.6 -7.315L9.6 -2.6L6.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M3.6 -7.315L6.5 -7.315L6.5 -2.6L3.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M7.815 -2.5L9.6 -2.5L9.6 -0.105L7.815 -0.105Z" data-div="is"></path><path class="pl-div" d="M5.3 -1.3L6.9 -1.3L6.9 -0.105L5.3 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 -7.315L3.5 -7.315L3.5 -2.5L7.7 -2.5L7.7 -1.4L-1.4 -1.4Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 -7.315L-0.8 -7.315L-0.8 -6.715L-1.4 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -6.715L-0.8 -6.715L-0.8 -5.515L-1.4 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 -5.515L-0.8 -5.515L-0.8 -4.915L-1.4 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.915L-0.8 -4.915L-0.8 -4.315L-1.4 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.315L-0.8 -4.315L-0.8 -3.715L-1.4 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -3.715L-0.8 -3.715L-0.8 -3.115L-1.4 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 -3.03L-1.195 -3.03L-1.195 -1.4L-1.4 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 -2.485L9.6 -2.485L9.6 -1.385L9.15 -1.385Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 -0.634L9.318 -0.634L9.318 -0.12L8.951 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="-7.315" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="-2.6" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T1-frente" data-tipo="T1" data-lado="frente"><path class="pl-varanda" d="M-9.6 7.645L-1.6 7.645L-1.6 8.8L-9.6 8.8Z"></path><path class="pl-area" d="M-9.6 0L-5.3 0L-5.3 1.4L-1.6 1.4L-1.6 7.315L-9.6 7.315Z"></path><path class="pl-div" d="M-9.6 2.6L-6.6 2.6L-6.6 7.315L-9.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 0.105L-7.815 0.105L-7.815 2.5L-9.6 2.5Z" data-div="is"></path><path class="pl-div" d="M-6.9 0.105L-5.3 0.105L-5.3 1.3L-6.9 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 2.5L-7.7 2.5L-7.7 1.4L-1.6 1.4L-1.6 7.315L-6.5 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 6.715L-1.6 6.715L-1.6 7.315L-2.2 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 5.515L-1.6 5.515L-1.6 6.715L-2.2 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.915L-1.6 4.915L-1.6 5.515L-2.2 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.315L-1.6 4.315L-1.6 4.915L-2.2 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.715L-1.6 3.715L-1.6 4.315L-2.2 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.115L-1.6 3.115L-1.6 3.715L-2.2 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 1.4L-1.6 1.4L-1.6 3.03L-1.805 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 1.4L-9.15 1.4L-9.15 2.5L-9.6 2.5Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 0.12L-8.951 0.12L-8.951 0.634L-9.318 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-frente" data-tipo="T2" data-lado="frente"><path class="pl-varanda" d="M-1.4 7.645L9.6 7.645L9.6 8.8L-1.4 8.8Z"></path><path class="pl-area" d="M-1.4 1.4L5.3 1.4L5.3 0L9.6 0L9.6 7.315L-1.4 7.315Z"></path><path class="pl-div" d="M6.6 2.6L9.6 2.6L9.6 7.315L6.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M3.6 2.6L6.5 2.6L6.5 7.315L3.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M7.815 0.105L9.6 0.105L9.6 2.5L7.815 2.5Z" data-div="is"></path><path class="pl-div" d="M5.3 0.105L6.9 0.105L6.9 1.3L5.3 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 1.4L7.7 1.4L7.7 2.5L3.5 2.5L3.5 7.315L-1.4 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 6.715L-0.8 6.715L-0.8 7.315L-1.4 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 5.515L-0.8 5.515L-0.8 6.715L-1.4 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.915L-0.8 4.915L-0.8 5.515L-1.4 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.315L-0.8 4.315L-0.8 4.915L-1.4 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.715L-0.8 3.715L-0.8 4.315L-1.4 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.115L-0.8 3.115L-0.8 3.715L-1.4 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 1.4L-1.195 1.4L-1.195 3.03L-1.4 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 1.385L9.6 1.385L9.6 2.485L9.15 2.485Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 0.12L9.318 0.12L9.318 0.634L8.951 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="2.6" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="2.5" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-nucleo"><path class="pl-elevador" d="M-5.1 -1.2L-3.1 -1.2L-3.1 1.2L-5.1 1.2Z"></path><path class="pl-patamar" d="M-2.9 -1.19L-0.1 -1.19L-0.1 1.19L-2.9 1.19Z"></path><path class="pl-lanco" d="M1.66 -1.2L3.9 -1.2L3.9 0L1.66 0Z"></path><rect class="pl-degrau" x="1.935" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="-1.2" width="0.01" height="1.2"></rect><path class="pl-lanco" d="M1.66 0L3.9 0L3.9 1.2L1.66 1.2Z"></path><rect class="pl-degrau" x="1.935" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="0" width="0.01" height="1.2"></rect><rect class="pl-estrutura" x="-5.3" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-3.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-5.1" y="-1.4" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-5.1" y="1.2" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-0.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="5.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="0.1" y="-1.4" width="5" height="0.2"></rect><rect class="pl-estrutura" x="0.1" y="1.2" width="5" height="0.2"></rect><rect class="pl-estrutura" x="-2.9" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="-1.4" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-2.9" y="1.19" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="1.19" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="1.19" width="0.125" height="0.21"></rect></g><rect class="pl-estrutura pl-empena" x="-9.8" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura pl-empena" x="9.6" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura" x="-1.6" y="-8.8" width="0.2" height="7.4"></rect><rect class="pl-estrutura" x="-1.6" y="1.4" width="0.2" height="7.4"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="7.315" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="8.865" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="8.865" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="-7.645" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="-8.895" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="-8.895" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="-8.865" width="0.065" height="0.065"></rect></svg><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-2-escuro-720.webp 720w, img/v2/passo-2-escuro-1280.webp 1280w, img/v2/passo-2-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-2-1280.webp" srcset="img/v2/passo-2-720.webp 720w, img/v2/passo-2-1280.webp 1280w, img/v2/passo-2-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício cortado ao nível do primeiro piso, visto de cima, com mobiliário indicativo." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Mobiliário indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="2"><div class="quadro"><svg class="planta" style="left:10.67%;top:7.02%;width:78.66%;height:79.32%" viewBox="-9.8 -8.895 19.6 17.79" preserveAspectRatio="none" role="img" aria-label="Planta-tipo de um piso: dois T1 de 66 m² à esquerda, dois T2 de 87 m² à direita, núcleo com elevador e escada ao centro e varandas contínuas nas duas frentes."><rect class="pl-laje" x="-9.6" y="-8.8" width="19.2" height="17.6"></rect><g class="pl-fracao" data-fracao="T1-tras" data-tipo="T1" data-lado="tras"><path class="pl-varanda" d="M-9.6 -8.8L-1.6 -8.8L-1.6 -7.645L-9.6 -7.645Z"></path><path class="pl-area" d="M-9.6 -7.315L-1.6 -7.315L-1.6 -1.4L-5.3 -1.4L-5.3 0L-9.6 0Z"></path><path class="pl-div" d="M-9.6 -7.315L-6.6 -7.315L-6.6 -2.6L-9.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 -2.5L-7.815 -2.5L-7.815 -0.105L-9.6 -0.105Z" data-div="is"></path><path class="pl-div" d="M-6.9 -1.3L-5.3 -1.3L-5.3 -0.105L-6.9 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 -7.315L-1.6 -7.315L-1.6 -1.4L-7.7 -1.4L-7.7 -2.5L-6.5 -2.5Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 -7.315L-1.6 -7.315L-1.6 -6.715L-2.2 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -6.715L-1.6 -6.715L-1.6 -5.515L-2.2 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 -5.515L-1.6 -5.515L-1.6 -4.915L-2.2 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.915L-1.6 -4.915L-1.6 -4.315L-2.2 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 -4.315L-1.6 -4.315L-1.6 -3.715L-2.2 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 -3.715L-1.6 -3.715L-1.6 -3.115L-2.2 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 -3.03L-1.6 -3.03L-1.6 -1.4L-1.805 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 -2.5L-9.15 -2.5L-9.15 -1.4L-9.6 -1.4Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 -0.634L-8.951 -0.634L-8.951 -0.12L-9.318 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-tras" data-tipo="T2" data-lado="tras"><path class="pl-varanda" d="M-1.4 -8.8L9.6 -8.8L9.6 -7.645L-1.4 -7.645Z"></path><path class="pl-area" d="M-1.4 -7.315L9.6 -7.315L9.6 0L5.3 0L5.3 -1.4L-1.4 -1.4Z"></path><path class="pl-div" d="M6.6 -7.315L9.6 -7.315L9.6 -2.6L6.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M3.6 -7.315L6.5 -7.315L6.5 -2.6L3.6 -2.6Z" data-div="quarto"></path><path class="pl-div" d="M7.815 -2.5L9.6 -2.5L9.6 -0.105L7.815 -0.105Z" data-div="is"></path><path class="pl-div" d="M5.3 -1.3L6.9 -1.3L6.9 -0.105L5.3 -0.105Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 -7.315L3.5 -7.315L3.5 -2.5L7.7 -2.5L7.7 -1.4L-1.4 -1.4Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 -7.315L-0.8 -7.315L-0.8 -6.715L-1.4 -6.715Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -6.715L-0.8 -6.715L-0.8 -5.515L-1.4 -5.515Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 -5.515L-0.8 -5.515L-0.8 -4.915L-1.4 -4.915Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.915L-0.8 -4.915L-0.8 -4.315L-1.4 -4.315Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 -4.315L-0.8 -4.315L-0.8 -3.715L-1.4 -3.715Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 -3.715L-0.8 -3.715L-0.8 -3.115L-1.4 -3.115Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 -3.03L-1.195 -3.03L-1.195 -1.4L-1.4 -1.4Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 -2.485L9.6 -2.485L9.6 -1.385L9.15 -1.385Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="-1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 -0.634L9.318 -0.634L9.318 -0.12L8.951 -0.12Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="-7.315" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="-7.315" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="-2.6" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="-2.6" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="-2.6" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="-2.5" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="-1.525" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="-1.4" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="-1.4" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="-1.3" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="-1.3" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="-6.2" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="-3.13" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T1-frente" data-tipo="T1" data-lado="frente"><path class="pl-varanda" d="M-9.6 7.645L-1.6 7.645L-1.6 8.8L-9.6 8.8Z"></path><path class="pl-area" d="M-9.6 0L-5.3 0L-5.3 1.4L-1.6 1.4L-1.6 7.315L-9.6 7.315Z"></path><path class="pl-div" d="M-9.6 2.6L-6.6 2.6L-6.6 7.315L-9.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M-9.6 0.105L-7.815 0.105L-7.815 2.5L-9.6 2.5Z" data-div="is"></path><path class="pl-div" d="M-6.9 0.105L-5.3 0.105L-5.3 1.3L-6.9 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-6.5 2.5L-7.7 2.5L-7.7 1.4L-1.6 1.4L-1.6 7.315L-6.5 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-2.2 6.715L-1.6 6.715L-1.6 7.315L-2.2 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-2.2 5.515L-1.6 5.515L-1.6 6.715L-2.2 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.915L-1.6 4.915L-1.6 5.515L-2.2 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 4.315L-1.6 4.315L-1.6 4.915L-2.2 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.715L-1.6 3.715L-1.6 4.315L-2.2 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-2.2 3.115L-1.6 3.115L-1.6 3.715L-2.2 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.805 1.4L-1.6 1.4L-1.6 3.03L-1.805 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M-9.6 1.4L-9.15 1.4L-9.15 2.5L-9.6 2.5Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="-9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M-9.318 0.12L-8.951 0.12L-8.951 0.634L-9.318 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="-9.6" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="-6.725" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="-6.6" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="-7.814" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="-7.814" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="-7.7" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="-5.425" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="-7" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="-7.815" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="-3.5" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-2.5" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="-9.6" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-fracao" data-fracao="T2-frente" data-tipo="T2" data-lado="frente"><path class="pl-varanda" d="M-1.4 7.645L9.6 7.645L9.6 8.8L-1.4 8.8Z"></path><path class="pl-area" d="M-1.4 1.4L5.3 1.4L5.3 0L9.6 0L9.6 7.315L-1.4 7.315Z"></path><path class="pl-div" d="M6.6 2.6L9.6 2.6L9.6 7.315L6.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M3.6 2.6L6.5 2.6L6.5 7.315L3.6 7.315Z" data-div="quarto"></path><path class="pl-div" d="M7.815 0.105L9.6 0.105L9.6 2.5L7.815 2.5Z" data-div="is"></path><path class="pl-div" d="M5.3 0.105L6.9 0.105L6.9 1.3L5.3 1.3Z" data-div="arrumo"></path><path class="pl-div" d="M-1.4 1.4L7.7 1.4L7.7 2.5L3.5 2.5L3.5 7.315L-1.4 7.315Z" data-div="sala"></path><path class="pl-movel pl-cozinha" d="M-1.4 6.715L-0.8 6.715L-0.8 7.315L-1.4 7.315Z" data-movel="máquina de lavar roupa"></path><path class="pl-movel pl-cozinha" d="M-1.4 5.515L-0.8 5.515L-0.8 6.715L-1.4 6.715Z" data-movel="lava-loiça"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.915L-0.8 4.915L-0.8 5.515L-1.4 5.515Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 4.315L-0.8 4.315L-0.8 4.915L-1.4 4.915Z" data-movel="placa"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.715L-0.8 3.715L-0.8 4.315L-1.4 4.315Z" data-movel="bancada"></path><path class="pl-movel pl-cozinha" d="M-1.4 3.115L-0.8 3.115L-0.8 3.715L-1.4 3.715Z" data-movel="frigorífico"></path><path class="pl-movel" d="M-1.4 1.4L-1.195 1.4L-1.195 3.03L-1.4 3.03Z" data-movel="armário de entrada"></path><path class="pl-movel" d="M9.15 1.385L9.6 1.385L9.6 2.485L9.15 2.485Z" data-movel="bancada de lavatório"></path><circle class="pl-movel" cx="9.353" cy="1.953" r="0.2"></circle><path class="pl-movel" d="M8.951 0.12L9.318 0.12L9.318 0.634L8.951 0.634Z" data-movel="sanita"></path><rect class="pl-divisoria" x="3.5" y="2.5" width="0.1" height="4.815"></rect><rect class="pl-divisoria" x="6.5" y="2.6" width="0.1" height="4.715"></rect><rect class="pl-divisoria" x="3.5" y="2.5" width="0.225" height="0.1"></rect><rect class="pl-divisoria" x="4.575" y="2.5" width="2.15" height="0.1"></rect><rect class="pl-divisoria" x="7.575" y="2.5" width="2.025" height="0.1"></rect><rect class="pl-divisoria" x="7.701" y="2.375" width="0.115" height="0.125"></rect><rect class="pl-divisoria" x="7.701" y="1.3" width="0.115" height="0.225"></rect><rect class="pl-divisoria" x="5.3" y="1.3" width="0.125" height="0.1"></rect><rect class="pl-divisoria" x="6.275" y="1.3" width="1.425" height="0.1"></rect><rect class="pl-divisoria" x="6.9" y="0.105" width="0.1" height="1.195"></rect><rect class="pl-divisoria" x="7.785" y="0.105" width="0.03" height="1.195"></rect><rect class="pl-divisoria" x="0.4" y="2.5" width="0.1" height="3.7"></rect><rect class="pl-divisoria" x="-1.4" y="3.03" width="0.9" height="0.1"></rect><rect class="pl-divisoria" x="5.3" y="-0.105" width="4.3" height="0.21"></rect></g><g class="pl-nucleo"><path class="pl-elevador" d="M-5.1 -1.2L-3.1 -1.2L-3.1 1.2L-5.1 1.2Z"></path><path class="pl-patamar" d="M-2.9 -1.19L-0.1 -1.19L-0.1 1.19L-2.9 1.19Z"></path><path class="pl-lanco" d="M1.66 -1.2L3.9 -1.2L3.9 0L1.66 0Z"></path><rect class="pl-degrau" x="1.935" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="-1.2" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="-1.2" width="0.01" height="1.2"></rect><path class="pl-lanco" d="M1.66 0L3.9 0L3.9 1.2L1.66 1.2Z"></path><rect class="pl-degrau" x="1.935" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.215" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.495" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="2.775" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.055" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.335" y="0" width="0.01" height="1.2"></rect><rect class="pl-degrau" x="3.615" y="0" width="0.01" height="1.2"></rect><rect class="pl-estrutura" x="-5.3" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-3.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="-5.1" y="-1.4" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-5.1" y="1.2" width="2" height="0.2"></rect><rect class="pl-estrutura" x="-0.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="5.1" y="-1.4" width="0.2" height="2.8"></rect><rect class="pl-estrutura" x="0.1" y="-1.4" width="5" height="0.2"></rect><rect class="pl-estrutura" x="0.1" y="1.2" width="5" height="0.2"></rect><rect class="pl-estrutura" x="-2.9" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="-1.4" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="-1.4" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-2.9" y="1.19" width="0.125" height="0.21"></rect><rect class="pl-estrutura" x="-1.875" y="1.19" width="0.75" height="0.21"></rect><rect class="pl-estrutura" x="-0.225" y="1.19" width="0.125" height="0.21"></rect></g><rect class="pl-estrutura pl-empena" x="-9.8" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura pl-empena" x="9.6" y="-8.8" width="0.2" height="17.6"></rect><rect class="pl-estrutura" x="-1.6" y="-8.8" width="0.2" height="7.4"></rect><rect class="pl-estrutura" x="-1.6" y="1.4" width="0.2" height="7.4"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="7.315" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="7.315" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="8.865" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="8.865" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="8.8" width="0.065" height="0.065"></rect><rect class="pl-estrutura pl-fachada" x="-9.6" y="-7.645" width="19.2" height="0.33"></rect><rect class="pl-vao" x="-7.6" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-4.615" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-3.2" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="-0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="0.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="3.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-vao" x="6.7" y="-7.645" width="0.9" height="0.33"></rect><rect class="pl-malha" x="-9.6" y="-8.895" width="8" height="0.03"></rect><rect class="pl-malha" x="-1.4" y="-8.895" width="11" height="0.03"></rect><rect class="pl-poste" x="-9.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-8.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-7.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-6.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-5.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-4.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-3.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-2.633" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.632" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-1.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="-0.432" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="0.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="1.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="2.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="3.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="4.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="5.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="6.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="7.568" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="8.567" y="-8.865" width="0.065" height="0.065"></rect><rect class="pl-poste" x="9.567" y="-8.865" width="0.065" height="0.065"></rect></svg><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-2-escuro-720.webp 720w, img/v2/passo-2-escuro-1280.webp 1280w, img/v2/passo-2-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-2-1280.webp" srcset="img/v2/passo-2-720.webp 720w, img/v2/passo-2-1280.webp 1280w, img/v2/passo-2-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Edifício cortado ao nível do primeiro piso, visto de cima, com mobiliário indicativo." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig" aria-hidden="true">Mobiliário indicativo.</p></noscript></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-mede">
@@ -574,7 +631,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="frase"><p class="lead">Sensores incluídos. O aviso chega antes do problema.</p><p class="cartao-fila" id="fila-3" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="3"></div>
         </div>
-        <figure class="vista" data-estado="3"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-3-escuro-720.webp 720w, img/v2/passo-3-escuro-1280.webp 1280w, img/v2/passo-3-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-3-1280.webp" srcset="img/v2/passo-3-720.webp 720w, img/v2/passo-3-1280.webp 1280w, img/v2/passo-3-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Sensores no edifício: de humidade, nas fachadas das casas e na cobertura, e nas juntas das lajes. Painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Sensores e fotovoltaico indicativos.</p></noscript></figure>
+        <figure class="vista" data-estado="3"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-3-escuro-720.webp 720w, img/v2/passo-3-escuro-1280.webp 1280w, img/v2/passo-3-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-3-1280.webp" srcset="img/v2/passo-3-720.webp 720w, img/v2/passo-3-1280.webp 1280w, img/v2/passo-3-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Sensores no edifício: de humidade, nas fachadas das casas e na cobertura, e nas juntas das lajes. Painéis solares indicativos." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig legenda" aria-hidden="true"><span class="leg"><span class="leg-q leg-h"></span>Humidade</span><span class="leg"><span class="leg-q leg-e"></span>Juntas das lajes</span></p></noscript></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-plat">
@@ -584,10 +641,10 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <p class="sr">Ecrã da plataforma com dados fictícios: as 16 casas do edifício, piso a piso; a 2.1 em alerta, com humidade de 82 % no quarto, e a 3.2 com uma tarefa de manutenção.</p>
           <a class="botao" href="plataforma.html?perfil=administrador#edificio">Experimentar a plataforma</a>
         </div>
-        <!-- Ecrã da plataforma, só imagem: sem foco, cliques nem toque (aria-hidden; a descrição é o p.sr do passo). Os dados seguem os alertas 1 e 2 de plataforma.html:
+        <!-- Ecrã da plataforma, só imagem: sem foco, cliques nem toque (aria-hidden, também na figura, que sem isso ficava uma "figure" sem nome na versão parada e sem JavaScript; a descrição é o p.sr do passo). Os dados seguem os alertas 1 e 2 de plataforma.html:
              a 2.1 em alerta (prioridade Alta, humidade alta no quarto, rooms[1].h = 82) e a 3.2 com uma tarefa (prioridade Média, filtro da VMC). Mudar os dois ficheiros juntos.
              Pisos de cima para baixo (3, 2, 1, 0) e frações .1 a .4, como a lista da plataforma; .1 e .3 são T2 (87 m²), .2 e .4 são T1 (66 m²) -->
-        <figure class="vista ecra-fig" data-estado="4" data-ecra>
+        <figure class="vista ecra-fig" data-estado="4" data-ecra aria-hidden="true">
           <div class="ecra" aria-hidden="true">
             <div class="ecra-barra"><span class="ecra-q"></span><svg class="ecra-ic ativo" viewBox="0 0 20 20" focusable="false"><path d="M4 17.5v-14h8v14M12 7.5h4v10M2.5 17.5h15M6.5 6.5h3M6.5 9.5h3M6.5 12.5h3"/></svg><svg class="ecra-ic" viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5V4M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4"/></svg><svg class="ecra-ic" viewBox="0 0 20 20" focusable="false"><path d="M10 2.5 18 17H2Z"/><path d="M10 8v4.5M10 14.5v.5"/></svg><svg class="ecra-ic" viewBox="0 0 20 20" focusable="false"><path d="M5 2.5h7l3.5 3.5v11.5H5Z"/><path d="M12 2.5V6h3.5M8 10h5M8 13h5"/></svg></div>
             <div class="ecra-corpo">
@@ -600,7 +657,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
               <div class="ecra-leitura"><p class="ecra-id"><svg class="ecra-tri" viewBox="0 0 14 14" focusable="false"><path d="M7 1.8 12.9 12.4H1.1Z"/></svg>2.1</p><p class="ecra-fl">humidade</p><p class="ecra-v">82&nbsp;%</p></div>
             </div>
           </div>
-          <p class="aviso-fig">Dados fictícios.</p>
+          <p class="aviso-fig" aria-hidden="true">Dados fictícios.</p>
         </figure>
       </section>
 
@@ -610,7 +667,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="frase"><p class="lead">Isolamento, ventilação mecânica e bomba de calor. O sol da cobertura é de todas as casas.</p><p class="cartao-fila" id="fila-4" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="5"></div>
         </div>
-        <figure class="vista" data-estado="5"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-4-escuro-720.webp 720w, img/v2/passo-4-escuro-1280.webp 1280w, img/v2/passo-4-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-4-1280.webp" srcset="img/v2/passo-4-720.webp 720w, img/v2/passo-4-1280.webp 1280w, img/v2/passo-4-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="5"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-4-escuro-720.webp 720w, img/v2/passo-4-escuro-1280.webp 1280w, img/v2/passo-4-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-4-1280.webp" srcset="img/v2/passo-4-720.webp 720w, img/v2/passo-4-1280.webp 1280w, img/v2/passo-4-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho." loading="lazy" decoding="async"></picture></noscript></div></figure>
       </section>
 
       <section class="passo" aria-labelledby="t-blocos">
@@ -619,7 +676,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
           <div class="frase"><p class="lead">Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.</p><p class="cartao-fila" id="fila-5" role="status" aria-live="polite"></p></div>
           <div class="fichas" data-beat="6"></div>
         </div>
-        <figure class="vista" data-estado="6"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-5-escuro-720.webp 720w, img/v2/passo-5-escuro-1280.webp 1280w, img/v2/passo-5-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-5-1280.webp" srcset="img/v2/passo-5-720.webp 720w, img/v2/passo-5-1280.webp 1280w, img/v2/passo-5-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="O mesmo edifício repetido, com painéis solares indicativos: um bloco encostado ao lado e uma fila de blocos atrás." loading="lazy" decoding="async"></picture></noscript></div><noscript><p class="aviso-fig">Fotovoltaico indicativo.</p></noscript></figure>
+        <figure class="vista" data-estado="6"><div class="quadro"><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/v2/passo-5-escuro-720.webp 720w, img/v2/passo-5-escuro-1280.webp 1280w, img/v2/passo-5-escuro-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)"><img src="img/v2/passo-5-1280.webp" srcset="img/v2/passo-5-720.webp 720w, img/v2/passo-5-1280.webp 1280w, img/v2/passo-5-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 32px), calc((100vw - 128px) * 7 / 12)" width="1280" height="1152" alt="O mesmo edifício repetido, com painéis solares indicativos: um bloco encostado ao lado e uma fila de blocos atrás." loading="lazy" decoding="async"></picture></noscript></div></figure>
       </section>
     </div>
   </div>
@@ -648,7 +705,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   <section class="fecho" aria-labelledby="t-fecho">
     <figure class="fundo" aria-hidden="true"></figure>
     <div class="texto">
-      <h2 id="t-fecho">Um edifício-tipo para o seu município.</h2>
+      <h2 id="t-fecho">Um <span class="inteira">edifício-tipo</span> para o seu município.</h2>
       <div class="botoes">
         <a class="botao" href="mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o">Pedir apresentação</a>
         <a class="pilula" href="plataforma.html">Ver a plataforma</a>
@@ -669,7 +726,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     </div>
     <div class="coluna">
       <h2 class="rotulo">Contactos</h2>
-      <address>Poliune Solid Works, Lda.<br>Rua Luís Vaz de Camões 2, 2560-684 Torres Vedras</address>
+      <address>Poliune Solid Works, Lda.<br>Rua Luís Vaz de Camões 2, <span class="inteira">2560-684 Torres Vedras</span></address>
       <a class="www" href="https://www.poliune.pt">www.poliune.pt</a>
     </div>
     <div class="coluna">
@@ -691,6 +748,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   var raiz = document.documentElement, RAD = Math.PI / 180;
   var mqEstreito = window.matchMedia('(max-width: 899px) and (orientation: portrait)');
   var mqEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  /* Ecrãs baixos ao largo (telemóvel deitado): as setas das páginas vão para dentro da coluna de texto (ver o CSS com a mesma consulta) */
+  var mqBaixo = window.matchMedia('(max-height: 560px) and (orientation: landscape)');
 
   function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function suave(t) { t = cl(t); return t * t * (3 - 2 * t); }
@@ -1014,22 +1073,27 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   }
   /* O ponto Plataforma no estado st (deslocado como a laje a que pertence) */
   function pontoEcra(st) { var d = desloc(PLAT, st); return [PLAT.p[0] + d[0], PLAT.p[1] + d[1], PLAT.p[2] + d[2]]; }
-  /* Retângulo do ecrã da plataforma no palco, em píxeis da tela do modelo. Ecrã largo: do lado do modelo, 48 px depois da coluna de
-     texto do passo e 48 px antes da borda, entre 10 % da altura e 88 px do fundo, 16:10, até 960 px de largura, centrado nesse espaço
-     (1440 x 900: 687, 230, 705 x 441). Telemóvel ao alto: a faixa do modelo, a 16 px da borda esquerda e a 32 da direita (12 px antes do
-     marcador de pontos), com 12 px em cima e em baixo e no máximo 0,78 da largura de altura (390 x 844: 16, 86, 342 x 267). O telemóvel
-     deitado segue o ramo largo */
+  /* Retângulo do ecrã da plataforma no palco, em píxeis da tela do modelo, na grelha da página: a margem e a caixa do passo (grelha,
+     lidas do CSS em medirColunas). Ecrã largo: do lado do modelo, 48 px depois da coluna de texto do passo, com a borda direita na
+     margem (a mesma da ligação do cabeçalho), entre 10 % da altura e 88 px do fundo (as setas das páginas e o aviso), 16:10, até
+     960 px de largura; na vertical, centrado no eixo do texto do passo (o centro da caixa do passo) quando cabe, senão o mais perto
+     dele (1440 x 900: 687, 242, 705 x 440; 1920 x 1200: 912, 312, 960 x 600). Telemóvel ao alto: a faixa do modelo, da margem
+     esquerda até 12 px antes do marcador de pontos (8 px, com a borda direita na margem), com a margem (16 px) em cima e em baixo e no
+     máximo 0,78 da largura de altura (390 x 844: 16, 88, 338 x 264; 768 x 1024: 16, 16, 716 x 500). Fica alinhado à margem esquerda e
+     não ao eixo, como o modelo dos outros passos, que também guarda o lado do marcador: o centro fica 10 px à esquerda do eixo. Antes, o
+     topo ficava a 12 px (14 a 390 x 664), menos do que a margem. O telemóvel deitado segue o ramo largo */
+  var grelha = {m: 48, t: 72, b: 48};
   function alvoEcra(w, h, estreito) {
-    var x0, x1, y0, y1, rw, rh;
+    var x0, x1, y0, y1, rw, rh, M = grelha.m;
     if (estreito) {
-      x0 = 16; x1 = w - 32; y0 = 12; y1 = h - 12;
-      rw = x1 - x0; rh = Math.min(y1 - y0, 0.78 * rw);
-    } else {
-      x0 = (colunas[K_ECRA] ? colunas[K_ECRA][1] : 0.5 * w) + 48; x1 = w - 48; y0 = 0.1 * h; y1 = h - 88;
-      rw = Math.min(x1 - x0, 960, 1.6 * (y1 - y0)); rh = rw / 1.6;
+      x0 = M; x1 = w - M - 8 - 12; y0 = M; y1 = h - M;
+      rw = Math.max(64, x1 - x0); rh = Math.max(40, Math.min(y1 - y0, 0.78 * rw));
+      return {x: Math.round(x0 + (x1 - x0 - rw) / 2), y: Math.round(y0 + (y1 - y0 - rh) / 2), w: Math.round(rw), h: Math.round(rh)};
     }
-    rw = Math.max(64, rw); rh = Math.max(40, rh);
-    return {x: Math.round(x0 + (x1 - x0 - rw) / 2), y: Math.round(y0 + (y1 - y0 - rh) / 2), w: Math.round(rw), h: Math.round(rh)};
+    x0 = (colunas[K_ECRA] ? colunas[K_ECRA][1] : 0.5 * w) + 48; x1 = w - M; y0 = 0.1 * h; y1 = h - 88;
+    rw = Math.max(64, Math.min(x1 - x0, 960, 1.6 * (y1 - y0))); rh = Math.max(40, rw / 1.6);
+    var cy = (grelha.t + h - grelha.b) / 2;
+    return {x: Math.round(x1 - rw), y: Math.round(Math.max(y0, Math.min(y1 - rh, cy - rh / 2))), w: Math.round(rw), h: Math.round(rh)};
   }
 
   var historia = document.getElementById('historia'), palco = document.getElementById('palco'), modelo = document.querySelector('.modelo');
@@ -1093,7 +1157,14 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       fichas.appendChild(fb);
     });
   });
-  if (mqEstreito.addEventListener) mqEstreito.addEventListener('change', function () { fechar(); fundoDepois(); });
+  /* No telemóvel ao alto o terceiro ponto de cada passo nunca se mostra (a lista é o comando): fica escondido em todos os passos, e não
+     só no ativo. Antes, o Tab para trás dava-lhe o foco antes de o passo dele ativar e, ao ativar, o ponto escondia-se e o foco perdia-se */
+  function terceiros() {
+    var e = mqEstreito.matches;
+    PT.forEach(function (q) { if (q.i > 1) { if (e) esconder(q); else if (q.k !== passoAtivo) q.b.hidden = false; } });
+  }
+  terceiros();
+  if (mqEstreito.addEventListener) mqEstreito.addEventListener('change', function () { fechar(); terceiros(); fundoDepois(); });
   function cartaoDe(b) { return document.getElementById(b.getAttribute('aria-controls')); }
   function dadosDe(b) { var ki = (b.getAttribute('data-chip') || '').split(':'); return PONTOS[+ki[0]] && PONTOS[+ki[0]][+ki[1]]; }
   function dadosBotao(b) {
@@ -1509,7 +1580,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   var MARGEM_RELVA = 16, MARGEM_TEXTO = 24, colunas = [];
   function medirColunas() {
     var m = modelo.getBoundingClientRect();
-    colunas = textos.map(function (t) { var r = t.getBoundingClientRect(); return r.width ? [r.left - m.left, r.right - m.left] : null; });
+    /* [esquerda, direita, cima, baixo] da caixa do texto de cada passo; a altura pelo offsetTop, que não conta a translação da entrada */
+    colunas = textos.map(function (t) { var r = t.getBoundingClientRect(); return r.width ? [r.left - m.left, r.right - m.left, t.offsetTop, t.offsetTop + t.offsetHeight] : null; });
+    /* A grelha do passo do ecrã (margem e caixa do texto), para alvoEcra */
+    var cs = getComputedStyle(textos[K_ECRA].parentNode);
+    grelha = {m: parseFloat(cs.paddingRight) || 48, t: parseFloat(cs.paddingTop) || 72, b: parseFloat(cs.paddingBottom) || 48};
   }
   function bordasRelva(s, w, h, estreito) {
     function lados(k) {
@@ -1521,6 +1596,13 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     var k = Math.max(0, Math.min(ULT - 1, Math.floor(s))), t = suave(s - k), a = lados(k), b = lados(k + 1);
     return [mix(a[0], b[0], t), mix(a[1], b[1], t), MARGEM_RELVA, h - MARGEM_RELVA];
   }
+  /* Lugar das setas das páginas no fundo do palco, onde elas ficam centradas no eixo (ecrã largo; não no telemóvel ao alto, com uma seta
+     em cada canto, nem nos ecrãs baixos ao largo, com as setas na coluna de texto): o botão de 48 px e o fundo a space-4 (ver .paginas
+     e .pag). Devolve o topo das setas em píxeis da tela, ou null onde elas não ficam no fundo junto ao eixo. Na vista de cima do corte
+     (passo 2) a relva pode chegar lá: nos ecrãs 16:9 passava por baixo da seta de trás (1280 x 720: 37 px). Aí o quadro guarda só o
+     que falta (ver folgaSetas no Motor) */
+  var SETAS_FUNDO = 48 + 16;
+  function topoSetas(h, estreito) { return estreito || mqBaixo.matches ? null : h - SETAS_FUNDO; }
   var SOL = {az: 135, el: 48, corte: 85};
   /* O aspeto é todo do módulo, igual na plataforma: cor do painel pré-fabricado, luz e exposição, chão e relva (luz de céu, opacidade
      no tema escuro, cantos do passeio), rede, vidro e eletrodomésticos. A página não afina materiais do módulo. */
@@ -1772,13 +1854,34 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       cam.left = cm.esq; cam.right = cm.esq + w * cm.k; cam.top = cm.topo; cam.bottom = cm.topo - h * cm.k;
       cam.updateProjectionMatrix();
     }
+    /* Fim da relva do lado de baixo do ecrã, em píxeis da tela: o canto do chão mais abaixo (o dos lados virados para a câmara, ver
+       alcance) com o alcance inteiro, sem o desvanecer nem o tema (o mesmo quadro nos dois temas) */
+    function fundoRelva(st, cm, bd) {
+      var L = G.limites, r = st.rep, t = alcance(cm, W, H, 'edcb', bd);
+      var x = cm.sa > 0 ? L.x[1] + DX * r + t[1] : L.x[0] - t[0], z = cm.ca > 0 ? L.z[0] + DZ * r - t[2] : L.z[1] + t[3];
+      return cm.px([x, NV.terreno - G.baseLaje(0), z])[1];
+    }
+    /* Com o corte, a relva não passa por baixo das setas das páginas (ver topoSetas): só quando lá chegaria, e só o que falta para
+       acabar MARGEM_RELVA antes do topo delas. O quadro (as margens da câmara e as bordas da relva) recolhe-se por igual em cima e em
+       baixo, para o desenho ficar no eixo do texto; a medida sai por bissecção (o fim da relva desce com o recolhimento). Muda st e
+       bd e devolve a câmara */
+    function folgaSetas(st, cm, bd, estreito) {
+      var ts = st.corte > 0.001 ? topoSetas(H, estreito) : null;
+      if (ts === null) return cm;
+      var lim = ts - MARGEM_RELVA, m0 = st.m[0], m2 = st.m[2], b2 = bd[2], b3 = bd[3], a = 0, b = H / 4, i, x;
+      if (fundoRelva(st, cm, bd) - lim < 0.5) return cm;
+      function recolher(x) { st.m[0] = m0 + x / H; st.m[2] = m2 + x / H; bd[2] = b2 + x; bd[3] = b3 - x; cm = camara(st, W, H, estreito); return fundoRelva(st, cm, bd); }
+      for (i = 0; i < 12; i++) { x = (a + b) / 2; if (recolher(x) > lim) a = x; else b = x; }
+      recolher(b * st.corte);
+      return cm;
+    }
     function desenhar(s, estreito, mov) {
-      var st = estado(s, estreito), cm = camara(st, W, H, estreito);
+      var st = estado(s, estreito), bd = bordasRelva(s, W, H, estreito), cm = folgaSetas(st, camara(st, W, H, estreito), bd, estreito);
       posar(st, cm);
       apontar(cm, W, H);
       rede();
       sombra(!mov);
-      anel(st, cm, W, H, 'edcb', bordasRelva(s, W, H, estreito), estreito);
+      anel(st, cm, W, H, 'edcb', bd, estreito);
       ren.render(cena, cam);
       return st;
     }
@@ -1863,16 +1966,20 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     return {tamanho: tamanho, resolucao: resolucao, fator: function () { return fator; }, sombraPendente: function () { return sombraSuja; }, medir: medir, desenhar: desenhar, foto: foto, cores: cores, projetar: projetar, preparar: preparar, libertar: libertar, info: info};
   }
 
-  /* Dois relógios: passoAtivo é o índice exato do passo, lido do progresso do scroll, e manda nas legendas (.ativo),
-     no marcador de pontos e nos pontos de dados; o.s é o valor suavizado pelo scrub, que só a câmara lê. */
+  /* Um só relógio, o tempo do guião (o scroll suavizado pelo scrub): dele saem as legendas, a câmara (o.s) e o passo ativo (passoAtivo,
+     .ativo), que manda no marcador de pontos, nos pontos de dados e no que se pode tocar. Antes o passo ativo lia o progresso do scroll,
+     que vai à frente do guião: num salto longo os pontos do passo que saía ficavam por cima do texto do passo que entrava (até 48 ms a
+     1440 x 900) e o botão do passo novo recebia toques ainda transparente (cerca de 66 ms, do passo 3 para o 4) */
   var o = {s: 0}, pendente = false, primeiro = true, passoAtivo = 0, observador = null;
-  /* Índice exato do passo para um tempo de guião: a meio de uma transição (de 0,2 a 0,8 do passo) não há passo ativo */
+  /* Passo ativo para um tempo de guião: só enquanto o texto do passo está todo à vista. O passo k deixa de estar ativo quando a legenda
+     dele começa a sair (r[0] do peso, com o ritmo do passo) e o k + 1 fica ativo quando a legenda dele acabou de entrar (r[4] + 0,22); no
+     meio não há passo ativo. Com o ritmo de sempre, 0,2 e 0,8 do passo, como antes */
   function passoDe(t) {
     var k = secoes.length - 1;
     while (k > 0 && t < T[k]) k -= 1;
     if (k >= secoes.length - 1) return k;
-    var f = (t - T[k]) / PASSOS[k].peso;
-    return f < 0.2 ? k : f >= 0.8 ? k + 1 : -1;
+    var r = ritmoDe(k), f = (t - T[k]) / PASSOS[k].peso;
+    return f < r[0] ? k : f >= r[4] + 0.22 ? k + 1 : -1;
   }
   /* Os pontos de dados do passo ativo seguem o modelo: cada quadro projeta o ponto com a câmara.
      Só se escondem (hidden) os que caem fora do palco, ou o terceiro no telemóvel: um ponto sem lugar no ecrã não tem
@@ -1886,12 +1993,20 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     c.hidden = true; c.style.visibility = '';
     return h || 76;
   }
+  /* Papel do rótulo de um ponto no palco [esquerda, direita, cima, baixo]: à direita do ponto ou, virado (inv), à esquerda (ver .ponto-b
+     e .ponto-l: o quadrado a 14 px da borda do botão, o papel com 25 px de altura) */
+  function papel(pr, q, inv) { return inv ? [pr[0] - q.largura + 22, pr[0] - 14, pr[1] - 13, pr[1] + 13] : [pr[0] + 14, pr[0] + q.largura - 22, pr[1] - 13, pr[1] + 13]; }
+  function choca(a, lista) { return lista.some(function (b) { return a[0] < b[1] + 4 && a[1] > b[0] - 4 && a[2] < b[3] + 4 && a[3] > b[2] - 4; }); }
   function pontosQuadro(st) {
-    var estreito = mqEstreito.matches, W = modelo.clientWidth, H = modelo.clientHeight;
+    var estreito = mqEstreito.matches, W = modelo.clientWidth, H = modelo.clientHeight, postos = [];
     var lado = st.m[1] >= 0.4 ? 'esq' : st.m[3] >= 0.4 ? 'dir' : '';
     PT.forEach(function (q) {
       if (q.k !== passoAtivo) return;
       if (estreito && q.i > 1) { esconder(q); return; }
+      /* Durante o zoom do ecrã da plataforma (ecra entre 0 e 1) os pontos do passo ativo esperam escondidos e aparecem com a câmara
+         parada. O zoom do passo 3 começa antes de o passo deixar de estar ativo (ritmo próprio) e o scrub atrasa a câmara: um ponto
+         à vista a andar dezenas de píxeis por quadro contava como deslocamento de layout (CLS), que os outros passos não têm */
+      if (st.ecra > 0.001 && st.ecra < 0.999 && q.b !== document.activeElement) { esconder(q); return; }
       var d = desloc(q.d, st), pr = motor.projetar([q.d.p[0] + d[0], q.d.p[1] + d[1], q.d.p[2]]);
       /* Um ponto com o foco não se esconde: quem chega a um passo pelo teclado chega antes do guião (por exemplo, com a câmara
          ainda no zoom do ecrã da plataforma), e esconder o botão tirava-lhe o foco. Fica na borda do palco até o modelo chegar. */
@@ -1905,7 +2020,20 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       if (!q.alt) q.alt = altura(q.c);
       q.w.style.left = pr[0].toFixed(1) + 'px';
       q.w.style.top = pr[1].toFixed(1) + 'px';
-      q.w.classList.toggle('inv', pr[0] + q.largura - 14 > W - 8);
+      /* O rótulo passa para a esquerda do ponto quando chegaria a uma borda: a do palco; no telemóvel ao alto, a do marcador de passos (o
+         papel acaba space-2 antes do quadrado dele, na margem); no ecrã largo, nos passos com o texto à direita, a da coluna de texto
+         (space-2 antes dela) quando o rótulo fica à altura do texto, como num telemóvel deitado pequeno. Não vira se, virado, saísse pela
+         esquerda do palco. Antes só contava a borda do palco: no telemóvel ao alto o rótulo tapava até 6 px do marcador e a 667 x 375 a
+         frase do passo */
+      var lim = W - (estreito ? grelha.m + 8 : 8), c = !estreito && PASSOS[q.k].m[1] >= 0.4 && colunas[q.k];
+      if (c && pr[1] + 22 > c[2] && pr[1] - 22 < c[3]) lim = Math.min(lim, c[0] - 8);
+      var inv = pr[0] + q.largura - 14 > lim && pr[0] + 14 - q.largura >= 8;
+      /* Dois rótulos do mesmo passo não se cruzam (space-1 entre papéis) nem tapam o quadrado de outro ponto: o que chega depois vira
+         para o outro lado do ponto, se aí couber e ficar livre. Antes, no telemóvel deitado, no passo 1, o papel de "Montagem" entrava
+         no de "Laje pré-fabricada" (3 a 4 px de 667 x 375 a 932 x 430) */
+      if (choca(papel(pr, q, inv), postos) && !choca(papel(pr, q, !inv), postos) && (inv ? pr[0] + q.largura - 14 <= lim : pr[0] + 14 - q.largura >= 8)) inv = !inv;
+      postos.push(papel(pr, q, inv), [pr[0] - 6, pr[0] + 6, pr[1] - 6, pr[1] + 6]);
+      q.w.classList.toggle('inv', inv);
       q.w.setAttribute('data-lado', lado || (pr[0] > W / 2 ? 'esq' : 'dir'));
       q.w.setAttribute('data-acima', pr[1] + 22 + q.alt > H - 12 ? '1' : '0');
       if (aberto === q.b) encaixar(q.c, q.b);
@@ -2002,8 +2130,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   }
   function quadroNitido() { tNitido = 0; if (!motor || pendente) return; nitido = true; quadro(); nitido = false; }
   /* O aviso (mobiliário indicativo, a legenda dos sensores ou os dados fictícios do ecrã): o do passo mais perto, do lado do edifício
-     no ecrã largo (do texto, no passo com foco; no passo do ecrã, logo por baixo dele, encostado à sua borda direita) e logo abaixo da
-     faixa no telemóvel; apaga-se a meio de cada transição, onde o texto troca. Passo sem aviso: escondido */
+     no ecrã largo (do texto, no passo com foco) e logo abaixo da faixa no telemóvel; no passo do ecrã, logo por baixo dele; apaga-se a meio de cada transição, onde o texto troca. Passo sem aviso: escondido */
   var avisoK = -1;
   function avisoQuadro(st) {
     if (!aviso) return;
@@ -2011,13 +2138,20 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     if (k !== avisoK) {
       avisoK = k;
       escreverAviso(aviso, k);
-      aviso.hidden = !AVISOS[k];
+      /* O aviso muda de texto e de lugar escondido (display none) neste quadro e volta no seguinte, já no lugar novo: mudar de lugar à vista,
+         mesmo quase transparente (num scroll rápido a troca apanha-o com opacidade), contava como deslocamento de layout (CLS) */
+      aviso.hidden = true;
+      /* As setas das páginas medem de novo com o aviso novo à vista: no telemóvel deitado estreito a legenda do passo 3 chega à seta de
+         trás, e a troca do aviso (com o guião, que vem atrás do scroll) pode chegar depois da medida da troca de passo */
+      requestAnimationFrame(function () { if (avisoK === k) { aviso.hidden = !AVISOS[k]; if (navEl && !navEl.hidden) setTimeout(medirTapa, 0); } });
       /* Com o foco na cobertura o edifício enche o seu lado até à borda: o aviso passa para o lado do texto */
       aviso.classList.toggle('dir', (PASSOS[k].m[3] >= 0.4 && !PASSOS[k].foco) || !!PASSOS[k].ecra);
-      var pe = !!PASSOS[k].ecra && !!RE && !mqEstreito.matches;
-      aviso.style.top = pe ? (RE.y + RE.h + 8) + 'px' : '';
-      aviso.style.bottom = pe ? 'auto' : '';
-      aviso.style.right = pe ? (modelo.clientWidth - RE.x - RE.w - 8) + 'px' : '';
+      /* No passo do ecrã o aviso fica 12 px por baixo dele (o texto; no ecrã largo a caixa tem 4 px de folga em cima e 8 dos lados):
+         alinhado à direita do ecrã no ecrã largo e à esquerda no telemóvel ao alto, onde a margem é a do ecrã */
+      var pe = !!PASSOS[k].ecra && !!RE, largo = pe && !mqEstreito.matches;
+      aviso.style.top = pe ? (RE.y + RE.h + (largo ? 8 : 12)) + 'px' : '';
+      aviso.style.bottom = largo ? 'auto' : '';
+      aviso.style.right = largo ? (modelo.clientWidth - RE.x - RE.w - 8) + 'px' : '';
     }
     aviso.style.opacity = suave((0.5 - d) / 0.2).toFixed(3);
   }
@@ -2061,9 +2195,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   }
   function pedir() { if (!pendente) { pendente = true; requestAnimationFrame(quadro); } }
   function remedir() { PT.forEach(function (q) { q.largura = 0; q.alt = 0; }); }
-  function medida() { if (!motor) return; remedir(); medirColunas(); ecraMedir(); motor.tamanho(modelo.clientWidth, modelo.clientHeight); pedir(); }
-  function ativar(p) {
-    var k = passoDe(p * TOTAL), estreito = mqEstreito.matches;
+  function medida() { if (!motor) return; larguraUtil(); remedir(); medirColunas(); ecraMedir(); motor.tamanho(modelo.clientWidth, modelo.clientHeight); pedir(); }
+  /* A largura da janela sem a barra de deslocamento, para o CSS das setas nos ecrãs baixos ao largo (--vw) */
+  function larguraUtil() { var v = document.documentElement.clientWidth + 'px'; if (raiz.style.getPropertyValue('--vw') !== v) raiz.style.setProperty('--vw', v); }
+  function ativar(t) {
+    var k = passoDe(t), estreito = mqEstreito.matches;
     secoes.forEach(function (c, i) { c.classList.toggle('ativo', i === k); });
     if (k === passoAtivo) return;
     var velho = passoAtivo;
@@ -2117,6 +2253,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       textos[i].style.opacity = String(a);
       textos[i].style.transform = y ? 'translate(0px, ' + y + 'px)' : '';
     }
+    /* O passo ativo segue o mesmo tempo (ver passoDe) */
+    ativar(t);
     /* Só a câmara lê o.s: o quadro 3D só se pede quando o.s muda */
     if (Math.abs(o.s - sAntes) > 1e-6) pedir();
   }
@@ -2139,9 +2277,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     var tl = guiao = gsap.timeline({
       scrollTrigger: {
         trigger: historia, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true,
-        onUpdate: function (st) { ativar(st.progress); },
-        /* A nova medição põe o guião no sítio sem chamar o onUpdate dele: as legendas e a câmara acertam-se aqui */
-        onRefresh: function (st) { if (st.animation) legendas(st.animation.time()); ativar(st.progress); }
+        /* A nova medição põe o guião no sítio sem chamar o onUpdate dele: as legendas, a câmara e o passo ativo acertam-se aqui */
+        onRefresh: function (st) { if (st.animation) legendas(st.animation.time()); }
       },
       onUpdate: function () { legendas(this.time()); }
     });
@@ -2149,17 +2286,20 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     /* O último passo assenta no fim do guião: o palco solta-se logo a seguir */
     tl.set({}, {}, TOTAL);
     legendas(tl.time());
-    ativar(tl.scrollTrigger.progress);
     mostrarPaginas();
   }
 
-  /* Quem chega a uma legenda, a uma ficha ou a um ponto pelo teclado é levado ao passo deles */
+  /* Quem chega a uma legenda, a uma ficha ou a um ponto pelo teclado é levado ao passo deles. Decide pela posição do scroll e não pela
+     classe .ativo, que segue o guião (atrasado pelo scrub): com dois focos seguidos (um ponto do passo 3 e logo o Tab) o segundo via a
+     classe do passo de antes e o botão do passo 4 ficava com o foco, transparente, no passo 3 */
   secoes.forEach(function (c, i) {
     c.addEventListener('focusin', function () {
       var gat = guiao && guiao.scrollTrigger;
-      if (!gat || c.classList.contains('ativo')) return;
+      if (!gat) return;
+      var y = gat.start + (gat.end - gat.start) * T[i] / TOTAL;
+      if (!navT && Math.abs(window.scrollY - y) < 2) return;
       pararNav();
-      window.scrollTo(0, gat.start + (gat.end - gat.start) * T[i] / TOTAL);
+      window.scrollTo(0, y);
     });
   });
 
@@ -2259,13 +2399,17 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
      Um botão a sumir já não conta cliques: cliques rápidos seguidos param na primeira página depois do palco */
   function botoesNav() {
     if (!navEl || navEl.hidden) return;
-    var g = guiao && guiao.scrollTrigger, y = navAlvo != null ? navAlvo : window.scrollY, dentro = !!g && y <= g.end + 2, L = dentro ? paginas() : null;
+    /* Esconder decide pelo destino do salto; mostrar também pede que o scroll já esteja dentro da história: ao voltar das secções, os
+       botões só aparecem com o palco a encher o ecrã (antes apareciam no início do salto, por cima do texto das secções) */
+    var g = guiao && guiao.scrollTrigger, yv = window.scrollY, y = navAlvo != null ? navAlvo : yv, dentro = !!g && y <= g.end + 2 && yv <= g.end + 2, L = dentro ? paginas() : null;
     mostrarBotao(btAnt, dentro && !tapa.ant && L[0].y < y - 2);
     mostrarBotao(btSeg, dentro && !tapa.seg && L[L.length - 1].y > y + 2);
   }
-  /* O lado dos botões no ecrã largo segue o texto do passo; e um botão que tocaria no texto, nas fichas, nos pontos, num cartão aberto,
-     no aviso ou no marcador desse passo some enquanto o passo está ativo (num telemóvel muito baixo, onde as fichas chegam ao fundo, ou
-     num telemóvel deitado com um cartão aberto); abrir e fechar um cartão mede de novo */
+  /* O lado do texto do passo k fica no nav (data-lado): só os ecrãs baixos ao largo o usam, para pôr as setas dentro da coluna de
+     texto; no ecrã largo ficam centradas no eixo e no telemóvel ao alto nos cantos, iguais em todos os passos. Um botão que tocaria no
+     texto, nas fichas, nos pontos, num cartão aberto, no aviso ou no marcador do passo k some enquanto o passo está ativo (num
+     telemóvel muito baixo, onde as fichas chegam ao fundo, ou num telemóvel deitado com um cartão aberto). Mede-se de novo a cada
+     passo, depois da entrada do texto e da troca de lado, e ao abrir e fechar um cartão */
   function ladoNav(k) {
     if (!navEl) return;
     var l = secoes[k].classList.contains('dir') ? 'd' : 'e';
@@ -2380,7 +2524,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     if (dedo && partida != null && pico != null && Math.abs(y - partida) > Math.abs(pico - partida)) pico = y;
     esperarParagem(); pedirBotoes();
   }, {passive: true});
-  window.addEventListener('resize', function () { pedirBotoes(); clearTimeout(tTapa); tTapa = setTimeout(medirTapa, 250); });
+  window.addEventListener('resize', function () { larguraUtil(); pedirBotoes(); clearTimeout(tTapa); tTapa = setTimeout(medirTapa, 250); });
   function esperarParagem() { clearTimeout(tPara); tPara = setTimeout(aoParar, 150); }
   /* O scroll parou (150 ms sem mexer) e o dedo saiu: dentro da história, encaixa na página do sentido do gesto mais perto de onde parou */
   function aoParar() {
