@@ -52,13 +52,17 @@
   /* Escala de espaços do sistema de design: space-N vale N vezes 4 px */
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;
   --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
-  --margem:max(var(--space-12),env(safe-area-inset-left),env(safe-area-inset-right));
+  --margem:max(var(--space-12),calc((100vw - var(--conteudo)) / 2),env(safe-area-inset-left),env(safe-area-inset-right));
   --topo:72px;
   --faixa:55svh;
-  /* Título da capa: três batidas empilhadas que crescem com o ecrã (largura e altura), de 56 px até 200 px nos ecrãs grandes */
-  --fs-display:clamp(56px,min(8.8vw - 12px,15vh),200px);
-  --fs-h2:clamp(34px,2.8vw + 24px,72px);
-  --fs-fecho:clamp(40px,3.6vw + 26px,80px);
+  /* Título da capa: três batidas empilhadas que crescem com o ecrã (largura e altura), de 56 px até 128 px nos ecrãs grandes (até 19 de
+     dezembro de 2026 iam até 200 px e a 2000 px de largura chegavam a 164: o cliente achou-os desproporcionados ao resto da página) */
+  --fs-display:clamp(56px,min(6.4vw,13vh),128px);
+  --fs-h2:clamp(34px,2.4vw + 24px,64px);
+  --fs-fecho:clamp(40px,3vw + 24px,72px);
+  /* Largura máxima do conteúdo das secções de baixo (Chave na mão, Parceiros, fecho e rodapé): nos ecrãs largos a margem cresce e o
+     conteúdo fica centrado, em vez de esticar de uma ponta à outra. A história fica a toda a largura */
+  --conteudo:1440px;
   --fs-lead:clamp(18px,.25vw + 17px,21px);
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -461,6 +465,12 @@ a{color:var(--ink)}
   .como h3{justify-content:flex-start}
   .como p{margin-inline:0}
 }
+/* Nos ecrãs largos o texto corrido das secções sobe um degrau, para acompanhar os títulos */
+@media (min-width:1200px){
+  .como h3{font-size:22px}
+  .como p,.entidades dd{font-size:17px}
+  .rodape{font-size:16px}
+}
 @media (max-width:899px){
   .como{padding-block:var(--space-12)}
 }
@@ -525,6 +535,10 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   .entidades > div:nth-child(n+5){margin-top:var(--space-6);border-top:1px solid var(--line)} /* a segunda fila abre com um filete */
   .entidades dt{justify-content:flex-start}
   .entidades dd{margin-inline:0}
+  /* No cartão da estrutura, cada logótipo começa onde começa o texto da coluna de cima (a primeira na borda, as outras a 24 px do
+     filete): as faixas são as colunas da grelha (25cqw da secção) e o logótipo fica na mesma folga das outras entradas */
+  .entidades > div:nth-child(5) dt{display:grid;grid-template-columns:25cqw 25cqw minmax(0,1fr);column-gap:0;justify-items:start}
+  .entidades > div:nth-child(5) dt > .ent:nth-child(n+2){margin-left:var(--space-6)}
 }
 @media (max-width:899px){
   .quem{padding-block:var(--space-12)} /* o ritmo vertical muda com o resto da página, a 900 px */
@@ -2282,7 +2296,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     LEG = [];
     var tl = guiao = gsap.timeline({
       scrollTrigger: {
-        trigger: historia, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true,
+        trigger: historia, start: 'top top', end: 'bottom bottom', scrub: window.matchMedia('(pointer: coarse)').matches ? 1.2 : 0.6, invalidateOnRefresh: true,
         /* A nova medição põe o guião no sítio sem chamar o onUpdate dele: as legendas, a câmara e o passo ativo acertam-se aqui */
         onRefresh: function (st) { if (st.animation) legendas(st.animation.time()); }
       },
@@ -2394,7 +2408,8 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
       return;
     }
     var hNav = alturaVista();
-    navT = gsap.to(nav, {y: p.y, duration: Math.min(0.9, 0.4 + 0.25 * d), ease: 'power2.inOut',
+    /* Passagem calma: uma página em cerca de 1,25 s, no máximo 1,8 s (pedido do cliente de 19 dez 2026: "a passagem está demasiado rápida") */
+    navT = gsap.to(nav, {y: p.y, duration: Math.min(1.8, 0.9 + 0.35 * d), ease: 'power2.inOut',
       onUpdate: function () {
         /* Outro scroll a mexer na página (a barra de deslocamento, o teclado nativo) para o salto; o dedo e a roda já o param nos seus
            ouvintes. No Safari do iPhone a barra do navegador a recolher ou a voltar muda a altura da janela e pode mexer no scrollY sem
