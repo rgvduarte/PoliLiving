@@ -3,7 +3,6 @@
  "ramo": "gd/site-v2-3d",
  "fonte": "inventário de código e capturas locais; auditoria ao site publicado em https://poli.living (2 páginas, sem erros)",
  "atualizado_v3": "2026-12-06",
- "atualizado_18dez_plataforma": "2026-12-18: passo 4 \"Plataforma incluída.\" (7 entradas novas: L-T3E-ecra, L-P4E-plataforma-desk, L-P4E-plataforma-mob, L-P4E-nao-preso, L-P4E-botao, L-VE-plataforma e P-perfil-url); as entradas da energia e dos blocos guardam os ids (L-P4-*, L-T45-*, L-P5-*, L-V4-sol, L-V5-blocos) e dizem o índice novo em alteracao_18dez_plataforma; resumo_v3 recontado das entradas",
  "ramo_v3": "gd/site-v3-realista (árvore de trabalho sobre 22cd10f; não publicada)",
  "fonte_v3": "capturas a densidade real com tools/preview/captura.js e render.js, verificações desta ronda e relatórios de robustez; Chromium 158 com SwiftShader, sem aparelho real",
  "aceitacao_estados": {
@@ -22,13 +21,12 @@
   "nota": "tempos medidos em SwiftShader não representam um aparelho real"
  },
  "resumo_v3": {
-  "aceite": 85,
-  "aceite com reservas": 29,
-  "aceite, a confirmar em aparelho": 16,
+  "aceite": 82,
+  "aceite com reservas": 26,
+  "aceite, a confirmar em aparelho": 15,
   "aceite, sem alteração na v3": 19,
   "em aberto": 3,
-  "aceite, a confirmar em aparelho (iPhone com Safari)": 1,
-  "total": 153
+  "total": 145
  },
  "privacidade_v3": {
   "data": "2026-12-06",
@@ -618,23 +616,6 @@
    "captura_v3": "render.js ../../docs plataforma.html /tmp/v3 390 844 none \"y0\"; render.js ../../docs plataforma.html /tmp/v3 1440 900 none \"y0\""
   },
   {
-   "id": "P-perfil-url",
-   "rota": "plataforma.html?perfil=administrador#edificio (ou ?perfil=inquilino)",
-   "perfil": "admin ou tenant",
-   "secao": "Entrada direta num perfil pelo endereço",
-   "seletor": "#login[data-cedo]",
-   "estado": "o parâmetro entra pelo caminho do toque cedo (data-cedo): a página abre nesse perfil sem o cartão de entrada; o parâmetro sai logo do endereço (history.replaceState, os outros parâmetros ficam), por isso recarregar ou partilhar não força o perfil; um toque noutro perfil antes de a página carregar ganha; sem parâmetro, o cartão de entrada aparece como antes",
-   "tempo": "carga da página",
-   "ativo_atual": "novo a 18 dez 2026, para o botão do passo 4 da landing",
-   "codigo": "docs/plataforma.html: script do ecrã de entrada (antes de lg._cedo), init()",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite",
-   "ativo_v3": "administrador: Estado do edifício com a 2.1 selecionada",
-   "evidencia_v3": "render.js \"plataforma.html?perfil=administrador#edificio\" a 390 x 844 e 1440 x 900, sem erros; sem cartão de entrada, location.search vazio, #whoami de administrador, [data-unit=\"2.1\"][aria-selected=\"true\"], \"Humidade no quarto 82 %\"; sem parâmetro mostra o cartão; toque cedo no inquilino com o three.js atrasado 4 s entra no inquilino",
-   "captura_v3": "render.js ../../docs \"plataforma.html?perfil=administrador#edificio\" /tmp/p 1440 900 none"
-  },
-  {
    "id": "P-INQ-casa-corte3d",
    "rota": "plataforma.html#casa",
    "perfil": "tenant",
@@ -937,7 +918,7 @@
    "id": "L-P0-capa-desk",
    "rota": "index.html",
    "perfil": "none",
-   "secao": "Capa, passo 0: Acessível. Inteligente. Para durar.",
+   "secao": "Capa, passo 0: Casas que duram.",
    "seletor": "section.passo.capa; .palco .modelo canvas",
    "estado": "passo 0 ativo, cena viva WebGL, tema claro, 1440x900",
    "tempo": "assente em y 0 (etiqueta passo0); ativo de y 0 a 179; legenda sai a partir de y 180",
@@ -950,17 +931,13 @@
    "aceitacao": "aceite",
    "ativo_v3": "geometria mestre POLI_GEO (docs/geometria.js, 433 caixas) com o aspeto de POLI_MAT (docs/materiais.js, versão 1.1); câmara az 218, el 26; sol az 135, el 48; relva com margens de 16 px ao quadro e 24 px ao texto",
    "evidencia_v3": "tela 2880 x 1800 px (2x) com MSAA (v2: 2880 x 1800); passo 0 ativo em y 0; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
-   "alteracao_18dez": "Pedido do cliente de 18 dez 2026 (capa vazia no ecrã grande e claim fraco). Título \"Acessível. Inteligente. Para durar.\" em três linhas (span.l em bloco), peso 600, line-height .95, --fs-display clamp(56px, min(8.8vw - 12px, 15vh), 200px): 78 px a 1024, 115 a 1440, 157 a 1920, 200 a 2560. Frase \"Habitação para municípios. Projeto-piloto em Pombal.\" com clamp(18px, .6vw + 13px, 26px). Coluna de texto à medida (width auto, até min(46%, 64rem)). PASSOS[0].m de [0.16, 0.05, 0.08, 0.5] para [0.12, 0.03, 0.07, 0.5]; esboço em left 50%, top 12%, 47% x 81% e sizes 47vw. Medido a 1920x1200: texto 749 x 643 px (era 605 x 384), 266 px livres por baixo do botão. Esboço e primeiro quadro 3D com as mesmas bordas de cima e de baixo (1440, 1920, 1024, 390).",
-   "captura_18dez": "finais.js no scratchpad desta ronda: capa a 1440x900, 1920x1200 e 2560x1440, claro e escuro, 2x; render.js ../../docs index.html <saida> 1440 900 none y0 [dark]: no errors",
-   "alteracao_18dez_tarde": "Avisos (pedido do cliente de 18 dez 2026: \"Tira o texto fotovoltaico indicativo\", \"Tira sensores indicativos\"): sem aviso de fotovoltaico nem de sensores no ecrã; passos 1 e 2 \"Mobiliário indicativo.\", passo 3 a legenda dos sensores, passos 0, 4 e 5 sem aviso (nenhum elemento nem lugar guardado, também no p#aviso e no aviso das figuras paradas).",
-   "alteracao_19dez_alinhamentos": "Título e frase da capa com a tinta da primeira letra na margem do logótipo (alinhamento ótico por --lado): a 1920 x 1200, 51,8 / 63 / 63 e frase 50,5 passam a 48,1 / 48,1 / 48,1 e 48,1 (margem 48). Espaços do título à frase e da frase ao botão em passos de 4 px: 24 e 36 a 1440, 32 e 48 a 1920."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp"
   },
   {
    "id": "L-P0-capa-mob",
    "rota": "index.html",
    "perfil": "none",
-   "secao": "Capa, passo 0: Acessível. Inteligente. Para durar.",
+   "secao": "Capa, passo 0: Casas que duram.",
    "seletor": "section.passo.capa; .palco .modelo canvas",
    "estado": "passo 0 ativo, telemóvel ao alto 390x844, modelo na faixa de cima (52svh, 439 px), legenda centrada em baixo com fichas e botão, marcador à direita",
    "tempo": "assente em y 0; ativo de y 0 a 168",
@@ -973,8 +950,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "a mesma cena na faixa de cima do telemóvel",
    "evidencia_v3": "tela 1170 x 876 px (390 x 292 CSS, 3x) com MSAA (v2: 780 x 584, 2x); passo 0 em y 0; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "alteracao_18dez": "O mesmo título em três linhas centradas, --fs-display clamp(36px, min(12.4vw, 5.8svh), 64px) (48 px a 390x844, 38,5 a 390x664); capa com padding-top faixa + space-4, frase e fichas a space-3, botão a space-4. 15 px livres por baixo do botão a 390x844. O botão Página seguinte fica no canto de baixo à direita, ao lado do botão Pedir apresentação, sem lhe tocar."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-P0-pontos-desk",
@@ -1070,8 +1046,7 @@
    "ativo_v3": "vista explodida dos pisos da geometria mestre, câmara az 158, el 18",
    "evidencia_v3": "passo 1 ativo em y 900; tela 2880 x 1800 com MSAA; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/1-landing-portatil-passos-0-1.webp",
-   "falta": "sequência de montagem da vista explodida por validar com o engenheiro",
-   "alteracao_18dez_tarde": "Avisos (pedido do cliente de 18 dez 2026: \"Tira o texto fotovoltaico indicativo\", \"Tira sensores indicativos\"): sem aviso de fotovoltaico nem de sensores no ecrã; passos 1 e 2 \"Mobiliário indicativo.\", passo 3 a legenda dos sensores, passos 0, 4 e 5 sem aviso (nenhum elemento nem lugar guardado, também no p#aviso e no aviso das figuras paradas)."
+   "falta": "sequência de montagem da vista explodida por validar com o engenheiro"
   },
   {
    "id": "L-P1-fabrica-mob",
@@ -1090,8 +1065,7 @@
    "ativo_v3": "vista explodida na faixa de cima",
    "evidencia_v3": "passo 1 ativo em y 664; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "falta": "sequência de montagem por validar com o engenheiro",
-   "alteracao_19dez_alinhamentos": "O aviso por baixo da faixa acaba 8 px (space-2) antes do sítio onde o texto pode começar e o texto centra-se com safe center: a 320 x 568 o aviso já não fica por cima do título (antes 5,7 px por cima)."
+   "falta": "sequência de montagem por validar com o engenheiro"
   },
   {
    "id": "L-P1-pontos-desk",
@@ -1185,8 +1159,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "piso cortado vista de cima (az 180, el 89) com a planta-tipo do projeto e \"Mobiliário indicativo.\"",
    "evidencia_v3": "passo 2 ativo em y 1800; planta alinhada à cena; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
-   "alteracao_18dez_tarde": "Avisos (pedido do cliente de 18 dez 2026: \"Tira o texto fotovoltaico indicativo\", \"Tira sensores indicativos\"): sem aviso de fotovoltaico nem de sensores no ecrã; passos 1 e 2 \"Mobiliário indicativo.\", passo 3 a legenda dos sensores, passos 0, 4 e 5 sem aviso (nenhum elemento nem lugar guardado, também no p#aviso e no aviso das figuras paradas). Este passo mantém \"Mobiliário indicativo.\""
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp"
   },
   {
    "id": "L-P2-piso-mob",
@@ -1318,9 +1291,7 @@
    "ativo_v3": "cobertura em foco, 17 sensores desenhados (8 na fachada, 3 na cobertura, 6 nas juntas)",
    "evidencia_v3": "passo 3 ativo em y 2700; sem erros; cartão da cobertura com \"Indicativo.\"",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
-   "falta": "número e posição dos sensores por decidir (a landing desenha 17 marcadores e não diz quantos são; a plataforma conta outros números)",
-   "alteracao_18dez_tarde": "Legenda dos sensores no lugar do aviso do passo (mesmo sítio e estilo, aria-hidden): uma amostra de cada marca desenhada como o marcador do 3D (quadrado de 11 px na cor do marcador, com o contorno de 2 px em papel; cores dos tokens --sky, --ink e --surface, os mesmos que cores() lê) e \"Humidade\" e \"Juntas das lajes\" (4 palavras); a descrição para leitores de ecrã do passo diz o mesmo e já não diz \"indicativa\" dos sensores. Os marcadores continuam sem clique. Capturas lado a lado: cores da amostra e do marcador iguais ao píxel nos dois temas (claro 11,122,153 e 20,20,20; escuro 51,170,204 e 242,241,238). Cartão Cobertura: \"Humidade\", \"Sensores sob a membrana.\", sem \"8 pontos\" nem \"Indicativo.\" (pedido do cliente: \"Vai ter sensores, não estamos a dizer quais são\").",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: o lead do passo passa a \"Sensores incluídos. O aviso chega antes do problema.\" (a plataforma tem passo próprio) e o passo tem peso 1,5 com ritmo próprio (texto sai a 8 %, câmara de 10 % a 90 % em linha reta, texto seguinte entra a 72 %): a transição para o 4 é o zoom ao ponto Plataforma. Assente em y 2700 (1440 x 900), como antes."
+   "falta": "número de sensores por decidir: o cartão diz \"8 pontos\" e só 3 estão desenhados na cobertura; a plataforma conta outros números"
   },
   {
    "id": "L-P3-mede-mob",
@@ -1339,9 +1310,7 @@
    "ativo_v3": "cobertura em foco na faixa de cima",
    "evidencia_v3": "passo 3 ativo em y 1992; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "falta": "como em L-P3-mede-desk",
-   "alteracao_18dez_tarde": "Legenda dos sensores no lugar do aviso do passo (mesmo sítio e estilo, aria-hidden): uma amostra de cada marca desenhada como o marcador do 3D (quadrado de 11 px na cor do marcador, com o contorno de 2 px em papel; cores dos tokens --sky, --ink e --surface, os mesmos que cores() lê) e \"Humidade\" e \"Juntas das lajes\" (4 palavras); a descrição para leitores de ecrã do passo diz o mesmo e já não diz \"indicativa\" dos sensores. Os marcadores continuam sem clique. Capturas lado a lado: cores da amostra e do marcador iguais ao píxel nos dois temas (claro 11,122,153 e 20,20,20; escuro 51,170,204 e 242,241,238). No telemóvel ao alto, logo abaixo da faixa do modelo, alinhada à margem, como o aviso.",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: lead \"Sensores incluídos. O aviso chega antes do problema.\"; assente em y 2532 (390 x 844) e 1992 (390 x 664), como antes."
+   "falta": "como em L-P3-mede-desk"
   },
   {
    "id": "L-P3-pontos-desk",
@@ -1360,8 +1329,7 @@
    "ativo_v3": "3 pontos; o da cobertura marcado \"Indicativo.\"",
    "evidencia_v3": "passo 3: pontos visíveis e focáveis; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/2-landing-portatil-passos-2-3.webp",
-   "falta": "número de sensores por decidir (não dito na landing)",
-   "alteracao_18dez_tarde": "Cartão Cobertura sem quantidade nem \"Indicativo.\": \"Humidade\", \"Sensores sob a membrana.\" (pedido do cliente de 18 dez 2026)."
+   "falta": "número de sensores por decidir"
   },
   {
    "id": "L-P3-fichas-mob",
@@ -1382,114 +1350,6 @@
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
-   "id": "L-T3E-ecra",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Transição O edifício mede-se para Plataforma incluída",
-   "seletor": ".palco .modelo canvas; #ecra-camada (.ecra, .ecra-traco, .ecra-semente)",
-   "estado": "sem passo ativo; a câmara não roda e aproxima-se do ponto Plataforma até 3x (2x na qualidade baixa), em linha reta; a semente laranja de 12 px acende por cima do ponto e segue-o; o ecrã revela-se por recorte (clip-path inset) da semente ao retângulo final, com filete de 1 px em line-strong, e a semente passa a ser o quadrado da barra; depois os pisos acendem de baixo para cima, o alerta e a tarefa, a leitura; o 3D apaga-se e, com a janela aberta, não se desenha",
-   "tempo": "guião de 3 a 4,5 (peso 1,5): câmara de 3,15 a 4,35; a 1440 x 900, de y 2700 a 4050; semente a partir de cerca de 3,2, janela de 3,57 a 4,05, conteúdo de 4,1 a 4,35",
-   "ativo_atual": "novo a 18 dez 2026",
-   "codigo": "docs/index.html: PASSOS[3] e PASSOS[4] (ecra, ritmo), camara() (zoom), pontoEcra(), ecraQuadro(), quadro() (tapado), legendas()",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite, a confirmar em aparelho",
-   "ativo_v3": "zoom, janela e conteúdo só a partir do tempo do guião, iguais nos dois sentidos",
-   "evidencia_v3": "capturas com o encaixe seguro por um dedo pousado a 1440 x 900 e 390 x 844, claro e escuro; teste do texto fantasma com o passo novo (teclado, botões, roda, saltos, inversões, toque, movimento reduzido): 0 falhas, no máximo 1 passo acima de 0,05 nas transições, e a camada do ecrã nunca à vista depois de um quadro com a câmara fora do zoom (o quadro 3D até 5 quadros atrás do tempo do guião nos saltos rápidos); CLS 0 a rolar do passo 3 ao 5 e de volta (os pontos do passo ativo esperam escondidos durante o zoom e o aviso muda de lugar escondido); WebGL por software, tempos por confirmar em aparelho",
-   "captura_v3": "scripts da sessão fora do repositório (cap.js com touchstart sintético); render.js ../../docs index.html /tmp/p 1440 900 none \"y2700,y3240,y3510,y3780,y4050\"",
-   "falta": "fluidez do zoom em aparelho real (a rede passa de lisa a malha e o mapa de sombras refaz-se uma vez: pode haver um soluço; se se vir, baixar ZOOM)"
-  },
-  {
-   "id": "L-P4E-plataforma-desk",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Passo 4: Plataforma incluída.",
-   "seletor": "section.passo[aria-labelledby=t-plat]; #ecra-camada .ecra",
-   "estado": "passo 4 ativo, ecrã aberto por cima do palco do lado do modelo; texto \"Plataforma incluída.\", \"Alertas, manutenção e relatório ao município.\" e o botão; aviso \"Dados fictícios.\" por baixo do ecrã (a caixa a 8 px, o texto a 12 px), alinhado à direita dele",
-   "tempo": "assente em y 4050 a 1440 x 900 (5400 a 1920 x 1200)",
-   "ativo_atual": "ecrã da plataforma em HTML e CSS: barra lateral com o quadrado laranja e quatro ícones, 16 casas em 4 pisos, a 2.1 em alerta e selecionada, a 3.2 com tarefa, leitura \"2.1, humidade, 82 %\"; aria-hidden, sem foco, cliques, toque nem roda",
-   "codigo": "docs/index.html: section.passo (t-plat), figure.ecra-fig, CSS .ecra, alvoEcra(), ecraMedir(), avisoQuadro()",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite com reservas",
-   "ativo_v3": "1440 x 900: ecrã em 687, 231, 705 x 440 (16:10)",
-   "evidencia_v3": "render.js \"no errors\" a 1440 x 900 claro e escuro e 390 x 844 claro e escuro; captura.js portatil em y 4050 sem erros; ver também L-P4E-nao-preso",
-   "captura_v3": "render.js ../../docs index.html /tmp/p 1440 900 none \"y4050\"; captura.js ../../docs index.html /tmp/p portatil none \"y4050\"",
-   "falta": "o cliente deve confirmar que está confortável com um número de fração com alerta numa página pública, mesmo com dados fictícios",
-   "alteracao_19dez_alinhamentos": "Ecrã na grelha: borda direita na margem e, na vertical, centrado no eixo do texto do passo. 1440 x 900: 687, 242, 705 x 440; 1920 x 1200: 912, 312, 960 x 600 (antes 824, 316, a 136 px da borda); 2560 x 1440: 1552, 432 (antes a 456 px da borda)."
-  },
-  {
-   "id": "L-P4E-plataforma-mob",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Passo 4: Plataforma incluída.",
-   "seletor": "section.passo[aria-labelledby=t-plat]; #ecra-camada .ecra",
-   "estado": "passo 4 ativo, telemóvel ao alto: o ecrã ocupa a faixa do modelo (16 px da esquerda, 12 px antes do marcador), \"Dados fictícios.\" 12 px por baixo do ecrã, alinhado à esquerda dele, texto centrado e o botão por baixo, sem tocar nas setas",
-   "tempo": "assente em y 3798 a 390 x 844 e 2988 a 390 x 664",
-   "ativo_atual": "o mesmo ecrã, com tamanhos em cqw (cada um com um valor em px antes, como recuo)",
-   "codigo": "docs/index.html: alvoEcra() (ramo estreito), CSS .ecra",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite com reservas",
-   "ativo_v3": "390 x 844: 16, 86, 342 x 267; 390 x 664: 16, 13, 342 x 267; deitado 844 x 390 segue o ramo largo",
-   "evidencia_v3": "captura.js telemovel em y 2988 e deitado em y 1755 sem erros; ecrã completo, sem tocar no marcador nem nas setas",
-   "captura_v3": "captura.js ../../docs index.html /tmp/p telemovel none \"y2988\"; captura.js ../../docs index.html /tmp/p deitado none \"y1755\"",
-   "falta": "como em L-P4E-plataforma-desk",
-   "alteracao_19dez_alinhamentos": "Ecrã da margem esquerda até 12 px antes do marcador, que passou à margem: 390 x 844: 16, 88, 338 x 264; 390 x 664: 16, 16, 338 x 260 (topo na margem desde a revisão de 19 dez 2026; antes 16, 14, 338 x 264)."
-  },
-  {
-   "id": "L-P4E-nao-preso",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Passo 4: o ecrã é só uma imagem",
-   "seletor": "#ecra-camada, .ecra, section.passo[aria-labelledby=t-plat] .botao",
-   "estado": "pedido do cliente: \"pode ser só um screen da plataforma para não entrar na plataforma e o site ficar ali preso\"; roda, trackpad, toque e teclado por cima do ecrã movem a página como no resto da história",
-   "tempo": "passo 4",
-   "ativo_atual": "camada e ecrã com pointer-events none e aria-hidden; nada focável lá dentro",
-   "codigo": "docs/index.html: CSS .ecra-camada e .ecra; terceiros() e pontosQuadro() (foco nos pontos)",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite",
-   "ativo_v3": "o único elemento interativo do passo é o botão",
-   "evidencia_v3": "1440 x 900: elementFromPoint por cima do ecrã dá a tela do 3D; clique no ecrã não muda a página nem o scroll; roda (1 e 3 entalhes) e trackpad (passos de 4 e 6 px) com o ponteiro no ecrã vão ao passo 5 e ao 3; iPhone 13 (390 x 664 e 390 x 844): toque no ecrã não faz nada e arrastos que começam no ecrã, devagar e depressa, nos dois sentidos, mexem a página com o dedo e encaixam no passo seguinte ou anterior; Tab desde o título vai ao botão e daí ao primeiro ponto do passo 5, Shift+Tab volta ao botão e daí ao último ponto do passo 3 (Privacidade no ecrã largo, Plataforma no telemóvel ao alto, onde o terceiro ponto de cada passo fica escondido em todos os passos: antes o foco perdia-se nele), nunca para dentro do ecrã; volta completa com Tab sem foco no ecrã",
-   "captura_v3": "scripts da sessão fora do repositório (Playwright com as bibliotecas locais, toque por Input.dispatchTouchEvent)"
-  },
-  {
-   "id": "L-P4E-botao",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Passo 4: Experimentar a plataforma",
-   "seletor": "section.passo[aria-labelledby=t-plat] a.botao",
-   "estado": "clique ou toque no botão: plataforma.html?perfil=administrador#edificio na mesma janela; a plataforma abre no perfil de administrador, no Estado do edifício, com a 2.1 selecionada e sem o cartão de entrada; voltar atrás regressa à landing no passo 4",
-   "tempo": "navegação",
-   "ativo_atual": "ligação simples, sem JavaScript próprio",
-   "codigo": "docs/index.html: a.botao; docs/plataforma.html: script do ecrã de entrada (?perfil)",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite com reservas",
-   "ativo_v3": "botão em pílula, 32 px por cima (16 no telemóvel)",
-   "evidencia_v3": "1440 x 900 e iPhone 13: clique e toque abrem a plataforma no administrador com \"Humidade no quarto 82 %\"; goBack volta a y 4050 (3798 a 390 x 844) com o passo 4 ativo",
-   "captura_v3": "script da sessão fora do repositório",
-   "falta": "saltar o cartão de entrada esconde a explicação dos dois perfis (\"Mudar de perfil\" continua na plataforma; o cabeçalho e o fecho da landing levam ao cartão de entrada)"
-  },
-  {
-   "id": "L-VE-plataforma",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Passo 4 na versão parada e sem JavaScript",
-   "seletor": "figure.vista.ecra-fig[data-estado=\"4\"][data-ecra] .ecra",
-   "estado": "movimento reduzido, sem WebGL, sem bibliotecas, perda do contexto WebGL e JavaScript desligado",
-   "tempo": "página corrida",
-   "ativo_atual": "o ecrã completo na figura do passo, com a borda de 1 px e \"Dados fictícios.\" por baixo; 16:10 no largo, 4:3 até 899 px; sem cartaz",
-   "codigo": "docs/index.html: ecraNaFigura(), modoParado(), VISTAS (.vista:not([data-ecra]))",
-   "ativo_alvo": "sem alteração",
-   "matriz": "ROLL01",
-   "aceitacao": "aceite",
-   "ativo_v3": "1440 x 900: 765 x 478 na coluna da figura; 390 x 844: 358 de largura, por cima do texto",
-   "evidencia_v3": "movimento reduzido (claro e escuro), sem WebGL, sem JavaScript, perda de contexto nos passos 3 e 4: barra, pisos, leitura e triângulos à vista e a opacidade 1, sem estilos do guião, sem transbordo, sem erros",
-   "captura_v3": "script da sessão fora do repositório; captura.js ../../docs index.html /tmp/p portatil none \"ver:.ecra-fig\" reduzido"
-  },
-  {
    "id": "L-T34-desk",
    "rota": "index.html",
    "perfil": "none",
@@ -1506,8 +1366,7 @@
    "ativo_v3": "PV passa a laranja, luz varre a cobertura, enchimento sobe nas casas",
    "evidencia_v3": "passos 3 e 4 sem erros; mesma medida de tempos de L-T01-desk (Chromium com SwiftShader (WebGL por software): tempos e quadros por segundo não representam um aparelho real)",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; captura.js ../../docs index.html /tmp/v3 portatil none \"y0,espera:3000,rolar:900\"",
-   "falta": "fluidez por confirmar em aparelho real",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: esta transição passa a ir do passo 4 (ecrã da plataforma) ao 5 (Eficiente de raiz.): a janela fecha e a câmara sai do zoom antes de o fotovoltaico acender (ritmo do passo 4: texto sai a 10 %, câmara de 15 % a 85 %, power1.inOut, texto entra a 60 %). A 1440 x 900, de y 4050 a 4950. A transição do 3 para o 4 está em L-T3E-ecra."
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "L-T34-mob",
@@ -1526,8 +1385,7 @@
    "ativo_v3": "mesma transição no telemóvel",
    "evidencia_v3": "passos 3 e 4 sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,espera:3000,rolar:664\"",
-   "falta": "fluidez por confirmar num telemóvel real",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: esta transição passa a ir do passo 4 (ecrã da plataforma) ao 5 (Eficiente de raiz.): a janela fecha e a câmara sai do zoom antes de o fotovoltaico acender (ritmo do passo 4: texto sai a 10 %, câmara de 15 % a 85 %, power1.inOut, texto entra a 60 %). A 1440 x 900, de y 4050 a 4950. A transição do 3 para o 4 está em L-T3E-ecra."
+   "falta": "fluidez por confirmar num telemóvel real"
   },
   {
    "id": "L-P4-sol-desk",
@@ -1547,9 +1405,7 @@
    "ativo_v3": "8 painéis de 8 x 2 m a 10°, indicativos; cartão \"Cobertura solar, cerca de 38 kWp\" com \"Indicativo.\"",
    "evidencia_v3": "passo 4 ativo em y 3600; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
-   "falta": "configuração fotovoltaica não está no projeto; a simulação pv() da plataforma usa 30° e o desenho 10°; 38 kWp vem do briefing",
-   "alteracao_18dez_tarde": "Avisos (pedido do cliente de 18 dez 2026: \"Tira o texto fotovoltaico indicativo\", \"Tira sensores indicativos\"): sem aviso de fotovoltaico nem de sensores no ecrã; passos 1 e 2 \"Mobiliário indicativo.\", passo 3 a legenda dos sensores, passos 0, 4 e 5 sem aviso (nenhum elemento nem lugar guardado, também no p#aviso e no aviso das figuras paradas).",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Eficiente de raiz.\" passa a passo 5 (data-beat e data-estado 5, PONTOS[5]); assente em y 4950 a 1440 x 900, 4642 a 390 x 844 e 3652 a 390 x 664. Sem aviso."
+   "falta": "configuração fotovoltaica não está no projeto; a simulação pv() da plataforma usa 30° e o desenho 10°; 38 kWp vem do briefing"
   },
   {
    "id": "L-P4-sol-mob",
@@ -1568,8 +1424,7 @@
    "ativo_v3": "mesma cena no telemóvel",
    "evidencia_v3": "passo 4 ativo em y 2656; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "falta": "como em L-P4-sol-desk",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Eficiente de raiz.\" passa a passo 5 (data-beat e data-estado 5, PONTOS[5]); assente em y 4950 a 1440 x 900, 4642 a 390 x 844 e 3652 a 390 x 664. Sem aviso."
+   "falta": "como em L-P4-sol-desk"
   },
   {
    "id": "L-P4-pontos-desk",
@@ -1589,9 +1444,7 @@
    "ativo_v3": "3 pontos; potência marcada \"Indicativo.\"",
    "evidencia_v3": "passo 4: pontos visíveis; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
-   "falta": "configuração fotovoltaica por decidir",
-   "alteracao_18dez_tarde": "O cartão da cobertura solar continua a dizer \"Indicativo.\": é aí que a indicação do fotovoltaico fica (decisão do cliente de 18 dez 2026).",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Eficiente de raiz.\" passa a passo 5 (data-beat e data-estado 5, PONTOS[5]); assente em y 4950 a 1440 x 900, 4642 a 390 x 844 e 3652 a 390 x 664. Sem aviso."
+   "falta": "configuração fotovoltaica por decidir"
   },
   {
    "id": "L-P4-fichas-mob",
@@ -1609,8 +1462,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "fichas e 2 pontos",
    "evidencia_v3": "telemóvel, passo 4: sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Eficiente de raiz.\" passa a passo 5 (data-beat e data-estado 5, PONTOS[5]); assente em y 4950 a 1440 x 900, 4642 a 390 x 844 e 3652 a 390 x 664. Sem aviso."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-T45-desk",
@@ -1629,8 +1481,7 @@
    "ativo_v3": "blocos repetidos sobem piso a piso; câmara 214/34 para 222/26",
    "evidencia_v3": "passos 4 e 5 sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; captura.js ../../docs index.html /tmp/v3 portatil none \"y0,espera:3000,rolar:900\"",
-   "falta": "fluidez por confirmar em aparelho real",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: passa a transição do passo 5 para o 6."
+   "falta": "fluidez por confirmar em aparelho real"
   },
   {
    "id": "L-T45-mob",
@@ -1649,8 +1500,7 @@
    "ativo_v3": "mesma transição no telemóvel",
    "evidencia_v3": "passos 4 e 5 sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,espera:3000,rolar:664\"",
-   "falta": "fluidez por confirmar num telemóvel real",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: passa a transição do passo 5 para o 6."
+   "falta": "fluidez por confirmar num telemóvel real"
   },
   {
    "id": "L-P5-blocos-desk",
@@ -1659,7 +1509,7 @@
    "secao": "Passo 5: Repete-se onde for preciso.",
    "seletor": "section.passo[aria-labelledby=t-blocos]; .palco .modelo canvas",
    "estado": "passo 5 ativo; 4 edifícios, lado a lado pela empena e em fila atrás",
-   "tempo": "assente em y 4500; ativo de y 4320; o palco acaba no passo 5 (peso 0 desde 18 dez 2026; antes 0,25 e mais 225 px sem mudança no ecrã)",
+   "tempo": "assente em y 4500; ativo de y 4320 até ao fim do palco em y 4725 (peso 0,25, 225 px)",
    "ativo_atual": "edifício procedural e 3 cópias de caixas; az 222 el 26",
    "codigo": "docs/index.html:544-545, 590 (PASSOS[5]), 1307",
    "ativo_alvo": "repetição a partir da geometria mestre: empenas cegas encostadas, fila atrás depois do arruamento, entrada e rampa em cada bloco; LOD",
@@ -1669,9 +1519,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "4 edifícios da geometria mestre, implantação ilustrativa",
    "evidencia_v3": "passo 5 ativo em y 4500; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
-   "alteracao_18dez_tarde": "Avisos (pedido do cliente de 18 dez 2026: \"Tira o texto fotovoltaico indicativo\", \"Tira sensores indicativos\"): sem aviso de fotovoltaico nem de sensores no ecrã; passos 1 e 2 \"Mobiliário indicativo.\", passo 3 a legenda dos sensores, passos 0, 4 e 5 sem aviso (nenhum elemento nem lugar guardado, também no p#aviso e no aviso das figuras paradas).",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Repete-se onde for preciso.\" passa a passo 6 (data-beat e data-estado 6), o último, com peso 0; assente em y 5850 a 1440 x 900, 5486 a 390 x 844 e 4316 a 390 x 664."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp"
   },
   {
    "id": "L-P5-blocos-mob",
@@ -1680,7 +1528,7 @@
    "secao": "Passo 5: Repete-se onde for preciso.",
    "seletor": "section.passo[aria-labelledby=t-blocos]",
    "estado": "passo 5 ativo, telemóvel ao alto",
-   "tempo": "assente em y 4220 (390x844); ativo até ao fim do palco, que desde 18 dez 2026 coincide com o passo 5 (peso 0)",
+   "tempo": "assente em y 4220; ativo de y 4051 até ao fim do palco em y 4431",
    "ativo_atual": "4 edifícios procedurais na faixa de cima",
    "codigo": "docs/index.html:590",
    "ativo_alvo": "repetição da geometria mestre com LOD",
@@ -1689,8 +1537,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "4 edifícios na faixa de cima",
    "evidencia_v3": "passo 5 ativo em y 3320; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Repete-se onde for preciso.\" passa a passo 6 (data-beat e data-estado 6), o último, com peso 0; assente em y 5850 a 1440 x 900, 5486 a 390 x 844 e 4316 a 390 x 664."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-P5-pontos-desk",
@@ -1708,8 +1555,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "2 pontos",
    "evidencia_v3": "passo 5: pontos visíveis; sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Repete-se onde for preciso.\" passa a passo 6 (data-beat e data-estado 6), o último, com peso 0; assente em y 5850 a 1440 x 900, 5486 a 390 x 844 e 4316 a 390 x 664."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"; folha handoff/v2/capturas/3-landing-portatil-passos-4-5.webp"
   },
   {
    "id": "L-P5-fichas-mob",
@@ -1727,8 +1573,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "fichas e 2 pontos",
    "evidencia_v3": "telemóvel, passo 5: sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: \"Repete-se onde for preciso.\" passa a passo 6 (data-beat e data-estado 6), o último, com peso 0; assente em y 5850 a 1440 x 900, 5486 a 390 x 844 e 4316 a 390 x 664."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-marcador-mob",
@@ -1746,9 +1591,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "lista HTML com quadrados CSS sem alteração",
    "evidencia_v3": "telemóvel: marcador acompanha os passos 0 a 5",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: 7 quadrados; o do passo 4 acende com o ecrã aberto.",
-   "alteracao_19dez_alinhamentos": "Borda direita na margem (16 px), a da ligação do cabeçalho (antes 12)."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y664,y1328,y1992,y2656,y3320\"; folha handoff/v2/capturas/4-landing-telemovel-passos-0-5.webp"
   },
   {
    "id": "L-esboco-desk",
@@ -1859,8 +1702,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "quadro fixo do passo 3 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-3-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
    "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl",
-   "alteracao_18dez_tarde": "A figura parada do passo 3 tem a legenda dos sensores por baixo (aviso-fig com aria-hidden), com as mesmas amostras e palavras do palco; verificado com movimento reduzido a 1440 e 390, claro e escuro."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V4-sol",
@@ -1878,8 +1720,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "quadro fixo do passo 4 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-4-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
    "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: é agora o quadro parado do passo 5 (figure.vista[data-estado=5]); o cartaz continua a ser passo-4-* (nomeCartaz(k) dá passo-(k-1) aos passos depois do 4)."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-V5-blocos",
@@ -1897,8 +1738,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "quadro fixo do passo 5 desenhado pela própria página em WebGL com movimento reduzido; cartaz WebP passo-5-* (claro e escuro, 720, 1280 e 1600) sem WebGL",
    "evidencia_v3": "movimento reduzido: data-state fallback e quadros fixos WebGL de 1530 x 1378 px (765 x 689 CSS); sem WebGL: cartazes; 0 erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: é agora o quadro parado do passo 6 (figure.vista[data-estado=6]); o cartaz continua a ser passo-5-*."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y1800\" reduzido; captura.js ../../docs index.html /tmp/v3 telemovel none \"y0,y1328\" semwebgl"
   },
   {
    "id": "L-listas-paradas",
@@ -2026,8 +1866,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "pontos HTML com contorno de foco",
    "evidencia_v3": "Tab: salto, marca, Ver a plataforma, Pedir apresentação, depois os pontos; contorno sólido de 2 px rgb(180,70,12), sempre à vista; Escape fecha o cartão",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y1800,passar:.passo.ativo [data-hotspot]:not([hidden]),tecla:Escape\"",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: o botão \"Experimentar a plataforma\" entra na ordem do Tab entre os pontos do passo 3 e os do passo 5; levado pelo Tab, a página vai ao passo 4 (y 4050 a 1440 x 900). Nada dentro do ecrã recebe foco. Um ponto do passo ativo com o foco já não se esconde quando cai fora do palco (antes, do botão, o Tab seguinte perdia o foco no primeiro ponto do passo 5 porque a câmara ainda vinha do zoom)."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"y1800,passar:.passo.ativo [data-hotspot]:not([hidden]),tecla:Escape\""
   },
   {
    "id": "L-foco-mob",
@@ -2073,7 +1912,7 @@
    "secao": "Chave na mão.",
    "seletor": "section.como",
    "estado": "tema claro e escuro",
-   "tempo": "início em 6750 px (1440x900, desde 18 dez 2026, à noite, com o passo Plataforma incluída: história com 750svh; antes 5400 px com 600svh); entra no ecrã a partir de y 5850",
+   "tempo": "início em 5625 px; entra no ecrã a partir de y 4725",
    "ativo_atual": "texto em três colunas numa faixa de betão",
    "codigo": "docs/index.html:428-435, 245-249",
    "ativo_alvo": "sem alteração",
@@ -2082,9 +1921,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "texto da v2 com dois cortes de 6 de dezembro de 2026, para caber a secção \"Parceiros.\" no orçamento de palavras: Construção sem \"com prazo e custo controlados\" e Gestão sem \"do edifício\"",
    "evidencia_v3": "secção capturada no portátil, sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "alteracao_18dez_tarde": "Sem \"Custos por casa.\" (retirada a 18 dez 2026), \"Chave na mão\" e \"Parceiros.\" são duas faixas de betão seguidas: um filete a toda a largura no topo de .quem (.como + .quem) separa as duas ideias. Na captura, ver:#t-custos deixou de existir.",
-   "alteracao_19dez_alinhamentos": "Sem largura máxima: o título e as três colunas na margem de 48 px (antes a 112 px a 1440 e a 672 a 2560); título com alinhamento ótico. Colunas pela consulta de contentor de Parceiros (744 px úteis): no telemóvel deitado também em colunas."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-como-mob",
@@ -2102,8 +1939,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "texto da v2 com dois cortes de 6 de dezembro de 2026, para caber a secção \"Parceiros.\" no orçamento de palavras: Construção sem \"com prazo e custo controlados\" e Gestão sem \"do edifício\"",
    "evidencia_v3": "secção capturada no telemóvel, sem erros",
-   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "alteracao_18dez_tarde": "Sem \"Custos por casa.\" (retirada a 18 dez 2026), \"Chave na mão\" e \"Parceiros.\" são duas faixas de betão seguidas: um filete a toda a largura no topo de .quem (.como + .quem) separa as duas ideias. Na captura, ver:#t-custos deixou de existir."
+   "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\""
   },
   {
    "id": "L-custos-desk",
@@ -2111,7 +1947,7 @@
    "perfil": "none",
    "secao": "Custos por casa.",
    "seletor": "section.custos .tabela",
-   "estado": "retirada a 18 dez 2026",
+   "estado": "4 colunas",
    "tempo": "início em 5947 px",
    "ativo_atual": "tabela de texto, Em estudo",
    "codigo": "docs/index.html:437-446, 262-271",
@@ -2123,8 +1959,7 @@
    "ativo_v3": "tabela de texto, \"Em estudo\"; cortes de 6 de dezembro de 2026: o lead fica \"Custo médio, para arrendar ou vender.\" (sem \"por casa, por piso e por edifício\") e o rótulo do Piso passa de \"2 T1 + 2 T2\" a \"4 casas\"",
    "evidencia_v3": "secção capturada no portátil, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "retirada a pedido do cliente; valores de custo por decidir quando voltar",
-   "alteracao_18dez_tarde": "Secção retirada a 18 dez 2026 a pedido do cliente (\"tira para já a parte dos custos por casa\"): HTML, CSS .custos e .tabela e a paragem das páginas. Para repor, recuperar de 4d6bc3d (lista exata em HANDOFF.md, Pedidos de 18 de dezembro de 2026, tarde)."
+   "falta": "valores de custo por decidir pelo cliente"
   },
   {
    "id": "L-custos-mob",
@@ -2132,7 +1967,7 @@
    "perfil": "none",
    "secao": "Custos por casa.",
    "seletor": "section.custos .tabela",
-   "estado": "retirada a 18 dez 2026",
+   "estado": "telemóvel, grelha 2x2",
    "tempo": "início em 5743 px",
    "ativo_atual": "tabela de texto",
    "codigo": "docs/index.html:272-278",
@@ -2143,8 +1978,7 @@
    "ativo_v3": "tabela de texto; cortes de 6 de dezembro de 2026: o lead fica \"Custo médio, para arrendar ou vender.\" (sem \"por casa, por piso e por edifício\") e o rótulo do Piso passa de \"2 T1 + 2 T2\" a \"4 casas\"",
    "evidencia_v3": "secção capturada no telemóvel, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "retirada a pedido do cliente; valores de custo por decidir quando voltar",
-   "alteracao_18dez_tarde": "Secção retirada a 18 dez 2026 a pedido do cliente (\"tira para já a parte dos custos por casa\"): HTML, CSS .custos e .tabela e a paragem das páginas. Para repor, recuperar de 4d6bc3d (lista exata em HANDOFF.md, Pedidos de 18 de dezembro de 2026, tarde)."
+   "falta": "valores de custo por decidir pelo cliente"
   },
   {
    "id": "L-quem-desk",
@@ -2152,7 +1986,7 @@
    "perfil": "none",
    "secao": "Parceiros.",
    "seletor": "section.quem",
-   "estado": "quatro colunas quando a secção tem pelo menos 744 px úteis (consulta de contentor em .quem: janela de 776 px sem barra de deslocamento, 791 px com uma barra clássica de 15 px): primeira fila Poliune, EcoThings, ArqInside e Buildity; segunda fila, aberta por um filete a toda a largura, o cartão da estrutura (Universidade de Leiria e Oeste, Vigobloco e Baupanel) em três colunas e a Câmara Municipal de Pombal na quarta, sem cartão sozinho numa fila nem buracos (desde 18 de dezembro de 2026, com a ArqInside; antes, três colunas a partir de 720 px úteis com cinco entradas e duas e duas a partir de 924 px com quatro); logótipos de cada fila numa faixa da mesma altura (85,5 px e 51 px) e papéis na mesma linha (subgrid), em duas linhas no máximo; abaixo de 744 px úteis, lista centrada como no telemóvel; tema claro e escuro",
+   "estado": "três colunas quando a secção tem pelo menos 720 px úteis (consulta de contentor em .quem: janela de 752 px sem barra de deslocamento, 767 px com uma barra clássica de 15 px): primeira fila Poliune, EcoThings e Buildity; segunda fila, aberta por um filete a toda a largura, o cartão da estrutura (Universidade de Leiria e Oeste, Vigobloco e Baupanel) em duas colunas e a Câmara Municipal de Pombal na terceira, sem cartão sozinho numa fila nem buracos (desde 18 de dezembro de 2026, com a EcoThings; antes, duas e duas a partir de 924 px úteis); logótipos de cada fila numa faixa da mesma altura (80 px e 51 px) e papéis na mesma linha (subgrid); na grelha, os três logótipos do cartão da estrutura e o papel da Poliune ficam sempre numa linha, e o papel da Buildity parte em duas linhas equilibradas até 880 px úteis; abaixo de 720 px úteis, lista centrada como no telemóvel; tema claro e escuro",
    "tempo": "início em 6516 px",
    "ativo_atual": "não existia na v2",
    "codigo": "docs/index.html:529-538, 324-365, 366-381, 387",
@@ -2163,9 +1997,7 @@
    "ativo_v3": "faixa de betão com os logótipos de Poliune, EcoThings (decisão do cliente a 18 de dezembro de 2026, papel \"Arquitetura\", cartão próprio a seguir à Poliune), Buildity, numa só entrada Universidade de Leiria e Oeste (antigo Instituto Politécnico de Leiria), Vigobloco e Baupanel em linha (Baupanel a 17 de dezembro de 2026, logótipo da Baupanel Portugal, de baupanel.pt), e Câmara Municipal de Pombal (decisão do cliente a 16 de dezembro de 2026, papel \"Câmara Municipal\"); logótipos monocromáticos na cor do texto (ink), SVG inline com fill currentColor e aria-hidden, a seguir o tema claro e escuro; nomes no dt em .sr; tamanhos por equilíbrio ótico; fontes: Buildity SVG de buildity.ai (brand/logo_dark.svg), Universidade de Leiria e Oeste SVG do cabeçalho de ipleiria.pt, Poliune PNG 632 x 241 de poliune.pt (assets/logos/poliune-white.png) Vigobloco PNG 305 x 65 de vigobloco.pt (themes/front/images/logo.png), Baupanel PNG 1000 x 692 de baupanel.pt (assets/img/brand/logo-baupanel-portugal-branco.png), os três PNG vetorizados com potrace, EcoThings PNG 1333 x 1600 enviado pelo cliente a 18 de dezembro de 2026 (a empresa não tem site; vetorizado com potrace numa cor, com os nós e os traços brancos como buracos, IoU 0,9980), e Câmara Municipal de Pombal SVG do cabeçalho de cm-pombal.pt, só a palavra POMBAL, numa cor e com o mesmo traçado; cópias iguais aos SVG inline, fora do site, em handoff/design-system/assets/Parceiros/ (mudam juntas); a Universidade de Leiria e Oeste cresce de 140 até 160 px no espaço que sobra ao lado da Vigobloco; cada logótipo é uma ligação, na mesma janela, para o site oficial da entidade (pedido do cliente a 17 de dezembro de 2026: poliune.pt, buildity.pt, www.ulo.pt, www.vigobloco.pt, baupanel.pt, www.cm-pombal.pt), com o nome em .sr dentro da ligação, sem sublinhado nem outra cor, muted ao passar o rato, anel do teclado do site e alvo de toque de 44 px de altura sem mudar o tamanho nem o lugar dos logótipos; a EcoThings, sem site, é o único logótipo sem ligação (pedido do cliente a 18 de dezembro de 2026): span com a mesma caixa, sem realce, foco nem alvo de toque, nome em .sr no dt",
    "evidencia_v3": "secção capturada no portátil, sem erros; a 17 de dezembro de 2026, com a Baupanel e as ligações, render.js sem erros a 390 e 1440 px, claro e escuro, sem deslizar para o lado de 320 a 1920 px e alvo de toque de 44 px em cada ligação; depois da correção do anel e da disposição (mesmo dia), outra vez sem erros e sem deslizar, anel do teclado a 3 px da tinta em todas as marcas e nenhuma quebra do terceiro cartão na grelha, também com barras de deslocamento clássicas; a 18 de dezembro de 2026, com a EcoThings e a grelha de três colunas, render.js sem erros a 390 e 1440 px, claro e escuro, 293 palavras visíveis, sem deslizar para o lado de 320 a 1920 px (de 10 em 10 px, com e sem barra), nenhum cartão sozinho numa fila nem buracos em nenhuma largura da grelha (de 10 em 10 px e de 1 em 1 px à volta do limiar, com e sem barra), o Tab passa pelas seis ligações e salta a EcoThings, e o alvo de toque de cada ligação continua a 21,5 px acima e abaixo do centro",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-quem\"",
-   "falta": "autorização de cada entidade (Poliune, EcoThings, ArqInside, Buildity, Universidade de Leiria e Oeste, Vigobloco, Baupanel, Câmara Municipal de Pombal) para o uso do seu logótipo e, salvo a EcoThings, para a ligação ao seu site, a cargo do cliente; se uma recusar, o nome dela volta a texto; vetorial original da Poliune, da EcoThings, da ArqInside, da Vigobloco e da Baupanel Portugal para substituir os vetorizados",
-   "alteracao_18dez_tarde": "Seis entradas desde 18 dez 2026 (ArqInside, pedido do cliente: \"nos parceiros mete como: Projeto de execução e engenharia, a ArqInside (https://arqinside.pt)\"): Poliune, EcoThings, ArqInside, Buildity, cartão da estrutura (Universidade de Leiria e Oeste, Vigobloco, Baupanel) e Câmara Municipal de Pombal em último. ArqInside com cartão próprio, papel \"Projeto de execução e engenharia\", logótipo de arqinside.pt (assets/img/brand/logo-arqinside.png, 1059 x 896) vetorizado com potrace numa cor (IoU 0,9949 à escala da fonte, 0,9853 ao dobro), 101 px de largura e 85,5 de altura (raiz quarta 47,8, média 47,9), traço de 1,6 px no ecrã, ligação na mesma janela para https://arqinside.pt com o nome em .sr; cópia em handoff/design-system/assets/Parceiros/arqinside.svg. Grelha de quatro colunas a partir de 744 px úteis (janela de 776 px sem barra, 791 px com barra de 15 px): primeira fila Poliune, EcoThings, ArqInside e Buildity; segunda fila, aberta por um filete, o cartão da estrutura em três colunas e a Câmara na quarta; papéis em duas linhas no máximo; abaixo, lista centrada. Verificado de 1 em 1 px de 320 a 1920, com e sem barra: sem buracos, sem cartão sozinho, sem deslizar para o lado; Tab pelas sete ligações; alvos de toque de 10 em 10 px sem falhas.",
-   "alteracao_19dez_alinhamentos": "Sem largura máxima: título, filete e grelha na margem de 48 px (antes a 112 px a 1440 e a 672 a 2560); título com alinhamento ótico."
+   "falta": "autorização de cada entidade (Poliune, EcoThings, Buildity, Universidade de Leiria e Oeste, Vigobloco, Baupanel, Câmara Municipal de Pombal) para o uso do seu logótipo e, salvo a EcoThings, para a ligação ao seu site, a cargo do cliente; se uma recusar, o nome dela volta a texto; vetorial original da Poliune, da EcoThings, da Vigobloco e da Baupanel Portugal para substituir os vetorizados"
   },
   {
    "id": "L-quem-mob",
@@ -2173,7 +2005,7 @@
    "perfil": "none",
    "secao": "Parceiros.",
    "seletor": "section.quem",
-   "estado": "telemóvel, lista centrada de seis entradas (Poliune, EcoThings, ArqInside, Buildity, cartão da estrutura, Câmara Municipal de Pombal em último), até a secção ter 744 px úteis (janela de 776 px sem barra, 791 px com barra de 15 px); no cartão da estrutura, os três logótipos numa linha a partir de 470 px, a Universidade de Leiria e Oeste e a Vigobloco numa linha e a Baupanel por baixo de 350 a 469 px, a Universidade numa linha e a Vigobloco e a Baupanel na seguinte de 320 a 349 px, centrados, sem encolher e sem deslizar para o lado",
+   "estado": "telemóvel, lista centrada de cinco entradas (Poliune, EcoThings, Buildity, cartão da estrutura, Câmara Municipal de Pombal em último), até a secção ter 720 px úteis (janela de 752 px sem barra, 767 px com barra de 15 px); no cartão da estrutura, os três logótipos numa linha a partir de 470 px, a Universidade de Leiria e Oeste e a Vigobloco numa linha e a Baupanel por baixo de 350 a 469 px, a Universidade numa linha e a Vigobloco e a Baupanel na seguinte de 320 a 349 px, centrados, sem encolher e sem deslizar para o lado",
    "tempo": "início em 6293 px",
    "ativo_atual": "não existia na v2",
    "codigo": "docs/index.html:529-538, 324-365, 382-384, 387",
@@ -2184,8 +2016,7 @@
    "ativo_v3": "faixa de betão com os logótipos de Poliune, EcoThings (decisão do cliente a 18 de dezembro de 2026, papel \"Arquitetura\", cartão próprio a seguir à Poliune), Buildity, numa só entrada Universidade de Leiria e Oeste (antigo Instituto Politécnico de Leiria), Vigobloco e Baupanel em linha (Baupanel a 17 de dezembro de 2026, logótipo da Baupanel Portugal, de baupanel.pt), e Câmara Municipal de Pombal (decisão do cliente a 16 de dezembro de 2026, papel \"Câmara Municipal\"); logótipos monocromáticos na cor do texto (ink), SVG inline com fill currentColor e aria-hidden, a seguir o tema claro e escuro; nomes no dt em .sr; tamanhos por equilíbrio ótico; fontes: Buildity SVG de buildity.ai (brand/logo_dark.svg), Universidade de Leiria e Oeste SVG do cabeçalho de ipleiria.pt, Poliune PNG 632 x 241 de poliune.pt (assets/logos/poliune-white.png) Vigobloco PNG 305 x 65 de vigobloco.pt (themes/front/images/logo.png), Baupanel PNG 1000 x 692 de baupanel.pt (assets/img/brand/logo-baupanel-portugal-branco.png), os três PNG vetorizados com potrace, EcoThings PNG 1333 x 1600 enviado pelo cliente a 18 de dezembro de 2026 (a empresa não tem site; vetorizado com potrace numa cor, com os nós e os traços brancos como buracos, IoU 0,9980), e Câmara Municipal de Pombal SVG do cabeçalho de cm-pombal.pt, só a palavra POMBAL, numa cor e com o mesmo traçado; cópias iguais aos SVG inline, fora do site, em handoff/design-system/assets/Parceiros/ (mudam juntas); a Universidade de Leiria e Oeste cresce de 140 até 160 px no espaço que sobra ao lado da Vigobloco; cada logótipo é uma ligação, na mesma janela, para o site oficial da entidade (pedido do cliente a 17 de dezembro de 2026: poliune.pt, buildity.pt, www.ulo.pt, www.vigobloco.pt, baupanel.pt, www.cm-pombal.pt), com o nome em .sr dentro da ligação, sem sublinhado nem outra cor, muted ao passar o rato, anel do teclado do site e alvo de toque de 44 px de altura sem mudar o tamanho nem o lugar dos logótipos; a EcoThings, sem site, é o único logótipo sem ligação (pedido do cliente a 18 de dezembro de 2026): span com a mesma caixa, sem realce, foco nem alvo de toque, nome em .sr no dt",
    "evidencia_v3": "secção capturada no telemóvel, sem erros; a 17 de dezembro de 2026, com a Baupanel e as ligações, render.js sem erros a 390 e 1440 px, claro e escuro, sem deslizar para o lado de 320 a 1920 px e alvo de toque de 44 px em cada ligação; depois da correção do anel e da disposição (mesmo dia), outra vez sem erros e sem deslizar, anel do teclado a 3 px da tinta em todas as marcas e nenhuma quebra do terceiro cartão na grelha, também com barras de deslocamento clássicas; a 18 de dezembro de 2026, com a EcoThings e a grelha de três colunas, render.js sem erros a 390 e 1440 px, claro e escuro, 293 palavras visíveis, sem deslizar para o lado de 320 a 1920 px (de 10 em 10 px, com e sem barra), nenhum cartão sozinho numa fila nem buracos em nenhuma largura da grelha (de 10 em 10 px e de 1 em 1 px à volta do limiar, com e sem barra), o Tab passa pelas seis ligações e salta a EcoThings, e o alvo de toque de cada ligação continua a 21,5 px acima e abaixo do centro",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-quem\"",
-   "falta": "autorização de cada entidade (Poliune, EcoThings, ArqInside, Buildity, Universidade de Leiria e Oeste, Vigobloco, Baupanel, Câmara Municipal de Pombal) para o uso do seu logótipo e, salvo a EcoThings, para a ligação ao seu site, a cargo do cliente; se uma recusar, o nome dela volta a texto; vetorial original da Poliune, da EcoThings, da ArqInside, da Vigobloco e da Baupanel Portugal para substituir os vetorizados",
-   "alteracao_18dez_tarde": "Seis entradas desde 18 dez 2026 (ArqInside, pedido do cliente: \"nos parceiros mete como: Projeto de execução e engenharia, a ArqInside (https://arqinside.pt)\"): Poliune, EcoThings, ArqInside, Buildity, cartão da estrutura (Universidade de Leiria e Oeste, Vigobloco, Baupanel) e Câmara Municipal de Pombal em último. ArqInside com cartão próprio, papel \"Projeto de execução e engenharia\", logótipo de arqinside.pt (assets/img/brand/logo-arqinside.png, 1059 x 896) vetorizado com potrace numa cor (IoU 0,9949 à escala da fonte, 0,9853 ao dobro), 101 px de largura e 85,5 de altura (raiz quarta 47,8, média 47,9), traço de 1,6 px no ecrã, ligação na mesma janela para https://arqinside.pt com o nome em .sr; cópia em handoff/design-system/assets/Parceiros/arqinside.svg. Grelha de quatro colunas a partir de 744 px úteis (janela de 776 px sem barra, 791 px com barra de 15 px): primeira fila Poliune, EcoThings, ArqInside e Buildity; segunda fila, aberta por um filete, o cartão da estrutura em três colunas e a Câmara na quarta; papéis em duas linhas no máximo; abaixo, lista centrada. Verificado de 1 em 1 px de 320 a 1920, com e sem barra: sem buracos, sem cartão sozinho, sem deslizar para o lado; Tab pelas sete ligações; alvos de toque de 10 em 10 px sem falhas."
+   "falta": "autorização de cada entidade (Poliune, EcoThings, Buildity, Universidade de Leiria e Oeste, Vigobloco, Baupanel, Câmara Municipal de Pombal) para o uso do seu logótipo e, salvo a EcoThings, para a ligação ao seu site, a cargo do cliente; se uma recusar, o nome dela volta a texto; vetorial original da Poliune, da EcoThings, da Vigobloco e da Baupanel Portugal para substituir os vetorizados"
   },
   {
    "id": "L-fecho-fundo-desk",
@@ -2259,8 +2090,7 @@
    "ativo_v3": "texto, ligações e Copiar; crédito \"Dados meteorológicos: Open-Meteo\" só na plataforma; desde 6 de dezembro de 2026, sem a assinatura nem a terceira ligação à plataforma",
    "evidencia_v3": "rodapé capturado, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "decisão do cliente sobre os dois cortes do rodapé (a assinatura, que o briefing de 3 de dezembro de 2026 fixava como \"Casas que duram.\", e a ligação \"Ver a plataforma\"); se voltarem, a assinatura a repor é a nova, \"Acessível. Inteligente. Para durar.\" (claim de 18 dez 2026): mais 7 palavras, 292 de 300",
-   "alteracao_19dez_alinhamentos": "Colunas alinhadas pela primeira linha de base: Contactos e Projeto na linha de base do logótipo (616 px nas três colunas a 1440 x 900; antes os rótulos 12 px acima)."
+   "falta": "decisão do cliente sobre os dois cortes do rodapé (assinatura \"Casas que duram.\" e ligação \"Ver a plataforma\"), que o briefing de 3 de dezembro de 2026 fixava"
   },
   {
    "id": "L-rodape-mob",
@@ -2279,7 +2109,7 @@
    "ativo_v3": "texto e ligações; desde 6 de dezembro de 2026, sem a assinatura nem a terceira ligação à plataforma",
    "evidencia_v3": "rodapé capturado no telemóvel, sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 telemovel none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"",
-   "falta": "decisão do cliente sobre os dois cortes do rodapé (a assinatura, que o briefing de 3 de dezembro de 2026 fixava como \"Casas que duram.\", e a ligação \"Ver a plataforma\"); se voltarem, a assinatura a repor é a nova, \"Acessível. Inteligente. Para durar.\" (claim de 18 dez 2026): mais 7 palavras, 292 de 300"
+   "falta": "decisão do cliente sobre os dois cortes do rodapé (assinatura \"Casas que duram.\" e ligação \"Ver a plataforma\"), que o briefing de 3 de dezembro de 2026 fixava"
   },
   {
    "id": "L-partilha",
@@ -2295,11 +2125,10 @@
    "matriz": "ROLL01",
    "captura": "docs/img/poliliving.png",
    "aceitacao": "aceite",
-   "ativo_v3": "docs/img/partilha.jpg 1200x630 JPEG (80 660 bytes desde 18 dez 2026): logótipo PoliLiving, edifício-tipo de quatro pisos em pré-fabricado com fotovoltaico indicativo e a frase Acessível. Inteligente. Para durar. (refeita a 18 dez 2026 sobre a imagem anterior: a coluna da esquerda redesenhada em Aileron 600 de 84 px e 400 de 22 px, frase \"Habitação para municípios, feita em fábrica.\"; logótipo, edifício, \"Projeto-piloto em Pombal.\" e \"Fotovoltaico indicativo.\" iguais) Nas duas páginas: og:image e twitter:image em https://poli.living/img/partilha.jpg, og:image:type image/jpeg, og:image:width 1200, og:image:height 630, twitter:card summary_large_image, og:image:alt e twitter:image:alt com o mesmo texto; canonical e og:url em https://poli.living/ (landing) e https://poli.living/plataforma.html (plataforma)",
+   "ativo_v3": "docs/img/partilha.jpg 1200x630 JPEG (72 785 bytes): logótipo PoliLiving, edifício-tipo de quatro pisos em pré-fabricado com fotovoltaico indicativo e a frase Casas que duram. Nas duas páginas: og:image e twitter:image em https://poli.living/img/partilha.jpg, og:image:type image/jpeg, og:image:width 1200, og:image:height 630, twitter:card summary_large_image, og:image:alt e twitter:image:alt com o mesmo texto; canonical e og:url em https://poli.living/ (landing) e https://poli.living/plataforma.html (plataforma)",
    "evidencia_v3": "head das duas páginas e o ficheiro da imagem",
    "captura_v3": "grep -n 'canonical\\|og:\\|twitter:' docs/index.html docs/plataforma.html; file docs/img/partilha.jpg",
-   "notas": "O ícone do ecrã principal (apple-touch-icon) continua a ser docs/img/poliliving.png, sem alteração. As URL absolutas só respondem depois de o ramo ser publicado em poli.living. Desde 18 dez 2026 o og:description e o twitter:description da landing são \"Habitação para municípios, feita em fábrica. Projeto-piloto em Pombal.\", a frase da imagem, para \"acessível\" não se repetir logo a seguir ao og:title.",
-   "falta": "docs/img/poliliving.png (apple-touch-icon, imagem aprovada do logótipo) e as imagens dos grupos de mensagens handoff/imagens/poliliving-whatsapp-claro.png (igual byte a byte ao ícone) e poliliving-whatsapp-escuro.png ainda têm \"Casas que duram.\" por baixo do logótipo: ficam como estão até o cliente decidir se mudam."
+   "notas": "O ícone do ecrã principal (apple-touch-icon) continua a ser docs/img/poliliving.png, sem alteração. As URL absolutas só respondem depois de o ramo ser publicado em poli.living."
   },
   {
    "id": "L-ecras-baixos",
@@ -2319,9 +2148,7 @@
    "ativo_v3": "a mesma cena com o orçamento de píxeis; ao largo usa o layout largo",
    "evidencia_v3": "telemóvel ao largo 844 x 390 a 3x: tela 2532 x 1170 px, sem MSAA (abriu já deitado); 1366 x 768 a 1x: 1366 x 768 com MSAA; sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 deitado none \"y0,y780\"; captura.js ../../docs index.html /tmp/v3 1366x768@1 none \"y0,y1536\"",
-   "falta": "ao largo, passo 2: anel de relva assimétrico; avisos \"indicativo\" com fundo tapam a base ao largo e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada",
-   "alteracao_18dez": "Capa deitada com o título de três linhas: abaixo de 560 px de altura --fs-display min(44px, 8.8vw) (42 px a 480 de largura, \"Inteligente.\" dentro da coluna); abaixo de 340 px de altura 40 px e botão a space-3, para o bloco centrado não encostar à marca. A 568x320 e em todas as larguras de 480 a 3440 com 320 de altura, o título começa 9 px abaixo da marca (top 68, como o título antigo).",
-   "alteracao_18dez_tarde": "Os avisos com fundo passaram a ser só \"Mobiliário indicativo.\" (passos 1 e 2) e a legenda dos sensores (passo 3); os passos 0, 4 e 5 já não têm aviso."
+   "falta": "ao largo, passo 2: anel de relva assimétrico; avisos \"indicativo\" com fundo tapam a base ao largo e a 1366 x 768 no passo 2; sem MSAA quando a página abre já deitada"
   },
   {
    "id": "L-tablet-alto",
@@ -2378,26 +2205,7 @@
    "ativo_v3": "os mesmos tweens revertem; encaixe por etiquetas",
    "evidencia_v3": "portátil, de y 4500 a 0 em passos de 150: passo ativo 5, 4, 3, 2, 1, 0 por ordem; no fim scrollY 0 e passo 0",
    "captura_v3": "verificação desta ronda (scroll inverso com Playwright); captura.js ../../docs index.html /tmp/v3 portatil none \"y0,y900,y1800,y2700,y3600,y4500\"",
-   "falta": "etiquetas soltas vistas só em SwiftShader: confirmar em aparelho (o encaixe inverso lento, de 3,5 a 6,5 s, era do encaixe do ScrollTrigger, que saiu a 18 dez 2026)",
-   "alteracao_18dez": "O encaixe labelsDirectional do ScrollTrigger saiu (decidia pelo último píxel do gesto: um recuo de 1 a 4 px ao largar fazia voltar a página, e a inércia saltava duas páginas). Agora o encaixe é da própria página (bloco Páginas): 150 ms depois de o scroll parar, com o dedo fora do ecrã, vai para a página do sentido do gesto inteiro (de onde o dedo pousou ou da soma da roda) mais perto de onde parou; nunca com o dedo no ecrã. Ver L-paginas.",
-   "alteracao_18dez_tarde": "A opacidade e a subida do texto de cada passo saem só da posição na linha de tempo, com as mesmas curvas de antes (saída de 20 a 38 % da transição, power2.in; entrada de 58 a 80 %, power2.out), sem fromTo nem immediateRender: o estado visível não depende do sentido, da velocidade nem do histórico. Em repouso só o texto do passo ativo se vê (>= 0,98) e os outros ficam a <= 0,02; nas transições, nunca mais de 2 passos acima de 0,05 (medido a 1440 x 900 e 390 x 844, com toque real no iPhone 13)."
-  },
-  {
-   "id": "L-paginas",
-   "rota": "index.html",
-   "perfil": "none",
-   "secao": "Scroll por páginas: teclado, botões, toque e roda",
-   "seletor": "nav#paginas (#pag-ant, #pag-seg, #pag-voz); .palco; #conteudo > section",
-   "estado": "Pedido do cliente de 18 dez 2026. Páginas: os seis passos da história e, depois do palco, Chave na mão, Parceiros e o fecho (Custos por casa saiu a 18 dez 2026, à tarde) com o rodapé (secções a menos de 0,35 ecrãs da anterior juntam-se; a última página é o fundo; entre páginas de secções mais afastadas do que um ecrã há paragens intermédias). Teclado: seta para baixo, PageDown e Espaço para a seguinte; seta para cima, PageUp e Shift+Espaço para a anterior; Home e End nativos; toques seguidos somam-se; com a tecla presa, uma página de cada vez (as repetições a meio de um salto não contam). Ignora Alt, Ctrl, Meta, Shift com seta, campos, caixas com scroll próprio e Espaço em botões. Botões: dois círculos de contorno de 48 px (44 no telemóvel), seta SVG em currentColor, aria-label e title Página anterior e Página seguinte, só com a história no ecrã; no ecrã largo em baixo, deslocados 8vw do centro para o lado do texto; no telemóvel ao alto um em cada canto de baixo, com safe-area. Cada um some onde não há página nesse sentido e no passo em que tocaria no texto, nas fichas, nos pontos, num cartão aberto, no aviso ou no marcador (abrir e fechar um cartão mede de novo); se os dois somem com o foco num deles, o foco passa ao título do passo. A caixa do nav não recebe cliques (pointer-events none, só os botões): escondidos, não tapam o conteúdo que passa por baixo. Um botão a sumir não conta cliques: cliques rápidos param na primeira página depois do palco. Toque e roda: encaixe só com o dedo fora do ecrã, no sentido do gesto inteiro; um gesto que começa num dos botões também conta; um toque que para a inércia de um gesto ainda por encaixar segue o sentido desse gesto; um recuo deliberado antes de largar (4 % do ecrã, pelo menos 24 px, a contar do ponto mais longe) muda o sentido. Rato: só o botão principal conta; o menu de contexto, a perda de foco da janela e a roda sem botão carregado acabam o gesto. Versão parada e sem JavaScript: sem botões, scroll nativo.",
-   "tempo": "salto de min(0,9 s, 0,4 s + 0,25 s por ecrã), power2.inOut; encaixe 150 ms depois de o scroll parar",
-   "codigo": "docs/index.html: CSS .paginas e .pag; HTML nav#paginas a seguir ao cabeçalho; JS bloco Páginas (paginas, irPara, passar, botoesNav, ladoNav, medirTapa, aoParar)",
-   "aceitacao": "aceite, a confirmar em aparelho (iPhone com Safari)",
-   "evidencia_18dez": "Playwright com as bibliotecas locais, história viva em todos os testes. Teclado e botões: todas as paragens certas, para baixo e para cima (1440x900 seta, PageDown, Espaço e botões claro e escuro 18 de 18; 1920x1200 14; 2560x1440 12; 1024x768 18; 768x1024 18; 844x390 12; 390x844 12; 390x664 22). Toque (iPhone 13 390x664 e Pixel 7 412x839, toques reais e inércia simulada): 0 px contra o dedo com o dedo no ecrã; recuo de 2 a 4 px ao largar já não desfaz o gesto; inércia de 500, 700 e 1250 px acaba numa só página no sentido do gesto; um toque a meio de um salto acaba na página para onde ia. Botões sem tocar em texto, fichas, pontos, aviso, marcador, Pedir apresentação nem rodapé em 17 tamanhos de 320x568 a 3440x1440 (escondidos nos passos 4 e 5 a 320x568 e no passo 2 a 375x548). Revisão da mesma data (scripts no scratchpad, pasta topo/fix): clique real em Pedir apresentação por baixo da caixa do nav a 1440x900 chega à ligação (antes ficava no nav); 8 cliques rápidos no seguinte a partir do passo 3 param em Chave na mão (antes iam ao fundo); arrasto a começar num botão a 390x664 não mexe na página com o dedo no ecrã e segue o sentido do gesto (avançar 20, 30 e 45 % de página: 1328 para 1992 dentro e fora do botão); toque para parar a inércia segue o gesto (iPhone 13: 1328 para 1992 e 1992 para 1328; Pixel 7: 1678 para 2517); subir 200 e descer 60 antes de largar volta a 1328; botão direito sem pointerup: a roda volta a encaixar (1800 para 2700 e 3600); cartões abertos sem botão por cima em 12 tamanhos; 320x568 passo 4: foco no título t-sol; teclado e botões de novo em 12 percursos (1440x900 seta, PageDown, Espaço e botões escuro; 1920x1200; 2560x1440; 1024x768 escuro; 768x1024; 844x390; 390x844 escuro; 390x664; 320x568), com as mesmas paragens de antes da revisão.",
-   "captura_18dez": "scripts toque.js, pag.js, rapido.js, tapa.js e outros.js no scratchpad desta ronda; revisão: t4, t9, t11, t12, t13, t15, t18, t19, t21, t22, t23, pag.js, roda.js, toque.js, linhas.js e largura.js",
-   "falta": "iPhone real: inércia nativa do Safari e barra do navegador",
-   "alteracao_18dez_tarde": "Sem \"Custos por casa.\", as páginas depois da história são Chave na mão, Parceiros e o fecho. Teclado e botões percorridos nos dois sentidos de novo (ver HANDOFF.md).",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: sete passos e a história com 750svh. Paragens a 1440 x 900: 0, 900, 1800, 2700, 4050, 4950, 5850, 6750 (Chave na mão), 7072 (Parceiros), 7568 (fundo); a 390 x 844: 0, 844, 1688, 2532, 3798, 4642, 5486, 6330, 6798, 7397, 7995; a 390 x 664: 0, 664, 1328, 1992, 2988, 3652, 4316, 4980, 5444, 5951, 6457, 6816. Teclado (seta, PageDown, Espaço) e botões nos dois sentidos em 10 tamanhos, de 320 x 568 a 1920 x 1200: paragens certas, anúncio \"Plataforma incluída.\" no passo 4, nenhum botão a tocar em texto nem no ecrã, sem erros.",
-   "alteracao_19dez_alinhamentos": "Setas no ecrã largo centradas no eixo da página e no mesmo lugar em todos os passos, com o fundo a 16 px (antes, 8vw para o lado do texto: na capa a 1920 px em x = 834, a saltar de lado de passo para passo); na capa só a seta para baixo, no seu lugar do par. Nos ecrãs baixos ao largo (telemóvel deitado, até 560 px de altura), dentro da coluna de texto do passo, no canto de baixo do lado do edifício, alinhadas com a borda da coluna (844 x 390: 269 a 373 e 471 a 575), porque aí o edifício e a planta chegam ao fundo junto ao eixo; a 667 x 375 e 740 x 360 a seta de trás some no passo 3 (a legenda chega a ela). No telemóvel ao alto, nos cantos de baixo, na margem (16 px; antes 12). Paginação nos dois sentidos sem mudanças (ver HANDOFF.md). No passo 2, só onde a relva da vista de cima chegaria às setas, as margens da câmara e as bordas da relva recolhem-se por igual em cima e em baixo o que falta para ela acabar 16 px antes delas (folgaSetas, segunda revisão de 19 dez 2026; a primeira guardava sempre 64 px por baixo e tirava a planta do eixo do texto): a planta fica onde estava a 1440 x 900, 1024 x 768 e nos tablets e encolhe 12,5 % a 1280 x 720 e 4,6 % a 1920 x 1080, com o desenho a -7 a -12,5 px do centro do texto."
+   "falta": "encaixe inverso lento (3,5 a 6,5 s) e etiquetas soltas vistos só em SwiftShader: confirmar em aparelho"
   },
   {
    "id": "L-redimensionar",
@@ -2433,9 +2241,7 @@
    "aceitacao": "aceite",
    "ativo_v3": "gsap.matchMedia troca entre motor vivo e quadros fixos",
    "evidencia_v3": "em y 2700: movimento reduzido ligado a meio passa a data-state fallback e desligado volta a ready, sempre em scroll 2700 e passo 3; sem erros",
-   "captura_v3": "page.emulateMedia({reducedMotion}) a meio da visita (o captura.js fixa a preferência à entrada)",
-   "alteracao_18dez_tarde": "Texto fantasma (pedido do cliente de 18 dez 2026: \"quando fazemos scroll back, ainda fica texto sobreposto do scroll antigo\"): ligar e desligar o movimento reduzido deixava vivo o guião anterior (a limpeza do gsap.matchMedia não matava a linha de tempo criada depois, em arrancar), e dois ou três guiões escreviam nos mesmos textos; na versão parada os textos dos passos 0 a 2 ficavam a opacidade 0. Agora a limpeza mata o guião e o seu ScrollTrigger, e a opacidade e a subida de cada texto saem só da posição na linha de tempo (legendas(t) no onUpdate do guião). Teste em Playwright com as bibliotecas locais (teclado, botões, roda, saltos, toque real, inversões e esta alternância): 0 falhas, um só gatilho vivo depois de cada volta.",
-   "alteracao_18dez_plataforma": "Passo \"Plataforma incluída.\" (pedido do cliente de 18 dez 2026) entrou como passo 4: na versão parada o ecrã volta à figura do passo (sem estilos do guião) e, de volta à história, passa outra vez para a camada do palco; duas voltas sem recarregar, sem erros, com o ecrã aberto e completo no passo 4 depois de cada volta."
+   "captura_v3": "page.emulateMedia({reducedMotion}) a meio da visita (o captura.js fixa a preferência à entrada)"
   },
   {
    "id": "L-carga-lenta",
@@ -2877,6 +2683,5 @@
    "evidencia_v3": "secções capturadas sem erros",
    "captura_v3": "captura.js ../../docs index.html /tmp/v3 portatil none \"ver:#t-como,ver:#t-custos,ver:.fecho,ver:footer\"; render.js ../../docs plataforma.html /tmp/v3 1440 900 admin \"edificio,energia,fundo,alertas,manutencao,comunicacoes,fracoes,agente,relatorios\""
   }
- ],
- "atualizado_19dez_alinhamentos": "19 dez 2026: espaçamentos e alinhamentos da landing (pedido do cliente de 18 dez 2026, \"tem atenção aos espaçamentos e alinhamentos\"), medidos antes e depois em 14 janelas, claro e escuro. Ver HANDOFF.md, Espaçamentos e alinhamentos."
+ ]
 }

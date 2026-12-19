@@ -14,8 +14,6 @@
 // Captura a deviceScaleFactor 1: a tela tem exatamente a largura do escalão, sem ampliar.
 // Qualidade 73: as fiadas desenhadas na rede custam bytes; com 73 os 44 cartazes ficam abaixo de 2 000 000 bytes (com 75, perto de 2,04 MB).
 // uso: node tools/preview/cartazes.js [docsDir] [saida] [larguras, por omissão 1600,1280,720] [qualidade WebP, por omissão 73]
-// O passo Plataforma incluída (a figura .vista[data-ecra]) é um ecrã em HTML, sem cartaz: fica de fora. Os nomes dos ficheiros são os de
-// antes desse passo (a mesma regra de nomeCartaz() na página): passo-4 e passo-5 são a energia e os blocos, nos passos 5 e 6.
 // requer: playwright (chromium) e python3 com Pillow
 const {chromium} = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os'), {execFileSync} = require('child_process');
@@ -26,14 +24,13 @@ const QUAL = +(process.argv[5] || 73);
 const VEND = path.join(__dirname, 'vendor');
 const FOLGA = 0.02;
 const TIPOS = {'.woff2': 'font/woff2', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml'};
-const VISTAS = '.vista:not([data-ecra])';
 
 // Espera pelos quadros desenhados em WebGL na largura pedida (todos, ou só os estados indicados)
 function quadrosProntos(p, L, estados) {
-  return p.waitForFunction(([L, estados, VISTAS]) => {
-    const figs = [...document.querySelectorAll(VISTAS)].filter(f => !estados || estados.includes(+f.dataset.estado));
+  return p.waitForFunction(([L, estados]) => {
+    const figs = [...document.querySelectorAll('.vista')].filter(f => !estados || estados.includes(+f.dataset.estado));
     return figs.length && figs.every(f => { const c = f.querySelector('canvas, img[data-gl]'); return f.hasAttribute('data-pronto') && c && (!L || (c.naturalWidth || c.width) === L); });
-  }, [L || 0, estados || null, VISTAS], {timeout: 180000});
+  }, [L || 0, estados || null], {timeout: 180000});
 }
 async function pagina(b, largura, tom, opc = {}) {
   const p = await b.newPage({viewport: {width: largura, height: 1000}, deviceScaleFactor: 1, reducedMotion: 'reduce', colorScheme: tom === 'escuro' ? 'dark' : 'light'});
@@ -75,7 +72,7 @@ const LER = `window.__lerQuadro = function (c) {
 // Ajusta a janela até as figuras terem a largura pedida (a do escalão) e espera que a página volte a desenhar os quadros nela
 async function larguraFiguras(p, alvo, estados) {
   for (let i = 0; i < 6; i++) {
-    const w = await p.evaluate(V => Math.round(document.querySelector(V).getBoundingClientRect().width), VISTAS);
+    const w = await p.evaluate(() => Math.round(document.querySelector('.vista').getBoundingClientRect().width));
     if (w === alvo) { await quadrosProntos(p, alvo, estados); return true; }
     const v = p.viewportSize();
     await p.setViewportSize({width: Math.max(320, Math.round(v.width + (alvo - w) * (v.width > 899 ? 12 / 7 : 1))), height: 1000});
@@ -108,13 +105,11 @@ function gravar(dataURL, nome, tmp, recorte) {
   for (const L of LARG) {
     const {p, erros: e} = await pagina(b, Math.round(128 + L * 12 / 7), tom);
     if (!await larguraFiguras(p, L)) throw new Error('figuras sem a largura ' + L);
-    const q = await p.evaluate(V => {
-      const e = document.querySelector('.vista[data-ecra]'), ke = e ? +e.dataset.estado : Infinity;
-      return {ke,
-        telas: [...document.querySelectorAll(V)].map(f => [+f.dataset.estado].concat(window.__lerQuadro(f.querySelector('canvas, img[data-gl]')))),
-        planta: (document.querySelector('.vista .planta') || {style: {}}).style.cssText};
-    }, VISTAS);
-    for (const [k, w, h, d] of q.telas) { const n = 'passo-' + (k > q.ke ? k - 1 : k) + suf + '-' + L; feitos.push([n, w + 'x' + h, gravar(d, n, tmp)]); }
+    const q = await p.evaluate(() => ({
+      telas: [...document.querySelectorAll('.vista')].map(f => [+f.dataset.estado].concat(window.__lerQuadro(f.querySelector('canvas, img[data-gl]')))),
+      planta: (document.querySelector('.vista .planta') || {style: {}}).style.cssText
+    }));
+    for (const [k, w, h, d] of q.telas) { const n = 'passo-' + k + suf + '-' + L; feitos.push([n, w + 'x' + h, gravar(d, n, tmp)]); }
     console.log('planta ' + tom + ' ' + L + ': ' + q.planta);
     if (!suf && !estilo) estilo = q.planta;
     erros = erros.concat(e);
