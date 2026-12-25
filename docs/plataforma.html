@@ -422,6 +422,7 @@ main>.sim{display:block}
 .menu-btn{display:none}
 .side.open{display:none}
 .top{padding:0 16px;height:56px}
+.top .tbtn{margin-right:0}
 html{scroll-padding-top:72px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 .bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
@@ -458,6 +459,8 @@ h1{font-size:28px}
 .tbl:not(.keep) tr{padding:8px 0;border-bottom:1px solid var(--line)}
 .tbl:not(.keep) tr:first-child{border-top:1px solid var(--line-strong)}
 .tbl:not(.keep) td{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:baseline;height:auto;min-height:32px;padding:4px 0;border:0;text-align:left}
+/* As linhas de pormenor ficam na coluna do valor, e não na das etiquetas */
+.tbl:not(.keep) td:not(:has(>.tbtn))>.sub{grid-column:2;margin-top:-8px}
 .tbl:not(.keep) td::before{content:attr(data-label);font-size:14px;font-weight:600;color:var(--muted)}
 .tbl:not(.keep) td[colspan]{display:block;padding:16px 0}
 .tbl:not(.keep) td[colspan]::before{content:none}
