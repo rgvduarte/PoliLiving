@@ -56,7 +56,8 @@
 /* Régua e botões nos cantos de baixo, à altura da navegação da página */
 .vp-pe{position:absolute;left:max(12px,.35 * var(--mar));bottom:calc(.8 * var(--mar));display:flex;flex-direction:column;gap:.4em;font-size:.84em;line-height:1.2;pointer-events:none}
 .vp-visor[data-ampliado] .vp-pe{margin:-.5em;padding:.5em;background:var(--surface)}
-.vp-visor[data-pilha] .vp-pe span{width:min-content}
+.vp-visor:is([data-pilha],[data-justo]) .vp-pe span{width:min-content}
+.vp-visor[data-justo] .vp-regua span{white-space:nowrap}
 .vp-regua{color:var(--ink)}
 .vp-regua i{position:relative;display:block;height:.42em;margin-top:.25em;border:1px solid var(--ink);background:var(--ink)}
 .vp-regua i::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--surface)}

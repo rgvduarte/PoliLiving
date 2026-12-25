@@ -1,0 +1,49 @@
+/* Diagrama do prazo. As cores e a letra são os tokens da página (:root); os valores depois da vírgula só servem se a folha for usada sozinha.
+   As medidas (--f letra, --linha altura de uma fase, --barra, --pe, --topo, --eixo) são postas por diagrama-prazo.js conforme o espaço que lhe dão */
+.dprazo{position:relative;width:100%;height:100%;color:var(--ink,#141414);font-family:var(--font-sans,"Aileron","Helvetica Neue",Arial,sans-serif);font-size:var(--f,16px);line-height:1.2;font-variant-numeric:tabular-nums lining-nums;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.dprazo *{box-sizing:border-box}
+.dprazo-campo{position:absolute;left:0;right:0;top:50%;height:var(--alto,100%);transform:translateY(-50%)}
+
+/* A janela de entrega: um campo de cor lisa atrás das barras, do princípio do mês 6 ao fim */
+.dprazo-entrega{position:absolute;top:0;bottom:var(--eixo);background:var(--concrete-100,#f1efeb)}
+.dprazo-entrega span{position:absolute;top:var(--topo);left:.6em;color:var(--muted,#6a6866);white-space:nowrap;transition:color 300ms linear}
+.dprazo-entrega.v span{color:var(--ink,#141414)}
+
+/* O eixo: uma linha e um traço por mês */
+.dprazo-eixo{position:absolute;left:0;right:0;bottom:0;height:var(--eixo);border-top:1px solid var(--ink,#141414);color:var(--muted,#6a6866)}
+.dprazo-eixo i{position:absolute;top:0;width:1px;height:.35em;background:var(--ink,#141414)}
+.dprazo-eixo i:first-of-type{left:0}
+.dprazo-eixo i:last-of-type{margin-left:-1px}
+.dprazo-eixo b{position:absolute;bottom:0;font-weight:400;white-space:nowrap;transform:translateX(-50%);transition:color 300ms linear}
+.dprazo-eixo b.p{transform:none}
+.dprazo-eixo b.u{transform:translateX(-100%)}
+.dprazo-eixo b.v{color:var(--ink,#141414)}
+
+/* Cada fase é um botão: o nome em cima, a barra em baixo. O botão ocupa a linha inteira, que tem sempre 44 px ou mais.
+   O cursor do filme passa por cima das barras e por trás dos nomes */
+.dprazo-fases{position:absolute;inset:0 0 var(--eixo);margin:0;padding:0;list-style:none}
+.dprazo-fases li{position:absolute;height:var(--linha);margin:0;padding:0}
+.dprazo-fase{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.dprazo-fase span{position:absolute;z-index:2;bottom:calc(var(--barra) + var(--pe) + .22em);font-weight:600;letter-spacing:-.005em;white-space:nowrap;transition:color 200ms linear}
+.dprazo-fase i{position:absolute;bottom:var(--pe);height:var(--barra);overflow:hidden;background:var(--concrete-300,#d8d5cf);transition:background-color 200ms linear}
+.dprazo-fase i::after{content:"";position:absolute;inset:0;background:var(--ink,#141414);transform:scaleX(var(--cheia,1));transform-origin:0 50%;transition:background-color 200ms linear}
+/* Durante o filme, o nome de uma fase que ainda não começou fica mais claro */
+.dprazo-fase.falta span{color:var(--muted,#6a6866)}
+/* Com uma fase escolhida, as outras recuam para o tom do betão */
+.dprazo.com-escolha .dprazo-fase:not([aria-pressed="true"]) span{color:var(--muted,#6a6866)}
+.dprazo.com-escolha .dprazo-fase i::after{background:#8c8882}
+.dprazo .dprazo-fase[aria-pressed="true"] i::after{background:var(--orange,#cd500e)}
+.dprazo-fase:focus{outline:none}
+.dprazo-fase:focus-visible i{outline:2px solid var(--orange-text,#b4460c);outline-offset:3px;overflow:visible}
+@media (hover:hover) and (pointer:fine){
+  .dprazo-fase:hover span{color:var(--orange-text,#b4460c)!important}
+}
+
+/* O cursor do filme: uma linha a toda a altura e o quadrado da marca no eixo */
+.dprazo-cursor{position:absolute;z-index:1;left:0;top:0;bottom:var(--eixo);width:0;opacity:0;pointer-events:none;transition:opacity 400ms linear}
+.dprazo-cursor.v{opacity:1;transition-duration:120ms}
+.dprazo-cursor::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--orange,#cd500e)}
+.dprazo-cursor::after{content:"";position:absolute;left:-.3em;bottom:-.3em;width:.6em;height:.6em;background:var(--orange,#cd500e)}
+.dprazo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dprazo.calmo *,.dprazo.calmo *::after{transition:none!important}
+@media (prefers-reduced-motion:reduce){.dprazo *,.dprazo *::after{transition:none!important}}

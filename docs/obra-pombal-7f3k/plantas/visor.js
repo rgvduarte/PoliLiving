@@ -62,7 +62,7 @@
     }
 
     /* ---------- Estado ---------- */
-    var W = 0, H = 0, b = 16, M = [16, 16], bot = 44, pilha = false, cotado = false, folha = null, casa = null, cam = null, meta = null, inteira = null, kMax = 400, passoAnim = 0, rotulos = [], cotas = [], listaAlvos = [], medidor = document.createElement('canvas').getContext('2d'), vivo = true, larguras = {};
+    var W = 0, H = 0, b = 16, M = [16, 16], bot = 44, canto = 0, pilha = false, cotado = false, folha = null, casa = null, cam = null, meta = null, inteira = null, kMax = 400, passoAnim = 0, rotulos = [], cotas = [], listaAlvos = [], medidor = document.createElement('canvas').getContext('2d'), vivo = true, larguras = {};
     function ampliado() { return !!(inteira && meta && meta.k > inteira.k * 1.02); }
 
     /* ---------- Câmara: k em píxeis por metro, x e z o ponto do edifício no centro do palco ---------- */
@@ -286,7 +286,7 @@
       });
       listaAlvos.forEach(function (a) { var s = a.e.style; s.transform = 'translate(' + X(a.c[0]).toFixed(1) + 'px,' + Z(a.c[1]).toFixed(1) + 'px)'; s.width = ((a.c[2] - a.c[0]) * k).toFixed(1) + 'px'; s.height = ((a.c[3] - a.c[1]) * k).toFixed(1) + 'px'; });
       /* Régua: o comprimento redondo que melhor enche o canto */
-      var m = [.5, 1, 2, 5].filter(function (v) { return v * k <= (pilha ? M[0] + bot : Math.min(W * .3, b * 7)); }).pop() || .5;
+      var m = [.5, 1, 2, 5].filter(function (v) { return v * k <= canto; }).pop() || .5;
       regua.style.width = (m * k).toFixed(1) + 'px';
       if (regua.m !== m) { regua.m = m; regua.firstChild.textContent = String(m).replace('.', ',') + '\u00a0m'; }
       mob.hidden = !!piso && !casa;
@@ -309,6 +309,10 @@
       raiz.toggleAttribute('data-cart', cartucho);
       pilha = aoLado(piso).k > acima(piso).k;
       raiz.toggleAttribute('data-pilha', pilha);
+      /* O que sobra no canto da régua ao lado dos botões, já a contar com "Ver tudo". Se a nota não couber numa linha, fica em duas */
+      canto = palco.clientWidth - parseFloat(getComputedStyle(pe).left) - M[0] - zoom.offsetWidth - .8 * b;
+      raiz.toggleAttribute('data-justo', largura(NOTA_MOB, 400, .84 * b) + 2 > canto);
+      canto = pilha ? M[0] + bot : Math.min(W * .3, b * 7, canto);
       caberCartucho();
       kMax = Math.max(W, H) / 2.6;
       if (!folha) return;
