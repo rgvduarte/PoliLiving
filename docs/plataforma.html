@@ -608,8 +608,9 @@ const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
 const AREA = {T1: 66, T2: 87};
 const units = [];
 for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
-  const id = `${f}.${q + 1}`, tipo = q % 2 === 0 ? 'T2' : 'T1';
-  const rooms = ROOMS.filter(r => tipo === 'T2' || r !== 'Quarto 2').map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null}));
+  /* No piso 0 a casa da frente ao lado da entrada (0.3) é um T1, como no projeto: 9 T1 e 7 T2 no edifício. Os valores sorteiam-se pela posição, para as outras casas não mudarem */
+  const id = `${f}.${q + 1}`, ladoT2 = q % 2 === 0, tipo = ladoT2 && !(f === 0 && q === 2) ? 'T2' : 'T1';
+  const rooms = ROOMS.filter(r => ladoT2 || r !== 'Quarto 2').map(r => ({r, t: 19.5 + rnd() * 2.5, h: (r === 'Banho' ? 58 : 46) + rnd() * 12, co2: r.startsWith('Quarto') ? 620 + rnd() * 380 : null})).filter(x => tipo === 'T2' || x.r !== 'Quarto 2');
   units.push({id, f, q, tipo, area: AREA[tipo], rooms, occ: 0.6 + rnd() * 0.75, kwh: 150 + rnd() * 110, vmc: 40 + Math.round(rnd() * 50), occupied: true, since: `${MESC[Math.floor(rnd() * 6)]} 2026`, access: []});
 }
 const AREA_T = units.reduce((a, u) => a + u.area, 0);
@@ -1021,7 +1022,7 @@ function spark() {
    x ao longo das fachadas com varandas (T1 em x < 0, T2 em x > 0), z positivo para a frente da entrada, y para cima. */
 const GEO = window.POLI_GEO || null;
 /* Fração do projeto que cada unidade ocupa: q par é T2 (x > 0), ímpar é T1; q 0 e 1 no tardoz, 2 e 3 na frente.
-   No piso 0 a fração da frente do lado T2 é a desenhada mais pequena; o rótulo T2 fica até o cliente confirmar a tipologia. */
+   No piso 0 a fração da frente do lado T2 é a desenhada mais pequena, um T1 (decisão do cliente de 25 dez 2026); o id da geometria mantém-se pelo lado. */
 const fracId = u => `${u.q % 2 === 0 ? 'T2' : 'T1'}-${u.q < 2 ? 'tras' : 'frente'}`;
 const fracOf = u => GEO.fracoes(u.f).find(f => f.id === fracId(u));
 const bbox = p => { const xs = p.map(q => q[0]), zs = p.map(q => q[1]); return {x: [Math.min(...xs), Math.max(...xs)], z: [Math.min(...zs), Math.max(...zs)]}; };

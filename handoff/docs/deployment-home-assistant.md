@@ -2,7 +2,7 @@
 
 3 de dezembro de 2026; secções 1, 2, 5, 6, 7, 8 e 10 revistas a 6 de dezembro de 2026 para o novo modelo de proteção de dados (decisão do cliente). Versão de referência: Home Assistant 2026.11 em Home Assistant OS; tudo o que aqui se descreve existe desde 2026.10. Em versões anteriores, "Ferramentas" chamava-se "Ferramentas de programador" (até 2026.8) e as "Apps" "add-ons" (até 2026.2).
 
-Este guia liga cada vista da plataforma simulada (`docs/plataforma.html`) a uma configuração real para o edifício de Pombal: 16 frações, quatro por piso, pisos 0 a 3, dois T1 e dois T2 por piso, cerca de 38 kWp na cobertura.
+Este guia liga cada vista da plataforma simulada (`docs/plataforma.html`) a uma configuração real para o edifício de Pombal: 16 frações, quatro por piso, pisos 0 a 3, dois T1 e dois T2 no piso tipo e três T1 e um T2 no piso 0, cerca de 38 kWp na cobertura.
 
 ## 1. Arquitetura
 
@@ -21,9 +21,10 @@ Criar quatro pisos ("Piso 0" a "Piso 3") e uma área por fração ("Fração 0.1
 
 | Tipo | Frações | Área útil | Permilagem por fração |
 | --- | --- | --- | --- |
-| T1 | 8 | 65 m² | 53,45 ‰ |
-| T2 | 8 | 87 m² | 71,55 ‰ |
-| Piso | 4 | 304 m² | 250 ‰ |
+| T1 | 9 | 65 m² | 54,44 ‰ |
+| T2 | 7 | 87 m² | 72,86 ‰ |
+| Piso 0 | 4 | 282 m² | 236,18 ‰ |
+| Piso 1, 2 ou 3 | 4 | 304 m² | 254,61 ‰ |
 
 Até existir a constituição da propriedade horizontal, a permilagem é a proporção da área útil.
 

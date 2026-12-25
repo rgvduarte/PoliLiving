@@ -863,7 +863,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
   if (!window.POLI_GEO || typeof POLI_GEO.caixas !== 'function') { semGeometria(); return; }
 
   /* Edifício: as caixas da geometria mestre (geometria.js, lida do projeto de arquitetura): piso 0 e três pisos,
-     dezasseis frações (oito T1 e oito T2) e a cobertura. Metros; x ao longo das fachadas com varandas (T1 em x negativo),
+     dezasseis frações (nove T1 e sete T2) e a cobertura. Metros; x ao longo das fachadas com varandas (T1 em x negativo),
      z positivo para a frente da entrada, y para cima. O aspeto (materiais, luz, chão e corte) vem de materiais.js.
      Na landing cada peça guarda a altura local do seu piso: y local = y do projeto - baseLaje(f), isto é, a contar da face
      inferior da laje que a suporta (base). O piso f assenta em base(f, ex) = f * (PE + ex * GAP); montado, y da landing = y do projeto + LJ.
