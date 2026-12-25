@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Assim se constrói. PoliLiving</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Aileron";src:url(../fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url(../fonts/Aileron-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url(../fonts/Aileron-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* Os tokens são os da landing, só no tema claro: numa sala, texto escuro em fundo branco lê-se melhor num projetor fraco e não depende
+   do tema do portátil. --u é 1% da largura de um ecrã 16:9: os tamanhos crescem com o ecrã, para se lerem à mesma distância em 1024 e em 2560.
+   Notas e rótulos nunca descem de 1,4% da largura: é o que se lê no fundo de uma sala */
+:root{
+  color-scheme:light;
+  --surface:#ffffff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;
+  --ink:#141414;--steel:#4c4b4b;
+  --orange:#cd500e;--orange-text:#b4460c;
+  --line:rgba(20,20,20,.12);--line-strong:#141414;--draft:rgba(20,20,20,.55);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
+  --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --alt:100vh;
+  --u:min(1vw,1.7778vh);
+  --margem:clamp(24px,2.5 * var(--u),72px);
+  --fs-titulo:clamp(28px,2.9 * var(--u),84px);
+  --fs-texto:clamp(19px,1.75 * var(--u),50px);
+  --fs-nota:clamp(18px,1.6 * var(--u),46px);
+  --fs-ponto:clamp(18px,1.6 * var(--u),46px);
+  --fs-valor:clamp(38px,4.4 * var(--u),128px);
+  --bot:clamp(48px,3 * var(--u),84px);
+}
+@supports (height:1dvh){:root{--alt:100dvh}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--steel);font-family:var(--font-sans);font-size:17px;line-height:1.45;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ol{margin:0;padding:0}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange-text);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.palco{position:fixed;inset:0 0 auto;height:var(--alt);overflow:hidden;background:var(--surface);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.palco.quieto,.palco.quieto *{cursor:none}
+
+/* A imagem. Cada capítulo é um plano com a proporção do ficheiro; o quadro recorta e o plano desliza lá dentro. Os pontos vivem no plano,
+   em percentagem, por isso ficam sempre em cima do material, seja qual for o recorte */
+.quadro{position:absolute;top:0;left:0;right:0;height:min(100%,56.25vw);overflow:hidden;background:var(--concrete-100)}
+.inteira .quadro{background:var(--surface)}
+.plano{position:absolute;left:0;top:0;background:center/cover no-repeat;transition:transform 500ms var(--ease)}
+.plano img,.plano video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0}
+.plano img{transition:opacity 600ms ease-in-out}
+.plano.seco img{transition:none}
+.plano img.v,.plano video.v{opacity:1}
+/* O clip entra a dissolver: invisível onde começa na imagem anterior, suave onde muda de cena */
+.plano video{transition:opacity 250ms linear}
+.plano video.sai{opacity:0;transition:opacity 200ms linear}
+
+/* Logótipo: o da landing, sobre papel, no canto */
+.selo{position:absolute;z-index:4;top:0;left:0;padding:0 clamp(16px,1.4 * var(--u),40px) 0 max(var(--margem),env(safe-area-inset-left));background:var(--surface);pointer-events:none}
+.marca{display:inline-block;padding:var(--space-3) 0;font-size:clamp(20px,1.3 * var(--u),36px);line-height:1;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca b{font-weight:700}
+.marca span{font-weight:400}
+
+/* A legenda: uma faixa de papel no fundo. Sai de cena enquanto a construção corre e volta a subir na imagem final. Num projetor 4:3 cabe
+   por baixo da imagem inteira e não sai (.fixa) */
+.faixa{position:absolute;z-index:2;left:0;right:0;bottom:0;min-height:max(9.6 * var(--u),calc(var(--alt) - 56.25vw));padding:clamp(18px,1.6 * var(--u),44px) calc(var(--comandos,240px) + var(--margem)) clamp(18px,1.6 * var(--u),44px) max(var(--margem),env(safe-area-inset-left));background:var(--surface);border-top:1px solid var(--line);transition:transform 500ms var(--ease),visibility 0s}
+.a-tocar:not(.fixa) .faixa{transform:translateY(100%);visibility:hidden;transition:transform 350ms ease-in,visibility 0s 350ms}
+.texto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:clamp(24px,3 * var(--u),88px)}
+.texto.novo{animation:entra 250ms ease-out}
+@keyframes entra{from{opacity:0}}
+h2{color:var(--ink);font-size:var(--fs-titulo);font-weight:600;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.frase{font-size:var(--fs-texto);line-height:1.4;text-wrap:pretty}
+.frase b{display:block;color:var(--ink);font-weight:600}
+.inteiro{display:inline-block} /* no preço, a linha parte entre frases e não a meio de uma */
+.nota{margin-top:.5em;font-size:var(--fs-nota);line-height:1.35}
+
+/* Preço: três valores lado a lado, o primeiro é o título */
+.valores{display:contents}
+.valor{display:block;color:var(--ink);font-size:var(--fs-valor);font-weight:600;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.valor + span{display:block;margin-top:.35em;color:var(--ink);font-size:var(--fs-texto);font-weight:400;line-height:1.3;letter-spacing:0;text-wrap:balance}
+/* A classe preco fica no palco: ao alto a imagem também cede altura */
+.preco .texto{grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:clamp(16px,1.5 * var(--u),40px)}
+.preco .corpo{grid-column:1/-1}
+.preco .faixa{padding-right:var(--margem)}
+.preco .corpo{padding-right:var(--comandos,240px)}
+.preco .nota{font-size:max(var(--fs-nota),.86 * var(--fs-texto));text-wrap:balance}
+
+/* Num ecrã largo o preço fica numa coluna: o edifício vê-se inteiro, com céu por cima, e o logótipo não o tapa */
+@media (min-aspect-ratio:3/2) and (max-aspect-ratio:1999/1000) and (min-height:500px){
+  .preco{--col:clamp(330px,33vw,1100px)}
+  .preco .faixa{top:0;right:auto;width:var(--col);min-height:0;padding:clamp(76px,7 * var(--u),190px) var(--margem) var(--margem) max(var(--margem),env(safe-area-inset-left));border:0;overflow-y:auto}
+  .a-tocar.preco:not(.fixa) .faixa{transform:translateX(-100%)}
+  .preco .texto{display:block}
+  .preco .valores p{margin-top:clamp(20px,2.3 * var(--u),60px)}
+  .preco .corpo{margin-top:clamp(28px,3.2 * var(--u),80px);padding-right:0}
+}
+
+/* Pontos: quadrado laranja e rótulo sobre papel, como na landing */
+.pontos{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 200ms var(--ease)}
+.plano.final .pontos{opacity:1;visibility:visible;transition-delay:250ms}
+.ponto{position:absolute;width:0;height:0}
+.ponto-b{position:absolute;left:-22px;top:-22px;display:flex;align-items:center;min-width:44px;height:44px;margin:0;padding:0 0 0 calc(22px - .36em);border:0;background:none;color:var(--ink);font-size:var(--fs-ponto);font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.ponto-q{flex:none;width:.72em;height:.72em;background:var(--orange);outline:2px solid var(--surface)}
+.ponto-l{margin-left:.45em;padding:.3em .6em;background:var(--surface)}
+.ponto.inv .ponto-b{left:auto;right:-22px;flex-direction:row-reverse;padding:0 calc(22px - .36em) 0 0}
+.ponto.inv .ponto-l{margin:0 .45em 0 0}
+.ponto.so .ponto-l{display:none}
+.ponto.so .ponto-b:is(:hover,:focus-visible,[aria-expanded="true"]) .ponto-l{display:block}
+.ponto:is(:hover,:focus-within,.aberto){z-index:3}
+.ponto-b[aria-expanded="true"] .ponto-l{color:var(--orange-text)}
+.cartao{position:absolute;z-index:4;width:max-content;max-width:min(17em,80vw);padding:.7em .9em;border:1px solid var(--line-strong);background:var(--surface);color:var(--steel);font-size:var(--fs-ponto);line-height:1.35;text-wrap:pretty}
+.cartao b{display:block;margin-bottom:.15em;color:var(--ink);font-weight:600;line-height:1.25}
+
+/* Fichas: os mesmos pontos em pílulas, no telemóvel e onde o recorte deixa um ponto de fora */
+.fichas{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
+.ficha{display:inline-flex;flex:none;align-items:center;gap:var(--space-2);min-height:44px;margin:0;padding:0 var(--space-4);border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:var(--fs-nota);font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.ficha::before{content:"";flex:none;width:12px;height:12px;background:var(--orange)}
+.ficha:focus-visible{outline-offset:1px}
+.ficha[aria-expanded="true"]{color:var(--orange-text);border-color:var(--orange-text)}
+
+/* Comandos: sempre no mesmo canto */
+.comandos{position:absolute;z-index:5;right:0;bottom:0;display:flex;align-items:center;gap:var(--space-1);padding:clamp(8px,.7 * var(--u),20px) max(calc(var(--margem) - 14px),env(safe-area-inset-right)) max(clamp(8px,.7 * var(--u),20px),env(safe-area-inset-bottom)) clamp(8px,.9 * var(--u),24px);background:var(--surface)}
+.pag,.abre{display:inline-flex;align-items:center;justify-content:center;height:var(--bot);margin:0;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pag{width:var(--bot)}
+.pag svg{display:block;width:42%;height:42%}
+.pag[aria-disabled="true"]{opacity:.3;cursor:default}
+.abre{min-width:calc(4.6em + 32px);justify-content:flex-end;padding:0 var(--space-4);font-size:clamp(16px,1.1 * var(--u),30px);font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+
+/* Ecrã apagado: tecla B ou ponto, como nos comandos de apresentação */
+.escuro{position:fixed;z-index:9;inset:0;background:#000;cursor:none}
+
+/* Índice */
+.indice{width:min(1180px,100vw - 2 * var(--space-4));max-width:none;max-height:calc(var(--alt) - 2 * var(--space-4));margin:auto;padding:0;border:1px solid var(--line-strong);border-radius:0;background:var(--surface);color:var(--ink);overscroll-behavior:contain;scroll-padding-block:76px var(--space-4)}
+.indice::backdrop{background:var(--draft)}
+.indice-topo{position:sticky;top:0;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-6);background:var(--surface);border-bottom:1px solid var(--line)}
+.indice-topo h2{flex:1;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.pilula{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:0 var(--space-6);border:1px solid var(--line-strong);border-radius:999px;background:none;color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer}
+@media (pointer:coarse){.tecla{display:none}}
+.indice ol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,auto);grid-auto-flow:column;column-gap:var(--space-8);padding:var(--space-3) var(--space-4) var(--space-6);list-style:none}
+.indice a{display:flex;align-items:center;gap:var(--space-4);min-height:44px;padding:var(--space-1) var(--space-2);color:var(--ink);font-size:clamp(17px,1.05 * var(--u),24px);line-height:1.25;text-decoration:none;border-bottom:1px solid var(--line)}
+.indice a:focus-visible{outline-offset:-2px}
+.indice a span{flex:none;width:1.6em;color:var(--steel)}
+.indice a[aria-current]{font-weight:700}
+.indice a[aria-current] span{color:var(--orange-text)}
+.aviso{position:absolute;inset:auto var(--space-6) var(--space-6)}
+
+@media (hover:hover) and (pointer:fine){
+  .pag:not([aria-disabled="true"]):hover,.abre:hover,.ponto-b:hover .ponto-l,.ficha:hover,.pilula:hover,.indice a:hover{color:var(--orange-text)}
+  .ficha:hover,.pilula:hover{border-color:var(--orange-text)}
+}
+
+/* Ao alto: a imagem em cima, o texto por baixo */
+@media (max-aspect-ratio:6/5){
+  :root{--margem:clamp(16px,4vw,48px);--q:min(47vh,100vh - 302px);--fs-titulo:clamp(26px,min(7.4vw,4vh),56px);--fs-texto:clamp(17px,min(4.2vw,2.4vh),28px);--fs-nota:clamp(14px,min(3.4vw,1.8vh),22px);--fs-valor:clamp(40px,min(12vw,6.4vh),96px);--fs-ponto:16px;--bot:48px}
+  @supports (height:1dvh){:root{--q:min(47dvh,100dvh - 302px)}}
+  .quadro{height:var(--q)}
+  .faixa,.preco .faixa{top:var(--q);bottom:calc(var(--bot) + 16px + env(safe-area-inset-bottom));min-height:0;padding:var(--space-4) var(--margem) 0;border:0;overflow-y:auto;overscroll-behavior:contain}
+  .comandos{left:0;justify-content:flex-end;padding:var(--space-2) calc(var(--margem) - 14px) max(var(--space-2),env(safe-area-inset-bottom)) calc(var(--margem) - 16px)}
+  .abre{margin-right:auto;justify-content:flex-start}
+  .texto{display:block}
+  .corpo{margin-top:var(--space-2)}
+  .fichas{flex-wrap:nowrap;margin:var(--space-2) calc(-1 * var(--margem)) 0;padding:var(--space-1) var(--margem);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pinch-zoom}
+  .fichas::-webkit-scrollbar{display:none}
+  .ponto-l{display:none!important}
+  .ponto.aberto .ponto-q{outline:4px solid var(--ink)}
+  .preco{--q:41vh}
+  /* Amostras e plantas: a imagem cabe toda, com a altura dela, e as pílulas partem linha no espaço que sobra. .alta tem imagem própria ao alto (4:5) */
+  .inteira{--q:56.25vw}
+  .inteira:not(.alta) .fichas{flex-wrap:wrap;overflow:visible}
+  .alta{--q:min(125vw,100vh - 330px)}
+  @supports (height:1dvh){.alta{--q:min(125vw,100dvh - 330px)}.preco{--q:41dvh}}
+  .preco .texto{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;gap:min(2.4vh,24px) var(--space-4)}
+  .preco h2{grid-column:1/-1}
+  .valores .valor{font-size:calc(.64 * var(--fs-valor))}
+  .valores .valor + span{font-size:var(--fs-nota)}
+  .preco .corpo{margin-top:0;padding-right:0}
+  .valor + span{margin-top:.15em}
+  .indice ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+}
+@media (max-aspect-ratio:6/5) and (max-height:639px){.inteira:not(.alta) .fichas{flex-wrap:nowrap;overflow-x:auto}}
+/* Telemóvel deitado e janelas muito baixas para a largura (um navegador sem ecrã inteiro): o texto ao lado da imagem, que assim fica com
+   a altura toda */
+@media (min-aspect-ratio:2/1),(min-aspect-ratio:1201/1000) and (max-height:499px){
+  :root{--col:30vw;--fs-nota:clamp(18px,1.6 * var(--u),40px);--fs-ponto:var(--fs-nota)}
+  .quadro{left:var(--col);height:100%}
+  .selo{left:var(--col);padding-left:var(--space-4)}
+  .faixa,.preco .faixa{top:0;right:auto;width:var(--col);bottom:calc(var(--bot) + 24px);min-height:0;padding:var(--margem) var(--margem) 0 max(var(--margem),env(safe-area-inset-left));border:0;overflow-y:auto;overscroll-behavior:contain}
+  .comandos{right:auto;left:0;width:var(--col);height:calc(var(--bot) + 24px);justify-content:flex-end;padding:0 var(--space-2) 0 max(calc(var(--margem) - 16px),calc(env(safe-area-inset-left) - 16px))}
+  .abre{margin-right:auto;justify-content:flex-start}
+  .texto,.preco .texto{display:block}
+  .corpo{margin-top:var(--space-3)}
+  .valores p,.preco .corpo{margin-top:var(--space-6)}
+  .preco .corpo{padding-right:0}
+  .valor + span{margin-top:.15em}
+}
+@media (min-aspect-ratio:1201/1000) and (max-height:499px){
+  :root{--margem:20px;--col:42vw;--fs-titulo:clamp(20px,6.4vh,30px);--fs-texto:clamp(15px,4.2vh,19px);--fs-nota:13px;--fs-valor:clamp(28px,8.6vh,40px);--fs-ponto:13px;--bot:44px}
+  .faixa,.preco .faixa{bottom:52px;padding-top:var(--space-4)}
+  .comandos{height:52px}
+  .corpo,.valores p,.preco .corpo{margin-top:var(--space-2)}
+  .cartao{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .plano,.faixa,.a-tocar:not(.fixa) .faixa,.pontos{transition:none}
+  .plano img{transition-duration:150ms}
+  .texto.novo{animation-duration:150ms}
+}
+</style>
+</head>
+<body>
+<main class="palco a-tocar" id="palco">
+  <h1 class="sr">Como se constrói o edifício PoliLiving de Pombal</h1>
+  <p class="sr" id="voz" aria-live="polite"></p>
+  <div class="selo"><span class="marca"><b>Poli</b><span>Living</span></span></div>
+  <div class="quadro" id="quadro"></div>
+  <section class="faixa" id="faixa" aria-labelledby="titulo">
+    <div class="texto" id="texto">
+      <h2 id="titulo"></h2>
+      <div class="valores" id="valores" hidden></div>
+      <div class="corpo">
+        <p class="frase" id="frase"></p>
+        <p class="nota" id="nota"></p>
+        <div class="fichas" id="fichas" role="group" aria-label="Materiais"></div>
+      </div>
+    </div>
+  </section>
+  <nav class="comandos" id="comandos" aria-label="Capítulos">
+    <button class="abre" type="button" id="abre" aria-haspopup="dialog"></button>
+    <button class="pag" type="button" id="ant" aria-label="Capítulo anterior"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 10H4M9.5 4.5 4 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="pag" type="button" id="seg" aria-label="Capítulo seguinte"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 10H16M10.5 4.5 16 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </nav>
+  <noscript><p class="aviso">Os scripts estão desligados neste navegador. Ligue-os para ver a apresentação.</p></noscript>
+</main>
+<div class="escuro" id="escuro" hidden></div>
+<dialog class="indice" id="indice" aria-labelledby="indice-t">
+  <div class="indice-topo">
+    <h2 id="indice-t">Índice</h2>
+    <button class="pilula" type="button" id="cheio" hidden>Ecrã inteiro<span class="tecla">&nbsp;(F)</span></button>
+    <button class="pilula" type="button" id="fecha">Fechar</button>
+  </div>
+  <ol id="lista"></ol>
+</dialog>
+
+<!-- Textos e media dos capítulos: gerados, não editar aqui -->
+<script type="application/json" id="dados">{"capitulos":[
+{"id":"capa","titulo":"Assim se constrói.","indice":"Assim se constrói.","texto":"Dezasseis casas em quatro pisos, para Pombal. Peças feitas em fábrica, montadas no terreno.","nota":"Envolvente indicativa.","alt":"Edifício de quatro pisos visto da rua: fachada branca com varandas e rede de alumínio à frente, parede lateral em betão cinzento à direita.","pontos":[],"foco":[0.47,0.4],"img":"3bd342dd","clip":"119089d3","mini":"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"},
+{"id":"terreno","titulo":"Primeiro, as fundações.","indice":"Primeiro, as fundações.","texto":"Fundações em betão armado. O tipo e as dimensões saem do estudo do terreno e do projeto de estabilidade.","nota":"Sequência de montagem ilustrativa.","alt":"Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.","pontos":[{"rotulo":"Fundação","material":"Betão armado","detalhe":"Tipo e dimensões a definir no projeto de estabilidade.","x":0.7031,"y":0.8235}],"foco":[0.49,0.6],"img":"7a532d0d","clip":"823f3c08","mini":"UklGRp4BAABXRUJQVlA4IJIBAAAQCgCdASpAACQAPslSokunpKMhsBVeqPAZCWUAxGW8nrgWvaU/PWrGENRMp5yEHINXgIHN3sBh1XURO2XOgqs/o2UCuZu0QL1AOnWA8B96xxWFfYCvjDVGAAD+W6hmr4IdCjhGsMN+29634aGrpkJ/TiJq1yIIlgNEhGiapng94rM6Cuj6oZ8WDRfH8HSMhZd2R3M5m0UuBvHFQRSiIoPfayAdNrvhsi7mKYETvTPckLSGvyobm2MqKpGxy4UHDchgIvyCvr2q5HvrgRjceOHv4HJFXjFgc2mcUdCiYt9+fgzqgbpJNp1uUjLWK1bNabHJ6XyP7obxyesyVKwqOtTIUv/0R8vLrvZE14Pfelk/AgMaKRJYbFssydNHel452CP6aPip9ZJ9k/DoT9gHFmmcG8gmeEJLUB1srrjKclQk+bgr7/ioxTIYohnqmMcYsNFnbES7WWJiAU6cW2MtZNJylnKXVJXtdmuF3GmVNKLokoR1AzKShOcjJDPfyre/YmqOjHp/3H0zHl1UcM48suc2AAA="},
+{"id":"nucleo","titulo":"Elevador e escada ao centro.","indice":"Elevador e escada ao centro.","texto":"Duas caixas de betão pré⁠-⁠fabricado, uma para o elevador e outra para a escada. Servem as quatro casas de cada piso.","alt":"As duas caixas de betão do elevador e da escada, de pé sobre as fundações, sem mais nada montado.","pontos":[{"rotulo":"Elevador","material":"Painéis pré⁠-⁠fabricados de betão","detalhe":"Serve os quatro pisos.","x":0.4047,"y":0.4365},{"rotulo":"Escada","material":"Painéis pré⁠-⁠fabricados de betão","detalhe":"Caixa própria, com porta para o patamar.","x":0.5157,"y":0.4424}],"foco":[0.48,0.55],"img":"2667eaf4","clip":"17a9b992","mini":"UklGRpQBAABXRUJQVlA4IIgBAAAwCgCdASpAACQAPsVOoEunpCMhtVYN+PAYiWMAzymrTDxtKboU4xePjG4/OnACFk8QvqPziLj/4bYAPauYQA2urCawUbZs7Rf+mba+NBP3/Kz1cuPfKx3TgAAA/eLs5vQQpbUcMvLswHeDVmXZli9XQJhF33zkHvoNDutUTlg+M48RkIFYO13GJ43NOMxo/Xv1qWLQ9jsZZcC6uRLO+D7Gw2l1dqmhCXzVAZoRA9p5MjkewuqlqtpItwuT6KkWer4slWDmYtaGiwucd2zMel0r8NFhUpFA8qsQ7rUjC9vxAgmVnnOFwVyuLqsCIIIFMVrWsim6InllcA11O6CX3UhdXsH2AcDXNqhE2iLramnERe70jQuutC8Z/phgs5Rh08g734AdHCoDUZkTRVaPj8ZyubBK4BX4gWpJ6CZ+IvVvBXOv5f5qdUG5PbuuMWETXnygNzm3nBAkqu5CLzfQaGxGO+ArJFq37wS1Z8ncxHRWoqzY7QoumRWA8buKSE3jFNuYnypw5PAAAA==","nota":""},
+{"id":"paredes","titulo":"As paredes vêm de fábrica.","indice":"As paredes vêm de fábrica.","texto":"Duas paredes laterais cegas e uma ao centro, em painéis pré⁠-⁠fabricados de altura total. É nelas e no núcleo que as lajes apoiam.","alt":"As duas paredes laterais, a parede central e o núcleo de pé, ainda sem lajes. Nas faces interiores veem-se as saliências de apoio.","pontos":[{"rotulo":"Paredes laterais","material":"Painéis pré⁠-⁠fabricados de betão, 20 cm","detalhe":"Empenas cegas, com juntas verticais.","x":0.66,"y":0.4202},{"rotulo":"Parede central","material":"Painéis pré⁠-⁠fabricados de betão, 20 cm","detalhe":"Vai de uma fachada à outra.","x":0.3304,"y":0.3288},{"rotulo":"Apoios","material":"Saliência em betão na própria parede","detalhe":"Recebem as lajes em cada piso.","x":0.253,"y":0.5214}],"foco":[0.48,0.55],"img":"057eb7f6","clip":"b08c55c7","mini":"UklGRogBAABXRUJQVlA4IHwBAAAQCQCdASpAACQAPs1UokunpKMhrVZu2PAZiWUAxmG6RAwhrw6LLxMaGUdVhnb7h35Be5l044et3PSxci8CkqRIRPqd1adR6xAFHS2qkjlk9IAA/eAQ/XnVe9Qdpv4Ls+/Xvl0bICvYrEsmuwKlLbW5tyWTgkaHk6czT7Seog2KXfRCBi9NkVl7VVQB8Ljfw7ldhvJUI4viwQlhhMo2TvfWupJryLRf3JpOSy3kvJ9zJ13WrS7f6W03mZA+1zXcxxFtlaqAtgw7xvVNI/aWLPKpc2Bm6PC5P2mP7G2VacKOkjcC+b5PKESiD2bkJ5UyWV7cXaLIH+65mMVhcmowZLaNNXsTAy6feti/oreEfs2OLMxMe2/hWbfA7iHcgZOQskd9820KrUtezh+z1VTGpNOp7g8Up91CZEJn2FHXbR84jPpfKgMKkzaKtBflAhwXql8oKV5NkRtVXW4Hk/zGSZ6/BBql/pej3Fuc76vc3+u36wqe38QIOniSawAAAA==","nota":""},
+{"id":"lajes","titulo":"As lajes entram piso a piso.","indice":"As lajes entram piso a piso.","texto":"Lajes alveolares pré⁠-⁠fabricadas, sem pilares dentro das casas. Uma camada de betão feita em obra liga cada piso.","alt":"Estrutura completa em betão, com as lajes dos quatro pisos e a da cobertura, ainda sem fachada.","pontos":[{"rotulo":"Laje alveolar","material":"Betão pré⁠-⁠fabricado, 25 cm","detalhe":"Módulos de 1,20 m de largura.","x":0.4394,"y":0.5568},{"rotulo":"Camada de betão","material":"Betão feito em obra","detalhe":"Enche as juntas entre as lajes.","x":0.4991,"y":0.3867}],"foco":[0.48,0.55],"img":"604ba48f","clip":"99ea7b7a","mini":"UklGRuoBAABXRUJQVlA4IN4BAAAQCgCdASpAACQAPs1OoEuno6MhtVYMAPAZiWcAwdG7pUNa2rNgME38Z0/gCIXVIn22dLbEz95+wDQ5/YUYo5plnF5G316HYJ8WJLgbLAhaM/uUHX+EjPwiAAD94ufECHdAA1NgoIQGLLlD1Gn983Fxu31d1wlBrQQ518N2fiWNTYdRkBlWt/Fp8JcQrvQ8axcptzicigcOU2M1qp0+ezjbrFcyJYmqonRagY9qdj7mZdpPZMkzgR5fXVF8NI2j77rm5V0l8LPqoFAc56basAmBbK7/42h9F7zJtBXp3ZxfgHnmQ+iYzqH7Eqc9jsUpzAqN+g7kmoOyqXZuroAosp0S3BUSdRldJCphiHCv00MpRMaXq+SgDnl+VWd5uJrR+4DgdoiEgRt2L0suWtQCr/pRiVWWoTvSirAvB13WttnmT1ksgP/XuTl7HV/5UonICUugfzvHkWBux9MAk0tufiDApqZo0Q3RKcxD6xgtdHURfjmef7LVv6Lpv1ZEOG1JR2E9NzIlAGPuXGr0BWiaroVicKTgv0sc3ov/6vhB7hux+WJBuemNbEI7uTcq3RkArY+nNEn9IkCj1dF8dYhi3STzMVWwaueTpncbZSnyVW6HfGalBh3bvNL8/gsmzAAA","nota":""},
+{"id":"fachada","titulo":"A fachada fecha⁠-⁠se a branco.","indice":"A fachada fecha-se a branco.","texto":"Frente e tardoz em paredes Baupanel: núcleo isolante e malha de aço, com betão aplicado em obra dos dois lados. Acabamento branco mate.","alt":"Edifício com as paredes da frente brancas e as portas de sacada montadas, ainda sem postes nem rede.","pontos":[{"rotulo":"Parede Baupanel","material":"Núcleo isolante, malha de aço e betão","detalhe":"Isola e fecha a casa na mesma parede.","x":0.282,"y":0.4558},{"rotulo":"Acabamento","material":"Tinta acrílica branca mate","detalhe":"Parede recuada, atrás da varanda.","x":0.282,"y":0.583},{"rotulo":"Portas de sacada","material":"Alumínio com corte térmico e vidro duplo","detalhe":"Todas abrem para a varanda.","x":0.462,"y":0.4743}],"foco":[0.48,0.55],"img":"efaefcb3","clip":"970f9c7a","mini":"UklGRvgBAABXRUJQVlA4IOwBAACwCQCdASpAACQAPtFcpk8oJKMjKBVccQAaCWcAy+OADgu7whbp8Ilc6gqd53UotEYNbMLfrLtufRYLGz6wU0dOEgAHEEzz0vh/hAitQPB7TueH4YMhAAD94u4fq54jmLq93pLU+SFa1FffGKECnDVI+Z1prDAzw6BLGpsOrvE4A1nIc1u5lk+62pSpcz8UfO3t60NrGEpZx9lMwH2OP8XLoaGq1xI/lFXiv8T0oO10hN5P/2NBS2alioKWp9DRDxeZFfQIh8bgpAL/1Ux0cSXHDym1eUvG2RMAdRW70pVuFWZblud+enuz4aTMKhSXsz0SbKRR2bzZcO42+n9fxhal8jO9JLzW9E20mxj5FUFtL72VzRdtAl5u6BKlLBf5KecZPxbOmeYnpK9QaU4QYidWzPTWpEN7eb0WqiBRcFFIi3EwcyQjYB6CYx0OcFYFJVi6/HK2blqcbZ7ttqxmbUt24DKU7O3njdJh/93cJ7T9BOaPfYADU4Q13r0u5xwSl0kvta6NuDKRNwZnmRfiYfWhHksy+EyxAycsy1OvWcgI7gc9Minr4CSVPtKeBsy5Tgjzmp8AjHNCnJh/d6bBCu0kNMmT3UcWxqcpNcFTOFxtkam0tcIZsdJpDn9ml0CRJn7Xvg7njDIHGbOAAAA=","nota":""},
+{"id":"varandas","titulo":"Cada casa tem a sua varanda.","indice":"Cada casa tem a sua varanda.","texto":"Postes contínuos e rede em alumínio natural. A laje da varanda está separada da laje da casa por isolamento.","alt":"Edifício com os postes e as bandas de rede em alumínio à frente das varandas.","pontos":[{"rotulo":"Postes","material":"Alumínio natural, 65 x 65 mm","detalhe":"Contínuos em toda a altura.","x":0.4085,"y":0.4507},{"rotulo":"Rede","material":"Alumínio natural","detalhe":"É a guarda da varanda.","x":0.4851,"y":0.5403},{"rotulo":"Chão","material":"Betonilha com pintura epóxi antiderrapante","detalhe":"Produto a confirmar.","x":0.4738,"y":0.7058}],"foco":[0.48,0.55],"img":"c0f4ebba","clip":"bd889e61","mini":"UklGRvABAABXRUJQVlA4IOQBAABQCgCdASpAACQAPtFcpk8oJKMjKBVccQAaCWcAzB8zcHBaP/wpC+CrBvVsJy2AhuuUXW6LhxsBU5eJLbT/BWCH5W/f1sGpIt5jnoZw7X62SOQ+ZJOSiglVOcYgAP3i9A60VIlurp3R3aMW+2A0lJdWU7GbumZ8rPrUdlwVnOQe+g0O04A1nMuXU+fXYpCbPIAQuFXLLpLdiudAQ/1/es42Yx/c2SAdo8buhLbzHwa5mlqhlwT1wsAKE3pvItGP7k65SyuHs3H4pMsZns7e3yP+btcf5eKUrIjHw/3VCHwgLM2daCsVcFkh3PYg1xRMup/5ZGWOyeFOOfqNAZtGKNc38YXrje4notV9S0EgcCQFmPosxXU5qMK6VjFfla3AltU3eeQFAZufCyDh/dT5GfYl3jtd1dj59lIbfLNmcGYS4QCc+QMEgwbyFBxhwTAHYTXoG0/UHo5VzYLA+/7eKib8I/boZL+9S1shilllU8WCfLpTo/wWZtLoR9PRtNV8WAvXtPPXqbsYFAb8DtVUPbn9H8BFwpkhULB3ISIAv3a4htar3UgFLmDhc64nCG3fThSqLjK6mBBm17ajrCujn7HSeAotTgkDSxO5GRyUnsrpJ1GUBXWP5JWwkIDbvP6q8pYAAAAA","nota":""},
+{"id":"cobertura","titulo":"A cobertura encaminha a água.","indice":"A cobertura encaminha a água.","texto":"Duas águas de pendente suave, com caleiras à frente e atrás. A rede da fachada sobe e serve de platibanda.","nota":"Fotovoltaico indicativo.","alt":"Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.","pontos":[{"rotulo":"Camadas","material":"Pendente, isolamento e impermeabilização","detalhe":"Sistema a confirmar com as especialidades.","x":0.4066,"y":0.4843},{"rotulo":"Caleira","material":"Moldada nas camadas da cobertura","detalhe":"Uma à frente e outra atrás.","x":0.3203,"y":0.5533},{"rotulo":"Platibanda","material":"A mesma rede de alumínio","detalhe":"Sem guarda por cima.","x":0.6898,"y":0.3326},{"rotulo":"Fotovoltaico","material":"Painéis solares","detalhe":"Indicativo.","x":0.5468,"y":0.4989}],"foco":[0.48,0.45],"img":"45d4ee77","clip":"0ac3c9db","mini":"UklGRnACAABXRUJQVlA4IGQCAADwCwCdASpAACQAPsVSnEunpKKhtVYN+PAYiWMAzgLztYm1MN7l26YBo8swK4GI81X4hE7Wiht7D+KXBaP0Dhryf8lqC9pTQ7vHP32FCn8FYq/RWJqzD6FbuDz+zHdSGih55XXWm04UAAD+zF2rN2HCExSNvK4EhXsOfXvkd5GJuKID7U7MZNB2ONTHZe7rQPF8Bq6S6cMLd9Dwh81ZHUS9gYxk9n1LgEfKzM5JUFMdf6Zk43Vo/xRJCpXN6lMbXyBBLyHCc3lF+8xgjLyIanykubapd/b2xmdzZXre/0Dg3zM9fO0RI4LEb2sTkV8HDL4Vif11cUai88cVH9TTCYHRGbsISPsZzVYIxiS9JopxOKEVE8+x2QDBJjqWQt/pcBHktFVc2um6Vznb355+de3vsNU2IDsIBBH3HYo3M9j1Er0NCn+osZW3AOyP8+KwHUmOKj/4jjcriUhW7tisa0cDVW10qvBzjIihPl6mrjh9PSYb2uQsvCOuASxBQXBMV/cPHyg1eKyUgz6Oo2YVeEgru0IzgxbKtwadUI9jKZfRw19YC7Q6xLz1Q552iH3p4QfG7QaWIuxGbH6eAu/9OQ1s5Xm2L0Yo1fadIvCVORtBMNpjAz88meIf+1XzxNg/a3tH1+ZmeAuGBjIVOBHcXc9a1zPF6pcsrWlwkuYcrxseRYTmaDEzo21HK/9rUmTxITf0PJBEy07ceHZrUP3fAcJNBGUkWoNPiyHGx6HmIyNZ+7HvMXiYvCjEYxoxWTaPdFIjZ/oR5bAprmg7SSlyUloPdg5ApcgBFNAu5WFznH3854sAAAA="},
+{"id":"corte","titulo":"Por dentro, camada a camada.","indice":"Por dentro, camada a camada.","texto":"Teto a 2,70 m do chão. Entre a laje da casa e a laje da varanda há isolamento: as duas não se tocam.","nota":"Composição a confirmar com as especialidades.","alt":"Corte vertical por um quarto e pela varanda, com a laje, o teto falso, a parede da fachada e o isolamento à vista.","pontos":[{"rotulo":"Chão","material":"Grés porcelânico 60 x 60","detalhe":"Sobre a camada de betão feita em obra.","x":0.4834,"y":0.4028},{"rotulo":"Laje","material":"Laje alveolar pré⁠-⁠fabricada, 25 cm","detalhe":"Oca por dentro, por isso mais leve.","x":0.4282,"y":0.5206},{"rotulo":"Apoio","material":"Saliência na parede de betão, 15 x 15 cm","detalhe":"A laje pousa aqui.","x":0.0706,"y":0.4992},{"rotulo":"Teto falso","material":"Placa de gesso laminado","detalhe":"Esconde as instalações e os apoios.","x":0.4869,"y":0.6665},{"rotulo":"Parede da fachada","material":"Baupanel: betão, isolamento, betão","detalhe":"Por dentro, forra de gesso laminado com lã de rocha.","x":0.5917,"y":0.2064},{"rotulo":"Separação","material":"Isolamento contínuo","detalhe":"Entre a laje interior e a da varanda.","x":0.6104,"y":0.546}],"foco":[0.47,0.47],"img":"01142fec","clip":"d564fb12","mini":"UklGRnQBAABXRUJQVlA4IGgBAADwCACdASpAACQAPtFapUyoJSOiKrgM+QAaCWkAz98ty6Qaiw5+Z0K+kQ+GcAtBl9IDKOQSlGg3Z5rZCZt7E9SmyIwipyxfpgHlhyviijMD6AD+9Miq/TBh2gG1hKdP+9n+EML8zq5LpFC+AMl8e11OG5C2NH9ujYuPPMLQYRttiEF9CFgphh1+1E4K4PiN8s6wn28fMybqXNzjpHNSy5VMGMIrpCHMqb8pPjwozMxfu63Ve1Kc3cPEbWH7r/lW7iDeKboumpy5bdGT34dNmrux1GCX/wu91sxhhJN7J58qOh3083AdM1ynHqYWHTo5M71vSx4ZDU5uun4Pw8hnRhAkI/5a46+dG29RpcLiPPkhKB9XegZJ5FXcyUKGTW9652LbS9CplbD9WjT28QNhKmwOPsx9hZBy4nUM9bszUJpn5z2ml8Bb4Jw/zxfCy7fWldRNzScESCJbG04ee9zQASs/k7aqJV0YAAA="},
+{"id":"plantas","titulo":"Quatro casas por piso.","indice":"Quatro casas por piso.","texto":"Piso 0: três T1 e um T2. Pisos 1 a 3: dois T1 e dois T2. Dezasseis casas, nove T1 e sete T2.","alt":"Dois pisos abertos por cima, lado a lado, com quatro casas cada um, coloridas por tipologia.","pontos":[{"rotulo":"T1","material":"Um quarto","detalhe":"Cerca de 66 m² brutos, com varanda.","x":0.1488,"y":0.6511,"xm":0.3627,"ym":0.3713},{"rotulo":"T2","material":"Dois quartos","detalhe":"Cerca de 87 m² brutos, com varanda.","x":0.3654,"y":0.6511,"xm":0.6401,"ym":0.3713},{"rotulo":"Centro","material":"Elevador, patamar e escada","detalhe":"Quatro portas por patamar.","x":0.2261,"y":0.487,"xm":0.4584,"ym":0.2783},{"rotulo":"Pisos 1 a 3","material":"Dois T1 e dois T2","detalhe":"Os três pisos são iguais.","x":0.1297,"y":0.8644,"xm":0.2564,"ym":0.0636},{"rotulo":"Piso 0","material":"Três T1 e um T2","detalhe":"Com o átrio de entrada.","x":0.6227,"y":0.8644,"xm":0.2347,"ym":0.9276}],"foco":[0.5,0.5],"inteira":1,"img":"e0c669b3","clip":"cb9d106d","imgM":"c10877b2","mini":"UklGRtYBAABXRUJQVlA4IMoBAABwCgCdASpAACQAPs1WpUunpKOhsrbZmPAZiWcAzF+qCwoybcOdjMpWHZ/R9i8357tVk/ZvqEMEeEEpwVDW3tyQ/N1ElLueOA+YK7paExkjQqV5rnntHf9W5UdSgAD+8cDpp2bNp6+7t7YY9UByNUfWI6+YzOb83KHvuvMbuqOb7DvJQ/FisG7pPAtstdwD29vhWO/gyPJ/f5TALtAD1lzFJSVSzvP8l4Gx+ARdqt3PAlL2DB75YTDqcrCprR/p7v1OlVMXoggweCrDwHvzzlGBVdNlTDm3CyLFAH5zaG+jgEdKhWKYjllwI/ZXeaTcLLZ40/O7UcIu1TmX+ao5HN/yx4pLU4hNsIz5NhXOJzwW+M+z+Bxo5bJFcwWmrLhz5qZKpyJaDlFgh+ugM4SpVpvMxpr3kDmZ3AVlF+wm7j1SryFPvns0NYxDVJGvbkxN2ydEx4O2YgCYbZJspOihVQt9kxctiF66rmvEQB7rzws4V1ZLfr0U66Reo9s62SQuebCB1HzTUkwHpq/oT3z5XwVTGveOEjreWOZe1on7hLf22KKnkOJJdfMmzC+N6ESizxTAXn+aru2sxsBM5s7ZeUXYILT1p0ZZLoAAAA==","nota":""},
+{"id":"materiais-exterior","titulo":"Cinco materiais por fora.","indice":"Cinco materiais por fora.","texto":"Betão pré⁠-⁠fabricado, parede branca, alumínio natural, vidro duplo e chão antiderrapante. Poucos materiais, sempre os mesmos.","alt":"Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e chão da varanda.","pontos":[{"rotulo":"Paredes laterais","material":"Betão pré⁠-⁠fabricado cinzento","detalhe":"Acabamento a definir com a arquitetura.","x":0.1015,"y":0.4649,"xm":0.3869,"ym":0.1193},{"rotulo":"Fachada","material":"Tinta acrílica branca mate","detalhe":"Sobre a parede Baupanel.","x":0.4405,"y":0.34,"xm":0.1594,"ym":0.5362},{"rotulo":"Postes e rede","material":"Alumínio natural","detalhe":"Perfil de 65 x 65 mm.","x":0.8367,"y":0.1764,"xm":0.7553,"ym":0.4257},{"rotulo":"Portas de sacada","material":"Alumínio com corte térmico e vidro duplo","detalhe":"Cor a confirmar.","x":0.9067,"y":0.6514,"xm":0.8603,"ym":0.759},{"rotulo":"Chão da varanda","material":"Betonilha com pintura epóxi antiderrapante","detalhe":"Produto a confirmar.","x":0.4161,"y":0.7244,"xm":0.1229,"ym":0.8081}],"foco":[0.5,0.5],"inteira":1,"img":"0ae25d94","imgM":"6819a599","mini":"UklGRl4BAABXRUJQVlA4IFIBAAAQCQCdASpAACQAPtFWpEyoJKOiLVZskQAaCWkADpGWgy5eBho/VNhZd9szrQ1ATjB/0Pfye1kS1Q1xX0IfWMEoyeJcC4S0+WBxEc/xtstDDfAA/cwL2FDyMw+81M2pAh4WQ6Ocxb0cpTe9AUN2vPIhLtDfZeg66s6fR8Qys6rj+5cyIq9EuZbBWAMXIFzCyrJVfQTzpbQqa/IQJSg9WsLYxBQolS9OAdM4ODaq2CbQPTcp9pzDB9MKx0giM8A4+nRBWk2ZuCz1yNWhPeYYl4z3LBsX4+27fo63Y6Ipvot34AzWXJMsrvipOHisoqtMcf5UuWLe2x3IGSdDxSxW720dvChBGYo6nJO2ofBRXqp0zekQEnbqnFka2+WWE+l4eRP2WKcl+TAtptA9AiSEywK+M1lq85BhPSJLCIeVBZ1F2v8xsaXdOI9z//BzGWxDEQAAAA==","nota":""},
+{"id":"sala","titulo":"Da obra à sala pronta.","indice":"Da obra à sala pronta.","texto":"O teto falso fecha por baixo da laje. No chão entra o grés. Paredes e teto acabam em branco mate lavável.","nota":"Acabamentos de referência. Mobiliário indicativo.","alt":"Sala pronta, com chão de grés claro, paredes e teto brancos, mesa, sofá e uma porta de sacada ao fundo.","pontos":[{"rotulo":"Teto","material":"Placa de gesso laminado, branco mate","detalhe":"2,70 m de altura livre.","x":0.5071,"y":0.1537},{"rotulo":"Paredes","material":"Tinta branca mate lavável","detalhe":"A mesma cor em todas as divisões.","x":0.3218,"y":0.3472},{"rotulo":"Chão","material":"Grés porcelânico 60 x 60, cinza claro","detalhe":"Contínuo em toda a casa.","x":0.6226,"y":0.8345},{"rotulo":"Rodapé","material":"PVC branco, 10 cm","detalhe":"Resiste à humidade.","x":0.7157,"y":0.7834},{"rotulo":"Porta de sacada","material":"Alumínio e vidro duplo","detalhe":"Dá para a varanda.","x":0.6224,"y":0.3634}],"foco":[0.55,0.5],"img":"50319d0e","clip":"814309ea","mini":"UklGRjABAABXRUJQVlA4ICQBAADQBgCdASpAACQAPtFapk2oJSOiKBqscQAaCWdqfVuiocDNzCGqFKkda+Kqq5In0aCvCOsWZfXvrJvnoS9jFAAA/vBpe6ZUjJ5YnibI/atZ0rwgjFeFEwKaz2HpSLNMHhPmYcYylV1KcqUz7NpuObbWSgMkfn3iRO/L026jlOBNEUKuohFHB63E26x7zcxuE5JSPeJLZjLA++kIAcSbKCmOUPsz9OrPhpbwSKrI+w4cpr0YVzjOMIuWqh3qTdOybiPV4iXJ2S57gpBpl/KfmtiyqlGfmkjriAAKqqRKdqJg90tenpyRWoNFSpqZ7MSqjXksn9PO87uwj77MMDbGSfdrHKAJlVsmlJ+lRrgGJsUtGKQ8jzQuiD/pFTKIdLhnddMfkIAA"},
+{"id":"cozinha","titulo":"A cozinha fica montada.","indice":"A cozinha fica montada.","texto":"Móveis brancos lisos, bancada cor cimento, cerâmico branco e placa de indução. Sem gás em todo o edifício.","nota":"Acabamentos de referência. Mobiliário indicativo.","alt":"Cozinha em linha com móveis brancos, bancada cor cimento, placa de indução e porta de sacada ao fundo.","pontos":[{"rotulo":"Móveis","material":"Frentes lisas brancas","detalhe":"Composição a fechar em cada tipologia.","x":0.5282,"y":0.7755},{"rotulo":"Bancada","material":"Compacto cor cimento, 12 mm","detalhe":"Resiste à água, ao calor e a riscos.","x":0.5421,"y":0.6315},{"rotulo":"Parede","material":"Cerâmico branco mate 30 x 60","detalhe":"Entre a bancada e os móveis altos.","x":0.7301,"y":0.4105},{"rotulo":"Placa","material":"Indução","detalhe":"Edifício todo elétrico.","x":0.7002,"y":0.6916}],"foco":[0.42,0.5],"img":"f8dad4d7","mini":"UklGRjgBAABXRUJQVlA4ICwBAADQCQCdASpAACQAPtFapU+oJKMiKBqqqQAaCWcAzQxpX9b27Nxm0MYVRg94H5hoZfnxuriOT7stZZrrrWrW0p3TucxdBrcmRHsnBWMcg+oF3XS3mqOP9AAA/t7F+Py8L+o6l8FUejuKJRsZuozg/LvdhutWOyKc/bRlyZeslPMoB2vGVFWXc8SN/IAyye22MIAI2Zuvu0fTuZRz5+Dyj25S7TmDlQcslh0cNF1fyy5iqiwphkN+tp0bZWQuMYAPlcryYBfP5uoVeZQGe2xLX0TZP8TQoaKaAh5YJj2YYDpLX49OqNr6wslDZLlNpkzKDGkuc+sFgLlfO6GCEpWWibzs/ca/uY8vcMZipaTWGhH3y43gD2y5yBEZI06dfpMAHRn5LNacqkKYrlwAAAA="},
+{"id":"quarto","titulo":"O quarto abre para a varanda.","indice":"O quarto abre para a varanda.","texto":"O mesmo chão de grés, as mesmas paredes brancas e uma porta de sacada em cada quarto.","nota":"Acabamentos de referência. Mobiliário indicativo.","alt":"Quarto com cama de casal, paredes brancas, chão claro e porta de sacada para a varanda.","pontos":[{"rotulo":"Chão","material":"Grés porcelânico 60 x 60, cinza claro","detalhe":"O mesmo da sala.","x":0.794,"y":0.8617},{"rotulo":"Paredes","material":"Tinta branca mate lavável","detalhe":"A mesma cor em todas as divisões.","x":0.5399,"y":0.2118},{"rotulo":"Porta de sacada","material":"Alumínio e vidro duplo","detalhe":"Dá para a varanda.","x":0.7655,"y":0.2952}],"foco":[0.66,0.5],"img":"02ad7637","mini":"UklGRkIBAABXRUJQVlA4IDYBAADQCQCdASpAACQAPrlMnUunJKKht/jtUOAXCWUAyYndGjZznkL1K2JieaqGtl+tXt63HiNRc2Jxzr/1YjYCIVnliVkbq3NL3qqM/5R4U5jfbSJam12+agAA/vOCs+CEz7kdSbrw0iuNgx2aHMllGfbhgx+CntHxdYqT+tkRMchYcapGfkybEnD9PtDB7/eIKlatnNEZ04NCNGiQL+J9JRgI798KyhpRvlcWVloi6TNXlKoHTxm+HTdaHQYiiID2QCR4t19urXaefGw2QifaVrm3TjPKQR4K+BILNbUrQ7KMMlJG7rf8sd1Z5612eyR3jrMLjpFjrGzJOr5flZcI1n/h/Cr/llRYee6+aQA07X8ikxgPY7CCrPqrZUZsvB8dAmQzCCFxKO4senQP9WgrY5Dp8oIN9AAA"},
+{"id":"banho","titulo":"A casa de banho fica pronta.","indice":"A casa de banho fica pronta.","texto":"Cerâmico branco, louças brancas, torneiras cromadas e base de duche ao nível do chão. O pavimento é o mesmo do resto da casa.","nota":"Acabamentos de referência. Mobiliário indicativo.","alt":"Casa de banho branca com lavatório suspenso, sanita e duche ao fundo.","pontos":[{"rotulo":"Paredes","material":"Cerâmico branco mate 30 x 60","detalhe":"Altura a definir.","x":0.4779,"y":0.214},{"rotulo":"Louças","material":"Cerâmica branca","detalhe":"Lavatório suspenso e sanita compacta.","x":0.5855,"y":0.5259},{"rotulo":"Torneiras","material":"Cromado","detalhe":"Com limitador de caudal.","x":0.8067,"y":0.5683},{"rotulo":"Duche","material":"Base de resina branca","detalhe":"Ao nível do chão, sem degrau.","x":0.3045,"y":0.7332}],"foco":[0.6,0.5],"img":"7e940186","mini":"UklGRtoAAABXRUJQVlA4IM4AAADQBwCdASpAACQAPtFcp04oJSOiJWzJABoJaQDQkDnfMDzHGPI8zq9zknUTPIPGN43ySRvdcHK/SU5Jik9k7LqrjVKYlMpsAAD+2CoBQFPCVD0l9v9O3Ag71EzSKYTFsVezNEr16oQmULMPsyh0TAMPd2wFFTpMTLAiUj6ecQJYoY/5xTyndE/S/Ovx0gr1MujBxWcAnvDJlnWqpfY2QrJy1Oz7s9kVRUyi57Tkk/qXdnqgp03ER8BJKGXQejJBz6JTME96rkzWnpf0wAAAAA=="},
+{"id":"materiais-interior","titulo":"A mesma paleta em todas as casas.","indice":"A mesma paleta em todas as casas.","texto":"Poucos materiais, claros, laváveis e fáceis de repor. São iguais nas dezasseis casas.","nota":"Acabamentos de referência.","alt":"Amostras pousadas lado a lado: grés claro, cerâmico branco, bancada cor cimento, porta branca com puxador e rodapé, parede branca e torneira cromada.","pontos":[{"rotulo":"Chão","material":"Grés porcelânico mate 60 x 60, cinza claro","detalhe":"Toda a casa.","x":0.1363,"y":0.2546},{"rotulo":"Paredes e tetos","material":"Tinta branca mate lavável","detalhe":"Todas as divisões.","x":0.5,"y":0.6894},{"rotulo":"Casa de banho e cozinha","material":"Cerâmico branco mate 30 x 60","detalhe":"Junta fina.","x":0.4419,"y":0.2384},{"rotulo":"Bancada","material":"Compacto cor cimento, 12 mm","detalhe":"Cozinha.","x":0.738,"y":0.2521},{"rotulo":"Portas, móveis e rodapé","material":"Branco liso","detalhe":"Rodapé branco na sala, nos quartos e no corredor.","x":0.1127,"y":0.7576},{"rotulo":"Torneiras","material":"Cromado","detalhe":"Lavatório e duche.","x":0.77,"y":0.7222}],"foco":[0.5,0.5],"inteira":1,"img":"be5f4c5c","mini":"UklGRgoBAABXRUJQVlA4IP4AAACwCACdASpAACQAPtFapUwoJSOiKBquMQAaCWkA0yRLLDaZsvr/Uv5GLamrwuCCFk/d8TjOrQBaLEDvDuEKDCMsqehuar572vS+UmxTlIAA/up5gQ7P5i+QlhOaCcs4auV9oWuddb0t4tXKVEBNcH70Wt83rSL2pd+taRhhXod/jMjw8wU5hBEjxO1IeYtRHAgYp6m1QLW7eItz3fxvzI/U780i4OpvKjlDtYjTznEHx47rLNEfZfxYXEDmX3F3AsxmQ8uKoXEt3N3DfdV9P7wiliRt/ZrT3/yBW1eptnDzN0lHzXe0sBpkjQh93EDoCgGa3TvnLqZotto9WpgAAA=="}
+]}</script>
+<script>
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function no(tag, classe, texto){ var e = document.createElement(tag); if(classe) e.className = classe; if(texto) e.textContent = texto; return e; }
+function lim(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+var caps = JSON.parse($('dados').textContent).capitulos || [];
+if(!caps.length) return;
+var palco = $('palco'), quadro = $('quadro'), faixa = $('faixa'), texto = $('texto'), comandos = $('comandos'), indice = $('indice'), escuro = $('escuro');
+var calmo = matchMedia('(prefers-reduced-motion: reduce)');
+var alto = matchMedia('(max-aspect-ratio: 6/5)');
+var lado = matchMedia('(min-aspect-ratio: 2/1), (min-aspect-ratio: 1201/1000) and (max-height: 499px)');
+var larga = matchMedia('(min-aspect-ratio: 3/2) and (max-aspect-ratio: 1999/1000) and (min-height: 500px)');
+var toque = matchMedia('(pointer: coarse)');
+var LIMITE = 5000;            /* quanto se espera por um clip atrasado; depois disso mostra-se a imagem final */
+
+var atual = -1, vez = 0;      /* vez muda a cada salto: o que ficou a meio de um salto antigo deixa de contar */
+var cena = null, antes = null;
+var vigia = 0, espera = 0, limite = 0;
+
+/* ---------- Media ---------- */
+
+/* O nome certo para este ecrã: a versão ao alto (-m) só existe nos capítulos que precisam dela */
+function fontes(c){
+  var m = alto.matches && c.imgM;
+  function url(ext, v){ return v ? 'media/' + c.id + (m ? '-m' : '') + ext + '?v=' + v : ''; }
+  return {m: !!m, img: url('.webp', m ? c.imgM : c.img), clip: url('.mp4', m ? c.clipM : c.clip)};
+}
+/* Guardados em memória: o capítulo seguinte começa sem esperar pela rede. Aberta de um ficheiro local não há fetch: fica o endereço */
+var cofre = {};
+function guardar(url){
+  if(!url) return Promise.resolve('');
+  if(!cofre[url]){
+    var corta = window.AbortController ? new AbortController() : null, g = cofre[url] = {pronto: '', corta: corta};
+    g.p = fetch(url, corta ? {signal: corta.signal} : {}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function(b){ return g.pronto = URL.createObjectURL(b); })
+      .catch(function(){ if(cofre[url] === g) delete cofre[url]; return ''; });
+  }
+  return cofre[url].p;
+}
+/* Numa rede fraca, o capítulo que se pediu passa à frente do que estava a chegar */
+function prioridade(f){
+  fila++; filaDe = -1;
+  Object.keys(cofre).forEach(function(u){
+    var g = cofre[u];
+    if(!g.pronto && g.corta && u !== f.img && u !== f.clip){ delete cofre[u]; g.corta.abort(); }
+  });
+}
+function melhor(url){ return (cofre[url] && cofre[url].pronto) || url; }
+
+/* O seguinte primeiro. Num computador vem depois tudo o resto, um de cada vez: a apresentação continua mesmo que a rede da sala caia */
+var fila = 0, filaDe = -1, seguinte = null;
+function precarregar(){
+  if(filaDe === atual) return;
+  filaDe = atual;
+  if(seguinte){ largar(seguinte.video); seguinte = null; }
+  var minha = ++fila, n = caps.length, ordem = [], poupa = navigator.connection && navigator.connection.saveData;
+  for(var i = 1; i <= n; i++) ordem.push((atual + i) % n);
+  if(toque.matches || poupa) ordem = atual + 1 < n ? [atual + 1] : [];
+  (function passo(i){
+    if(minha !== fila || i >= ordem.length) return;
+    var f = fontes(caps[ordem[i]]);
+    guardar(f.img).then(function(){ return minha === fila ? guardar(calmo.matches ? '' : f.clip) : ''; }).then(function(){
+      if(minha !== fila) return;
+      if(i === 0 && ordem[0] === atual + 1 && f.clip && !calmo.matches) seguinte = {url: f.clip, video: novoVideo(f.clip)};
+      passo(i + 1);
+    });
+  })(0);
+}
+function novoVideo(url){
+  var v = document.createElement('video');
+  v.muted = v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+  v.src = melhor(url); v.load();
+  return v;
+}
+function largar(v){ v.onended = v.onerror = null; v.pause(); v.remove(); v.removeAttribute('src'); v.load(); }
+
+/* ---------- Capítulos ---------- */
+
+/* Sem foco indicado, a legenda tapa o chão e o céu fica inteiro */
+function novaCena(k){
+  var c = caps[k], f = fontes(c), s = {k: k, f: f, el: no('div', 'plano'), img: no('img'), clip: false, video: null, vazia: false, a: f.m ? 4 / 5 : 16 / 9, foco: f.m ? [.5, .5] : c.foco || [.5, .4], pontos: []};
+  s.img.alt = c.alt; s.img.decoding = 'async'; s.img.draggable = false;
+  s.el.appendChild(s.img);
+  var grupo = no('div', 'pontos');
+  c.pontos.forEach(function(p, i){
+    var x = f.m ? p.xm : p.x, y = f.m ? p.ym : p.y;
+    if(x == null || y == null) return;
+    var el = no('div', 'ponto'), b = no('button', 'ponto-b');
+    el.style.left = x * 100 + '%'; el.style.top = y * 100 + '%';
+    b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', p.rotulo);
+    b.appendChild(no('span', 'ponto-q')); b.appendChild(no('span', 'ponto-l', p.rotulo));
+    b.addEventListener('click', function(e){ abrirPonto(i); if(e.detail) b.blur(); });
+    el.appendChild(b); grupo.appendChild(el);
+    s.pontos.push({i: i, x: x, y: y, el: el, b: b});
+  });
+  s.el.appendChild(grupo);
+  s.pronta = new Promise(function(ok){
+    s.img.onload = function(){
+      s.a = s.img.naturalWidth / s.img.naturalHeight;
+      (s.img.decode ? s.img.decode() : Promise.resolve()).then(ok, ok);
+    };
+    s.img.onerror = function(){ s.vazia = true; s.img.hidden = true; s.el.classList.add('sem-imagem'); ok(); };
+  });
+  var g = cofre[f.img];
+  if(!f.img) s.img.onerror();
+  else if(g && !g.pronto) g.p.then(function(u){ s.img.src = u || f.img; });
+  else s.img.src = melhor(f.img);
+  return s;
+}
+
+/* O que está no ecrã: a imagem final de um capítulo ou o clip dele */
+function aVista(s){ return s.img.classList.contains('v') || (s.video && s.video.classList.contains('v')); }
+
+function ir(k, comClip, denovo){
+  k = lim(k, 0, caps.length - 1);
+  if(k === atual && !denovo) return;
+  var minha = ++vez, primeira = atual < 0;
+  clearInterval(vigia); clearTimeout(espera); clearTimeout(limite);
+  fecharPonto();
+  if(cena && cena.video){ cena.video.onended = cena.video.onerror = null; cena.video.pause(); }
+  /* Por baixo fica só o que se estava a ver. Se a media do capítulo ainda não tinha chegado, é a imagem do anterior */
+  if(cena){
+    var base = aVista(cena) || !antes ? cena : antes;
+    [antes, cena].forEach(function(s){ if(s && s !== base){ if(s.video) largar(s.video); s.el.remove(); } });
+    base.el.classList.remove('final'); base.el.classList.add('seco');
+    antes = base;
+  }
+  atual = k; cena = novaCena(k);
+  if(antes) ['width', 'height', 'transform'].forEach(function(p){ cena.el.style[p] = antes.el.style[p]; });
+  else if(caps[k].mini) cena.el.style.backgroundImage = 'url(data:image/webp;base64,' + caps[k].mini + ')';
+  quadro.appendChild(cena.el);
+  prioridade(cena.f);
+
+  var c = caps[k];
+  palco.classList.toggle('alta', cena.f.m); palco.classList.toggle('inteira', !!c.inteira);
+  $('abre').textContent = (k + 1) + ' de ' + caps.length;
+  $('abre').setAttribute('aria-label', 'Índice. Capítulo ' + (k + 1) + ' de ' + caps.length);
+  $('ant').setAttribute('aria-disabled', k === 0); $('seg').setAttribute('aria-disabled', k === caps.length - 1);
+  $('voz').textContent = 'Capítulo ' + (k + 1) + ' de ' + caps.length + '. ' + c.titulo;
+  document.title = c.indice + ' PoliLiving';
+  if(!primeira || location.hash) try{ history.replaceState(null, '', '#' + c.id); }catch(e){}
+
+  if(comClip && cena.f.clip && !calmo.matches) tocar(cena, minha);
+  else{
+    palco.classList.remove('a-tocar');
+    escrever(k); dispor(!antes);
+    mostrar(cena, minha);
+  }
+}
+
+/* Entra só a imagem, com uma passagem simples */
+function mostrar(s, minha){
+  s.pronta.then(function(){
+    if(minha !== vez) return;
+    dispor();
+    s.el.classList.add('final');
+    if(s.vazia) insistir(s, minha);
+    else{
+      s.img.classList.add('v');
+      setTimeout(function(){ if(minha === vez) limpar(); }, 650);
+    }
+    precarregar();
+  });
+}
+/* A imagem não chegou: fica à vista a última que houve e volta-se a pedir */
+function insistir(s, minha){
+  if(s.f.img) setTimeout(function(){
+    if(minha === vez) guardar(s.f.img).then(function(u){
+      if(minha !== vez) return;
+      if(!u) return insistir(s, minha);
+      s.img.onload = function(){
+        if(minha !== vez) return;
+        s.vazia = false; s.a = s.img.naturalWidth / s.img.naturalHeight;
+        s.img.hidden = false; s.el.classList.remove('sem-imagem'); s.img.classList.add('v'); dispor();
+        setTimeout(function(){ if(minha !== vez) return; if(s.video){ largar(s.video); s.video = null; } limpar(); }, 650);
+      };
+      s.img.src = u;
+    });
+  }, 3000);
+}
+function limpar(){ if(antes){ if(antes.video) largar(antes.video); antes.el.remove(); antes = null; } }
+
+/* Se o clip já está em memória, arranca logo. Se vem atrasado, continua à vista a última imagem, já com o texto do capítulo, e o clip toca
+   quando chegar. Avançar enquanto se espera mostra a imagem final, e avançar outra vez passa ao seguinte */
+function tocar(s, minha){
+  s.clip = true;
+  var g = cofre[s.f.clip];
+  if((seguinte && seguinte.url === s.f.clip) || (g && g.pronto)) return arrancar(s, minha);
+  dispor(!antes);
+  espera = setTimeout(function(){ palco.classList.remove('a-tocar'); escrever(s.k); dispor(!antes); }, antes ? 250 : 600);
+  limite = setTimeout(function(){ if(minha === vez && !s.video) terminar(); }, antes ? LIMITE : 2 * LIMITE);
+  s.pronta.then(function(){
+    if(minha !== vez) return '';
+    if(!antes && !s.vazia) s.img.classList.add('v');     /* ao abrir, vê-se logo a imagem do capítulo */
+    return s.clip ? guardar(s.f.clip) : '';
+  }).then(function(){ if(minha === vez && s.clip && !s.video) arrancar(s, minha); });
+}
+function arrancar(s, minha){
+  clearTimeout(espera); clearTimeout(limite);
+  var v = seguinte && seguinte.url === s.f.clip ? seguinte.video : novoVideo(s.f.clip);
+  if(seguinte && seguinte.video !== v) largar(seguinte.video);
+  seguinte = null; s.video = v;
+  s.el.insertBefore(v, s.el.lastChild);
+  palco.classList.add('a-tocar');
+  /* A legenda muda depois de sair de cena; onde fica fixa, muda logo */
+  if(palco.classList.contains('fixa') || !antes) escrever(s.k);
+  else espera = setTimeout(function(){ escrever(s.k); }, 350);
+  dispor(!antes);
+  setTimeout(function(){ if(minha === vez) precarregar(); }, 800);
+
+  /* O vídeo só aparece com o primeiro fotograma pronto: até lá continua a imagem anterior */
+  var visto = false, t = -1, quando = performance.now();
+  function ver(){ if(!visto && minha === vez && s.video === v){ visto = true; v.classList.add('v'); } }
+  if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(ver);
+  v.addEventListener('timeupdate', function(){ if(v.currentTime > 0) ver(); });
+  v.onended = v.onerror = function(){ if(minha === vez) terminar(); };
+  var p = v.play();
+  if(p) p.catch(function(){ if(minha === vez && s.video === v) terminar(); });
+  /* Se o clip não arrancar ou encravar, passa-se à imagem */
+  vigia = setInterval(function(){
+    var agora = performance.now();
+    if(v.currentTime !== t){ t = v.currentTime; quando = agora; }
+    else if(agora - quando > 2200) terminar();
+  }, 200);
+}
+
+/* Fim do clip, ou salto para a imagem final */
+function terminar(){
+  var s = cena, v = s.video, minha = vez;
+  if(!s.clip) return;
+  clearInterval(vigia); clearTimeout(espera); clearTimeout(limite);
+  s.clip = false;
+  var visto = !!v && v.classList.contains('v'), acabou = !!v && v.ended;
+  if(v){ v.onended = v.onerror = null; v.pause(); }
+  escrever(s.k);
+  palco.classList.remove('a-tocar');
+  dispor();
+  s.pronta.then(function(){
+    if(minha !== vez) return;
+    s.el.classList.toggle('seco', visto);
+    s.el.classList.add('final');
+    if(s.vazia){ dispor(); insistir(s, minha); }          /* sem imagem fica o último fotograma do clip, ou a imagem anterior */
+    else{
+      s.img.classList.add('v');
+      if(acabou) v.classList.add('sai');
+      setTimeout(function(){ if(v){ largar(v); if(s.video === v) s.video = null; } if(minha === vez) limpar(); }, visto ? (acabou ? 220 : 0) : 650);
+    }
+    precarregar();
+  });
+}
+
+function avancar(){ if(cena.clip) terminar(); else ir(atual + 1, true); }
+function recuar(){ ir(atual - 1, false); }
+function repetir(){ if(cena.f.clip && !calmo.matches) ir(atual, true, true); }
+function apagar(){ if(escuro.hidden && cena.clip) terminar(); escuro.hidden = !escuro.hidden; }
+
+/* ---------- Legenda ---------- */
+
+function valor(el, v){ el.textContent = ''; el.appendChild(no('span', 'valor', v.valor)); el.appendChild(document.createTextNode(' ')); el.appendChild(no('span', '', v.legenda)); }
+var escrito = -1;
+function escrever(k){
+  if(escrito === k) return;
+  escrito = k;
+  var c = caps[k], vs = c.valores || [];
+  palco.classList.toggle('preco', vs.length > 0);
+  if(vs.length) valor($('titulo'), vs[0]); else $('titulo').textContent = c.titulo;
+  $('valores').hidden = !vs.length; $('valores').textContent = '';
+  vs.slice(1).forEach(function(v){ var p = no('p'); valor(p, v); $('valores').appendChild(p); });
+  frase();
+  $('nota').textContent = c.nota; $('nota').hidden = !c.nota;
+  $('fichas').textContent = '';
+  c.pontos.forEach(function(p, i){
+    var b = no('button', 'ficha', p.rotulo);
+    b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function(e){ abrirPonto(i); if(e.detail) b.blur(); });
+    $('fichas').appendChild(b);
+  });
+  faixa.scrollTop = 0; $('fichas').scrollLeft = 0;
+  texto.classList.remove('novo'); void texto.offsetWidth; texto.classList.add('novo');
+}
+/* No lugar da frase escreve-se o material da ficha tocada */
+function frase(p){
+  var el = $('frase'), c = caps[atual];
+  el.textContent = '';
+  if(p){ el.appendChild(no('b', '', p.material)); el.appendChild(document.createTextNode(p.detalhe)); }
+  else if(c.resto == null) el.textContent = c.texto;
+  else c.resto.match(/[^.]+\.\s*/g).forEach(function(f){ el.appendChild(no('span', 'inteiro', f.trim())); el.appendChild(document.createTextNode(' ')); });
+}
+
+/* ---------- Pontos ---------- */
+
+var aberto = null;
+function abrirPonto(i){
+  var igual = aberto && aberto.i === i;
+  fecharPonto();
+  if(igual) return;
+  var p = caps[atual].pontos[i], m = cena.pontos.filter(function(q){ return q.i === i; })[0], ficha = $('fichas').children[i];
+  aberto = {i: i, m: m, ficha: ficha};
+  ficha.setAttribute('aria-expanded', 'true');
+  if(m){ m.b.setAttribute('aria-expanded', 'true'); m.el.classList.add('aberto'); }
+  if(m && ficha.hidden){
+    var k = aberto.cartao = no('div', 'cartao');
+    k.id = 'cartao'; k.appendChild(no('b', '', p.material)); k.appendChild(document.createTextNode(p.detalhe));
+    m.b.setAttribute('aria-describedby', 'cartao');
+    m.el.appendChild(k);
+    porCartao();
+  }else{
+    /* Se o recorte deixou o ponto de fora, a imagem desliza até ele */
+    frase(p); faixa.scrollTop = 0; cena.vista = m && !m.visivel ? [m.x, m.y] : null; dispor();
+    if(ficha.scrollIntoView) ficha.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  }
+  $('voz').textContent = p.rotulo + '. ' + p.material + '. ' + p.detalhe;
+}
+function fecharPonto(){
+  if(!aberto) return;
+  var a = aberto; aberto = null;
+  a.ficha.setAttribute('aria-expanded', 'false');
+  if(a.m){ a.m.b.setAttribute('aria-expanded', 'false'); a.m.b.removeAttribute('aria-describedby'); a.m.el.classList.remove('aberto'); }
+  if(a.cartao) a.cartao.remove();
+  else{ frase(); cena.vista = null; dispor(); }
+}
+/* O cartão abre por baixo do ponto, ou por cima se não couber, sempre dentro da imagem à vista */
+function porCartao(){
+  var a = aberto; if(!a || !a.cartao) return;
+  var g = cena.g, px = a.m.x * g.w - g.x, py = a.m.y * g.h - g.y, w = a.cartao.offsetWidth, h = a.cartao.offsetHeight, m = 12, d = 24;
+  var baixo = py + d + h <= g.bh - m;
+  a.cartao.style.left = lim(px - 14, m, g.bw - w - m) - px + 'px';
+  a.cartao.style.top = (baixo || py - d - h < m ? d : -d - h) + 'px';
+}
+
+/* ---------- Enquadramento ---------- */
+
+/* O plano cobre a parte da imagem que fica à vista por cima da legenda, com o foco do capítulo ao centro e, se couberem, todos os pontos
+   dentro. A imagem anterior acompanha o movimento, para o clip começar exatamente onde ela está */
+function dispor(seco){
+  if(!cena) return;
+  palco.style.setProperty('--comandos', comandos.offsetWidth + 'px');
+  var H = palco.clientHeight, largo = !alto.matches && !lado.matches, coluna = larga.matches && palco.classList.contains('preco');
+  /* Primeiro mede-se a legenda sem a linha das fichas; marcar volta a pô-la se algum ponto não couber na imagem */
+  if(largo && !marcar.outra && !$('fichas').contains(document.activeElement)) $('fichas').hidden = true;
+  var tocando = palco.classList.contains('a-tocar'), bw = quadro.clientWidth, cheio = quadro.clientHeight;
+  var bh = largo && !coluna ? Math.min(cheio, H - faixa.offsetHeight) : cheio, e = coluna && !tocando ? faixa.offsetWidth : 0;
+  palco.classList.toggle('fixa', !largo || (!coluna && cheio - bh < 24));
+  /* Amostras e plantas, no telemóvel: a imagem inteira. O resto cobre a área livre */
+  var a = cena.a, toda = caps[cena.k].inteira && !largo, h = toda ? Math.min(bh, bw / a) : Math.max(bh, (bw - e) / a), w = h * a;
+  var alvo = cena.vista || cena.foco, x = alvo[0] * w - (alto.matches && palco.classList.contains('preco') ? .55 : .5) * (bw - e), y = alvo[1] * h - bh / 2, folga = 20;
+  if(!cena.vista && cena.pontos.length){
+    var xs = cena.pontos.map(function(p){ return p.x * w; }), ys = cena.pontos.map(function(p){ return p.y * h; });
+    var x0 = Math.max.apply(0, xs) + folga - bw, x1 = Math.min.apply(0, xs) - folga, y0 = Math.max.apply(0, ys) + folga - bh, y1 = Math.min.apply(0, ys) - folga;
+    if(x0 <= x1) x = lim(x, x0, x1);
+    if(y0 <= y1) y = lim(y, y0, y1);
+  }
+  function encosta(p, t, v){ return t <= v ? (t - v) / 2 : lim(p, 0, t - v); }
+  x = encosta(x, w, bw - e) - e; y = encosta(y, h, bh);
+  if(tocando && !palco.classList.contains('fixa')) y = lim(y, 0, Math.max(0, h - cheio));
+  cena.g = {w: w, h: h, x: x, y: y, bw: bw, bh: bh};
+  [antes, cena].forEach(function(s){
+    if(!s || (s !== cena && Math.abs(s.a - a) > .01)) return;
+    if(seco) s.el.style.transition = 'none'; else void s.el.offsetWidth;
+    s.el.style.width = w + 'px'; s.el.style.height = h + 'px';
+    s.el.style.transform = 'translate(' + -x + 'px,' + -y + 'px)';
+    if(seco){ void s.el.offsetWidth; s.el.style.transition = ''; }
+  });
+  marcar(largo || lado.matches);
+}
+/* Rótulos: à direita do ponto, à esquerda se não couber ou tapar outro, e só o quadrado se não houver lugar. Um ponto fora do recorte, ou
+   debaixo do logótipo, passa a ficha. No telemóvel ao alto as fichas são o comando e os quadrados só mostram o sítio */
+function marcar(rotulos){
+  var g = cena.g, q = quadro.getBoundingClientRect(), livres = [], fora = {};
+  function caixa(el){ var r = el.getBoundingClientRect(); return [r.left - q.left - 6, r.top - q.top - 6, r.right - q.left + 6, r.bottom - q.top + 6]; }
+  function bate(a, b){ return a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]; }
+  var presos = [caixa(document.querySelector('.selo')), caixa(comandos)];
+  cena.pontos.forEach(function(p){
+    var x = p.x * g.w - g.x, y = p.y * g.h - g.y, c = [x - 12, y - 12, x + 12, y + 12];
+    p.p = [x, y]; p.c = c;
+    p.visivel = !cena.vazia && x > 14 && y > 14 && x < g.bw - 14 && y < g.bh - 14 && !presos.some(function(o){ return bate(c, o); });
+    p.el.hidden = !p.visivel;
+    p.b.tabIndex = rotulos ? 0 : -1;
+    if(rotulos) p.b.removeAttribute('aria-hidden'); else p.b.setAttribute('aria-hidden', 'true');
+    if(p.visivel){ fora[p.i] = true; livres.push(p); }
+  });
+  var postos = [];
+  livres.forEach(function(p){
+    p.el.classList.remove('so', 'inv');
+    if(!rotulos) return;
+    var l = p.b.lastChild, larg = l.offsetWidth + 22, alt = l.offsetHeight / 2 + 3, x = p.p[0], y = p.p[1];
+    var dir = [x + 10, y - alt, x + larg, y + alt], esq = [x - larg, y - alt, x - 10, y + alt];
+    function cabe(c){
+      return c[0] > 6 && c[2] < g.bw - 6 && c[1] > 2 && c[3] < g.bh - 2 && !presos.concat(postos).some(function(o){ return bate(c, o); }) &&
+        !livres.some(function(o){ return o !== p && bate(c, o.c); });
+    }
+    if(cabe(dir)) postos.push(dir);
+    else if(cabe(esq)){ p.el.classList.add('inv'); postos.push(esq); }
+    else{ p.el.classList.add('so'); p.el.classList.toggle('inv', x > g.bw / 2); }
+  });
+  if(escrito !== atual) return;
+  var algum = false;
+  [].forEach.call($('fichas').children, function(b, i){ b.hidden = rotulos && !!fora[i]; if(!b.hidden) algum = true; });
+  var havia = !$('fichas').hidden;
+  $('fichas').hidden = !algum;
+  /* A linha das fichas muda a altura da legenda: volta a medir uma vez */
+  if(havia !== algum && !marcar.outra){ marcar.outra = true; dispor(); marcar.outra = false; }
+  porCartao();
+}
+
+/* ---------- Comandos ---------- */
+
+function dentro(e, sel){ return e.target.closest && e.target.closest(sel); }
+$('seg').addEventListener('click', function(e){ avancar(); if(e.detail) this.blur(); });
+$('ant').addEventListener('click', function(e){ recuar(); if(e.detail) this.blur(); });
+
+addEventListener('keydown', function(e){
+  if(e.ctrlKey || e.metaKey || e.altKey || indice.open) return;
+  var k = e.key;
+  /* Com o ecrã apagado, qualquer tecla só o acende */
+  if(!escuro.hidden){ if(!/^(Shift|AltGraph|CapsLock)$/.test(k)){ e.preventDefault(); if(!e.repeat) apagar(); } return; }
+  if((k === ' ' || k === 'Enter') && dentro(e, 'button,a')) return; /* o botão com o foco responde por si */
+  var f = k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? avancar
+    : k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === ' ' ? recuar
+    : k === 'Home' ? function(){ ir(0, false); }
+    : k === 'End' ? function(){ ir(caps.length - 1, false); }
+    : k === 'f' || k === 'F' ? ecra
+    : k === 'r' || k === 'R' ? repetir
+    : k === 'b' || k === 'B' || k === '.' ? apagar
+    : k === 'Escape' ? fecharPonto : null;
+  if(!f) return;
+  e.preventDefault();
+  if(!e.repeat) f();
+});
+
+escuro.addEventListener('click', apagar);
+
+/* Rato: um clique na imagem avança (há comandos que só fazem clique). Dedo: tocar só salta o clip ou fecha o cartão; avança-se a deslizar */
+var ponteiro = 'mouse';
+palco.addEventListener('pointerdown', function(e){ ponteiro = e.pointerType; }, true);
+function naImagem(e){ return dentro(e, '.quadro') && !dentro(e, 'button,.cartao'); }
+quadro.addEventListener('click', function(e){
+  if(ponteiro !== 'mouse' || !naImagem(e)) return;
+  if(aberto) fecharPonto(); else avancar();
+});
+var dedo = null;
+palco.addEventListener('touchstart', function(e){
+  var z = window.visualViewport;
+  dedo = e.touches.length > 1 || (z && z.scale > 1.05) || dentro(e, '.fichas') ? null
+    : {x: e.touches[0].clientX, y: e.touches[0].clientY, rola: dentro(e, '.faixa') && faixa.scrollHeight > faixa.clientHeight + 1};
+}, {passive: true});
+palco.addEventListener('touchend', function(e){
+  if(!dedo) return;
+  var t = e.changedTouches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y, ax = Math.abs(dx), ay = Math.abs(dy), rola = dedo.rola;
+  dedo = null;
+  if(Math.max(ax, ay) < 10 && naImagem(e)){ if(aberto) fecharPonto(); else if(cena.clip) terminar(); return; }
+  if(Math.max(ax, ay) < 44 || (ay > ax && rola)) return;
+  if((ax > ay ? dx : dy) < 0) avancar(); else recuar();
+}, {passive: true});
+palco.addEventListener('touchcancel', function(){ dedo = null; }, {passive: true});
+
+/* O rato parado some, para não ficar no meio da imagem projetada */
+var sossego = 0;
+addEventListener('mousemove', function(){ palco.classList.remove('quieto'); clearTimeout(sossego); sossego = setTimeout(function(){ palco.classList.add('quieto'); }, 2500); });
+
+function ecra(){
+  if(!document.fullscreenEnabled) return;
+  if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){});
+}
+if(document.fullscreenEnabled) $('cheio').hidden = false;
+$('cheio').addEventListener('click', function(){ ecra(); indice.close(); });
+
+caps.forEach(function(c, i){
+  var li = no('li'), a = no('a');
+  a.href = '#' + c.id; a.appendChild(no('span', '', String(i + 1))); a.appendChild(document.createTextNode(c.indice));
+  a.addEventListener('click', function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); indice.close(); ir(i, false); });
+  li.appendChild(a); $('lista').appendChild(li);
+});
+$('abre').addEventListener('click', function(){
+  if(cena.clip) terminar();
+  [].forEach.call($('lista').querySelectorAll('a'), function(a, i){ if(i === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  indice.showModal();
+  $('lista').querySelector('[aria-current]').focus();
+});
+$('fecha').addEventListener('click', function(){ indice.close(); });
+indice.addEventListener('click', function(e){ if(e.target === indice) indice.close(); });
+/* Depois do índice o foco sai do botão: o espaço volta a avançar */
+indice.addEventListener('close', function(){ setTimeout(function(){ if(document.activeElement === $('abre')) $('abre').blur(); }, 0); });
+
+/* ---------- Arranque ---------- */
+
+function doEndereco(){ var id = location.hash.slice(1); for(var i = 0; i < caps.length; i++) if(caps[i].id === id) return i; return -1; }
+addEventListener('hashchange', function(){ var k = doEndereco(); if(k >= 0) ir(k, false); });
+
+/* Mudar de tamanho volta a enquadrar. Se o telemóvel roda e o capítulo tem versão ao alto, troca-se a imagem */
+var medida = 0;
+addEventListener('resize', function(){
+  cancelAnimationFrame(medida);
+  medida = requestAnimationFrame(function(){
+    if(fontes(caps[atual]).m !== cena.f.m){ if(cena.clip) terminar(); ir(atual, false, true); }
+    else dispor(true);
+  });
+});
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ dispor(true); });
+
+var inicio = doEndereco();
+ir(Math.max(0, inicio), inicio < 0);
+/* Para os testes */
+window.__obra = {estado: function(){ return {k: atual, id: caps[atual].id, aTocar: cena.clip, espera: cena.clip && !cena.video, escuro: !escuro.hidden}; }};
+})();
+</script>
+</body>
+</html>
