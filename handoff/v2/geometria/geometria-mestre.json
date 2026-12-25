@@ -4075,7 +4075,7 @@
      7.833,
      8.833
     ],
-    "altura": "igual às bandas (pavimento -0,48 a +1,02)"
+    "altura": "igual às bandas (pavimento -0,33 a +1,17)"
    },
    "pilaretes_interrompidos_x": [
     -1.4,
@@ -4716,15 +4716,15 @@
     "modulo": 1.0,
     "bandas_por_piso": {
      "relativo_ao_pavimento": [
-      -0.48,
-      1.02
+      -0.33,
+      1.17
      ],
      "altura": 1.5
     },
     "bandas_absolutas": [
      [
-      -0.48,
-      1.02
+      -0.33,
+      1.17
      ],
      [
       2.76,
