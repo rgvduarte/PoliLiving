@@ -1,0 +1,118 @@
+{
+ "estado": {
+  "imagem": "plataforma",
+  "x": 0.8,
+  "y": 0.505,
+  "v": [
+   0.728,
+   0.4425,
+   0.33
+  ],
+  "xm": 0.68,
+  "ym": 0.655,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "alertas": {
+  "imagem": "plataforma-alertas",
+  "x": 0.282,
+  "y": 0.426,
+  "v": [
+   0.535,
+   0.65,
+   0.42
+  ],
+  "xm": 0.93,
+  "ym": 0.33,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "energia": {
+  "imagem": "plataforma-energia",
+  "x": 0.595,
+  "y": 0.375,
+  "v": null,
+  "xm": 0.541,
+  "ym": 0.585,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "casa": {
+  "imagem": "plataforma-casa",
+  "x": 0.368,
+  "y": 0.515,
+  "v": [
+   0.465,
+   0.592,
+   0.4
+  ],
+  "xm": 0.325,
+  "ym": 0.466,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "privacidade": {
+  "imagem": "plataforma-privacidade",
+  "x": 0.865,
+  "y": 0.673,
+  "v": [
+   0.755,
+   0.528,
+   0.435
+  ],
+  "xm": 0.85,
+  "ym": 0.665,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "registo": {
+  "imagem": "plataforma-privacidade-registo",
+  "x": 0.76,
+  "y": 0.368,
+  "v": null,
+  "xm": 0.9,
+  "ym": 0.622,
+  "vm": [
+   0.5,
+   0.5,
+   1
+  ]
+ },
+ "sobre-plataforma": {
+  "Estado": [
+   0.446,
+   0.753
+  ],
+  "Alertas": [
+   0.823,
+   0.379
+  ],
+  "Energia": [
+   0.756,
+   0.393
+  ],
+  "Casa": [
+   0.8,
+   0.505
+  ],
+  "Privacidade": [
+   0.72,
+   0.759
+  ]
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "sala": [
+  {
+   "rotulo": "Teto",
+   "material": "Placa de gesso laminado, branco mate",
+   "detalhe": "2,70 m de altura livre.",
+   "x": 0.5071,
+   "y": 0.1537
+  },
+  {
+   "rotulo": "Paredes",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "A mesma cor em todas as divisões.",
+   "x": 0.3218,
+   "y": 0.3472
+  },
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico 60 x 60, cinza claro",
+   "detalhe": "Contínuo em toda a casa.",
+   "x": 0.6226,
+   "y": 0.8345
+  },
+  {
+   "rotulo": "Rodapé",
+   "material": "PVC branco, 10 cm",
+   "detalhe": "Resiste à humidade.",
+   "x": 0.7157,
+   "y": 0.7834
+  },
+  {
+   "rotulo": "Porta de sacada",
+   "material": "Alumínio e vidro duplo",
+   "detalhe": "Dá para a varanda.",
+   "x": 0.6224,
+   "y": 0.3634
+  }
+ ],
+ "cozinha": [
+  {
+   "rotulo": "Móveis",
+   "material": "Frentes lisas brancas",
+   "detalhe": "Composição a fechar em cada tipologia.",
+   "x": 0.5282,
+   "y": 0.7755
+  },
+  {
+   "rotulo": "Bancada",
+   "material": "Compacto cor cimento, 12 mm",
+   "detalhe": "Resiste à água, ao calor e a riscos.",
+   "x": 0.5421,
+   "y": 0.6315
+  },
+  {
+   "rotulo": "Parede",
+   "material": "Cerâmico branco mate 30 x 60",
+   "detalhe": "Entre a bancada e os móveis altos.",
+   "x": 0.7301,
+   "y": 0.4105
+  },
+  {
+   "rotulo": "Placa",
+   "material": "Indução",
+   "detalhe": "Edifício todo elétrico.",
+   "x": 0.7002,
+   "y": 0.6916
+  }
+ ],
+ "quarto": [
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico 60 x 60, cinza claro",
+   "detalhe": "O mesmo da sala.",
+   "x": 0.794,
+   "y": 0.8617
+  },
+  {
+   "rotulo": "Paredes",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "A mesma cor em todas as divisões.",
+   "x": 0.5399,
+   "y": 0.2118
+  },
+  {
+   "rotulo": "Porta de sacada",
+   "material": "Alumínio e vidro duplo",
+   "detalhe": "Dá para a varanda.",
+   "x": 0.7655,
+   "y": 0.2952
+  }
+ ],
+ "banho": [
+  {
+   "rotulo": "Paredes",
+   "material": "Cerâmico branco mate 30 x 60",
+   "detalhe": "Altura a definir.",
+   "x": 0.4779,
+   "y": 0.214
+  },
+  {
+   "rotulo": "Louças",
+   "material": "Cerâmica branca",
+   "detalhe": "Lavatório suspenso e sanita compacta.",
+   "x": 0.5855,
+   "y": 0.5259
+  },
+  {
+   "rotulo": "Torneiras",
+   "material": "Cromado",
+   "detalhe": "Com limitador de caudal.",
+   "x": 0.8067,
+   "y": 0.5683
+  },
+  {
+   "rotulo": "Duche",
+   "material": "Base de resina branca",
+   "detalhe": "Ao nível do chão, sem degrau.",
+   "x": 0.3045,
+   "y": 0.7332
+  }
+ ],
+ "materiais-interior": [
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico mate 60 x 60, cinza claro",
+   "detalhe": "Toda a casa.",
+   "x": 0.1363,
+   "y": 0.2546
+  },
+  {
+   "rotulo": "Casa de banho e cozinha",
+   "material": "Cerâmico branco mate 30 x 60",
+   "detalhe": "Junta fina.",
+   "x": 0.4419,
+   "y": 0.2384
+  },
+  {
+   "rotulo": "Bancada",
+   "material": "Compacto cor cimento, 12 mm",
+   "detalhe": "Cozinha.",
+   "x": 0.738,
+   "y": 0.2521
+  },
+  {
+   "rotulo": "Portas, móveis e rodapé",
+   "material": "Branco liso",
+   "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
+   "x": 0.1127,
+   "y": 0.7576
+  },
+  {
+   "rotulo": "Paredes e tetos",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "Todas as divisões.",
+   "x": 0.5,
+   "y": 0.6894
+  },
+  {
+   "rotulo": "Torneiras",
+   "material": "Cromado",
+   "detalhe": "Lavatório e duche.",
+   "x": 0.77,
+   "y": 0.7222
+  }
+ ],
+ "materiais-interior-m": [
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico mate 60 x 60, cinza claro",
+   "detalhe": "Toda a casa.",
+   "x": 0.224,
+   "y": 0.2407
+  },
+  {
+   "rotulo": "Casa de banho e cozinha",
+   "material": "Cerâmico branco mate 30 x 60",
+   "detalhe": "Junta fina.",
+   "x": 0.6235,
+   "y": 0.2314
+  },
+  {
+   "rotulo": "Bancada",
+   "material": "Compacto cor cimento, 12 mm",
+   "detalhe": "Cozinha.",
+   "x": 0.1992,
+   "y": 0.4718
+  },
+  {
+   "rotulo": "Portas, móveis e rodapé",
+   "material": "Branco liso",
+   "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
+   "x": 0.6316,
+   "y": 0.5293
+  },
+  {
+   "rotulo": "Paredes e tetos",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "Todas as divisões.",
+   "x": 0.282,
+   "y": 0.7455
+  },
+  {
+   "rotulo": "Torneiras",
+   "material": "Cromado",
+   "detalhe": "Lavatório e duche.",
+   "x": 0.6452,
+   "y": 0.7687
+  }
+ ]
+}

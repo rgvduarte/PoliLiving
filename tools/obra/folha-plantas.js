@@ -1,0 +1,133 @@
+/* A folha de desenho PoliLiving em A3 ao baixo: o desenho à esquerda e o cartucho à direita. Usada por gerar-plantas.js.
+   Medidas em milímetros. O desenho sai à escala certa quando se imprime em A3 sem ajustar à página. */
+'use strict';
+const fs = require('fs'), path = require('path');
+const CART = 76, CORPO = 420 - CART, ALTO = 297;
+
+const CSS = `
+@page{size:420mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--surface:#fff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;--concrete-600:#8e8a84;--ink:#141414;--steel:#4c4b4b;--muted:#6a6866;--orange:#cd500e;--line:rgba(20,20,20,.12)}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--surface);color:var(--steel);font-family:"Aileron";font-size:2.9mm;line-height:1.4;font-variant-numeric:tabular-nums lining-nums}
+.folha{position:relative;width:420mm;height:297mm;overflow:hidden;break-after:page;break-inside:avoid;background:var(--surface)}
+.folha:last-child{break-after:auto}
+.desenho{position:absolute;left:0;top:0;width:${CORPO}mm;height:297mm}
+.titulo{position:absolute;left:16mm;top:14mm}
+h1{color:var(--ink);font-size:12mm;font-weight:600;line-height:1;letter-spacing:-.025em}
+.resumo{margin-top:2.6mm;font-size:4.6mm;line-height:1.3}
+.corpo{position:absolute;left:0;top:0;width:${CORPO}mm;height:297mm}
+.cart{position:absolute;right:0;top:0;width:${CART}mm;height:297mm;display:flex;flex-direction:column;padding:14mm 10mm 12mm;border-left:.2mm solid var(--line);background:var(--concrete-100)}
+.marca{color:var(--ink);font-size:7.2mm;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca b{font-weight:700}
+.marca span{font-weight:400}
+.numero{display:flex;align-items:baseline;gap:2mm;margin-top:10mm;color:var(--muted);font-size:3.2mm}
+.numero b{color:var(--ink);font-size:16mm;font-weight:600;line-height:.8;letter-spacing:-.03em}
+h2{margin-top:8mm;padding-bottom:1.6mm;border-bottom:.25mm solid var(--ink);color:var(--muted);font-size:2.7mm;font-weight:400;line-height:1.3}
+table{width:100%;border-collapse:collapse;color:var(--ink);font-size:3.1mm}
+td{padding:1.45mm 0;border-bottom:.15mm solid var(--line);line-height:1.25;vertical-align:baseline}
+td:last-child{padding-left:3mm;text-align:right;white-space:nowrap}
+.total td{font-weight:700;border-bottom-color:var(--ink)}
+sup{font-size:.62em;line-height:0;vertical-align:.5em}
+.legenda{display:grid;grid-template-columns:9mm 1fr;align-items:center;gap:1.5mm 3mm;margin-top:2.4mm;font-size:2.8mm;line-height:1.25}
+.legenda svg{display:block;width:9mm;height:4mm;overflow:visible}
+.notas{margin-top:3mm;font-size:2.8mm;line-height:1.4}
+.notas p+p{margin-top:1mm}
+.onde{position:absolute;right:16mm;bottom:16.4mm;width:30mm;font-size:2.7mm;line-height:1.3}
+.onde svg{display:block;width:100%;margin-top:2mm}
+.campos{margin-top:auto;border-top:.25mm solid var(--ink)}
+.campos div{display:flex;gap:3mm;padding:1.5mm 0;border-bottom:.15mm solid var(--line);line-height:1.3}
+.campos dt{width:17mm;flex:none;color:var(--muted);font-size:2.7mm;line-height:1.48}
+.campos dd{color:var(--ink);font-size:3.1mm}
+.fecho{margin-top:4mm;color:var(--ink);font-size:2.8mm;font-weight:600;line-height:1.4}
+/* Traço: em milímetros na folha. --e desfaz a escala do desenho */
+.vp path{fill:none;stroke:none;stroke-linejoin:miter;stroke-width:calc(var(--t,.13) * var(--e) * 1px)}
+.vp .vp-chao{fill:var(--surface)}
+.vp .vp-varanda,.vp .vp-comum{fill:var(--concrete-100)}
+.vp .vp-exterior{fill:var(--concrete-300);stroke:var(--steel);--t:.13}
+.vp .vp-estrutura{fill:var(--ink)}
+.vp .vp-leve{fill:var(--concrete-600);stroke:var(--ink);--t:.2}
+.vp .vp-junta{stroke:var(--surface);--t:.25}
+.vp .vp-caixilho{fill:var(--surface);stroke:var(--ink);--t:.18}
+.vp .vp-porta{fill:var(--surface);stroke:var(--ink);--t:.18}
+.vp .vp-arco{stroke:var(--steel);--t:.1}
+.vp .vp-fino{stroke:var(--steel);--t:.13}
+.vp .vp-tracejado{stroke:var(--steel);--t:.13;stroke-dasharray:calc(1px * var(--e)) calc(.8px * var(--e))}
+.vp .vp-peca{fill:var(--surface);stroke:var(--steel);--t:.13}
+.vp .vp-vazio,.vp .vp-rotacao{stroke:var(--concrete-600);--t:.13;stroke-dasharray:calc(.9px * var(--e)) calc(.7px * var(--e))}
+.vp .vp-vazio{stroke:var(--steel)}
+.vp .vp-movel{fill:var(--surface);stroke:var(--concrete-600);--t:.13}
+.vp .vp-varanda~g .vp-movel{fill:var(--surface)}
+.vp .vp-rede{fill:var(--concrete-600)}
+.vp .vp-poste,.vp .vp-acesso{fill:var(--ink)}
+.vp .vp-entrada{fill:var(--orange)}
+.sem-moveis .vp-mobilia{display:none}
+.letra text{fill:var(--ink);text-anchor:middle;font-family:"Aileron"}
+.letra .casa1{font-size:9mm}
+.cotas path{fill:none;stroke:var(--steel);stroke-width:.13}
+.cotas .risco{stroke:var(--ink);stroke-width:.3}
+`;
+
+/* m² com o 2 levantado: a letra da marca não tem esse carácter */
+const M2 = 'm<sup>2</sup>';
+const m2 = t => `<tspan>${t} m</tspan><tspan class="alto" dy="-.38em" font-size="62%">2</tspan>`;
+const f2 = v => String(Math.round(v * 100) / 100);
+
+module.exports = ({ folhas, nota, projeto, local, data, fontes, chave }) => {
+  const letra = [400, 600, 700].map(w => `@font-face{font-family:"Aileron";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(fontes, `Aileron-${w}.woff2`)).toString('base64')}) format("woff2")}`).join('\n');
+  const paginas = folhas.map(f => {
+    const mm = 1000 / f.escala, tipo = !!f.casa, [x0, z0, x1, z1] = f.caixa;
+    /* O desenho fica ao centro do corpo, abaixo do título */
+    const cx = CORPO / 2 + 2, cy = (tipo ? 158 : 160);
+    const X = x => cx + (x - (x0 + x1) / 2) * mm, Z = z => cy + (z - (z0 + z1) / 2) * mm;
+    const T = (x, y, t, s, w = 400, cor) => `<text x="${f2(x)}" y="${f2(y)}" font-size="${s}" font-weight="${w}"${cor ? ` style="fill:var(--${cor})"` : ''}>${t}</text>`;
+    const rotulo = r => {
+      const x = X(tipo || r.x2 == null ? r.x : r.x2), y = Z(tipo || r.z2 == null ? r.z : r.z2);
+      if (r.k === 'casa') return T(x, y - 1.2, r.l[0], 11, 600) + `<text x="${f2(x)}" y="${f2(y + 5.6)}" font-size="4.6">${m2(r.a)}</text>`;
+      const s = tipo ? 3.1 : r.k === 'mini' || r.k === 'duche' ? 1.9 : r.k === 'lado' ? 2.9 : 2.3, e = 1.22, forte = r.k === 'div' || r.k === 'duche';
+      /* No piso inteiro as áreas de cada divisão ficam para as folhas das casas */
+      const linhas = r.l.map(t => [t, forte ? 600 : 400]).concat(r.a && tipo ? [[m2(r.a), 400]] : []);
+      const alto = linhas.length * s * e, b = y - alto / 2 + s * .93;
+      const g = linhas.map(([t, w], i) => T(x, b + i * s * e, t, s, w, w === 400 ? 'steel' : '')).join('');
+      return r.r ? `<g transform="rotate(${r.r} ${f2(x)} ${f2(y)})">${g}</g>` : g;
+    };
+    const cotas = f.cotas.map(c => {
+      const ax = X(c.a[0]), ay = Z(c.a[1]), bx = X(c.b[0]), by = Z(c.b[1]), h = Math.abs(ay - by) < .01, k = 1.1, s = tipo ? 2.7 : 2.6;
+      const r = (x, y) => `<path class="risco" d="M${f2(x - k * .7)} ${f2(y + k * .7)}L${f2(x + k * .7)} ${f2(y - k * .7)}"/>`;
+      const tx = (ax + bx) / 2, ty = (ay + by) / 2;
+      const linha = h ? `M${f2(ax - 1)} ${f2(ay)}H${f2(bx + 1)}M${f2(ax)} ${f2(ay - 1.6)}v3.2M${f2(bx)} ${f2(ay - 1.6)}v3.2` : `M${f2(ax)} ${f2(ay - 1)}V${f2(by + 1)}M${f2(ax - 1.6)} ${f2(ay)}h3.2M${f2(ax - 1.6)} ${f2(by)}h3.2`;
+      return `<path d="${linha}"/>${r(ax, ay)}${r(bx, by)}` + (h ? T(tx, ty - 1.3, c.t, s) : `<g transform="rotate(-90 ${f2(tx)} ${f2(ty)})">${T(tx, ty - 1.3, c.t, s)}</g>`);
+    }).join('');
+    /* Escala gráfica */
+    const metros = tipo ? 3 : 5, bx = 16, by = 279;
+    let regua = '';
+    for (let i = 0; i < metros; i++) regua += `<rect x="${bx + i * mm}" y="${by}" width="${mm}" height="1.6" fill="${i % 2 ? '#fff' : '#141414'}" stroke="#141414" stroke-width=".15"/>`;
+    for (let i = 0; i <= metros; i++) regua += T(bx + i * mm, by - 1.8, i === metros ? `${i} m` : i, 2.7, 400, 'steel');
+    const linha = (q, c) => `<tr${c ? ` class="${c}"` : ''}><td>${q[0]}</td><td>${q[1]} ${M2}</td></tr>`, q = f.quadro;
+    const leg = (s, t) => `<svg viewBox="0 0 9 4" aria-hidden="true">${s}</svg><span>${t}</span>`;
+    const legenda = leg('<rect width="9" height="4" fill="#141414"/>', 'Betão pré-fabricado') + leg('<rect x=".1" y=".1" width="8.8" height="3.8" fill="#8e8a84" stroke="#141414" stroke-width=".2"/>', 'Fachada e paredes interiores') +
+      leg('<rect y="1.7" width="9" height=".45" fill="#8e8a84"/><rect x="1.4" y="1.15" width=".8" height=".8" fill="#141414"/><rect x="6.8" y="1.15" width=".8" height=".8" fill="#141414"/>', 'Rede e postes de alumínio') +
+      (tipo ? leg('<rect x=".2" y=".2" width="8.6" height="3.6" fill="#fff" stroke="#8e8a84" stroke-width=".15"/>', 'Mobiliário indicativo') : '') +
+      leg('<rect x=".2" y=".2" width="8.6" height="3.6" fill="none" stroke="#4c4b4b" stroke-width=".15" stroke-dasharray=".9 .7"/>', 'Espaço livre para eletrodoméstico') +
+      leg('<circle cx="4.5" cy="2" r="1.9" fill="none" stroke="#8e8a84" stroke-width=".15" stroke-dasharray=".7 .5"/>', 'Círculo de rotação de 1,50 m') +
+      (f.id === 'pisos-1-a-3' ? '' : leg('<path d="M3 .3L6.4 2L3 3.7Z" fill="#cd500e"/>', tipo ? 'Entrada da casa' : 'Entrada do edifício'));
+    const mapa = !tipo ? '' : `<div class="onde">Nos pisos 1 a 3<svg viewBox="-9.9 -8.9 19.8 17.8" aria-hidden="true"><path d="M-9.8 -8.8H9.8V8.8H-9.8Z" fill="#fff" stroke="#141414" stroke-width=".18"/>${chave.map(c => `<path d="${c.d}" fill="${c.id === f.casa ? '#141414' : c.tipo === f.titulo ? '#8e8a84' : '#fff'}" stroke="#141414" stroke-width=".12"/>`).join('')}</svg></div>`;
+    const campo = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    return `<section class="folha${tipo ? '' : ' sem-moveis'}">
+<div class="titulo"><h1>${f.titulo}</h1><p class="resumo">${f.resumo}</p></div>
+<svg class="desenho" viewBox="0 0 ${CORPO} ${ALTO}" role="img" aria-label="${f.desenho}, à escala 1:${f.escala}"><g class="vp" style="--e:${1 / mm}" transform="translate(${f2(X(0))} ${f2(Z(0))}) scale(${mm})">${f.svg}</g><g class="letra">${f.rotulos.map(rotulo).join('')}</g><g class="letra cotas">${cotas}${regua}</g></svg>
+${mapa && `<div class="corpo">${mapa}</div>`}
+<aside class="cart">
+<p class="marca"><b>Poli</b><span>Living</span></p>
+<p class="numero"><b>${f.n}</b> de 0${folhas.length}</p>
+<h2>${q.titulo}</h2><table>${q.linhas.map(l => linha(l)).join('')}${q.total ? linha(q.total, 'total') + linha(q.varanda) + linha(q.bruta) : ''}</table>
+<h2>Legenda</h2><div class="legenda">${legenda}</div>
+<div class="notas">${f.notas.concat('Cotas em metros, a confirmar no projeto de execução.').map(t => `<p>${t}</p>`).join('')}</div>
+<dl class="campos">${campo('Projeto', projeto)}${campo('Local', local)}${campo('Desenho', f.desenho)}${campo('Escala', `1:${f.escala} em A3`)}${campo('Data', data)}</dl>
+<p class="fecho">${nota}</p>
+</aside>
+</section>`;
+  }).join('\n');
+  return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>PoliLiving. Plantas</title><style>${letra}\n${CSS}</style></head><body>${paginas}</body></html>`;
+};

@@ -1,0 +1,106 @@
+{
+ "terreno": [
+  {
+   "rotulo": "Fundação",
+   "x": 0.6521,
+   "y": 0.8787
+  }
+ ],
+ "nucleo": [
+  {
+   "rotulo": "Elevador",
+   "x": 0.4197,
+   "y": 0.5801
+  },
+  {
+   "rotulo": "Escada",
+   "x": 0.5065,
+   "y": 0.583
+  }
+ ],
+ "paredes": [
+  {
+   "rotulo": "Paredes laterais",
+   "x": 0.617,
+   "y": 0.5632
+  },
+  {
+   "rotulo": "Parede central",
+   "x": 0.3626,
+   "y": 0.4931
+  },
+  {
+   "rotulo": "Apoios",
+   "x": 0.3007,
+   "y": 0.6464
+  }
+ ],
+ "lajes": [
+  {
+   "rotulo": "Laje alveolar",
+   "x": 0.4469,
+   "y": 0.6669
+  },
+  {
+   "rotulo": "Camada de betão",
+   "x": 0.4902,
+   "y": 0.7719
+  }
+ ],
+ "fachada": [
+  {
+   "rotulo": "Parede Baupanel",
+   "x": 0.3242,
+   "y": 0.5932
+  },
+  {
+   "rotulo": "Acabamento",
+   "x": 0.3242,
+   "y": 0.6924
+  },
+  {
+   "rotulo": "Portas de sacada",
+   "x": 0.4643,
+   "y": 0.6042
+  }
+ ],
+ "varandas": [
+  {
+   "rotulo": "Postes",
+   "x": 0.3974,
+   "y": 0.4175
+  },
+  {
+   "rotulo": "Rede",
+   "x": 0.4547,
+   "y": 0.4877
+  },
+  {
+   "rotulo": "Chão",
+   "x": 0.3483,
+   "y": 0.7952
+  }
+ ],
+ "cobertura": [
+  {
+   "rotulo": "Camadas",
+   "x": 0.4043,
+   "y": 0.6347
+  },
+  {
+   "rotulo": "Caleira",
+   "x": 0.2657,
+   "y": 0.6005
+  },
+  {
+   "rotulo": "Platibanda",
+   "x": 0.1582,
+   "y": 0.3336
+  },
+  {
+   "rotulo": "Fotovoltaico",
+   "x": 0.6726,
+   "y": 0.4288
+  }
+ ]
+}

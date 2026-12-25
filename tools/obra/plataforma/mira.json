@@ -1,0 +1,23 @@
+{
+ "nota": "Mira para a capa ao anoitecer (2880x1620 e 1080x1920). Correr com --capa a apontar para a imagem final, e --ver-janela antes de gravar.",
+ "capa": "../../../fim/capa/media/capa-g.webp",
+ "baixo": {
+  "janela": [
+   0.6786,
+   0.521
+  ],
+  "lado": 0.0125
+ },
+ "alto": {
+  "capa": "../../../fim/capa/media/capa-m-g.webp",
+  "janela": [
+   0.4926,
+   0.585
+  ],
+  "lado": 0.022,
+  "recorte": [
+   0.5,
+   0.508
+  ]
+ }
+}

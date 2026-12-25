@@ -1,0 +1,194 @@
+{
+ "corte": [
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico 60 x 60",
+   "detalhe": "Sobre a camada de betão feita em obra.",
+   "x": 0.4834,
+   "y": 0.4028
+  },
+  {
+   "rotulo": "Laje",
+   "material": "Laje alveolar pré-fabricada, 25 cm",
+   "detalhe": "Oca por dentro, por isso mais leve.",
+   "x": 0.4282,
+   "y": 0.5206
+  },
+  {
+   "rotulo": "Apoio",
+   "material": "Saliência na parede de betão, 15 x 15 cm",
+   "detalhe": "A laje pousa aqui.",
+   "x": 0.0706,
+   "y": 0.4992
+  },
+  {
+   "rotulo": "Teto falso",
+   "material": "Placa de gesso laminado",
+   "detalhe": "Esconde as instalações e os apoios.",
+   "x": 0.4869,
+   "y": 0.6665
+  },
+  {
+   "rotulo": "Parede da fachada",
+   "material": "Baupanel: betão, isolamento, betão",
+   "detalhe": "Por dentro, forra de gesso laminado com lã de rocha.",
+   "x": 0.5917,
+   "y": 0.2064
+  },
+  {
+   "rotulo": "Separação",
+   "material": "Isolamento contínuo",
+   "detalhe": "Entre a laje interior e a da varanda.",
+   "x": 0.6104,
+   "y": 0.546
+  }
+ ],
+ "plantas": [
+  {
+   "rotulo": "T1",
+   "material": "Um quarto",
+   "detalhe": "Cerca de 66 m² brutos, com varanda.",
+   "x": 0.1488,
+   "y": 0.6511
+  },
+  {
+   "rotulo": "T2",
+   "material": "Dois quartos",
+   "detalhe": "Cerca de 87 m² brutos, com varanda.",
+   "x": 0.3654,
+   "y": 0.6511
+  },
+  {
+   "rotulo": "Centro",
+   "material": "Elevador, patamar e escada",
+   "detalhe": "Quatro portas por patamar.",
+   "x": 0.2261,
+   "y": 0.487
+  },
+  {
+   "rotulo": "Pisos 1 a 3",
+   "material": "Dois T1 e dois T2",
+   "detalhe": "Os três pisos são iguais.",
+   "x": 0.1297,
+   "y": 0.8644
+  },
+  {
+   "rotulo": "Piso 0",
+   "material": "Três T1 e um T2",
+   "detalhe": "Com o átrio de entrada.",
+   "x": 0.6227,
+   "y": 0.8644
+  }
+ ],
+ "plantas-m": [
+  {
+   "rotulo": "T1",
+   "material": "Um quarto",
+   "detalhe": "Cerca de 66 m² brutos, com varanda.",
+   "x": 0.3627,
+   "y": 0.3713
+  },
+  {
+   "rotulo": "T2",
+   "material": "Dois quartos",
+   "detalhe": "Cerca de 87 m² brutos, com varanda.",
+   "x": 0.6401,
+   "y": 0.3713
+  },
+  {
+   "rotulo": "Centro",
+   "material": "Elevador, patamar e escada",
+   "detalhe": "Quatro portas por patamar.",
+   "x": 0.4584,
+   "y": 0.2783
+  },
+  {
+   "rotulo": "Pisos 1 a 3",
+   "material": "Dois T1 e dois T2",
+   "detalhe": "Os três pisos são iguais.",
+   "x": 0.2564,
+   "y": 0.0636
+  },
+  {
+   "rotulo": "Piso 0",
+   "material": "Três T1 e um T2",
+   "detalhe": "Com o átrio de entrada.",
+   "x": 0.2347,
+   "y": 0.9276
+  }
+ ],
+ "materiais-exterior": [
+  {
+   "rotulo": "Paredes laterais",
+   "material": "Betão pré-fabricado cinzento",
+   "detalhe": "Acabamento a definir com a arquitetura.",
+   "x": 0.1015,
+   "y": 0.4649
+  },
+  {
+   "rotulo": "Fachada",
+   "material": "Tinta acrílica branca mate",
+   "detalhe": "Sobre a parede Baupanel.",
+   "x": 0.4405,
+   "y": 0.34
+  },
+  {
+   "rotulo": "Postes e rede",
+   "material": "Alumínio natural",
+   "detalhe": "Perfil de 65 x 65 mm.",
+   "x": 0.8367,
+   "y": 0.1764
+  },
+  {
+   "rotulo": "Portas de sacada",
+   "material": "Alumínio com corte térmico e vidro duplo",
+   "detalhe": "Cor a confirmar.",
+   "x": 0.9067,
+   "y": 0.6514
+  },
+  {
+   "rotulo": "Chão da varanda",
+   "material": "Betonilha com pintura epóxi antiderrapante",
+   "detalhe": "Produto a confirmar.",
+   "x": 0.4161,
+   "y": 0.7244
+  }
+ ],
+ "materiais-exterior-m": [
+  {
+   "rotulo": "Paredes laterais",
+   "material": "Betão pré-fabricado cinzento",
+   "detalhe": "Acabamento a definir com a arquitetura.",
+   "x": 0.3869,
+   "y": 0.1193
+  },
+  {
+   "rotulo": "Fachada",
+   "material": "Tinta acrílica branca mate",
+   "detalhe": "Sobre a parede Baupanel.",
+   "x": 0.1594,
+   "y": 0.5362
+  },
+  {
+   "rotulo": "Postes e rede",
+   "material": "Alumínio natural",
+   "detalhe": "Perfil de 65 x 65 mm.",
+   "x": 0.7553,
+   "y": 0.4257
+  },
+  {
+   "rotulo": "Portas de sacada",
+   "material": "Alumínio com corte térmico e vidro duplo",
+   "detalhe": "Cor a confirmar.",
+   "x": 0.8603,
+   "y": 0.759
+  },
+  {
+   "rotulo": "Chão da varanda",
+   "material": "Betonilha com pintura epóxi antiderrapante",
+   "detalhe": "Produto a confirmar.",
+   "x": 0.1229,
+   "y": 0.8081
+  }
+ ]
+}

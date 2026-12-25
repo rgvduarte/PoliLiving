@@ -1,0 +1,227 @@
+{
+ "versao": 1,
+ "data": "2026-12-25",
+ "leitura": "camara, movimento e imagens são para a produção e não se mostram. foco é o centro do recorte ao alto, de 0 a 1 a partir do canto superior esquerdo. movimento usa frações da duração do clip. imagens 1 quer dizer só imagem final.",
+ "referencial": "metros, como em guiao.json: x ao longo das fachadas, y para cima, z positivo para a frente. Posições no piso 1 (pavimento a y = 3,24); a fração T2-frente repete-se igual nos pisos 1 a 3. A vista exterior foi tirada à altura do piso 1.",
+ "nota": "Acabamentos de referência. Mobiliário indicativo.",
+ "capitulos": [
+  {
+   "id": "sala",
+   "imagens": 78,
+   "ips": 15,
+   "duracao_s": 5.2,
+   "foco": [
+    0.55,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     1.08,
+     4.66,
+     1.42
+    ],
+    "direcao": [
+     0.2164,
+     0.0,
+     0.9763
+    ],
+    "lente_mm": 21.0,
+    "sensor_mm": 36,
+    "deslocamento_vertical": -0.045,
+    "parada": true
+   },
+   "movimento": [
+    {
+     "de": 0.0,
+     "ate": 0.039,
+     "acao": "Sala em obra: laje à vista em cima, camada de betão no chão, placas de gesso com as juntas barradas."
+    },
+    {
+     "de": 0.039,
+     "ate": 0.26,
+     "acao": "As placas do teto falso fecham por baixo da laje, fiada a fiada."
+    },
+    {
+     "de": 0.26,
+     "ate": 0.494,
+     "acao": "A tinta branca cobre primeiro o teto, depois as paredes."
+    },
+    {
+     "de": 0.481,
+     "ate": 0.727,
+     "acao": "O grés assenta em fiadas, da janela para a porta."
+    },
+    {
+     "de": 0.688,
+     "ate": 0.792,
+     "acao": "Entra o rodapé, depois as tomadas e o aparelho de ar condicionado."
+    },
+    {
+     "de": 0.74,
+     "ate": 1.0,
+     "acao": "Os móveis chegam e a sala fica pronta."
+    }
+   ],
+   "nota": "Acabamentos de referência. Mobiliário indicativo."
+  },
+  {
+   "id": "cozinha",
+   "imagens": 60,
+   "ips": 15,
+   "duracao_s": 4.0,
+   "foco": [
+    0.42,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     0.25,
+     4.69,
+     3.22
+    ],
+    "direcao": [
+     -0.4226,
+     0.0,
+     0.9063
+    ],
+    "lente_mm": 21.5,
+    "sensor_mm": 36,
+    "deslocamento_vertical": -0.07,
+    "parada": true
+   },
+   "movimento": [
+    {
+     "de": 0.0,
+     "ate": 0.27,
+     "acao": "O cerâmico branco sobe na parede, em duas fiadas."
+    },
+    {
+     "de": 0.216,
+     "ate": 0.595,
+     "acao": "Os módulos baixos e os altos encostam, da fachada para dentro."
+    },
+    {
+     "de": 0.541,
+     "ate": 0.73,
+     "acao": "A bancada pousa e o copete remata a parede."
+    },
+    {
+     "de": 0.676,
+     "ate": 0.892,
+     "acao": "Entram o lava-loiça, a placa e a torneira."
+    },
+    {
+     "de": 0.838,
+     "ate": 1.0,
+     "acao": "A cozinha fica pronta a usar."
+    }
+   ],
+   "nota": "Acabamentos de referência. Mobiliário indicativo."
+  },
+  {
+   "id": "quarto",
+   "imagens": 1,
+   "ips": 15,
+   "duracao_s": 0,
+   "foco": [
+    0.66,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     6.9,
+     4.6,
+     2.72
+    ],
+    "direcao": [
+     0.4305,
+     0.0,
+     0.9026
+    ],
+    "lente_mm": 23.0,
+    "sensor_mm": 36,
+    "deslocamento_vertical": -0.06,
+    "parada": true
+   },
+   "movimento": [],
+   "nota": "Acabamentos de referência. Mobiliário indicativo."
+  },
+  {
+   "id": "banho",
+   "imagens": 60,
+   "ips": 15,
+   "duracao_s": 4.0,
+   "foco": [
+    0.6,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     8.84,
+     4.59,
+     3.5
+    ],
+    "direcao": [
+     -0.0785,
+     0.0,
+     -0.9969
+    ],
+    "lente_mm": 22.0,
+    "sensor_mm": 36,
+    "deslocamento_vertical": -0.125,
+    "parada": true
+   },
+   "movimento": [
+    {
+     "de": 0.0,
+     "ate": 0.545,
+     "acao": "O cerâmico cobre as paredes, fiada a fiada. No duche vê-se antes a impermeabilização."
+    },
+    {
+     "de": 0.424,
+     "ate": 0.667,
+     "acao": "O grés entra no chão. No duche assenta a base de resina branca, ao mesmo nível."
+    },
+    {
+     "de": 0.606,
+     "ate": 0.909,
+     "acao": "Entram a sanita, o lavatório, as torneiras e o espelho."
+    },
+    {
+     "de": 0.818,
+     "ate": 1.0,
+     "acao": "Entram a cortina do duche e os acessórios."
+    }
+   ],
+   "nota": "Acabamentos de referência. Mobiliário indicativo."
+  },
+  {
+   "id": "materiais-interior",
+   "imagens": 1,
+   "ips": 15,
+   "duracao_s": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     0.0,
+     1.95,
+     0.72
+    ],
+    "direcao": [
+     0.0,
+     -0.939,
+     -0.3438
+    ],
+    "lente_mm": 74.0,
+    "sensor_mm": 36,
+    "deslocamento_vertical": 0.0,
+    "parada": true
+   },
+   "movimento": [],
+   "nota": "Acabamentos de referência."
+  }
+ ]
+}

@@ -1,0 +1,1538 @@
+{
+ "versao": 1,
+ "data": "2026-12-25",
+ "referencial": "metros; x ao longo das fachadas com varandas, y para cima, z positivo para a frente da entrada; em 3D usar (x, -z, y). p3d e câmaras neste referencial.",
+ "leitura": "titulo, texto, nota, alt (texto alternativo da imagem final) e pontos (rotulo, material, detalhe) são para a página. imagem, movimento, camara, no3d e p3d são para a produção e não se mostram. foco é o ponto da imagem final (0 a 1, do canto superior esquerdo) que fica ao centro quando o ecrã recorta; a legenda tapa cerca de 17% em baixo. O foco dos interiores está em guiao-interiores.json. inteira: no telemóvel a imagem mostra-se toda, sem recorte. cheia: o capítulo ocupa o ecrã todo, com o texto por cima da imagem. peca: o desenho que se monta na página. de: a imagem que um ponto mostra.",
+ "movimento": "de e ate são frações da duração do clip (0 a 1). duracao_s 0 quer dizer só imagem final.",
+ "interiores": "sala, cozinha, quarto e banho são da fração T2-frente, piso 1 (pavimento a y = 3,24).",
+ "capitulos": [
+  {
+   "id": "capa",
+   "ordem": 1,
+   "titulo": "Dezasseis casas para Pombal.",
+   "texto": "Do terreno à chave na mão, peça a peça.",
+   "nota": "Envolvente indicativa.",
+   "alt": "O edifício de quatro pisos ao anoitecer, visto da rua, com as luzes das dezasseis casas acesas.",
+   "foco": [
+    0.6,
+    0.5
+   ],
+   "pontos": [],
+   "imagem": "O edifício ao anoitecer, na hora azul, visto da rua, à direita da imagem. Céu limpo à esquerda e em cima, para o título. Todas as casas com luz.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.15,
+     "acao": "O edifício às escuras, com o céu ainda claro junto ao horizonte."
+    },
+    {
+     "de": 0.15,
+     "ate": 0.85,
+     "acao": "As dezasseis casas acendem uma a uma."
+    },
+    {
+     "de": 0.85,
+     "ate": 1,
+     "acao": "O edifício fica todo habitado e a imagem para."
+    }
+   ],
+   "duracao_s": 6,
+   "camara": {
+    "posicao": [
+     19,
+     1.45,
+     38
+    ],
+    "alvo": [
+     0.5,
+     6.2,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Da rua, à altura dos olhos, com as prumadas direitas. Aproximação muito lenta. Ao alto há outra câmara (capa-m)."
+   },
+   "cheia": true,
+   "botao": "Começar",
+   "texto_s": 1.0
+  },
+  {
+   "id": "terreno",
+   "ordem": 2,
+   "titulo": "Primeiro, as fundações.",
+   "texto": "Fundações em betão armado. O tipo e as dimensões saem do estudo do terreno e do projeto de estabilidade.",
+   "nota": "Sequência de montagem ilustrativa.",
+   "alt": "Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.",
+   "foco": [
+    0.49,
+    0.6
+   ],
+   "pontos": [
+    {
+     "rotulo": "Fundação",
+     "material": "Betão armado",
+     "detalhe": "Tipo e dimensões a definir no projeto de estabilidade.",
+     "no3d": "faixa de betão sob as empenas, a parede central e o núcleo, topo a y = -0,75",
+     "p3d": [
+      9.7,
+      -0.75,
+      8.8
+     ]
+    }
+   ],
+   "imagem": "Terreno nivelado, escavação aberta e as faixas de betão a desenhar a planta: duas empenas, parede central e núcleo. Sem mais nada montado.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.25,
+     "acao": "Terreno limpo e nivelado, com a implantação marcada."
+    },
+    {
+     "de": 0.25,
+     "ate": 0.55,
+     "acao": "A escavação abre-se nas linhas das paredes e do núcleo."
+    },
+    {
+     "de": 0.55,
+     "ate": 1,
+     "acao": "O betão sobe dentro da escavação até à cota de apoio das paredes (y = -0,75)."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara de obra dos capítulos 2 a 8, para o edifício crescer sempre no mesmo sítio do ecrã."
+   }
+  },
+  {
+   "id": "nucleo",
+   "ordem": 3,
+   "titulo": "Elevador e escada ao centro.",
+   "texto": "Duas caixas de betão pré-fabricado, uma para o elevador e outra para a escada. Servem as quatro casas de cada piso.",
+   "nota": "",
+   "alt": "As duas caixas de betão do elevador e da escada, de pé sobre as fundações, sem mais nada montado.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Elevador",
+     "material": "Painéis pré-fabricados de betão",
+     "detalhe": "Serve os quatro pisos.",
+     "no3d": "caixa x -5,30 a -2,90, z -1,40 a 1,40 (nucleo-p*-1 a 4)",
+     "p3d": [
+      -4.1,
+      12.6,
+      1.4
+     ]
+    },
+    {
+     "rotulo": "Escada",
+     "material": "Painéis pré-fabricados de betão",
+     "detalhe": "Caixa própria, com porta para o patamar.",
+     "no3d": "caixa x -0,10 a 5,30, z -1,40 a 1,40",
+     "p3d": [
+      2.6,
+      12.6,
+      1.4
+     ]
+    }
+   ],
+   "imagem": "As duas caixas do núcleo de pé, sozinhas no meio das fundações, até à cota da cobertura.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.45,
+     "acao": "A grua móvel pousa as paredes das duas caixas, do chão para cima."
+    },
+    {
+     "de": 0.45,
+     "ate": 0.9,
+     "acao": "As caixas sobem piso a piso até à cota 12,63."
+    },
+    {
+     "de": 0.9,
+     "ate": 1,
+     "acao": "Assenta e fica parado."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara. Entre as duas caixas vê-se o vazio do patamar."
+   }
+  },
+  {
+   "id": "paredes",
+   "ordem": 4,
+   "titulo": "As paredes vêm de fábrica.",
+   "texto": "Duas paredes laterais cegas e uma ao centro, em painéis pré-fabricados de altura total. É nelas e no núcleo que as lajes apoiam.",
+   "nota": "",
+   "alt": "As duas paredes laterais, a parede central e o núcleo de pé, ainda sem lajes. Nas faces interiores veem-se as saliências de apoio.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Paredes laterais",
+     "material": "Painéis pré-fabricados de betão, 20 cm",
+     "detalhe": "Por dentro, forra de gesso laminado com lã de rocha.",
+     "no3d": "empena-dir-p1 a p7, face exterior",
+     "p3d": [
+      9.8,
+      9.0,
+      2.6
+     ]
+    },
+    {
+     "rotulo": "Parede central",
+     "material": "Painéis pré-fabricados de betão, 20 cm",
+     "detalhe": "Vai de uma fachada à outra.",
+     "no3d": "parede x -1,60 a -1,40, topo da frente",
+     "p3d": [
+      -1.5,
+      11.0,
+      8.8
+     ]
+    },
+    {
+     "rotulo": "Apoios",
+     "material": "Saliência em betão na própria parede",
+     "detalhe": "Recebem as lajes em cada piso.",
+     "no3d": "cachorro da empena esquerda, x -9,60 a -9,45, y 5,99 a 6,15",
+     "p3d": [
+      -9.45,
+      6.07,
+      6.0
+     ]
+    }
+   ],
+   "imagem": "Duas empenas, parede central e núcleo de pé, sem lajes. Veem-se as linhas de apoio salientes nas faces interiores e o céu entre as paredes.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.3,
+     "acao": "A grua pousa os seis painéis da parede central, encostados ao núcleo, do meio para as fachadas."
+    },
+    {
+     "de": 0.3,
+     "ate": 0.9,
+     "acao": "Pousa os sete painéis de cada empena, um a um, ao alto e inteiros. Ficam seguros por escoras provisórias do lado de fora."
+    },
+    {
+     "de": 0.9,
+     "ate": 1,
+     "acao": "A última junta vertical fecha."
+    }
+   ],
+   "duracao_s": 4,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara. As faces interiores com os apoios têm de ficar visíveis: é a informação do capítulo."
+   }
+  },
+  {
+   "id": "lajes",
+   "ordem": 5,
+   "titulo": "As lajes entram piso a piso.",
+   "texto": "Lajes alveolares pré-fabricadas, sem pilares dentro das casas. Uma camada de betão feita em obra liga cada piso.",
+   "nota": "",
+   "alt": "Estrutura completa em betão, com as lajes dos quatro pisos e a da cobertura, ainda sem fachada.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Laje alveolar",
+     "material": "Betão pré-fabricado, 25 cm",
+     "detalhe": "Módulos de 1,20 m de largura.",
+     "no3d": "topo de uma laje do piso 2 na frente, com os alvéolos do lado da parede",
+     "p3d": [
+      4.0,
+      6.28,
+      8.8
+     ]
+    },
+    {
+     "rotulo": "Camada de betão",
+     "material": "Betão feito em obra",
+     "detalhe": "Enche as juntas entre as lajes.",
+     "no3d": "superfície do piso 3 em acabamento",
+     "p3d": [
+      4.0,
+      9.71,
+      5.0
+     ]
+    }
+   ],
+   "imagem": "Estrutura completa: quatro pisos de laje e a laje de cobertura, sem fachada. Vê-se a laje da varanda separada da laje interior.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.2,
+     "acao": "Piso 0: as lajes entram pela frente e pelo tardoz, na horizontal, e descem sobre os apoios."
+    },
+    {
+     "de": 0.2,
+     "ate": 0.85,
+     "acao": "Repete-se no piso 1, 2, 3 e cobertura, sempre de baixo para cima. Em cada piso, primeiro a zona do núcleo, no fim as varandas."
+    },
+    {
+     "de": 0.35,
+     "ate": 0.95,
+     "acao": "Um piso depois, a camada de betão cobre as lajes já pousadas."
+    },
+    {
+     "de": 0.95,
+     "ate": 1,
+     "acao": "As escoras saem."
+    }
+   ],
+   "duracao_s": 5,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara. Ritmo regular: cinco vezes o mesmo gesto."
+   }
+  },
+  {
+   "id": "fachada",
+   "ordem": 6,
+   "titulo": "A fachada fecha-se a branco.",
+   "texto": "Frente e tardoz em paredes Baupanel: núcleo isolante e malha de aço, com betão aplicado em obra dos dois lados. Acabamento branco mate.",
+   "nota": "",
+   "alt": "Edifício com as paredes da frente brancas e as portas de sacada montadas, ainda sem postes nem rede.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Parede Baupanel",
+     "material": "Núcleo isolante, malha de aço e betão",
+     "detalhe": "Isola e fecha a casa na mesma parede.",
+     "no3d": "fachada-frente-p2",
+     "p3d": [
+      -5.6,
+      8.0,
+      7.645
+     ]
+    },
+    {
+     "rotulo": "Acabamento",
+     "material": "Tinta acrílica branca mate",
+     "detalhe": "Parede recuada, atrás da varanda.",
+     "no3d": "fachada-frente-p1",
+     "p3d": [
+      -5.6,
+      4.9,
+      7.645
+     ]
+    },
+    {
+     "rotulo": "Portas de sacada",
+     "material": "Alumínio com corte térmico e vidro duplo",
+     "detalhe": "Todas abrem para a varanda.",
+     "no3d": "vao-frente-p2-6",
+     "p3d": [
+      4.15,
+      7.9,
+      7.645
+     ]
+    }
+   ],
+   "imagem": "Paredes da frente fechadas e brancas, com os caixilhos de alumínio natural montados. Ainda sem postes nem rede: a fachada vê-se inteira.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.35,
+     "acao": "Os painéis com núcleo isolante e malha de aço à vista entram entre as lajes, com os vãos já abertos."
+    },
+    {
+     "de": 0.35,
+     "ate": 0.6,
+     "acao": "O betão cobre os dois lados: a parede passa de malha a cinzento liso."
+    },
+    {
+     "de": 0.6,
+     "ate": 0.8,
+     "acao": "O branco sobe do piso 0 ao piso 3."
+    },
+    {
+     "de": 0.8,
+     "ate": 1,
+     "acao": "Os caixilhos e os vidros entram nos vãos."
+    }
+   ],
+   "duracao_s": 4,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara, ligeiramente mais perto da fachada da frente."
+   }
+  },
+  {
+   "id": "varandas",
+   "ordem": 7,
+   "titulo": "Cada casa tem a sua varanda.",
+   "texto": "Postes contínuos e rede em alumínio natural. A laje da varanda está separada da laje da casa por isolamento.",
+   "nota": "",
+   "alt": "Edifício com os postes e as bandas de rede em alumínio à frente das varandas.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Postes",
+     "material": "Alumínio natural, 65 x 65 mm",
+     "detalhe": "Contínuos em toda a altura.",
+     "no3d": "poste-frente-13",
+     "p3d": [
+      1.6,
+      7.6,
+      8.865
+     ]
+    },
+    {
+     "rotulo": "Rede",
+     "material": "Alumínio natural",
+     "detalhe": "É a guarda da varanda.",
+     "no3d": "malha-frente-p2-T2",
+     "p3d": [
+      6.1,
+      6.8,
+      8.895
+     ]
+    },
+    {
+     "rotulo": "Chão",
+     "material": "Betonilha com pintura epóxi antiderrapante",
+     "detalhe": "Produto a confirmar.",
+     "no3d": "varanda T2 da frente, piso 1",
+     "p3d": [
+      5.0,
+      3.21,
+      8.3
+     ]
+    }
+   ],
+   "imagem": "Fachada completa com postes e bandas de rede. As paredes brancas ficam em segundo plano, em sombra leve.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.45,
+     "acao": "Os postes descem inteiros, da esquerda para a direita, à frente do bordo das lajes."
+    },
+    {
+     "de": 0.45,
+     "ate": 0.9,
+     "acao": "As bandas de rede encaixam nos postes, piso a piso, de baixo para cima."
+    },
+    {
+     "de": 0.9,
+     "ate": 1,
+     "acao": "A câmara roda um pouco para a rede apanhar luz."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara, com uma rotação curta no fim."
+   }
+  },
+  {
+   "id": "cobertura",
+   "ordem": 8,
+   "titulo": "A cobertura encaminha a água.",
+   "texto": "Duas águas de pendente suave, com caleiras à frente e atrás. A rede da fachada sobe e serve de platibanda.",
+   "nota": "Fotovoltaico indicativo.",
+   "alt": "Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.",
+   "foco": [
+    0.48,
+    0.45
+   ],
+   "pontos": [
+    {
+     "rotulo": "Camadas",
+     "material": "Pendente, isolamento e impermeabilização",
+     "detalhe": "Sistema a confirmar com as especialidades.",
+     "no3d": "acabamento-cobertura, canto cortado",
+     "p3d": [
+      6.5,
+      13.2,
+      6.5
+     ]
+    },
+    {
+     "rotulo": "Caleira",
+     "material": "Moldada nas camadas da cobertura",
+     "detalhe": "Uma à frente e outra atrás.",
+     "no3d": "z 8,37 a 8,72, fundo a 13,02",
+     "p3d": [
+      3.0,
+      13.05,
+      8.55
+     ]
+    },
+    {
+     "rotulo": "Platibanda",
+     "material": "A mesma rede de alumínio",
+     "detalhe": "Sem guarda por cima.",
+     "no3d": "malha-cobertura-frente",
+     "p3d": [
+      -5.0,
+      13.7,
+      8.88
+     ]
+    },
+    {
+     "rotulo": "Fotovoltaico",
+     "material": "Painéis solares",
+     "detalhe": "Indicativo.",
+     "no3d": "pv-7",
+     "p3d": [
+      5.2,
+      13.37,
+      2.2
+     ]
+    }
+   ],
+   "imagem": "Vista alta sobre a cobertura: duas águas, caleiras, rede à frente e atrás, empenas a subir de lado e os painéis solares.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.25,
+     "acao": "A câmara sobe até ver a cobertura."
+    },
+    {
+     "de": 0.25,
+     "ate": 0.7,
+     "acao": "As camadas estendem-se uma a uma sobre a laje: pendente, isolamento, impermeabilização."
+    },
+    {
+     "de": 0.7,
+     "ate": 1,
+     "acao": "Os painéis solares pousam em duas filas de quatro."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     17,
+     24,
+     24
+    ],
+    "alvo": [
+     0,
+     12.5,
+     0
+    ],
+    "lente_mm": 35,
+    "intencao": "De cima, três quartos. Ver a pendente, a caleira da frente e a rede como limite da cobertura."
+   }
+  },
+  {
+   "id": "corte",
+   "ordem": 9,
+   "titulo": "Por dentro, camada a camada.",
+   "texto": "Teto a 2,70 m do chão. Entre a laje da casa e a laje da varanda há isolamento: as duas não se tocam.",
+   "nota": "Composição a confirmar com as especialidades.",
+   "alt": "Corte vertical por um quarto e pela varanda, com a laje, o teto falso, a parede da fachada e o isolamento à vista.",
+   "foco": [
+    0.47,
+    0.47
+   ],
+   "pontos": [
+    {
+     "rotulo": "Chão",
+     "material": "Grés porcelânico 60 x 60",
+     "detalhe": "Sobre a camada de betão feita em obra.",
+     "no3d": "piso, x 7,35, z 6,0",
+     "p3d": [
+      7.35,
+      3.24,
+      6.0
+     ]
+    },
+    {
+     "rotulo": "Laje",
+     "material": "Laje alveolar pré-fabricada, 25 cm",
+     "detalhe": "Oca por dentro, por isso mais leve.",
+     "no3d": "alvéolos cortados, z 5,6",
+     "p3d": [
+      7.35,
+      3.03,
+      5.6
+     ]
+    },
+    {
+     "rotulo": "Apoio",
+     "material": "Saliência na parede de betão, 15 x 15 cm",
+     "detalhe": "A laje pousa aqui.",
+     "no3d": "cachorro sob a laje, visto na parede ao fundo",
+     "p3d": [
+      -1.25,
+      2.84,
+      5.6
+     ]
+    },
+    {
+     "rotulo": "Teto falso",
+     "material": "Placa de gesso laminado",
+     "detalhe": "Esconde as instalações e os apoios.",
+     "no3d": "teto falso, y 2,70",
+     "p3d": [
+      7.35,
+      2.7,
+      4.6
+     ]
+    },
+    {
+     "rotulo": "Parede da fachada",
+     "material": "Baupanel: betão, isolamento, betão",
+     "detalhe": "Por dentro, forra de gesso laminado com lã de rocha.",
+     "no3d": "corte da parede, z 7,315 a 7,645",
+     "p3d": [
+      7.35,
+      2.8,
+      7.5
+     ]
+    },
+    {
+     "rotulo": "Separação",
+     "material": "Isolamento contínuo",
+     "detalhe": "Entre a laje interior e a da varanda.",
+     "no3d": "junta z 7,40 a 7,60 na cota da laje",
+     "p3d": [
+      7.35,
+      3.03,
+      7.5
+     ]
+    }
+   ],
+   "imagem": "Corte vertical por um quarto e pela varanda, plano x = 8,90, paralelo ao da folha 13: um piso inteiro e o arranque do seguinte, com as camadas nítidas e o interior claro ao fundo.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.35,
+     "acao": "O edifício abre-se: a parte à frente do plano de corte sai de lado."
+    },
+    {
+     "de": 0.35,
+     "ate": 0.6,
+     "acao": "A câmara para na ligação entre laje, fachada e varanda."
+    },
+    {
+     "de": 0.6,
+     "ate": 1,
+     "acao": "As camadas separam-se poucos centímetros e voltam ao lugar."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     12.6,
+     4.4,
+     8.6
+    ],
+    "alvo": [
+     7.35,
+     3.1,
+     6.6
+    ],
+    "lente_mm": 40,
+    "intencao": "Quase de frente para o plano de corte, como um desenho de arquitetura, com pouca perspetiva."
+   }
+  },
+  {
+   "id": "plantas",
+   "ordem": 10,
+   "titulo": "Quatro casas por piso.",
+   "texto": "Piso 0: três T1 e um T2. Pisos 1 a 3: dois T1 e dois T2. Dezasseis casas, nove T1 e sete T2.",
+   "nota": "",
+   "alt": "Dois pisos abertos por cima, lado a lado, com quatro casas cada um, coloridas por tipologia.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "T1",
+     "material": "Um quarto",
+     "detalhe": "Cerca de 66 m² brutos, com varanda.",
+     "no3d": "fração T1-frente, piso 1",
+     "p3d": [
+      -4.0,
+      4.6,
+      4.8
+     ]
+    },
+    {
+     "rotulo": "T2",
+     "material": "Dois quartos",
+     "detalhe": "Cerca de 87 m² brutos, com varanda.",
+     "no3d": "fração T2-frente, piso 1",
+     "p3d": [
+      4.9,
+      4.6,
+      4.8
+     ]
+    },
+    {
+     "rotulo": "Centro",
+     "material": "Elevador, patamar e escada",
+     "detalhe": "Nos pisos 1 a 3, quatro portas por patamar.",
+     "no3d": "patamar do piso 1",
+     "p3d": [
+      -1.5,
+      4.4,
+      0
+     ]
+    },
+    {
+     "rotulo": "Pisos 1 a 3",
+     "material": "Dois T1 e dois T2",
+     "detalhe": "Os três pisos são iguais.",
+     "no3d": "legenda do piso tipo",
+     "p3d": null
+    },
+    {
+     "rotulo": "Piso 0",
+     "material": "Três T1 e um T2",
+     "detalhe": "Com o átrio de entrada.",
+     "no3d": "legenda do piso 0",
+     "p3d": null
+    }
+   ],
+   "imagem": "Dois pisos lado a lado, abertos por cima, sem mobiliário: à esquerda o piso tipo, à direita o piso 0 com o átrio de entrada. Vista quase vertical.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.4,
+     "acao": "Os pisos de cima levantam e saem. Fica o piso tipo aberto."
+    },
+    {
+     "de": 0.4,
+     "ate": 0.75,
+     "acao": "O piso 0 desliza para o lado do piso tipo."
+    },
+    {
+     "de": 0.75,
+     "ate": 1,
+     "acao": "As casas acendem por tipo: primeiro os T1, depois os T2."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     0,
+     34,
+     14
+    ],
+    "alvo": [
+     0,
+     0,
+     0
+    ],
+    "lente_mm": 38,
+    "intencao": "Quase de cima, com um pouco de perspetiva para se perceberem as paredes. A frente do edifício fica em baixo."
+   }
+  },
+  {
+   "id": "folhas",
+   "ordem": 11,
+   "titulo": "As plantas.",
+   "texto": "Piso 0, pisos 1 a 3, T1 e T2. Toque numa casa para a ver por dentro.",
+   "nota": "Desenho de apresentação. Projeto de execução em curso.",
+   "alt": "Plantas dos pisos e das casas tipo.",
+   "pontos": [],
+   "duracao_s": 0,
+   "peca": "plantas"
+  },
+  {
+   "id": "materiais-exterior",
+   "ordem": 12,
+   "titulo": "Cinco materiais por fora.",
+   "texto": "Betão pré-fabricado, parede branca, alumínio natural, vidro duplo e chão antiderrapante.",
+   "nota": "",
+   "alt": "Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e chão da varanda.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Paredes laterais",
+     "material": "Betão pré-fabricado cinzento",
+     "detalhe": "Acabamento a definir com a arquitetura.",
+     "no3d": "imagem próxima: painel e junta vertical da empena",
+     "p3d": [
+      9.8,
+      1.6,
+      6.2
+     ]
+    },
+    {
+     "rotulo": "Fachada",
+     "material": "Tinta acrílica branca mate",
+     "detalhe": "Sobre a parede Baupanel.",
+     "no3d": "imagem próxima: parede branca recuada",
+     "p3d": [
+      -5.6,
+      1.6,
+      7.645
+     ]
+    },
+    {
+     "rotulo": "Postes e rede",
+     "material": "Alumínio natural",
+     "detalhe": "Perfil de 65 x 65 mm.",
+     "no3d": "imagem próxima: poste e rede",
+     "p3d": [
+      6.6,
+      1.0,
+      8.88
+     ]
+    },
+    {
+     "rotulo": "Portas de sacada",
+     "material": "Alumínio com corte térmico e vidro duplo",
+     "detalhe": "Cor a confirmar.",
+     "no3d": "imagem próxima: canto do caixilho",
+     "p3d": [
+      4.6,
+      1.8,
+      7.645
+     ]
+    },
+    {
+     "rotulo": "Chão da varanda",
+     "material": "Betonilha com pintura epóxi antiderrapante",
+     "detalhe": "Produto a confirmar.",
+     "no3d": "imagem próxima: chão da varanda",
+     "p3d": [
+      5.0,
+      -0.03,
+      8.3
+     ]
+    }
+   ],
+   "imagem": "Composição de cinco imagens próximas, com luz rasante, uma por material. Cada uma mostra uma junta ou um encontro real do edifício.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     8.6,
+     1.7,
+     11.2
+    ],
+    "alvo": [
+     7.6,
+     1.2,
+     8.6
+    ],
+    "lente_mm": 70,
+    "intencao": "Cinco enquadramentos próximos, lente longa, sem céu. Só imagem final."
+   }
+  },
+  {
+   "id": "sala",
+   "ordem": 13,
+   "titulo": "Da obra à sala pronta.",
+   "texto": "O teto falso fecha por baixo da laje. No chão entra o grés. Paredes e teto acabam em branco mate lavável.",
+   "nota": "Acabamentos de referência. Mobiliário indicativo.",
+   "alt": "Sala pronta, com chão de grés claro, paredes e teto brancos, mesa, sofá e uma porta de sacada ao fundo.",
+   "pontos": [
+    {
+     "rotulo": "Teto",
+     "material": "Placa de gesso laminado, branco mate",
+     "detalhe": "2,70 m de altura livre.",
+     "no3d": "teto da sala do T2",
+     "p3d": [
+      2.0,
+      5.94,
+      4.6
+     ]
+    },
+    {
+     "rotulo": "Paredes",
+     "material": "Tinta branca mate lavável",
+     "detalhe": "A mesma cor em todas as divisões.",
+     "no3d": "divisória da sala, x 3,50",
+     "p3d": [
+      3.5,
+      4.7,
+      5.0
+     ]
+    },
+    {
+     "rotulo": "Chão",
+     "material": "Grés porcelânico 60 x 60, cinza claro",
+     "detalhe": "Contínuo em toda a casa.",
+     "no3d": "pavimento da sala",
+     "p3d": [
+      2.0,
+      3.24,
+      4.4
+     ]
+    },
+    {
+     "rotulo": "Rodapé",
+     "material": "PVC branco, 10 cm",
+     "detalhe": "Resiste à humidade.",
+     "no3d": "base da divisória, x 3,50",
+     "p3d": [
+      3.5,
+      3.29,
+      5.8
+     ]
+    },
+    {
+     "rotulo": "Porta de sacada",
+     "material": "Alumínio e vidro duplo",
+     "detalhe": "Dá para a varanda.",
+     "no3d": "vão da fachada, x 1,15",
+     "p3d": [
+      1.15,
+      4.6,
+      7.315
+     ]
+    }
+   ],
+   "imagem": "Sala de um T2 pronta, com luz natural das portas de sacada: chão cinza claro contínuo, paredes e teto brancos, poucos móveis.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.12,
+     "acao": "Sala em bruto: laje alveolar à vista em cima, camada de betão no chão, divisórias por pintar."
+    },
+    {
+     "de": 0.12,
+     "ate": 0.35,
+     "acao": "A estrutura metálica e as placas do teto falso fecham por baixo da laje."
+    },
+    {
+     "de": 0.35,
+     "ate": 0.5,
+     "acao": "O branco cobre o teto e as paredes."
+    },
+    {
+     "de": 0.5,
+     "ate": 0.72,
+     "acao": "As peças de grés assentam, da janela para a porta."
+    },
+    {
+     "de": 0.72,
+     "ate": 0.82,
+     "acao": "O rodapé, as tomadas e o aparelho de ar condicionado entram."
+    },
+    {
+     "de": 0.82,
+     "ate": 1,
+     "acao": "Os móveis aparecem e a luz estabiliza."
+    }
+   ],
+   "duracao_s": 5,
+   "camara": {
+    "posicao": [
+     3.2,
+     4.75,
+     1.7
+    ],
+    "alvo": [
+     1.5,
+     4.3,
+     7.3
+    ],
+    "lente_mm": 22,
+    "intencao": "Altura dos olhos, do corredor para a porta de sacada. A sala fica entre o septo da cozinha (x 0,50) e a divisória do quarto (x 3,50). Câmara fixa: só a sala muda."
+   }
+  },
+  {
+   "id": "cozinha",
+   "ordem": 14,
+   "titulo": "A cozinha fica montada.",
+   "texto": "Móveis brancos lisos, bancada cor cimento, cerâmico branco e placa de indução. Sem gás em todo o edifício.",
+   "nota": "Acabamentos de referência. Mobiliário indicativo.",
+   "alt": "Cozinha em linha com móveis brancos, bancada cor cimento, placa de indução e porta de sacada ao fundo.",
+   "pontos": [
+    {
+     "rotulo": "Móveis",
+     "material": "Frentes lisas brancas",
+     "detalhe": "Composição a fechar em cada tipologia.",
+     "no3d": "módulos baixos, x -1,40 a -0,80",
+     "p3d": [
+      -0.8,
+      3.7,
+      5.2
+     ]
+    },
+    {
+     "rotulo": "Bancada",
+     "material": "Compacto cor cimento, 12 mm",
+     "detalhe": "Resiste à água, ao calor e a riscos.",
+     "no3d": "tampo, y 4,14",
+     "p3d": [
+      -0.9,
+      4.14,
+      5.6
+     ]
+    },
+    {
+     "rotulo": "Parede",
+     "material": "Cerâmico branco mate 30 x 60",
+     "detalhe": "Entre a bancada e os móveis altos.",
+     "no3d": "frente da cozinha, x -1,40",
+     "p3d": [
+      -1.4,
+      4.45,
+      5.0
+     ]
+    },
+    {
+     "rotulo": "Placa",
+     "material": "Indução",
+     "detalhe": "Edifício todo elétrico.",
+     "no3d": "placa, z 4,60",
+     "p3d": [
+      -1.1,
+      4.15,
+      4.6
+     ]
+    }
+   ],
+   "imagem": "Cozinha em linha encostada à parede central, com móveis altos, bancada cor cimento e luz da porta de sacada ao fundo.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.3,
+     "acao": "O cerâmico branco sobe na parede, em duas fiadas."
+    },
+    {
+     "de": 0.3,
+     "ate": 0.6,
+     "acao": "Os módulos baixos e altos encostam, da fachada para dentro."
+    },
+    {
+     "de": 0.6,
+     "ate": 0.8,
+     "acao": "A bancada pousa numa peça."
+    },
+    {
+     "de": 0.8,
+     "ate": 1,
+     "acao": "Entram a placa, a torneira e a luz."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     0.2,
+     4.75,
+     3.2
+    ],
+    "alvo": [
+     -0.95,
+     4.15,
+     6.4
+    ],
+    "lente_mm": 22,
+    "intencao": "Ao longo da linha da cozinha, com a porta de sacada (x -0,25) ao fundo. A zona tem 1,80 m entre a parede central e o septo."
+   }
+  },
+  {
+   "id": "quarto",
+   "ordem": 15,
+   "titulo": "O quarto abre para a varanda.",
+   "texto": "O mesmo chão de grés, as mesmas paredes brancas e uma porta de sacada em cada quarto.",
+   "nota": "Acabamentos de referência. Mobiliário indicativo.",
+   "alt": "Quarto com cama de casal, paredes brancas, chão claro e porta de sacada para a varanda.",
+   "pontos": [
+    {
+     "rotulo": "Chão",
+     "material": "Grés porcelânico 60 x 60, cinza claro",
+     "detalhe": "O mesmo da sala.",
+     "no3d": "pavimento do quarto",
+     "p3d": [
+      7.6,
+      3.24,
+      4.6
+     ]
+    },
+    {
+     "rotulo": "Paredes",
+     "material": "Tinta branca mate lavável",
+     "detalhe": "A mesma cor em todas as divisões.",
+     "no3d": "divisória do quarto, x 6,60",
+     "p3d": [
+      6.6,
+      4.8,
+      4.8
+     ]
+    },
+    {
+     "rotulo": "Porta de sacada",
+     "material": "Alumínio e vidro duplo",
+     "detalhe": "Dá para a varanda.",
+     "no3d": "vão x 7,15",
+     "p3d": [
+      7.15,
+      4.6,
+      7.315
+     ]
+    }
+   ],
+   "imagem": "Quarto junto à empena, com cama de casal, luz lateral da porta de sacada e a varanda ao fundo.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     6.95,
+     4.75,
+     2.8
+    ],
+    "alvo": [
+     8.3,
+     4.1,
+     7.0
+    ],
+    "lente_mm": 22,
+    "intencao": "Do lado da porta para a varanda, com a cabeceira na empena. Só imagem final."
+   }
+  },
+  {
+   "id": "banho",
+   "ordem": 16,
+   "titulo": "A casa de banho fica pronta.",
+   "texto": "Cerâmico branco, louças brancas, torneiras cromadas e base de duche ao nível do chão. O pavimento é o mesmo do resto da casa.",
+   "nota": "Acabamentos de referência. Mobiliário indicativo.",
+   "alt": "Casa de banho branca com lavatório suspenso, sanita e duche ao fundo.",
+   "pontos": [
+    {
+     "rotulo": "Paredes",
+     "material": "Cerâmico branco mate 30 x 60",
+     "detalhe": "Altura a definir.",
+     "no3d": "parede do lavatório, x 9,60",
+     "p3d": [
+      9.6,
+      4.6,
+      2.0
+     ]
+    },
+    {
+     "rotulo": "Louças",
+     "material": "Cerâmica branca",
+     "detalhe": "Lavatório suspenso e sanita compacta.",
+     "no3d": "lavatório",
+     "p3d": [
+      9.35,
+      4.08,
+      1.95
+     ]
+    },
+    {
+     "rotulo": "Torneiras",
+     "material": "Cromado",
+     "detalhe": "Com limitador de caudal.",
+     "no3d": "torneira do lavatório",
+     "p3d": [
+      9.5,
+      4.2,
+      1.95
+     ]
+    },
+    {
+     "rotulo": "Duche",
+     "material": "Base de resina branca",
+     "detalhe": "Ao nível do chão, sem degrau.",
+     "no3d": "nicho do duche, x 7,015 a 7,815, z 0,285 a 1,285",
+     "p3d": [
+      7.4,
+      3.32,
+      0.8
+     ]
+    }
+   ],
+   "imagem": "Casa de banho completa: lavatório suspenso, sanita, nicho do duche em cerâmico branco com base de resina branca ao nível do chão de grés, com espaço livre ao centro.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.35,
+     "acao": "O cerâmico cobre as paredes, fiada a fiada."
+    },
+    {
+     "de": 0.35,
+     "ate": 0.55,
+     "acao": "O grés entra no chão. No duche assenta a base de resina branca, ao mesmo nível."
+    },
+    {
+     "de": 0.55,
+     "ate": 0.85,
+     "acao": "Entram a sanita, o lavatório e as torneiras."
+    },
+    {
+     "de": 0.85,
+     "ate": 1,
+     "acao": "A luz acende."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     8.55,
+     4.75,
+     3.5
+    ],
+    "alvo": [
+     8.45,
+     4.05,
+     0.3
+    ],
+    "lente_mm": 24,
+    "intencao": "De frente para o fundo, com a parede z 2,50 retirada só para a câmara. Lavatório à direita, sanita ao fundo, nicho do duche à esquerda."
+   }
+  },
+  {
+   "id": "materiais-interior",
+   "ordem": 17,
+   "titulo": "A mesma paleta em todas as casas.",
+   "texto": "Poucos materiais, claros, laváveis e fáceis de repor. São iguais nas dezasseis casas.",
+   "nota": "Acabamentos de referência.",
+   "alt": "Amostras pousadas lado a lado: grés claro, cerâmico branco, bancada cor cimento, porta branca com puxador e rodapé, parede branca e torneira cromada.",
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Chão",
+     "material": "Grés porcelânico mate 60 x 60, cinza claro",
+     "detalhe": "Toda a casa.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    },
+    {
+     "rotulo": "Paredes e tetos",
+     "material": "Tinta branca mate lavável",
+     "detalhe": "Todas as divisões.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    },
+    {
+     "rotulo": "Banho e cozinha",
+     "material": "Cerâmico branco mate 30 x 60",
+     "detalhe": "Junta fina.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    },
+    {
+     "rotulo": "Bancada",
+     "material": "Compacto cor cimento, 12 mm",
+     "detalhe": "Cozinha.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    },
+    {
+     "rotulo": "Portas e móveis",
+     "material": "Branco liso",
+     "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    },
+    {
+     "rotulo": "Torneiras",
+     "material": "Cromado",
+     "detalhe": "Lavatório e duche.",
+     "no3d": "imagem próxima",
+     "p3d": null
+    }
+   ],
+   "imagem": "Seis amostras iluminadas com a mesma luz rasante, pousadas em grelha regular sobre fundo claro.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 70,
+    "intencao": "Vista de cima, tipo mesa de amostras. Só imagem final."
+   }
+  },
+  {
+   "id": "plataforma",
+   "ordem": 18,
+   "titulo": "Plataforma incluída.",
+   "texto": "Uma só página para gerir as dezasseis casas: estado, alertas, energia e manutenção.",
+   "nota": "Simulação com dados fictícios.",
+   "alt": "Ecrã da plataforma: a lista das casas por piso, com o estado de cada uma, e o modelo do edifício ao lado.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Estado",
+     "material": "Dezasseis casas, piso a piso",
+     "detalhe": "Vê-se logo qual precisa de atenção.",
+     "no3d": "ecrã do edifício",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Alertas",
+     "material": "Causa provável e passo seguinte",
+     "detalhe": "Cada alerta diz onde é e o que fazer.",
+     "no3d": "ecrã dos alertas",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "plataforma-alertas"
+    },
+    {
+     "rotulo": "Energia",
+     "material": "Partilha solar",
+     "detalhe": "Quanto sol chega a cada casa, hora a hora.",
+     "no3d": "ecrã da partilha solar",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "plataforma-energia"
+    },
+    {
+     "rotulo": "Casa",
+     "material": "A vista de quem lá mora",
+     "detalhe": "Cada morador só vê a sua casa e os avisos do edifício.",
+     "no3d": "ecrã do inquilino",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "plataforma-casa"
+    },
+    {
+     "rotulo": "Privacidade",
+     "material": "Estados, alertas e médias",
+     "detalhe": "O detalhe de uma casa só abre com alerta ou pedido, com motivo escrito, e fica registado.",
+     "no3d": "ecrã do pedido de consulta",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "plataforma-privacidade"
+    }
+   ],
+   "imagem": "O ecrã do estado do edifício, tirado da plataforma simulada.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.45,
+     "acao": "A câmara aproxima-se de uma janela do edifício pronto."
+    },
+    {
+     "de": 0.45,
+     "ate": 0.6,
+     "acao": "O quadrado laranja da marca aparece."
+    },
+    {
+     "de": 0.6,
+     "ate": 1,
+     "acao": "O quadrado abre-se por recorte até o ecrã da plataforma encher tudo."
+    }
+   ],
+   "duracao_s": 4,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": null,
+    "intencao": "Parte da imagem final do edifício e acaba no ecrã da plataforma."
+   },
+   "pontos_nome": "Ecrãs",
+   "ligacao": {
+    "texto": "Abrir a plataforma",
+    "href": "../plataforma.html?perfil=administrador#edificio"
+   }
+  },
+  {
+   "id": "parceiros",
+   "ordem": 19,
+   "titulo": "Parceiros.",
+   "texto": "",
+   "nota": "",
+   "alt": "Logótipos das entidades parceiras, cada uma com o seu papel.",
+   "pontos": [],
+   "duracao_s": 0,
+   "peca": "parceiros"
+  },
+  {
+   "id": "prazo",
+   "ordem": 20,
+   "titulo": "6 a 8 meses de obra.",
+   "texto": "Por edifício, do início ao fim. As peças fazem-se em fábrica enquanto o terreno se prepara.",
+   "nota": "Faseamento indicativo. O plano de trabalhos fecha com o projeto de execução.",
+   "alt": "O edifício com a fachada, os postes e a rede das varandas montados.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [],
+   "imagem": "O edifício com as varandas montadas: a imagem final do capítulo das varandas. Por baixo, o diagrama das fases.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 1,
+     "acao": "O edifício cresce de seguida, do terreno às varandas. O cursor do diagrama anda ao mesmo passo."
+    }
+   ],
+   "duracao_s": 6,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara de obra dos capítulos 2 a 7."
+   },
+   "peca": "prazo",
+   "imagem_de": "varandas",
+   "pontos_nome": "Fases da obra",
+   "fases": {
+    "fabrico": "Fabrico",
+    "terreno": "Fundações",
+    "estrutura": "Estrutura",
+    "fachada": "Fachada",
+    "interiores": "Interiores",
+    "entrega": "Entrega"
+   }
+  },
+  {
+   "id": "preco",
+   "ordem": 21,
+   "titulo": "Chave na mão.",
+   "texto": "Projeto, obra e gestão do edifício. Não inclui terreno.",
+   "nota": "",
+   "alt": "O edifício pronto, visto da rua.",
+   "foco": [
+    0.48,
+    0.43
+   ],
+   "pontos": [
+    {
+     "rotulo": "Projeto",
+     "material": "Arquitetura e especialidades",
+     "detalhe": "Até ao projeto de execução.",
+     "no3d": "o que está incluído",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Obra",
+     "material": "Das fundações à cobertura",
+     "detalhe": "Com os acabamentos do mapa.",
+     "no3d": "o que está incluído",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Cozinha",
+     "material": "Móveis, bancada e placa de indução",
+     "detalhe": "Os outros aparelhos não estão incluídos.",
+     "no3d": "o que está incluído",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Gestão",
+     "material": "Com a plataforma",
+     "detalhe": "O prazo da gestão fica no contrato.",
+     "no3d": "o que está incluído",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "O edifício pronto, com a luz um pouco mais baixa e mais janelas acesas.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 1,
+     "acao": "A câmara afasta-se devagar até o edifício caber inteiro, com espaço para os números."
+    }
+   ],
+   "duracao_s": 3,
+   "camara": {
+    "posicao": [
+     18.5,
+     2.4,
+     29.5
+    ],
+    "alvo": [
+     0.5,
+     6.2,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "O edifício inteiro e espaço limpo para os valores."
+   },
+   "pontos_nome": "O que está incluído"
+  }
+ ]
+}
