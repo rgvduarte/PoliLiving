@@ -107,13 +107,15 @@ function proporcao(nome) {
    Grupos do índice, por esta ordem */
 const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
-  ['Para fechar', ['plataforma', 'parceiros', 'prazo', 'preco']]];
+  ['Para fechar', ['plataforma', 'parceiros', 'prazo', 'bairro', 'terreno-2', 'preco']]];
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
 const OBRA = [0.086, 0.1, 0.681, 0.95];
 const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada: OBRA, varandas: OBRA, prazo: [0.086, 0.1, 0.681, 0.88], cobertura: [0.12, 0.08, 0.82, 1],
   /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. O fecho mostra a mesma imagem */
   capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79],
+  /* O bairro: a fileira da frente e as de trás, com o horizonte. O terreno 2: os dois blocos, o limite e a cidade ao fundo */
+  bairro: [0.12, 0.05, 0.7, 0.92], 'terreno-2': [0.35, 0.03, 0.87, 0.99], 'terreno-2-planta': [0.205, 0, 0.81, 1],
   /* Ao alto, os dois pisos ocupam a altura toda da janela */
   'plantas-m': [0.03, 0.055, 0.97, 0.945],
   /* A mesa das amostras: as seis inteiras, com mesa à volta */
@@ -240,7 +242,7 @@ function solta(nome, c) {
   if (m.imgM) m.am = +proporcao(nome + '-m.webp').toFixed(4);
   for (const k of ['imgM', 'imgG']) if (!m[k]) delete m[k];
   if (c.inteira) m.inteira = 1;
-  if (ZONA[c.id]) m.zona = ZONA[c.id];
+  if (ZONA[nome] || ZONA[c.id]) m.zona = ZONA[nome] || ZONA[c.id];
   recortar(m, nome);
 }
 /* A janela à volta de um recorte é cinzenta, para o ecrã se destacar da coluna do texto, que é branca */
