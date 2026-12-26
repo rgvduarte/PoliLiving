@@ -27,7 +27,7 @@ const FOLHAS = [
     imagens: [{ l: 312, r: ['materiais-interior', 520, 330, 1840] }],
     amostras: [
       ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10'],
-      ['Duche e cozinha', 'Cerâmico branco mate 30 x 60', ['materiais-interior', 1290, 480, 310], '7 mm, retificado, junta fina'],
+      ['Duche', 'Cerâmico branco mate 30 x 60', ['materiais-interior', 1290, 480, 310], '7 mm, retificado, junta fina'],
       ['Bancada', 'Laminado compacto cor cimento, 12 mm', ['materiais-interior', 1760, 478, 300], 'Resistente à água, ao calor e a riscos'],
       ['Portas e móveis', 'Branco liso', ['materiais-interior', 810, 828, 330], 'Portas lacadas, ferragens em aço inox'],
       ['Paredes e tetos', 'Tinta branca mate lavável', ['materiais-interior', 1260, 850, 300], 'Duas demãos sobre primário'],
@@ -42,15 +42,15 @@ const FOLHAS = [
       ['Portas interiores', 'Lisas, lacadas a branco', ['materiais-interior', 810, 828, 330], 'Ferragens em aço inox'],
       ['Porta de sacada', 'Alumínio com corte térmico e vidro duplo', ['quarto', 1960, 560, 520], '0,90 m de largura, cor a confirmar']],
     notas: ['Ar condicionado na sala e pré-instalação nos quartos.'] },
-  { titulo: 'Cozinha', resumo: 'Frentes lisas, bancada resistente e cerâmico na parede de trabalho.', desenho: 'Acabamentos da cozinha',
+  { titulo: 'Cozinha', resumo: 'Frentes lisas, bancada resistente e o grés do chão na parede de trabalho.', desenho: 'Acabamentos da cozinha',
     imagens: [{ l: 312, r: ['cozinha', 0, 0, 2880] }],
     amostras: [
-      ['Móveis', 'Frentes lisas brancas', ['cozinha', 1300, 1130, 620], 'Módulo do lava-loiça em material hidrófugo'],
+      ['Móveis', 'Frentes lisas brancas', ['cozinha', 1300, 1130, 620], 'Módulo do lava-louça em material hidrófugo'],
       ['Bancada', 'Laminado compacto cor cimento, 12 mm', ['materiais-interior', 1760, 478, 300], 'Resistente à água, ao calor e a riscos'],
-      ['Parede da bancada', 'Cerâmico branco mate 30 x 60', ['cozinha', 1990, 590, 800], '7 mm, retificado, junta fina'],
+      ['Parede da bancada', 'O mesmo grés do chão, 60 x 60', ['cozinha', 1990, 590, 800], 'Uma fiada, entre a bancada e os móveis altos'],
       ['Placa', 'Indução', ['cozinha', 1680, 940, 760], 'Edifício todo elétrico, sem gás'],
       ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
-    notas: ['Rodapé cortado do próprio pavimento.', 'Dos aparelhos, só a placa de indução está incluída.'] },
+    notas: ['Rodapé cortado do próprio pavimento.', 'Placa de indução, forno e máquina de lavar louça incluídos. Ver a folha de equipamentos.'] },
   { titulo: 'Casa de banho', resumo: 'Cerâmico só no duche, tinta lavável nas outras paredes, chão sem degraus.', desenho: 'Acabamentos da casa de banho',
     imagens: [{ l: 312, r: ['banho', 0, 0, 2880] }],
     amostras: [
@@ -106,7 +106,7 @@ const EXTRA = `
 <aside class="cart"><p class="marca"><b>Poli</b><span>Living</span></p><p class="numero"><b>0${k + 1}</b> de 0${FOLHAS.length}</p>
 <h2>Características</h2><table class="lista">${f.amostras.map(([o, , , m], j) => `<tr><td><i>${j + 1}</i>${o}</td><td>${m}</td></tr>`).join('')}</table>
 <h2>Notas</h2><div class="notas">${f.notas.concat('Produtos a confirmar no projeto de execução, com o mesmo padrão.').map(t => `<p>${t}</p>`).join('')}</div>
-<dl class="campos">${campo('Projeto', 'Habitação acessível')}${campo('Local', 'Pombal')}${campo('Folha', f.desenho)}${campo('Data', 'Dezembro de 2026')}</dl>
+<dl class="campos">${campo('Projeto', 'Habitação acessível')}${campo('Local', 'Pombal')}${campo('Folha', f.desenho)}${campo('Data', 'dezembro de 2026')}</dl>
 <p class="fecho">Acabamentos de referência. ${k > 1 ? 'Mobiliário indicativo.' : 'Imagens de simulação.'}</p></aside></section>`);
   }
   const inteiro = h => h.replace(/(\d) x (\d+)( mm)?/g, (_, a, c, u) => `${a}\u00a0x\u00a0${c}${u ? '\u00a0mm' : ''}`).replace(/(\d) (mm|m|cm)\b/g, '$1\u00a0$2');

@@ -528,7 +528,7 @@
    "ordem": 8,
    "titulo": "Energia do sol para todas as casas.",
    "texto": "Painéis partilhados, para baixar a conta de quem lá mora.",
-   "nota": "Fotovoltaico indicativo.",
+   "nota": "Disposição dos painéis indicativa.",
    "alt": "Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.",
    "foco": [
     0.48,
@@ -570,8 +570,8 @@
     },
     {
      "rotulo": "Fotovoltaico",
-     "material": "Painéis solares",
-     "detalhe": "Indicativo.",
+     "material": "Painéis fotovoltaicos",
+     "detalhe": "Incluídos. Quantidade e disposição a fechar no projeto.",
      "no3d": "pv-7",
      "p3d": [
       5.2,
@@ -954,9 +954,9 @@
    "id": "cozinha",
    "ordem": 13,
    "titulo": "A cozinha já vem com a casa.",
-   "texto": "Móveis, bancada e placa incluídos. Sem gás no edifício.",
+   "texto": "Móveis, bancada, placa, forno e máquina de lavar louça incluídos. Sem gás no edifício.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Cozinha em linha com móveis brancos, bancada cor cimento, placa de indução e porta de sacada ao fundo.",
+   "alt": "Cozinha em linha com móveis brancos, bancada cor cimento, grés cinza claro no chão e na parede da bancada, placa de indução e porta de sacada ao fundo.",
    "pontos": [
     {
      "rotulo": "Móveis",
@@ -982,7 +982,7 @@
     },
     {
      "rotulo": "Parede",
-     "material": "Cerâmico branco mate 30 x 60",
+     "material": "O mesmo grés do chão, 60 x 60",
      "detalhe": "Entre a bancada e os móveis altos.",
      "no3d": "frente da cozinha, x -1,40",
      "p3d": [
@@ -1003,12 +1003,12 @@
      ]
     }
    ],
-   "imagem": "Cozinha em linha encostada à parede central, com móveis altos, bancada cor cimento e luz da porta de sacada ao fundo.",
+   "imagem": "Cozinha em linha encostada à parede central, com móveis altos, bancada cor cimento, grés cinza claro no chão e na parede da bancada, e luz da porta de sacada ao fundo.",
    "movimento": [
     {
      "de": 0,
      "ate": 0.3,
-     "acao": "O cerâmico branco sobe na parede, em duas fiadas."
+     "acao": "O grés do chão sobe à parede da bancada, numa fiada."
     },
     {
      "de": 0.3,
@@ -1325,9 +1325,9 @@
      "p3d": null
     },
     {
-     "rotulo": "Duche e cozinha",
+     "rotulo": "Duche",
      "material": "Cerâmico branco mate 30 x 60",
-     "detalhe": "Junta fina.",
+     "detalhe": "Só nas paredes do duche.",
      "no3d": "imagem próxima",
      "p3d": null
     },
@@ -1594,7 +1594,7 @@
     {
      "rotulo": "Implantação",
      "material": "Dois blocos, num terreno de 2 158 m²",
-     "detalhe": "Quatro pisos, dentro do PDM. A zona verde cedida fica livre.",
+     "detalhe": "Quatro pisos, abaixo do máximo do PDM. A zona verde cedida fica livre.",
      "no3d": "planta de implantação",
      "p3d": null,
      "sem_marca": true,
@@ -1645,14 +1645,125 @@
    },
    "nota_fixa": true,
    "pontos_nome": "O estudo",
+   "ligacoes": [
+    {
+     "texto": "Plantas em PDF",
+     "curto": "Plantas",
+     "href": "plantas/PoliLiving-plantas.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Acabamentos em PDF",
+     "curto": "Acabamentos",
+     "href": "acabamentos/PoliLiving-acabamentos.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Equipamentos em PDF",
+     "curto": "Equipamentos",
+     "href": "acabamentos/PoliLiving-equipamentos.pdf",
+     "descarregar": true
+    }
+   ],
    "indice": "Terreno 2."
   },
   {
-   "id": "preco",
+   "id": "equipamentos",
    "ordem": 23,
+   "titulo": "Cada casa entrega-se equipada.",
+   "texto": "No terreno 2, o preço inclui os equipamentos, a plataforma e a sua infraestrutura.",
+   "nota": "Marcas e modelos não estão definidos nesta fase.",
+   "alt": "A cozinha pronta: móveis brancos, bancada cor cimento, placa de indução e a porta de sacada ao fundo.",
+   "pontos": [
+    {
+     "rotulo": "Climatização",
+     "material": "Ar condicionado na sala",
+     "detalhe": "Pré-instalação nos quartos. Edifício todo elétrico, sem gás.",
+     "no3d": "do cliente, 26 dez 2026",
+     "p3d": null,
+     "de": "sala",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Água quente",
+     "material": "Termoacumulador elétrico",
+     "detalhe": "Água quente elétrica, sem caldeira nem gás.",
+     "no3d": "do cliente, 26 dez 2026: sem solar térmico, só fotovoltaico",
+     "p3d": null,
+     "de": "banho",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Cozinha e roupa",
+     "material": "Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa",
+     "detalhe": "Com os móveis e a bancada da apresentação.",
+     "no3d": "do cliente, 26 dez 2026",
+     "p3d": null,
+     "de": "cozinha",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Energia",
+     "material": "Painéis fotovoltaicos na cobertura",
+     "detalhe": "A energia reparte-se pelas casas através da plataforma.",
+     "no3d": "sem potências; a partilha por permilagem é da plataforma",
+     "p3d": null,
+     "de": "cobertura",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Plataforma",
+     "material": "Instalada, com a infraestrutura do edifício",
+     "detalhe": "Sensores por cabo, rede e servidor local. A gestão fica com quem arrenda.",
+     "no3d": "do cliente, 26 dez 2026: RJ45, plug and play, modelo local",
+     "p3d": null,
+     "de": "plataforma",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Acessos",
+     "material": "Elevador",
+     "detalhe": "Serve os quatro pisos.",
+     "no3d": "do cliente, 26 dez 2026",
+     "p3d": null,
+     "de": "nucleo",
+     "sem_marca": true
+    }
+   ],
+   "imagem": "A cozinha da apresentação. Não tem imagem nem filme próprios.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": null,
+    "intencao": "A da cozinha."
+   },
+   "imagem_de": "cozinha",
+   "nota_fixa": true,
+   "pontos_nome": "O que está incluído",
+   "ligacoes": [
+    {
+     "texto": "Equipamentos em PDF",
+     "curto": "Equipamentos",
+     "href": "acabamentos/PoliLiving-equipamentos.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Acabamentos em PDF",
+     "curto": "Acabamentos",
+     "href": "acabamentos/PoliLiving-acabamentos.pdf",
+     "descarregar": true
+    }
+   ],
+   "indice": "Equipamentos incluídos."
+  },
+  {
+   "id": "preco",
+   "ordem": 24,
    "titulo": "Chave na mão.",
    "texto": "Para o terreno 2 (Rua Quinta dos Pereiras).",
-   "nota": "Preço de venda chave na mão: projeto, obra, plataforma e fundações superficiais. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "nota": "Preço de venda chave na mão, para o terreno 2 e com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
@@ -1662,7 +1773,7 @@
     {
      "rotulo": "Acabamentos",
      "material": "Os desta apresentação, como referência",
-     "detalhe": "Cozinha com móveis, bancada e placa de indução. Os outros aparelhos não estão incluídos.",
+     "detalhe": "Cozinha com móveis e bancada.",
      "no3d": "o que está incluído",
      "p3d": null,
      "de": "cozinha",
@@ -1670,17 +1781,17 @@
     },
     {
      "rotulo": "Equipamentos",
-     "material": "Painéis solares, ar condicionado, água quente e elevador",
-     "detalhe": "Ar condicionado na sala, com pré-instalação nos quartos.",
-     "no3d": "o que está incluído, do cliente, 26 dez 2026",
+     "material": "Fotovoltaico, ar condicionado, termoacumulador, elevador e eletrodomésticos",
+     "detalhe": "Ar condicionado na sala, com pré-instalação nos quartos. Água quente por termoacumulador elétrico. Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa.",
+     "no3d": "o que está incluído, do cliente, 26 dez 2026: sem solar térmico",
      "p3d": null,
      "de": "cobertura",
      "sem_marca": true
     },
     {
      "rotulo": "Exterior",
-     "material": "Passeio e estacionamento em frente, ligações às redes",
-     "detalhe": "Ramais, arruamentos e outras obras de urbanização não estão incluídos.",
+     "material": "Passeio e estacionamento em frente",
+     "detalhe": "Instalações do edifício prontas a ligar às redes. Ramais, arruamentos e outras obras de urbanização não estão incluídos.",
      "no3d": "condição do preço, do cliente, 26 dez 2026",
      "p3d": null,
      "de": "varandas",
@@ -1688,8 +1799,8 @@
     },
     {
      "rotulo": "Plataforma",
-     "material": "Instalada e a funcionar",
-     "detalhe": "A gestão fica com quem arrenda as casas: a Câmara, no portal, ou a nossa equipa.",
+     "material": "Instalada e a funcionar, com a infraestrutura do edifício",
+     "detalhe": "Sensores por cabo, rede e servidor local. A gestão fica com quem arrenda as casas: a Câmara, no portal, ou a nossa equipa.",
      "no3d": "do cliente, 26 dez 2026",
      "p3d": null,
      "de": "plataforma",
@@ -1711,15 +1822,35 @@
    "valores": [
     {
      "valor": "2 350 000 €",
-     "legenda": "por edifício, com 16 apartamentos."
+     "legenda": "por edifício, com dezasseis casas."
     },
     {
      "valor": "128 500 €",
-     "legenda": "por T1. São 9."
+     "legenda": "por T1, nove em cada edifício."
     },
     {
      "valor": "170 500 €",
-     "legenda": "por T2. São 7."
+     "legenda": "por T2, sete em cada edifício."
+    }
+   ],
+   "ligacoes": [
+    {
+     "texto": "Plantas em PDF",
+     "curto": "Plantas",
+     "href": "plantas/PoliLiving-plantas.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Acabamentos em PDF",
+     "curto": "Acabamentos",
+     "href": "acabamentos/PoliLiving-acabamentos.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Equipamentos em PDF",
+     "curto": "Equipamentos",
+     "href": "acabamentos/PoliLiving-equipamentos.pdf",
+     "descarregar": true
     }
    ],
    "indice": "O preço."

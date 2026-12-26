@@ -1547,7 +1547,7 @@ def ret(x, y, z, n=8, k=48):
 
 
 def cozinha(geo):
-    """Cozinha linear do T2, vista do lado da entrada para a porta de sacada: módulos, bancada, cerâmico, móveis altos, placa e lava-loiça."""
+    """Cozinha linear do T2, vista do lado da entrada para a porta de sacada: módulos, bancada, grés na parede, móveis altos, placa e lava-loiça."""
     casca(geo, (4, 5), mats_obra=False)
     mundo(forca=9.0, rot=0, sol=(-20, 36), forca_sol=24)      # sol um terço mais fraco: o salpicado do grés lê-se também ao sol
     fundo_visivel(FUNDO / 2 ** CAPITULOS['cozinha']['exposicao'])
@@ -1592,8 +1592,8 @@ def cozinha(geo):
     entra(bc, 20, 5, (0, .28, 0), escura=True)
     cp = [tampo('copete', (X0, X0 + .012), (.90, .95), (zb0, zb1)), tampo('copete', (X0 + .012, -.785), (.90, .95), (zb1 - .012, zb1))]
     entra(cp, 22.5, 4, (.06, .16, 0), escura=True)
-    # cerâmico entre bancada e móveis altos: duas fiadas de 30 x 60
-    cr = azulejo(('x', X0, 1), (zb0, zb1), (.95, 1.55), zb1, .95, prof=0)
+    # entre a bancada e os móveis altos sobe o grés do chão, numa fiada de 60 x 60 (decisão do cliente de 26 dez 2026: a parede da bancada é igual ao pavimento)
+    cr = azulejo(('x', X0, 1), (zb0, zb1), (.95, 1.55), zb1, .95, larg=.6, alt=.6, prof=0, mat='gres', mj='junta')
     for o, i, j in cr:
         entra(o, 1 + j * 3.4 + (-1 - i) * .55, 4, (.14, 0, 0))
     # móveis altos: de 1,51 a 2,40 m (folha 14), 40 cm de fundo, como o tracejado da folha 3

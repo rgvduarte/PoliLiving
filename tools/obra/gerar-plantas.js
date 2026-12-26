@@ -373,7 +373,7 @@ const FOLHAS = [
 
 /* ---------- Dados para o visor ---------- */
 const NOTA = 'Desenho de apresentação. Projeto de execução em curso.';
-const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'Dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
+const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
 const ficheiro = '/* Plantas do edifício: gerado por tools/obra/gerar-plantas.js a partir da geometria mestre. Não editar à mão. */\nwindow.POLI_PLANTAS=' + JSON.stringify(dados) + ';\n';
 const ALVO = path.join(SAIDA, 'plantas-dados.js');
 {

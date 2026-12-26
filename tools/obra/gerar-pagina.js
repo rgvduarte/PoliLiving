@@ -107,7 +107,7 @@ function proporcao(nome) {
    Grupos do índice, por esta ordem */
 const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
-  ['Para fechar', ['plataforma', 'parceiros', 'prazo', 'bairro', 'terreno-2', 'preco']]];
+  ['Para fechar', ['plataforma', 'parceiros', 'prazo', 'bairro', 'terreno-2', 'equipamentos', 'preco']]];
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
 const OBRA = [0.086, 0.1, 0.681, 0.95];
@@ -290,6 +290,14 @@ const capitulos = guiao.map(c => {
   if (c.ligacao) {
     const l = c.ligacao, dentro = !/^(\.\.\/|https:)/.test(l.href), href = dentro ? marcado(l.href) : l.href;
     if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacao = { texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined };
+  }
+  if (c.ligacoes) {                                   /* várias peças para descarregar no mesmo capítulo */
+    s.ligacoes = [];
+    for (const l of c.ligacoes) {
+      const dentro = !/^(\.\.\/|https:)/.test(l.href), href = dentro ? marcado(l.href) : l.href;
+      if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacoes.push({ texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined });
+    }
+    if (!s.ligacoes.length) delete s.ligacoes;
   }
   if (c.pontos_nome) s.pontosNome = t(c.pontos_nome);
   if (c.cheia) { s.cheia = 1; s.botao = t(c.botao); s.textoAos = c.texto_s; }
