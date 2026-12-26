@@ -69,7 +69,7 @@ function visivel(id, t) {
 const lerJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
 const registo = lerJson(path.join(TRABALHO, 'registo-media.json')), hora = d => new Date(d).toLocaleString('pt-PT').replace(',', '');
 const sha = f => cripto.createHash('sha1').update(fs.readFileSync(f)).digest('hex'), data = f => fs.statSync(f).mtimeMs;
-const SCRIPT = { 'interiores.py': ['sala', 'cozinha', 'quarto', 'banho', 'materiais-interior'], 'pormenores.py': ['corte', 'plantas', 'materiais-exterior'],
+const SCRIPT = { 'interiores.py': ['sala', 'cozinha', 'quarto', 'banho', 'materiais-interior', 'casa-inteira'], 'pormenores.py': ['corte', 'plantas', 'materiais-exterior'],
   'capa.py': ['capa'], 'montar-prazo.py': ['prazo'], 'cena-plataforma.js': ['plataforma'], 'capturar-plataforma.js': ['plataforma-'] };
 /* um nome acabado em "-" cobre os ids que começam por ele (os ecrãs da plataforma: plataforma-alertas, ...) */
 const scriptDe = id => Object.keys(SCRIPT).find(k => SCRIPT[k].some(n => id === n || n.endsWith('-') && id.startsWith(n))) || 'montagem.py';

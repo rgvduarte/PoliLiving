@@ -1467,7 +1467,8 @@
    "titulo": "Cada casa entrega-se equipada.",
    "texto": "Na Rua Quinta dos Pereiras, o preço inclui os equipamentos, a plataforma e a sua infraestrutura.",
    "nota": "Marcas e modelos não estão definidos nesta fase.",
-   "alt": "A cozinha pronta: móveis brancos, bancada cor cimento, placa de indução e a porta de sacada ao fundo.",
+   "alt": "A casa inteira vista de cima, em corte a 1,40 m: sala com a cozinha linear, hall, corredor, dois quartos, casa de banho e varanda, com o mobiliário e os equipamentos no lugar.",
+   "inteira": true,
    "pontos": [
     {
      "rotulo": "Climatização",
@@ -1533,7 +1534,7 @@
     "lente_mm": null,
     "intencao": "A da cozinha."
    },
-   "imagem_de": "cozinha",
+   "imagem_de": "casa-inteira",
    "nota_fixa": true,
    "pontos_nome": "O que está incluído",
    "ligacoes": [

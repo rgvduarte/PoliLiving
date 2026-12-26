@@ -72,10 +72,10 @@ CAPITULOS = {
     'materiais-interior': {'n': 1, 'ips': 15, 'cam': None, 'de': (0, 1.95, .72), 'para': (0, 0, .006), 'lente': 42.0, 'foco': [0.5, 0.5],
                  'movimento': 'só imagem final', 'exposicao': 0.65, 'alto': {'lente': 79.0, 'para': (0, 0, .004)}},
     # casa de bonecas: o T2 da frente visto de cima, com as paredes cortadas a CORTE; a fachada fica em baixo (ao alto: à direita)
-    'casa-inteira': {'n': 1, 'ips': 15, 'cam': (4.1, 14.5, 13.0), 'rumo': 180.0, 'inclinacao': 58.0, 'lente': 32.0, 'desl': 0.0, 'foco': [0.5, 0.5],
-                 'enquadra': ((-1.65, 9.85), (-.34, 1.42), (-.12, 8.92)), 'margem': .06,
-                 'movimento': 'só imagem final', 'exposicao': 0.15, 'revelacao': 'Medium High Contrast', 'salpico': 1.4,
-                 'alto': {'rumo': 90.0, 'cam': (-10.5, 14.5, 4.4)}},
+    'casa-inteira': {'n': 1, 'ips': 15, 'cam': (4.1, 13.8, 13.2), 'rumo': 180.0, 'inclinacao': 58.0, 'lente': 32.0, 'desl': 0.0, 'foco': [0.5, 0.5],
+                 'enquadra': ((-1.65, 9.85), (-.50, 1.42), (-.12, 8.92)), 'margem': .07,
+                 'movimento': 'só imagem final', 'exposicao': -0.20, 'revelacao': 'Medium High Contrast', 'salpico': 1.6,
+                 'alto': {'rumo': 90.0, 'inclinacao': 62.0, 'cam': (-3.8, 13.5, 4.4)}},
 }
 CORTE = 1.40                 # casa-inteira: cota do corte horizontal das paredes, acima do pavimento acabado
 PERFIS = {
@@ -988,12 +988,19 @@ def casca_cortada(geo, corte=CORTE):
     except (KeyError, StopIteration):
         entrada = (-1.125, -.225)
     for k in geo['caixas']:
-        if k['f'] != PISO:
-            continue
         i, x, z = k['id'], list(k['x']), list(k['z'])
-        if i.startswith('T2-frente-p%d-parede' % PISO):
-            if i.rsplit('-', 1)[1] in ('7', '10', '11'):                # corete e forra da geometria mestre: aqui é o nicho do duche
+        if i == 'laje-p%d' % PISO:
+            y = [v - PP * PISO for v in k['y']]
+            caixa(i, (-1.6, 9.8), (y[0], y[1] - .012), (-.105, Z_EXT - .02), 'betao', 0)
+            caixa(i + '-varanda', (-1.6, 9.8), (y[0], y[1] - .03), (Z_EXT - .02, 8.80), 'varanda', .004)
+        elif k['f'] != PISO:
+            continue
+        elif i.startswith('T2-frente-p%d-parede' % PISO):
+            n = i.rsplit('-', 1)[1]
+            if n in ('7', '10', '11'):                                  # corete e forra da geometria mestre: aqui é o nicho do duche
                 continue
+            if n == '3':                                                # sobrepõe-se à parede 1: faces coincidentes dão manchas pretas
+                x[0] = max(x[0], 3.6)
             parede(i, x, z)
         elif i.startswith('T2-tras-p%d-parede-14' % PISO) or i == 'central-frente-p%d' % PISO:
             parede(i, x, z)
@@ -1001,21 +1008,20 @@ def casca_cortada(geo, corte=CORTE):
             parede(i, x, z, 'painel')
         elif i.startswith('nucleo-p%d' % PISO) and k['z'][1] > 1.1:
             x = [max(x[0], -1.6), min(x[1], 5.3)]
+            if x[1] - x[0] < .004:                                      # fora do lado do T2 (elevador, patamar)
+                continue
             z = [max(z[0], -.105 if x[0] >= 5.0 else 1.19), z[1]]     # a parede da escada fecha o arrumo; as outras só o lado da casa
             if x[0] < entrada[1] and x[1] > entrada[0] and z[0] > 1.1:
                 parede(i, (x[0], entrada[0]), z)
                 parede(i, (entrada[1], x[1]), z)
             else:
                 parede(i, x, z)
-        elif i == 'laje-p%d' % PISO:
-            y = [v - PP * PISO for v in k['y']]
-            caixa(i, (-1.6, 9.8), (y[0], y[1] - .012), (-.105, Z_EXT - .02), 'betao', 0)
-            caixa(i + '-varanda', (-1.6, 9.8), (y[0], y[1] - .03), (Z_EXT - .02, 8.80), 'varanda', .004)
     # casa de banho e arrumo como nas folhas (ver banho): nicho do duche aberto para a casa de banho, ombreiras da porta
     for n, x, z in (('ombreira-n', (7.7, 7.815), (.105, .285)), ('nicho-n', (6.9, 7.7), (.105, .285)), ('nicho-o', (6.9, 7.015), (.285, 1.3)),
                     ('nicho-s', (7.015, 7.7), (1.285, 1.3)), ('ombreira-a', (7.7, 7.815), (1.285, 1.525))):
         parede(n, x, z)
     parede('empena', (9.6, 9.8), (-.105, 8.8), 'painel')
+    parede('central-fachada', (-1.6, -1.4), (Z_INT, Z_EXT))             # a parede central entre a fachada e o painel da varanda
     caixa('empena-int', (9.588, 9.602), (ya, corte - .012), (.105, Z_INT), 'tinta', 0)
     # fachada recuada: panos entre os quatro vãos, caixilhos cortados, sem vergas
     todos = {4: (-.7, .2), 5: (.7, 1.6), 6: (3.7, 4.6), 7: (6.7, 7.6)}
@@ -1509,6 +1515,46 @@ def quadro(x, y, z, l, h, normal, cor, semente=0):
     return r
 
 
+# ---------------------------------------------------------------- mobiliário e equipamento por divisão
+# Partilhados pelos capítulos de cada divisão e pela casa inteira. corte: cota do corte horizontal da casa inteira; o que fica acima
+# não se constrói e o que a atravessa fica cortado. Com corte None constroem tudo, pela mesma ordem de sempre.
+
+def mobiliario_sala(corte=None):
+    """Sala: móvel de televisão, televisão, tapete, mesa baixa, sofá e almofadas, planta, mesa de jantar, cadeiras, loiça e quadro.
+    Devolve os grupos com que o clip da sala os faz entrar."""
+    g = {}
+    mv = [caixa('movel-tv', (1.76, 2.94), (.13, .45), (6.925, 7.29), 'carvalho', .003, 2)]
+    for x0 in (1.775, 2.352):
+        mv.append(caixa('movel-tv-frente', (x0, x0 + .573), (.145, .435), (6.915, 6.93), 'lacado', .002, 2))
+    for u in (1.86, 2.84):
+        for v in (7.0, 7.24):
+            mv.append(caixa('movel-tv-pe', (u - .015, u + .015), (0, .13), (v - .015, v + .015), 'carvalho', .002, veio='y'))
+    g['movel'] = mv
+    g['tv'] = [caixa('tv', (1.80, 2.90), (.50, 1.115), (7.215, 7.245), 'ecra', .004, 2), caixa('tv-pe', (2.15, 2.55), (.45, .458), (7.13, 7.27), 'preto', .003, 2),
+               caixa('tv-haste', (2.32, 2.38), (.455, .52), (7.22, 7.25), 'preto', .002)]
+    g['tapete'] = folha('tapete', lambda u, v: (1.62 + u * 1.50, .007 + .0012 * math.sin(u * 23) * math.sin(v * 17), 5.40 + v * 1.38), 60, 60, .011, 'tapete')
+    mb = mesa((1.85, 2.85), (5.80, 6.30), .39, .024, .036)
+    for o in mb:
+        o.location.z += .012
+    g['mesa-baixa'] = mb
+    so = sofa((1.45, 3.25), (4.565, 5.415))
+    alm = [almofada('almofada', .44, .13, .44, 'tecido-barro', (1.80, .64, 4.95), rot=(math.radians(-68), .12, 0), semente=3, canto=.05),
+           almofada('almofada', .42, .12, .42, 'tecido-claro', (2.93, .63, 4.95), rot=(math.radians(-66), -.18, 0), semente=4, canto=.05)]
+    g['sofa'] = so + alm
+    pl, pls = planta(3.20, 7.00, .98, 1.1)
+    g['planta'] = pl
+    g['mesa'] = mesa((1.75, 2.95), (2.865, 3.665), .75, .026, .052)
+    g['cadeiras'] = []
+    for k, (cx, cz, fr) in enumerate(((2.63, 3.72, '-z'), (2.07, 3.72, '-z'), (2.63, 2.81, '+z'), (2.07, 2.81, '+z'))):
+        e, ps = cadeira(cx, cz, fr, semente=k)
+        g['cadeiras'].append(e)
+    jarro = torno('jarro', [(.0, 0), (.045, 0), (.060, .02), (.066, .07), (.055, .13), (.032, .175), (.028, .20), (.034, .225), (.030, .222), (.024, .20), (.026, .17), (.02, .16), (0, .16)], 'louca', (2.20, .75, 3.24), sub=1)
+    taca = torno('taca', [(.0, .004), (.05, .0), (.055, .004), (.105, .045), (.128, .078), (.124, .080), (.098, .048), (.05, .012), (0, .011)], 'ceramica-cinza', (2.52, .75, 3.30), sub=1)
+    g['louca'] = [jarro, taca]
+    g['quadro'] = [] if corte is not None and corte < 1.92 else quadro(3.5, 1.52, 4.15, .60, .80, '-x', ('#8b978c', '#d8cdb9', '#b98f73'))
+    return g
+
+
 # ---------------------------------------------------------------- capítulos
 
 def sala(geo):
@@ -1584,40 +1630,18 @@ def sala(geo):
     ac = split((2.02, 2.86), 2.22, Z_INT)
     entra(ac, 55.5, 5, (0, 0, -.22))
     # 6. mobiliário indicativo, nas posições do projeto do mobiliário
-    mv = [caixa('movel-tv', (1.76, 2.94), (.13, .45), (6.925, 7.29), 'carvalho', .003, 2)]
-    for x0 in (1.775, 2.352):
-        mv.append(caixa('movel-tv-frente', (x0, x0 + .573), (.145, .435), (6.915, 6.93), 'lacado', .002, 2))
-    for u in (1.86, 2.84):
-        for v in (7.0, 7.24):
-            mv.append(caixa('movel-tv-pe', (u - .015, u + .015), (0, .13), (v - .015, v + .015), 'carvalho', .002, veio='y'))
-    entra(mv, 57, 6, (0, .22, 0))
-    tv = [caixa('tv', (1.80, 2.90), (.50, 1.115), (7.215, 7.245), 'ecra', .004, 2), caixa('tv-pe', (2.15, 2.55), (.45, .458), (7.13, 7.27), 'preto', .003, 2),
-          caixa('tv-haste', (2.32, 2.38), (.455, .52), (7.22, 7.25), 'preto', .002)]
-    entra(tv, 60, 5, (0, .18, 0), escura=True)
-    tp = folha('tapete', lambda u, v: (1.62 + u * 1.50, .007 + .0012 * math.sin(u * 23) * math.sin(v * 17), 5.40 + v * 1.38), 60, 60, .011, 'tapete')
-    entra(tp, 58.5, 5, (0, .12, 0))
-    mb = mesa((1.85, 2.85), (5.80, 6.30), .39, .024, .036)
-    for o in mb:
-        o.location.z += .012
-    entra(mb, 62, 5, (0, .20, 0))
-    so = sofa((1.45, 3.25), (4.565, 5.415))
-    alm = [almofada('almofada', .44, .13, .44, 'tecido-barro', (1.80, .64, 4.95), rot=(math.radians(-68), .12, 0), semente=3, canto=.05),
-           almofada('almofada', .42, .12, .42, 'tecido-claro', (2.93, .63, 4.95), rot=(math.radians(-66), -.18, 0), semente=4, canto=.05)]
-    entra(so + alm, 60.5, 7, (0, .22, 0), escura=True)
-    pl, pls = planta(3.20, 7.00, .98, 1.1)
-    entra(pl, 64, 5, (0, .18, 0))
-    md = mesa((1.75, 2.95), (2.865, 3.665), .75, .026, .052)
-    entra(md, 64.5, 7, (0, .22, 0))
-    k = 0
-    for cx, cz, fr in ((2.63, 3.72, '-z'), (2.07, 3.72, '-z'), (2.63, 2.81, '+z'), (2.07, 2.81, '+z')):
-        e, ps = cadeira(cx, cz, fr, semente=k)
+    g = mobiliario_sala()
+    entra(g['movel'], 57, 6, (0, .22, 0))
+    entra(g['tv'], 60, 5, (0, .18, 0), escura=True)
+    entra(g['tapete'], 58.5, 5, (0, .12, 0))
+    entra(g['mesa-baixa'], 62, 5, (0, .20, 0))
+    entra(g['sofa'], 60.5, 7, (0, .22, 0), escura=True)
+    entra(g['planta'], 64, 5, (0, .18, 0))
+    entra(g['mesa'], 64.5, 7, (0, .22, 0))
+    for k, e in enumerate(g['cadeiras']):
         entra(e, 67 + k * .9, 5, (0, .20, 0))
-        k += 1
-    jarro = torno('jarro', [(.0, 0), (.045, 0), (.060, .02), (.066, .07), (.055, .13), (.032, .175), (.028, .20), (.034, .225), (.030, .222), (.024, .20), (.026, .17), (.02, .16), (0, .16)], 'louca', (2.20, .75, 3.24), sub=1)
-    taca = torno('taca', [(.0, .004), (.05, .0), (.055, .004), (.105, .045), (.128, .078), (.124, .080), (.098, .048), (.05, .012), (0, .011)], 'ceramica-cinza', (2.52, .75, 3.30), sub=1)
-    entra([jarro, taca], 71.5, 4, (0, .12, 0))
-    q = quadro(3.5, 1.52, 4.15, .60, .80, '-x', ('#8b978c', '#d8cdb9', '#b98f73'))
-    entra(q, 68, 5, (-.10, 0, 0))
+    entra(g['louca'], 71.5, 4, (0, .12, 0))
+    entra(g['quadro'], 68, 5, (-.10, 0, 0))
     luz_area('enchimento', (1.6, 2.2, 1.55), (2.2, 1.1, 6.0), (1.6, .9), 45, (1, .985, .96))
     alvo('sala', 'Teto', 'Placa de gesso laminado, branco mate', '2,70 m de altura livre.', (2.10, 2.70, 6.3))
     alvo('sala', 'Paredes', 'Tinta branca mate lavável', 'A mesma cor em todas as divisões.', (3.5, 1.75, 5.7))
@@ -1656,6 +1680,84 @@ def ret(x, y, z, n=8, k=48):
     return anel((x[1] - x[0]) / 2, (z[1] - z[0]) / 2, y, n, k, (x[0] + x[1]) / 2, (z[0] + z[1]) / 2)
 
 
+def mobiliario_cozinha(corte=None):
+    """Cozinha linear: módulos baixos, bancada de compacto com copete, fiada de grés na parede, móveis altos, lava-loiça, torneira, placa
+    de indução, loiça de uso e tomada. Devolve os grupos com que o clip da cozinha os faz entrar. O preço não inclui eletrodomésticos além
+    da placa: o vão de 60 cm junto à fachada, que o projeto reserva, fica livre."""
+    X0, XF, H = -1.4, -.80, .888                    # parede, frente dos móveis, face de cima dos módulos
+    cx = cortada(corte)
+    g = {}
+    fr = lambda n, y, z, m='lacado': caixa(n, (XF - .018, XF), y, (z[0] + .0015, z[1] - .0015), m, .0012, 2, veio='z')
+    mods = []
+
+    def modulo(z, frentes):
+        r = [caixa('modulo', (X0 + .02, XF - .020), (.10, .860), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
+             caixa('modulo-topo', (X0 + .02, XF - .045), (.860, H), (z[0], z[1]), 'lacado', 0),
+             caixa('modulo-soco', (X0 + .02, XF - .060), (.002, .10), (z[0], z[1]), 'lacado', 0)]
+        for y, zz in frentes:
+            r.append(fr('frente', y, zz))
+        return r
+    yb = (.105, .858)
+    mods.append(modulo((5.515, 6.715), [(yb, (6.115, 6.715)), (yb, (5.515, 6.115))]))
+    mods.append(modulo((4.915, 5.515), [((.105, .354), (4.915, 5.515)), ((.357, .606), (4.915, 5.515)), ((.609, .858), (4.915, 5.515))]))
+    mods.append(modulo((4.315, 4.915), [((.105, .480), (4.315, 4.915)), ((.483, .858), (4.315, 4.915))]))
+    mods.append(modulo((3.715, 4.315), [(yb, (3.715, 4.315))]))
+    g['modulos'] = mods
+    # bancada em compacto de 12 mm, com copete e furos feitos em fábrica
+    zb0, zb1 = 3.715, Z_INT
+    bx, bz = (-1.285, -.915), (6.10, 6.58)
+    g['bancada'] = [tampo('bancada', (X0, bx[0]), (H, .90), (zb0, zb1)), tampo('bancada', (bx[1], -.785), (H, .90), (zb0, zb1)),
+                    tampo('bancada', bx, (H, .90), (zb0, bz[0])), tampo('bancada', bx, (H, .90), (bz[1], zb1))]
+    g['copete'] = [tampo('copete', (X0, X0 + .012), (.90, .95), (zb0, zb1)), tampo('copete', (X0 + .012, -.785), (.90, .95), (zb1 - .012, zb1))]
+    # entre a bancada e os móveis altos sobe o grés do chão, numa fiada de 60 x 60 (decisão do cliente de 26 dez 2026: a parede da bancada é igual ao pavimento)
+    g['parede'] = azulejo(('x', X0, 1), (zb0, zb1), (.95, 1.55 if corte is None else min(1.55, corte)), zb1, .95, larg=.6, alt=.6, prof=0, mat='gres', mj='junta')
+    # móveis altos: de 1,51 a 2,40 m (folha 14), 40 cm de fundo, como o tracejado da folha 3
+    al = []
+    for i in range(6):
+        z = (zb1 - (i + 1) * .6, zb1 - i * .6)
+        m = [cx('alto', (X0, -1.021), (1.522, 2.40), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
+             cx('alto-frente', (-1.019, -1.001), (1.51, 2.40), (z[0] + .0015, z[1] - .0015), 'lacado', .0012, 2, veio='z')]
+        m = [o for o in m if o]
+        if m:
+            al.append(m)
+    g['altos'] = al
+    # lava-loiça de encastrar em aço inox, com escorredor
+    rx, rz = (-1.33, -.87), (5.615, 6.615)
+    ll = [loft('cuba', [ret(rx, .9002, rz, 14), ret(rx, .9026, rz, 14), ret((rx[0] + .004, rx[1] - .004), .9030, (rz[0] + .004, rz[1] - .004), 14),
+                        ret((bx[0] - .004, bx[1] + .004), .9012, (bz[0] - .004, bz[1] + .004), 7), ret((bx[0] + .006, bx[1] - .006), .893, (bz[0] + .006, bz[1] - .006), 7),
+                        ret((bx[0] + .014, bx[1] - .014), .76, (bz[0] + .014, bz[1] - .014), 7), ret((bx[0] + .030, bx[1] - .030), .738, (bz[0] + .030, bz[1] - .030), 6),
+                        ret((-1.14, -1.06), .733, (6.30, 6.38), 2)], 'inox', topo=True, fundo=False, sub=0),
+          torno('valvula', [(.040, .0), (.040, .003), (.028, .004), (.026, .001), (.0001, .001)], 'cromado', (-1.10, .734, 6.34), 40)]
+    for i in range(7):
+        ll.append(caixa('escorredor', (-1.27 + i * .055, -1.262 + i * .055), (.9026, .9046), (5.67, 6.04), 'inox', .0012, 2))
+    g['lava-loica'] = ll
+    tz = 6.34
+    g['torneira'] = [torno('torneira-base', [(.026, 0), (.026, .006), (.021, .010), (.021, .115), (.017, .122), (.0001, .122)], 'cromado', (-1.300, .902, tz), 40),
+                     tubo('torneira-bica', [(-1.300, 1.02, tz), (-1.300, 1.15, tz), (-1.295, 1.235, tz), (-1.23, 1.262, tz), (-1.15, 1.25, tz), (-1.105, 1.205, tz), (-1.100, 1.15, tz)], .0105, 'cromado', True),
+                     torno('torneira-bico', [(.013, 0), (.013, .02), (.0001, .02)], 'cromado', (-1.100, 1.137, tz), 32),
+                     tubo('torneira-manipulo', [(-1.300, .985, tz - .018), (-1.300, .99, tz - .050), (-1.296, 1.01, tz - .098)], .006, 'cromado')]
+    pz = [caixa('placa', (-1.36, -.84), (.9002, .9050), (4.355, 4.875), 'inducao', .002, 2)]
+    for px, pzz, r in ((-1.22, 4.49, .075), (-1.22, 4.74, .090), (-.985, 4.49, .090), (-.985, 4.74, .070)):
+        pz.append(aro('placa-zona', r - .0014, r, .0002, 'inducao-traco', (px, .90505, pzz)))
+        for a, b in ((.012, .0008), (.0008, .012)):
+            pz.append(caixa('placa-cruz', (px - a, px + a), (.90505, .90525), (pzz - b, pzz + b), 'inducao-traco', 0))
+    for i in range(5):
+        pz.append(caixa('placa-comando', (-.868, -.862), (.90505, .90525), (4.535 + i * .04, 4.541 + i * .04), 'inducao-traco', 0))
+    g['placa'] = pz
+    # uso: pouca coisa
+    tb = caixa('tabua', (-1.372, -1.350), (.901, 1.215), (5.02, 5.26), 'carvalho', .006, 3, veio='y')
+    tb.rotation_euler = (0, math.radians(-9), 0)
+    tb.location = P(-1.337, 1.058, 5.14)
+    g['uso'] = [tb, torno('frasco', [(0, 0), (.038, 0), (.040, .004), (.040, .115), (.036, .128), (.036, .134), (.0001, .134)], 'louca', (-1.30, .9, 5.345), 48),
+                torno('frasco-tampa', [(.037, 0), (.037, .016), (.034, .019), (.0001, .019)], 'carvalho', (-1.30, 1.034, 5.345), 48),
+                torno('taca', [(.0, .004), (.045, .0), (.05, .004), (.092, .040), (.112, .070), (.108, .072), (.086, .043), (.045, .012), (0, .011)], 'ceramica-cinza', (-1.08, .9, 4.02), sub=1)]
+    tm = tomada(0, 0, 0, '+x', 2)
+    for o in tm:
+        o.location += P(X0 + .009, 1.10, 5.70)
+    g['tomada'] = tm
+    return g
+
+
 def cozinha(geo):
     """Cozinha linear do T2, vista do lado da entrada para a porta de sacada: módulos, bancada, grés na parede, móveis altos, placa e lava-loiça."""
     casca(geo, (4, 5), mats_obra=False)
@@ -1676,80 +1778,20 @@ def cozinha(geo):
     MT['parede'].node_tree.nodes['pintura'].outputs[0].default_value = 0
     caixa('parede-por-pintar', (X0, X0 + .002), (.90, 2.395), (3.715, Z_INT), 'parede', 0)
     caixa('parede-por-pintar', (X0, X0 + .002), (0, .90), (3.715, 6.712), 'parede', 0)
-    fr = lambda n, y, z, m='lacado': caixa(n, (XF - .018, XF), y, (z[0] + .0015, z[1] - .0015), m, .0012, 2, veio='z')
-    mods = []
-    # o preço não inclui eletrodomésticos além da placa: o vão de 60 cm junto à fachada, que o projeto reserva, fica livre
-
-    def modulo(z, frentes):
-        r = [caixa('modulo', (X0 + .02, XF - .020), (.10, .860), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
-             caixa('modulo-topo', (X0 + .02, XF - .045), (.860, H), (z[0], z[1]), 'lacado', 0),
-             caixa('modulo-soco', (X0 + .02, XF - .060), (.002, .10), (z[0], z[1]), 'lacado', 0)]
-        for y, zz in frentes:
-            r.append(fr('frente', y, zz))
-        return r
-    yb = (.105, .858)
-    mods.append(modulo((5.515, 6.715), [(yb, (6.115, 6.715)), (yb, (5.515, 6.115))]))
-    mods.append(modulo((4.915, 5.515), [((.105, .354), (4.915, 5.515)), ((.357, .606), (4.915, 5.515)), ((.609, .858), (4.915, 5.515))]))
-    mods.append(modulo((4.315, 4.915), [((.105, .480), (4.315, 4.915)), ((.483, .858), (4.315, 4.915))]))
-    mods.append(modulo((3.715, 4.315), [(yb, (3.715, 4.315))]))
-    for i, m in enumerate(mods):
+    g = mobiliario_cozinha()
+    for i, m in enumerate(g['modulos']):
         entra(m, 8 + i * 1.5, 6, (.42, 0, 0))
-    # bancada em compacto de 12 mm, com copete e furos feitos em fábrica
-    zb0, zb1 = 3.715, Z_INT
-    bx, bz = (-1.285, -.915), (6.10, 6.58)
-    bc = [tampo('bancada', (X0, bx[0]), (H, .90), (zb0, zb1)), tampo('bancada', (bx[1], -.785), (H, .90), (zb0, zb1)),
-          tampo('bancada', bx, (H, .90), (zb0, bz[0])), tampo('bancada', bx, (H, .90), (bz[1], zb1))]
-    entra(bc, 20, 5, (0, .28, 0), escura=True)
-    cp = [tampo('copete', (X0, X0 + .012), (.90, .95), (zb0, zb1)), tampo('copete', (X0 + .012, -.785), (.90, .95), (zb1 - .012, zb1))]
-    entra(cp, 22.5, 4, (.06, .16, 0), escura=True)
-    # entre a bancada e os móveis altos sobe o grés do chão, numa fiada de 60 x 60 (decisão do cliente de 26 dez 2026: a parede da bancada é igual ao pavimento)
-    cr = azulejo(('x', X0, 1), (zb0, zb1), (.95, 1.55), zb1, .95, larg=.6, alt=.6, prof=0, mat='gres', mj='junta')
-    for o, i, j in cr:
+    entra(g['bancada'], 20, 5, (0, .28, 0), escura=True)
+    entra(g['copete'], 22.5, 4, (.06, .16, 0), escura=True)
+    for o, i, j in g['parede']:
         entra(o, 1 + j * 3.4 + (-1 - i) * .55, 4, (.14, 0, 0))
-    # móveis altos: de 1,51 a 2,40 m (folha 14), 40 cm de fundo, como o tracejado da folha 3
-    al = []
-    for i in range(6):
-        z = (zb1 - (i + 1) * .6, zb1 - i * .6)
-        m = [caixa('alto', (X0, -1.021), (1.522, 2.40), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
-             caixa('alto-frente', (-1.019, -1.001), (1.51, 2.40), (z[0] + .0015, z[1] - .0015), 'lacado', .0012, 2, veio='z')]
-        al.append(m)
+    for i, m in enumerate(g['altos']):
         entra(m, 11 + i * 1.3, 5, (.30, .04, 0))
-    # lava-loiça de encastrar em aço inox, com escorredor
-    rx, rz = (-1.33, -.87), (5.615, 6.615)
-    ll = [loft('cuba', [ret(rx, .9002, rz, 14), ret(rx, .9026, rz, 14), ret((rx[0] + .004, rx[1] - .004), .9030, (rz[0] + .004, rz[1] - .004), 14),
-                        ret((bx[0] - .004, bx[1] + .004), .9012, (bz[0] - .004, bz[1] + .004), 7), ret((bx[0] + .006, bx[1] - .006), .893, (bz[0] + .006, bz[1] - .006), 7),
-                        ret((bx[0] + .014, bx[1] - .014), .76, (bz[0] + .014, bz[1] - .014), 7), ret((bx[0] + .030, bx[1] - .030), .738, (bz[0] + .030, bz[1] - .030), 6),
-                        ret((-1.14, -1.06), .733, (6.30, 6.38), 2)], 'inox', topo=True, fundo=False, sub=0),
-          torno('valvula', [(.040, .0), (.040, .003), (.028, .004), (.026, .001), (.0001, .001)], 'cromado', (-1.10, .734, 6.34), 40)]
-    for i in range(7):
-        ll.append(caixa('escorredor', (-1.27 + i * .055, -1.262 + i * .055), (.9026, .9046), (5.67, 6.04), 'inox', .0012, 2))
-    entra(ll, 25.5, 4, (0, .16, 0))
-    tz = 6.34
-    to = [torno('torneira-base', [(.026, 0), (.026, .006), (.021, .010), (.021, .115), (.017, .122), (.0001, .122)], 'cromado', (-1.300, .902, tz), 40),
-          tubo('torneira-bica', [(-1.300, 1.02, tz), (-1.300, 1.15, tz), (-1.295, 1.235, tz), (-1.23, 1.262, tz), (-1.15, 1.25, tz), (-1.105, 1.205, tz), (-1.100, 1.15, tz)], .0105, 'cromado', True),
-          torno('torneira-bico', [(.013, 0), (.013, .02), (.0001, .02)], 'cromado', (-1.100, 1.137, tz), 32),
-          tubo('torneira-manipulo', [(-1.300, .985, tz - .018), (-1.300, .99, tz - .050), (-1.296, 1.01, tz - .098)], .006, 'cromado')]
-    entra(to, 28.5, 4, (0, .14, 0))
-    pz = [caixa('placa', (-1.36, -.84), (.9002, .9050), (4.355, 4.875), 'inducao', .002, 2)]
-    for cx, cz, r in ((-1.22, 4.49, .075), (-1.22, 4.74, .090), (-.985, 4.49, .090), (-.985, 4.74, .070)):
-        pz.append(aro('placa-zona', r - .0014, r, .0002, 'inducao-traco', (cx, .90505, cz)))
-        for a, b in ((.012, .0008), (.0008, .012)):
-            pz.append(caixa('placa-cruz', (cx - a, cx + a), (.90505, .90525), (cz - b, cz + b), 'inducao-traco', 0))
-    for i in range(5):
-        pz.append(caixa('placa-comando', (-.868, -.862), (.90505, .90525), (4.535 + i * .04, 4.541 + i * .04), 'inducao-traco', 0))
-    entra(pz, 27, 4, (0, .14, 0), escura=True)
-    # uso: pouca coisa
-    tb = caixa('tabua', (-1.372, -1.350), (.901, 1.215), (5.02, 5.26), 'carvalho', .006, 3, veio='y')
-    tb.rotation_euler = (0, math.radians(-9), 0)
-    tb.location = P(-1.337, 1.058, 5.14)
-    ob = [tb, torno('frasco', [(0, 0), (.038, 0), (.040, .004), (.040, .115), (.036, .128), (.036, .134), (.0001, .134)], 'louca', (-1.30, .9, 5.345), 48),
-          torno('frasco-tampa', [(.037, 0), (.037, .016), (.034, .019), (.0001, .019)], 'carvalho', (-1.30, 1.034, 5.345), 48),
-          torno('taca', [(.0, .004), (.045, .0), (.05, .004), (.092, .040), (.112, .070), (.108, .072), (.086, .043), (.045, .012), (0, .011)], 'ceramica-cinza', (-1.08, .9, 4.02), sub=1)]
-    entra(ob, 31, 4, (0, .10, 0))
-    tm = tomada(0, 0, 0, '+x', 2)
-    for o in tm:
-        o.location += P(X0 + .009, 1.10, 5.70)
-    entra(tm, 9, 3, (.05, 0, 0))
+    entra(g['lava-loica'], 25.5, 4, (0, .16, 0))
+    entra(g['torneira'], 28.5, 4, (0, .14, 0))
+    entra(g['placa'], 27, 4, (0, .14, 0), escura=True)
+    entra(g['uso'], 31, 4, (0, .10, 0))
+    entra(g['tomada'], 9, 3, (.05, 0, 0))
     luz_area('enchimento', (.2, 2.45, 2.5), (-1.0, .8, 5.6), (.9, .7), 24, (1, .985, .96))
     alvo('cozinha', 'Móveis', 'Frentes lisas brancas', 'Composição a fechar em cada tipologia.', (XF, .60, 5.22))
     alvo('cozinha', 'Bancada', 'Compacto cor cimento, 12 mm', 'Resiste à água, ao calor e a riscos.', (-.86, .90, 5.22))
@@ -1872,24 +1914,28 @@ def cortinado(x, y, z, ondas, prof, mat, eixo='x', semente=0):
     return folha('cortina', f, ondas * 14, 24, .0015, mat)
 
 
-def quarto(geo):
-    """Quarto junto à empena do T2: vista da porta para a varanda."""
-    casca(geo, (7,), mats_obra=False)
-    mundo(forca=9.0, rot=0, sol=(36, 33), forca_sol=36)
-    fundo_visivel(FUNDO / 2 ** CAPITULOS['quarto']['exposicao'])
-    caixa('porta', (6.725, 7.575), (0, 2.075), (2.52, 2.56), 'lacado', .002)
-    caixa('porta-topo', (6.725, 7.575), (2.075, 2.72), (2.5, 2.6), 'tinta', 0)
-    caixa('teto', (6.6, 9.6), (TETO, TETO + .0125), (2.6, Z_INT), 'tinta', 0)
-    caixa('laje-chao', (6.5, 9.6), (-.05, -.0115), (2.5, Z_INT), 'betonilha', 0)
-    caixa('empena-int', (9.598, 9.62), (-.05, 2.72), (2.5, Z_INT), 'tinta', 0)
-    pavimento((6.6, 9.6), (2.6, Z_INT), 6.6, Z_INT)
-    for a, b, n in (((9.6, 2.6), (9.6, Z_INT), (-1, 0)), ((6.6, 2.6), (6.6, Z_INT), (1, 0)), ((7.6, Z_INT), (9.586, Z_INT), (0, -1)), ((6.614, Z_INT), (6.7, Z_INT), (0, -1))):
-        rodape('rodape', a, b, n)
-    # roupeiro
-    caixa('roupeiro', (7.7, 9.6), (.06, 2.2), (2.6, 3.178), 'lacado', .002)
-    caixa('roupeiro-soco', (7.71, 9.6), (.0, .06), (2.6, 3.15), 'lacado', 0)
-    for i in range(4):
-        caixa('roupeiro-porta', (7.7 + i * .475 + .0015, 7.7 + (i + 1) * .475 - .0015), (.063, 2.197), (3.18, 3.199), 'lacado', .0015, 2)
+def roupeiro(x, z, frente, n, alt=2.2, corte=None):
+    """Roupeiro liso lacado a branco, com soco recuado e n portas na face frente ('+z' ou '+x')."""
+    y1 = alt if corte is None else min(alt, corte)
+    r = []
+    if frente == '+z':
+        r.append(caixa('roupeiro', x, (.06, y1), (z[0], z[1] - .022), 'lacado', .002))
+        r.append(caixa('roupeiro-soco', (x[0] + .01, x[1]), (.0, .06), (z[0], z[1] - .05), 'lacado', 0))
+        w = (x[1] - x[0]) / n
+        for i in range(n):
+            r.append(caixa('roupeiro-porta', (x[0] + i * w + .0015, x[0] + (i + 1) * w - .0015), (.063, y1 - .003), (z[1] - .02, z[1] - .001), 'lacado', .0015, 2))
+    else:
+        r.append(caixa('roupeiro', (x[0], x[1] - .022), (.06, y1), z, 'lacado', .002))
+        r.append(caixa('roupeiro-soco', (x[0], x[1] - .05), (.0, .06), (z[0] + .01, z[1]), 'lacado', 0))
+        w = (z[1] - z[0]) / n
+        for i in range(n):
+            r.append(caixa('roupeiro-porta', (x[1] - .02, x[1] - .001), (.063, y1 - .003), (z[0] + i * w + .0015, z[0] + (i + 1) * w - .0015), 'lacado', .0015, 2, veio='z'))
+    return r
+
+
+def mobiliario_quarto(corte=None):
+    """Quarto junto à empena: roupeiro, cama de casal feita, mesas de cabeceira com candeeiros, livro, tapete, cortinado, tomada e quadro."""
+    roupeiro((7.7, 9.6), (2.6, 3.2), '+z', 4, 2.2, corte)
     # cama
     caixa('cabeceira', (9.53, 9.598), (.12, 1.08), (4.58, 6.22), 'tecido-claro', .028, 5)
     caixa('estrado', (7.52, 9.53), (.16, .30), (4.60, 6.20), 'carvalho', .006, 2)
@@ -1928,16 +1974,137 @@ def quarto(geo):
     caixa('livro', (9.25, 9.38), (.48, .502), (6.30, 6.48), 'tecido-verde', .002)
     caixa('livro', (9.255, 9.375), (.502, .520), (6.305, 6.47), 'papel', .002)
     folha('tapete', lambda u, v: (7.02 + u * .95, .007 + .0012 * math.sin(u * 19) * math.sin(v * 21), 4.45 + v * 1.95), 40, 70, .011, 'tapete')
-    tubo('varao', [(6.66, 2.60, Z_INT - .10), (8.12, 2.60, Z_INT - .10)], .009, 'inox')
-    for u in (6.70, 8.08):
-        tubo('varao-apoio', [(u, 2.60, Z_INT - .10), (u, 2.60, Z_INT)], .006, 'inox')
-    cortinado((7.60, 8.02), (.015, 2.60), Z_INT - .10, 7, .042, 'cortina', semente=3)
+    if corte is None or corte > 2.60:
+        tubo('varao', [(6.66, 2.60, Z_INT - .10), (8.12, 2.60, Z_INT - .10)], .009, 'inox')
+        for u in (6.70, 8.08):
+            tubo('varao-apoio', [(u, 2.60, Z_INT - .10), (u, 2.60, Z_INT)], .006, 'inox')
+    cortinado((7.60, 8.02), (.015, 2.60 if corte is None else min(2.60, corte)), Z_INT - .10, 7, .042, 'cortina', semente=3)
     tomada(9.05, .30, Z_INT, '-z', 1)
-    quadro(9.6, 1.62, 5.40, .90, .60, '-x', ('#a9b3a6', '#e0d6c4', '#c7a184'), 2)
+    if corte is None or corte > 1.92:
+        quadro(9.6, 1.62, 5.40, .90, .60, '-x', ('#a9b3a6', '#e0d6c4', '#c7a184'), 2)
+
+
+def quarto(geo):
+    """Quarto junto à empena do T2: vista da porta para a varanda."""
+    casca(geo, (7,), mats_obra=False)
+    mundo(forca=9.0, rot=0, sol=(36, 33), forca_sol=36)
+    fundo_visivel(FUNDO / 2 ** CAPITULOS['quarto']['exposicao'])
+    caixa('porta', (6.725, 7.575), (0, 2.075), (2.52, 2.56), 'lacado', .002)
+    caixa('porta-topo', (6.725, 7.575), (2.075, 2.72), (2.5, 2.6), 'tinta', 0)
+    caixa('teto', (6.6, 9.6), (TETO, TETO + .0125), (2.6, Z_INT), 'tinta', 0)
+    caixa('laje-chao', (6.5, 9.6), (-.05, -.0115), (2.5, Z_INT), 'betonilha', 0)
+    caixa('empena-int', (9.598, 9.62), (-.05, 2.72), (2.5, Z_INT), 'tinta', 0)
+    pavimento((6.6, 9.6), (2.6, Z_INT), 6.6, Z_INT)
+    for a, b, n in (((9.6, 2.6), (9.6, Z_INT), (-1, 0)), ((6.6, 2.6), (6.6, Z_INT), (1, 0)), ((7.6, Z_INT), (9.586, Z_INT), (0, -1)), ((6.614, Z_INT), (6.7, Z_INT), (0, -1))):
+        rodape('rodape', a, b, n)
+    mobiliario_quarto()
     luz_area('enchimento', (6.95, 2.55, 3.45), (8.6, .6, 6.0), (.7, .5), 24, (1, .985, .96))
     alvo('quarto', 'Chão', 'Grés porcelânico 60 x 60, cinza claro', 'O mesmo da sala.', (6.95, 0, 6.35))
     alvo('quarto', 'Paredes', 'Tinta branca mate lavável', 'A mesma cor em todas as divisões.', (8.75, 2.15, Z_INT))
     alvo('quarto', 'Porta de sacada', 'Alumínio e vidro duplo', 'Dá para a varanda.', (7.15, 1.75, 7.6))
+
+
+# casa de banho acessível: limites, nicho do duche (folhas 3 e 13) e posições das loiças (x, z)
+BANHO = {'XE': 9.6, 'XO': 7.815, 'ZN': .105, 'ZS': 2.5, 'nx': (7.015, 7.815), 'nz': (.285, 1.285), 'sanita': (9.135, .106), 'lavatorio': (9.599, 1.95)}
+
+
+def mobiliario_banho(corte=None, porta=True):
+    """Casa de banho: base de duche em resina ao nível do chão, sanita compacta, lavatório suspenso com monocomando, espelho, misturadora e
+    rampa do duche, cortina recolhida, porta interior e acessórios (toalheiro entre a sanita e o duche, pedido do cliente de 26 dez 2026).
+    Devolve os grupos com que o clip os faz entrar."""
+    XE, ZN, nx, nz = BANHO['XE'], BANHO['ZN'], BANHO['nx'], BANHO['nz']
+    cx = cortada(corte)
+    acima = lambda y: corte is not None and y >= corte       # peça inteira acima do corte: não se constrói
+    g = {}
+    bx, bz, dx, dz = (nx[0] + .010, nx[1] - .003), (nz[0] + .010, nz[1] - .010), nx[0] + .20, (nz[0] + nz[1]) / 2   # dx, dz: centro da válvula
+    nu, nv = 48, 60
+    def fundo(x, z):                              # orla plana de 35 mm e queda suave até à válvula, sem degrau
+        orla = min(x - bx[0], bx[1] - x, z - bz[0], bz[1] - z)
+        t = max(0.0, min(1.0, (orla - .035) / .045))
+        t = t * t * (3 - 2 * t)
+        return -.0010 - t * (.003 + .0055 * (1 - min(1.0, math.hypot(x - dx, z - dz) / .62)))
+    vs = [(x, fundo(x, z), z) for i in range(nu + 1) for j in range(nv + 1) for x, z in [(bx[0] + (bx[1] - bx[0]) * i / nu, bz[0] + (bz[1] - bz[0]) * j / nv)]]
+    fs = [[i * (nv + 1) + j, i * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j] for i in range(nu) for j in range(nv)]
+    yd = fundo(dx, dz)
+    g['base'] = [malha('base-duche', vs, fs, 'base-duche'),
+                 caixa('base-caixa', (nx[0], nx[1]), (-.050, -.024), nz, 'junta-branca', 0)] + [
+                 caixa('base-junta', jx, (-.024, -.0030), jz, 'junta-branca', 0) for jx, jz in (((nx[0], bx[0] + .001), nz), ((bx[1] - .001, nx[1]), nz), (nx, (nz[0], bz[0] + .001)), (nx, (bz[1] - .001, nz[1])))] + [
+                 torno('base-valvula', [(.0001, .0045), (.050, .0045), (.056, .0030), (.057, -.004)], 'cromado', (dx, yd, dz), 56)]
+    # sanita compacta com tanque
+    sx, sz = BANHO['sanita']
+    k = 44
+    pe = [anel(a, b, y, n, k, 0, c, cr) for a, b, y, n, c, cr in (
+        (.138, .250, .0, 3.0, .33, None), (.140, .253, .02, 3.0, .33, None), (.146, .262, .12, 2.9, .335, None), (.160, .286, .26, 2.6, .345, None),
+        (.176, .305, .37, 2.4, .345, None), (.180, .309, .392, 2.4, .345, None), (.176, .305, .400, 2.4, .345, None))]
+    wc = [loft('sanita', [[(x, y, max(z, .0)) for x, y, z in a] for a in pe], 'louca', (sx, 0, sz), sub=1)]
+    for h0, h1, a, b, m in ((.402, .420, .180, .235, 'plastico'), (.422, .444, .183, .239, 'plastico')):
+        wc.append(loft('sanita-tampo', [anel(a - .004, b - .004, h0, 2.5, k, 0, .420), anel(a, b, h0 + .004, 2.5, k, 0, .420), anel(a, b, h1 - .005, 2.5, k, 0, .420),
+                                        anel(a - .006, b - .006, h1, 2.5, k, 0, .420)], m, (sx, 0, sz), sub=1))
+    wc.append(caixa('sanita-tanque', (sx - .185, sx + .185), (.40, .775), (sz, sz + .165), 'louca', .022, 5))
+    wc.append(caixa('sanita-tanque-tampa', (sx - .190, sx + .190), (.778, .808), (sz, sz + .172), 'louca', .010, 4))
+    wc.append(torno('sanita-botao', [(.024, 0), (.024, .004), (.021, .006), (.0001, .006)], 'cromado', (sx, .808, sz + .085), 40))
+    g['sanita'] = wc
+    # lavatório suspenso de 55 cm, com o bordo a 0,80 m do chão e 0,65 m livres por baixo
+    lx, lz = BANHO['lavatorio']
+    def d(a, b, y, n, cz=0, m=.0):               # forma em D: a ao longo da parede, b para fora
+        r = []
+        for (x, yy, z), (xq, _, zq) in zip(anel(a, b, y, n, 56), anel(a, b, y, 9.0, 56)):
+            if z < 0 and cz <= 0:                # costas direitas, encostadas à parede em toda a largura
+                x, z = xq, zq
+            r.append((-max((z if z > 0 else z * .92) + cz + .22, m), .80 - (.852 - yy) * .78, x))
+        return r
+    g['lavatorio'] = [loft('lavatorio', [d(.09, .07, .665, 2.4, .00, 0), d(.17, .14, .675, 2.5, -.01, 0), d(.235, .195, .735, 2.7, 0, 0), d(.268, .222, .80, 2.9, 0, 0), d(.275, .229, .838, 3.0, 0, 0),
+                                         d(.272, .226, .848, 3.0, 0, 0), d(.262, .216, .852, 3.0, 0, 0), d(.222, .150, .851, 2.5, .036, .06), d(.212, .141, .842, 2.4, .036, .07), d(.185, .118, .775, 2.3, .036, .09),
+                                         d(.120, .078, .735, 2.1, .036, .12), d(.030, .030, .728, 2, .030, .15)], 'louca', (lx, 0, lz), sub=1),
+                      torno('lavatorio-valvula', [(.031, 0), (.031, .003), (.022, .006), (.0001, .006)], 'cromado', (lx - .25, .705, lz), 40),
+                      tubo('sifao', [(lx - .25, .665, lz), (lx - .25, .50, lz), (lx - .20, .47, lz), (lx, .47, lz)], .016, 'cromado'),
+                      tubo('sifao-rosacea', [(lx, .47, lz), (lx - .006, .47, lz)], .030, 'cromado'),
+                      torno('sifao-copo', [(.0001, 0), (.030, 0), (.032, .01), (.032, .085), (.020, .095), (.0001, .095)], 'cromado', (lx - .25, .455, lz), 40)]
+    g['torneira'] = monocomando(lx - .062, .799, lz)
+    g['espelho'] = [cx('espelho', (XE - .026, XE - .021), (.90, 1.90), (1.675, 2.225), 'espelho', .0008), cx('espelho-costas', (XE - .021, XE - .001), (.91, 1.89), (1.685, 2.215), 'aluminio', 0)]     # base a 0,90 m: serve quem está sentado e protege a tinta por trás do lavatório
+    # duche: misturadora termostática e rampa, na parede da corete
+    dx, dz = 7.415, nz[0] + .009
+    du = [tubo('misturadora', [(dx - .135, 1.06, dz + .062), (dx + .135, 1.06, dz + .062)], .021, 'cromado')]
+    for s in (-1, 1):
+        o = torno('misturadora-manipulo', [(.0225, 0), (.0225, .034), (.020, .038), (.0001, .038)], 'cromado', (dx + s * .135, 1.06, dz + .062), 40)
+        o.rotation_euler = (0, math.radians(90 * s), 0)
+        du.append(o)
+        o = torno('misturadora-ligacao', [(.032, 0), (.032, .006), (.013, .010), (.013, .055), (.0001, .055)], 'cromado', (dx + s * .075, 1.06, dz), 40)
+        o.rotation_euler = P(0, 0, 1).to_track_quat('Z', 'Y').to_euler()
+        du.append(o)
+    rx = dx + .20
+    du.append(tubo('rampa', [(rx, 1.22, dz + .052), (rx, 1.92 if corte is None else min(1.92, corte), dz + .052)], .010, 'cromado'))
+    for y in (1.24, 1.90):
+        if not acima(y):
+            du.append(tubo('rampa-apoio', [(rx, y, dz), (rx, y, dz + .054)], .012, 'cromado'))
+    if not acima(1.62):                           # chuveiro na rampa, cabo e bicha até à misturadora
+        o = torno('chuveiro', [(.0001, 0), (.046, 0), (.050, .004), (.050, .012), (.036, .022), (.014, .030), (.0001, .031)], 'cromado', (rx, 1.80, dz + .135), 48)
+        o.rotation_euler = P(0, .62, -.6).to_track_quat('Z', 'Y').to_euler()
+        du.append(o)
+        du.append(tubo('chuveiro-cabo', [(rx, 1.815, dz + .118), (rx, 1.75, dz + .078), (rx, 1.66, dz + .068)], .0115, 'cromado', True))
+        du.append(tubo('bicha', [(rx, 1.665, dz + .068), (rx - .01, 1.45, dz + .085), (rx + .035, .95, dz + .10), (rx - .06, .72, dz + .10), (dx + .06, .80, dz + .085), (dx + .015, 1.00, dz + .066), (dx + .01, 1.045, dz + .062)], .0068, 'cromado', True))
+    g['duche'] = du
+    # cortina recolhida: deixa o nicho aberto e a rotação livre
+    ct = [] if acima(2.0) else [tubo('varao-duche', [(7.86, 2.02, nz[0] - .02), (7.86, 2.02, nz[1] + .03)], .011, 'inox')]
+    ct.append(cortinado((nz[0] + .02, nz[0] + .20), (.03, 2.01 if corte is None else min(2.01, corte)), 7.862, 6, .028, 'cortina-duche', 'z', 5))
+    g['cortina'] = ct
+    # porta interior lisa, lacada a branco, com ferragens em aço inox
+    g['porta'] = porta_interior((7.7, 7.815), (1.525, 2.375), corte=corte) if porta else []
+    tx = 8.36                                         # toalheiro na parede do fundo, entre a sanita e o duche (pedido do cliente de 26 dez 2026)
+    ac = [tubo('toalheiro', [(tx - .21, 1.25, ZN + .001), (tx - .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .001)], .007, 'cromado'),
+          tubo('papel-suporte', [(sx - .33, .74, ZN + .001), (sx - .33, .74, ZN + .06), (sx - .20 - .03, .74, ZN + .06)], .005, 'cromado')]
+    def toalha(u, v):
+        s = (u - .5) * 2
+        q = max(-1, min(1, s * 1.0))
+        frente = -.011 if s < 0 else .011
+        t = abs(s)
+        return (tx + .14 - v * .28 + .004 * math.sin(t * 5), 1.258 - max(0, t - .02) * (.40 if s < 0 else .50), ZN + .06 + (frente * min(1, t * 6)) + (.004 * math.sin(v * 9 + t * 3) * t))
+    ac.append(folha('toalha', toalha, 60, 24, .006, 'toalha'))
+    o = tubo('papel-rolo', [(sx - .325, .745, ZN + .06), (sx - .235, .745, ZN + .06)], .048, 'papel')
+    ac.append(o)
+    ac.append(torno('sabonete', [(0, 0), (.032, 0), (.034, .004), (.034, .105), (.028, .115), (.010, .118), (.010, .135), (0, .135)], 'ceramica-cinza', (XE - .075, .800, 1.76), sub=0))
+    g['acessorios'] = ac
+    return g
 
 
 def banho(geo):
@@ -1990,95 +2157,17 @@ def banho(geo):
     pavimento((7.7, XO), (1.525, 2.375), XO, ZN + 2.4)
     for o, i, j in ch:
         entra(o, 14 + (3 - j) * .9 + abs(i) * .4, 4, (0, .14, 0))   # do fundo para a porta
-    bx, bz, dx, dz = (nx[0] + .010, nx[1] - .003), (nz[0] + .010, nz[1] - .010), nx[0] + .20, (nz[0] + nz[1]) / 2   # dx, dz: centro da válvula
-    nu, nv = 48, 60
-    def fundo(x, z):                              # orla plana de 35 mm e queda suave até à válvula, sem degrau
-        orla = min(x - bx[0], bx[1] - x, z - bz[0], bz[1] - z)
-        t = max(0.0, min(1.0, (orla - .035) / .045))
-        t = t * t * (3 - 2 * t)
-        return -.0010 - t * (.003 + .0055 * (1 - min(1.0, math.hypot(x - dx, z - dz) / .62)))
-    vs = [(x, fundo(x, z), z) for i in range(nu + 1) for j in range(nv + 1) for x, z in [(bx[0] + (bx[1] - bx[0]) * i / nu, bz[0] + (bz[1] - bz[0]) * j / nv)]]
-    fs = [[i * (nv + 1) + j, i * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j + 1, (i + 1) * (nv + 1) + j] for i in range(nu) for j in range(nv)]
-    yd = fundo(dx, dz)
-    rl = [malha('base-duche', vs, fs, 'base-duche'),
-          caixa('base-caixa', (nx[0], nx[1]), (-.050, -.024), nz, 'junta-branca', 0)] + [
-          caixa('base-junta', jx, (-.024, -.0030), jz, 'junta-branca', 0) for jx, jz in (((nx[0], bx[0] + .001), nz), ((bx[1] - .001, nx[1]), nz), (nx, (nz[0], bz[0] + .001)), (nx, (bz[1] - .001, nz[1])))] + [
-          torno('base-valvula', [(.0001, .0045), (.050, .0045), (.056, .0030), (.057, -.004)], 'cromado', (dx, yd, dz), 56)]
-    entra(rl, 16, 4, (0, .10, 0))
-    # sanita compacta com tanque
-    sx, sz = 9.135, ZN + .001
-    k = 44
-    pe = [anel(a, b, y, n, k, 0, c, corte) for a, b, y, n, c, corte in (
-        (.138, .250, .0, 3.0, .33, None), (.140, .253, .02, 3.0, .33, None), (.146, .262, .12, 2.9, .335, None), (.160, .286, .26, 2.6, .345, None),
-        (.176, .305, .37, 2.4, .345, None), (.180, .309, .392, 2.4, .345, None), (.176, .305, .400, 2.4, .345, None))]
-    wc = [loft('sanita', [[(x, y, max(z, .0)) for x, y, z in a] for a in pe], 'louca', (sx, 0, sz), sub=1)]
-    for h0, h1, a, b, m in ((.402, .420, .180, .235, 'plastico'), (.422, .444, .183, .239, 'plastico')):
-        wc.append(loft('sanita-tampo', [anel(a - .004, b - .004, h0, 2.5, k, 0, .420), anel(a, b, h0 + .004, 2.5, k, 0, .420), anel(a, b, h1 - .005, 2.5, k, 0, .420),
-                                        anel(a - .006, b - .006, h1, 2.5, k, 0, .420)], m, (sx, 0, sz), sub=1))
-    wc.append(caixa('sanita-tanque', (sx - .185, sx + .185), (.40, .775), (sz, sz + .165), 'louca', .022, 5))
-    wc.append(caixa('sanita-tanque-tampa', (sx - .190, sx + .190), (.778, .808), (sz, sz + .172), 'louca', .010, 4))
-    wc.append(torno('sanita-botao', [(.024, 0), (.024, .004), (.021, .006), (.0001, .006)], 'cromado', (sx, .808, sz + .085), 40))
-    entra(wc, 20, 5, (0, .20, .05))
-    # lavatório suspenso de 55 cm, com o bordo a 0,80 m do chão e 0,65 m livres por baixo
-    lz, lx = 1.95, XE - .001
-    def d(a, b, y, n, cz=0, m=.0):               # forma em D: a ao longo da parede, b para fora
-        r = []
-        for (x, yy, z), (xq, _, zq) in zip(anel(a, b, y, n, 56), anel(a, b, y, 9.0, 56)):
-            if z < 0 and cz <= 0:                # costas direitas, encostadas à parede em toda a largura
-                x, z = xq, zq
-            r.append((-max((z if z > 0 else z * .92) + cz + .22, m), .80 - (.852 - yy) * .78, x))
-        return r
-    lv = [loft('lavatorio', [d(.09, .07, .665, 2.4, .00, 0), d(.17, .14, .675, 2.5, -.01, 0), d(.235, .195, .735, 2.7, 0, 0), d(.268, .222, .80, 2.9, 0, 0), d(.275, .229, .838, 3.0, 0, 0),
-                             d(.272, .226, .848, 3.0, 0, 0), d(.262, .216, .852, 3.0, 0, 0), d(.222, .150, .851, 2.5, .036, .06), d(.212, .141, .842, 2.4, .036, .07), d(.185, .118, .775, 2.3, .036, .09),
-                             d(.120, .078, .735, 2.1, .036, .12), d(.030, .030, .728, 2, .030, .15)], 'louca', (lx, 0, lz), sub=1),
-          torno('lavatorio-valvula', [(.031, 0), (.031, .003), (.022, .006), (.0001, .006)], 'cromado', (lx - .25, .705, lz), 40),
-          tubo('sifao', [(lx - .25, .665, lz), (lx - .25, .50, lz), (lx - .20, .47, lz), (lx, .47, lz)], .016, 'cromado'),
-          tubo('sifao-rosacea', [(lx, .47, lz), (lx - .006, .47, lz)], .030, 'cromado'),
-          torno('sifao-copo', [(.0001, 0), (.030, 0), (.032, .01), (.032, .085), (.020, .095), (.0001, .095)], 'cromado', (lx - .25, .455, lz), 40)]
-    entra(lv, 23, 4, (-.20, 0, 0))
-    tl = monocomando(lx - .062, .799, lz)
-    entra(tl, 25, 4, (0, .14, 0))
-    es = [caixa('espelho', (XE - .026, XE - .021), (.90, 1.90), (1.675, 2.225), 'espelho', .0008), caixa('espelho-costas', (XE - .021, XE - .001), (.91, 1.89), (1.685, 2.215), 'aluminio', 0)]     # base a 0,90 m: serve quem está sentado e protege a tinta por trás do lavatório
-    entra(es, 26, 4, (-.14, 0, 0))
-    # duche: misturadora termostática e rampa, na parede da corete
-    dx, dz = 7.415, nz[0] + .009
-    du = [tubo('misturadora', [(dx - .135, 1.06, dz + .062), (dx + .135, 1.06, dz + .062)], .021, 'cromado')]
-    for s in (-1, 1):
-        o = torno('misturadora-manipulo', [(.0225, 0), (.0225, .034), (.020, .038), (.0001, .038)], 'cromado', (dx + s * .135, 1.06, dz + .062), 40)
-        o.rotation_euler = (0, math.radians(90 * s), 0)
-        du.append(o)
-        o = torno('misturadora-ligacao', [(.032, 0), (.032, .006), (.013, .010), (.013, .055), (.0001, .055)], 'cromado', (dx + s * .075, 1.06, dz), 40)
-        o.rotation_euler = P(0, 0, 1).to_track_quat('Z', 'Y').to_euler()
-        du.append(o)
-    rx = dx + .20
-    du.append(tubo('rampa', [(rx, 1.22, dz + .052), (rx, 1.92, dz + .052)], .010, 'cromado'))
-    for y in (1.24, 1.90):
-        du.append(tubo('rampa-apoio', [(rx, y, dz), (rx, y, dz + .054)], .012, 'cromado'))
-    o = torno('chuveiro', [(.0001, 0), (.046, 0), (.050, .004), (.050, .012), (.036, .022), (.014, .030), (.0001, .031)], 'cromado', (rx, 1.80, dz + .135), 48)
-    o.rotation_euler = P(0, .62, -.6).to_track_quat('Z', 'Y').to_euler()
-    du.append(o)
-    du.append(tubo('chuveiro-cabo', [(rx, 1.815, dz + .118), (rx, 1.75, dz + .078), (rx, 1.66, dz + .068)], .0115, 'cromado', True))
-    du.append(tubo('bicha', [(rx, 1.665, dz + .068), (rx - .01, 1.45, dz + .085), (rx + .035, .95, dz + .10), (rx - .06, .72, dz + .10), (dx + .06, .80, dz + .085), (dx + .015, 1.00, dz + .066), (dx + .01, 1.045, dz + .062)], .0068, 'cromado', True))
-    entra(du, 24, 4, (0, 0, .16))
-    # cortina recolhida: deixa o nicho aberto e a rotação livre
-    ct = [tubo('varao-duche', [(7.86, 2.02, nz[0] - .02), (7.86, 2.02, nz[1] + .03)], .011, 'inox'), cortinado((nz[0] + .02, nz[0] + .20), (.03, 2.01), 7.862, 6, .028, 'cortina-duche', 'z', 5)]
-    entra(ct, 28, 4, (0, .10, 0))
-    # porta interior lisa, lacada a branco, com ferragens em aço inox
-    porta_interior((7.7, 7.815), (1.525, 2.375))      # montada desde a primeira imagem: ocupa um quarto do enquadramento
-    tx = 8.36                                         # toalheiro na parede do fundo, entre a sanita e o duche (pedido do cliente de 26 dez 2026)
-    ac = [tubo('toalheiro', [(tx - .21, 1.25, ZN + .001), (tx - .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .001)], .007, 'cromado'),
-          tubo('papel-suporte', [(sx - .33, .74, ZN + .001), (sx - .33, .74, ZN + .06), (sx - .20 - .03, .74, ZN + .06)], .005, 'cromado')]
-    def toalha(u, v):
-        s = (u - .5) * 2
-        q = max(-1, min(1, s * 1.0))
-        frente = -.011 if s < 0 else .011
-        t = abs(s)
-        return (tx + .14 - v * .28 + .004 * math.sin(t * 5), 1.258 - max(0, t - .02) * (.40 if s < 0 else .50), ZN + .06 + (frente * min(1, t * 6)) + (.004 * math.sin(v * 9 + t * 3) * t))
-    ac.append(folha('toalha', toalha, 60, 24, .006, 'toalha'))
-    o = tubo('papel-rolo', [(sx - .325, .745, ZN + .06), (sx - .235, .745, ZN + .06)], .048, 'papel')
-    ac.append(o)
-    ac.append(torno('sabonete', [(0, 0), (.032, 0), (.034, .004), (.034, .105), (.028, .115), (.010, .118), (.010, .135), (0, .135)], 'ceramica-cinza', (XE - .075, .800, 1.76), sub=0))
-    entra(ac, 28.4, 4, (0, .10, 0))
+    g = mobiliario_banho()
+    entra(g['base'], 16, 4, (0, .10, 0))
+    entra(g['sanita'], 20, 5, (0, .20, .05))
+    entra(g['lavatorio'], 23, 4, (-.20, 0, 0))
+    entra(g['torneira'], 25, 4, (0, .14, 0))
+    entra(g['espelho'], 26, 4, (-.14, 0, 0))
+    entra(g['duche'], 24, 4, (0, 0, .16))
+    entra(g['cortina'], 28, 4, (0, .10, 0))
+    entra(g['acessorios'], 28.4, 4, (0, .10, 0))
+    sx, sz = BANHO['sanita']
+    lx, lz = BANHO['lavatorio']
     # luz: a casa de banho é interior; plafond liso no teto e luz de reforço do lado da câmara
     for x, z, r, w in ((8.62, 1.25, .12, 30), (7.415, .80, .06, 13)):
         loft('luz-aro', [anel(q, q, h, 2, 56) for q, h in ((r + .012, 0), (r + .012, -.012), (r, -.016), (r, -.004))], 'plastico', (x, TETO, z), topo=False, fundo=False, sub=0)
@@ -2114,26 +2203,56 @@ def monocomando(x, y, z):
             loft('monocomando-manipulo', f(((-.020, .139, .014, .015), (.03, .147, .013, .015), (.085, .159, .009, .012), (.105, .163, .006, .010))), 'cromado', (x, y, z), sub=2)]
 
 
-def porta_interior(x, z, rev=0.0):
+def porta_interior(x, z, rev=0.0, corte=None, aberta=0.0, duas_faces=False):
     """Porta de batente lisa em parede ao longo de z, vista do lado +x: aro, guarnições, folha, puxador e dobradiças em inox.
-    rev: espessura do revestimento da parede, em que as guarnições encostam."""
+    rev: espessura do revestimento da parede, em que as guarnições encostam. corte: cota do corte da casa inteira. aberta: ângulo, em
+    radianos, de abertura da folha para o lado +x, à volta das dobradiças. duas_faces: guarnições também do lado -x."""
     x1 = x[1]
-    r = [caixa('porta-folha', (x1 - .048, x1 - .008), (.006, 2.075), (z[0] + .022, z[1] - .022), 'lacado', .0015, 2)]
+    cx = cortada(corte)
+    folha = [cx('porta-folha', (x1 - .048, x1 - .008), (.006, 2.075), (z[0] + .022, z[1] - .022), 'lacado', .0015, 2)]
+    r = []
     for a, b in ((z[0], z[0] + .020), (z[1] - .020, z[1])):
-        r.append(caixa('porta-aro', (x[0], x1 + rev), (0, 2.097), (a, b), 'lacado', .001))
-    r.append(caixa('porta-aro', (x[0], x1 + rev), (2.078, 2.098), z, 'lacado', .001))
-    for a, b in ((z[0] - .055, z[0] + .012), (z[1] - .012, z[1] + .055)):
-        r.append(caixa('guarnicao', (x1 + rev, x1 + rev + .011), (0, 2.16), (a, b), 'lacado', .002, 2, veio='y'))
-    r.append(caixa('guarnicao', (x1 + rev, x1 + rev + .011), (2.09, 2.16), (z[0] - .055, z[1] + .055), 'lacado', .002, 2))
+        r.append(cx('porta-aro', (x[0], x1 + rev), (0, 2.097), (a, b), 'lacado', .001))
+    r.append(cx('porta-aro', (x[0], x1 + rev), (2.078, 2.098), z, 'lacado', .001))
+    for xa, xb in (((x1 + rev, x1 + rev + .011),) if not duas_faces else ((x1 + rev, x1 + rev + .011), (x[0] - .011, x[0]))):
+        for a, b in ((z[0] - .055, z[0] + .012), (z[1] - .012, z[1] + .055)):
+            r.append(cx('guarnicao', (xa, xb), (0, 2.16), (a, b), 'lacado', .002, 2, veio='y'))
+        r.append(cx('guarnicao', (xa, xb), (2.09, 2.16), (z[0] - .055, z[1] + .055), 'lacado', .002, 2))
     hz = z[0] + .085
-    r.append(torno('puxador-roseta', [(.025, 0), (.025, .006), (.022, .008), (.0001, .008)], 'inox', (x1 - .008, 1.05, hz), 40))
-    r[-1].rotation_euler = (0, math.radians(90), 0)
-    r.append(torno('puxador-roseta', [(.025, 0), (.025, .006), (.022, .008), (.0001, .008)], 'inox', (x1 - .008, .94, hz), 40))
-    r[-1].rotation_euler = (0, math.radians(90), 0)
-    r.append(tubo('puxador', [(x1 - .008, 1.05, hz), (x1 + .040, 1.05, hz), (x1 + .048, 1.05, hz + .012), (x1 + .048, 1.05, hz + .125)], .0095, 'inox'))
+    folha.append(torno('puxador-roseta', [(.025, 0), (.025, .006), (.022, .008), (.0001, .008)], 'inox', (x1 - .008, 1.05, hz), 40))
+    folha[-1].rotation_euler = (0, math.radians(90), 0)
+    folha.append(torno('puxador-roseta', [(.025, 0), (.025, .006), (.022, .008), (.0001, .008)], 'inox', (x1 - .008, .94, hz), 40))
+    folha[-1].rotation_euler = (0, math.radians(90), 0)
+    folha.append(tubo('puxador', [(x1 - .008, 1.05, hz), (x1 + .040, 1.05, hz), (x1 + .048, 1.05, hz + .012), (x1 + .048, 1.05, hz + .125)], .0095, 'inox'))
     for y in (.25, 1.03, 1.85):
-        r.append(tubo('dobradica', [(x1 - .002, y, z[1] - .021), (x1 - .002, y + .085, z[1] - .021)], .0065, 'inox'))
-    return r
+        if corte is None or y < corte:
+            r.append(tubo('dobradica', [(x1 - .002, y, z[1] - .021), (x1 - .002, y + .085, z[1] - .021)], .0065, 'inox'))
+    r = [o for o in r if o]
+    if aberta:
+        e = bpy.data.objects.new('dobradica-eixo', None)
+        bpy.context.scene.collection.objects.link(e)
+        eixo = P(x1 - .002, 0, z[1] - .021)
+        e.location = eixo
+        for o in folha:
+            o.parent = e
+            o.matrix_parent_inverse = Matrix.Translation(-eixo)
+        e.rotation_euler = (0, 0, -aberta)
+        folha.append(e)
+    return folha + r
+
+
+def porta_em(origem, lado, largura, espessura, corte=None, aberta=0.0):
+    """porta_interior colocada em planta, com guarnições dos dois lados. origem: (x, z) do canto do vão onde fica o puxador com a porta
+    fechada; lado: para onde a porta abre ('+x', '-x', '+z' ou '-z'), com a folha à face desse lado e a dobradiça no outro canto do vão."""
+    ps = porta_interior((0, espessura), (0, largura), 0.0, corte, aberta, True)
+    e = bpy.data.objects.new('porta', None)
+    bpy.context.scene.collection.objects.link(e)
+    for o in ps:
+        if o.parent is None:
+            o.parent = e
+    e.location = P(origem[0], 0, origem[1])
+    e.rotation_euler = (0, 0, math.radians({'+x': 0, '+z': -90, '-z': 90, '-x': 180}[lado]))
+    return e
 
 
 AO_ALTO = [False]
@@ -2191,7 +2310,117 @@ def materiais_interior(geo):
     alvo(m, 'Torneiras', 'Cromado', 'Lavatório e duche.', (cx[5] - .055, .05, cz[5] + .03))
 
 
-CONSTRUTORES = {'sala': sala, 'cozinha': cozinha, 'quarto': quarto, 'banho': banho, 'materiais-interior': materiais_interior}
+def mobiliario_quarto_b(corte=None):
+    """Quarto central, nas posições do projeto do mobiliário: cama de solteiro feita, mesa de cabeceira com candeeiro, secretária com
+    cadeira e cortinado. Só entra na casa inteira."""
+    # cama de solteiro encostada à parede do quarto junto à empena, cabeceira na parede do corredor
+    caixa('cabeceira', (5.60, 6.50), (.12, .95), (2.602, 2.67), 'tecido-claro', .028, 5)
+    caixa('estrado', (5.60, 6.50), (.16, .30), (2.67, 4.66), 'carvalho', .006, 2)
+    for u in (5.68, 6.42):
+        for v in (2.75, 4.58):
+            caixa('cama-pe', (u - .022, u + .022), (0, .16), (v - .022, v + .022), 'carvalho', .003, veio='y')
+    caixa('colchao', (5.625, 6.475), (.30, .52), (2.695, 4.635), 'lencol', .045, 5)
+
+    def col():
+        return [caixa('c1', (5.615, 6.485), (.15, .535), (2.60, 4.645), 'preto', .05, 4), caixa('c2', (4.9, 7.2), (-.02, .012), (2.0, 5.4), 'preto', 0)]
+    g = tecido_simulado('edredao-solteiro-v1', col, 72, 84, (5.34, 6.76), (3.22, 4.88), .60, semente=2)
+    pano('edredao', amarrota(g, semente=2), 'lencol', .030)
+    # manta dobrada aos pés (o pé da cama fica do lado de z maior)
+    mt = g[3:-3, 60:80].copy()
+    mt[..., 2] += .036
+    lado = np.zeros_like(mt)
+    q = (mt[..., 0] - mt[..., 0].mean())
+    caida = np.clip((.55 - mt[..., 2]) / .12, 0, 1)
+    lado[..., 0] = np.sign(q) * caida * .036
+    pano('manta', mt + lado, 'tecido-verde', .010)
+    almofada('almofada-cama', .62, .17, .46, 'lencol', (6.05, .70, 2.87), rot=(math.radians(52), .04, 0), semente=31, vinco=.016, expo=4, canto=.04)
+    almofada('almofada-cama', .58, .15, .44, 'lencol', (6.06, .645, 3.04), rot=(math.radians(30), -.05, 0), semente=32, vinco=.016, expo=4, canto=.04)
+    # mesa de cabeceira, com a gaveta para o quarto, e candeeiro
+    a, b = 5.15, 5.55
+    caixa('cabeceira-mesa', (a, b), (.18, .48), (2.605, 2.98), 'carvalho', .003, 2)
+    caixa('cabeceira-gaveta', (a + .012, b - .012), (.19, .325), (2.978, 2.994), 'lacado', .002, 2)
+    caixa('cabeceira-gaveta', (a + .012, b - .012), (.33, .47), (2.978, 2.994), 'lacado', .002, 2)
+    for u in (a + .03, b - .03):
+        for v in (2.635, 2.95):
+            caixa('cabeceira-pe', (u - .013, u + .013), (0, .18), (v - .013, v + .013), 'carvalho', .002, veio='y')
+    torno('candeeiro-pe', [(0, 0), (.050, 0), (.062, .02), (.070, .07), (.055, .13), (.020, .165), (.012, .18), (.012, .25), (0, .25)], 'ceramica-cinza', (5.35, .48, 2.78), sub=1)
+    torno('candeeiro-aba', [(.095, 0), (.075, .17), (.0735, .17), (.0935, 0)], 'papel', (5.35, .70, 2.78), 56)
+    # secretária junto à fachada e cadeira
+    mesa((5.10, 6.30), (6.715, Z_INT), .75, .026, .05)
+    cadeira(5.70, 6.645, '+z', semente=7)
+    caixa('livro', (5.42, 5.64), (.75, .772), (6.98, 7.14), 'tecido-barro', .002)
+    caixa('livro', (5.425, 5.635), (.772, .79), (6.985, 7.135), 'papel', .002)
+    if corte is None or corte > 2.60:
+        tubo('varao', [(3.66, 2.60, Z_INT - .10), (5.12, 2.60, Z_INT - .10)], .009, 'inox')
+    cortinado((4.60, 5.02), (.015, 2.60 if corte is None else min(2.60, corte)), Z_INT - .10, 7, .042, 'cortina', semente=4)
+
+
+def mobiliario_varanda():
+    """Varanda, nas posições do projeto do mobiliário: mesa e duas cadeiras, no pavimento 3 cm abaixo do interior."""
+    ps = mesa((8.35, 8.95), (7.895, 8.495), .72, .028, .045)
+    for o in ps:
+        o.location.z -= .03
+    for x, frente, s in ((8.07, '+x', 8), (9.23, '-x', 9)):
+        e, _ = cadeira(x, 8.195, frente, semente=s)
+        e.location.z -= .03
+
+
+def casa_inteira(geo):
+    """Casa de bonecas: o T2 da frente visto de cima em oblíquo, com todas as divisões ao mesmo tempo (sala com cozinha linear, hall,
+    corredor, dois quartos, casa de banho acessível, arrumo e varanda). As paredes estão cortadas a CORTE, sem teto; as portas interiores
+    estão abertas. Luz de dia pelo céu aberto e sol suave do lado da fachada; fundo liso à volta do modelo."""
+    c = CORTE
+    casca_cortada(geo, c)
+    mundo(forca=1.9, rot=0, sol=(32, 50), forca_sol=12)
+    fundo_liso('#ffffff', 2.4)
+    # pavimentos: grés 60 x 60 em toda a casa, com as juntas a partir da parede de cada divisão
+    pavimento((-1.4, .40), (1.40, Z_INT), .5, Z_INT)                                       # cozinha e hall
+    pavimento((.40, 3.50), (1.40, Z_INT), .5, Z_INT, fora=((.40, .50, 2.5, 6.2),))          # sala
+    pavimento((3.50, 7.70), (1.40, 2.50), .5, Z_INT)                                       # corredor
+    pavimento((3.6, 6.5), (2.6, Z_INT), 3.6, Z_INT)                                        # quarto central
+    pavimento((6.6, 9.6), (2.6, Z_INT), 6.6, Z_INT)                                        # quarto junto à empena
+    pavimento((5.3, 6.9), (.105, 1.3), 5.3, 1.3)                                           # arrumo
+    XE, XO, ZN, ZS, nx, nz = (BANHO[k] for k in ('XE', 'XO', 'ZN', 'ZS', 'nx', 'nz'))
+    pavimento((XO, XE), (ZN, ZS), XO, ZN + 2.4)                                            # casa de banho
+    pavimento((7.7, XO), (1.525, 2.375), XO, ZN + 2.4)
+    # casa de banho: cerâmico só nas três paredes do duche, até ao corte, com perfil de remate; rodapé de grés nas outras
+    for face, u, ou in ((('z', nz[0], 1), nx, nx[1] - 1.2), (('x', nx[0], 1), nz, ZN), (('z', nz[1], -1), nx, nx[1] - 1.2)):
+        azulejo(face, u, (.10, c), ou, 0)
+        azulejo(face, u, (0, .10), ou, 0, alt=.10)
+    for z in ((nz[0] - .001, nz[0] + .0105), (nz[1] - .0105, nz[1] + .001)):
+        caixa('perfil-remate', (nx[1] - .0025, nx[1] + .0012), (0, c), z, 'aluminio', .0004)
+    for face, u, ou in ((('z', ZN, 1), (XO, XE), XO), (('x', XE, -1), (ZN, ZS), ZN), (('z', ZS, -1), (XO, XE), XO), (('x', XO, 1), (ZN, nz[0]), ZN),
+                        (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN)):
+        azulejo(face, u, (0, .10), ou, 0, alt=.10, mat='gres', mj='junta')
+    # rodapés: branco na sala, no hall, no corredor e nos quartos; cortado do grés na cozinha
+    for a, b, n in (((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.5, 6.2), (.5, 2.5), (1, 0)),
+                    ((-1.195, 3.03), (-.5, 3.03), (0, -1)), ((-.225, 1.4), (5.425, 1.4), (0, 1)), ((6.275, 1.4), (7.7, 1.4), (0, 1)),
+                    ((7.7, 1.4), (7.7, 1.525), (-1, 0)), ((7.7, 2.375), (7.7, 2.5), (-1, 0)), ((7.7, 2.5), (7.575, 2.5), (0, -1)),
+                    ((6.725, 2.5), (4.575, 2.5), (0, -1)), ((3.725, 2.5), (3.5, 2.5), (0, -1)),
+                    ((9.6, 3.2), (9.6, Z_INT), (-1, 0)), ((6.6, 2.6), (6.6, Z_INT), (1, 0)), ((7.6, Z_INT), (9.586, Z_INT), (0, -1)), ((6.614, Z_INT), (6.7, Z_INT), (0, -1)),
+                    ((3.6, 2.6), (3.6, Z_INT), (1, 0)), ((6.5, 2.6), (6.5, Z_INT), (-1, 0)), ((4.6, Z_INT), (6.486, Z_INT), (0, -1)), ((3.614, Z_INT), (3.7, Z_INT), (0, -1)),
+                    ((4.575, 2.6), (6.5, 2.6), (0, 1))):
+        rodape('rodape', a, b, n)
+    for a, b, n in (((.4, 6.2), (.5, 6.2), (0, 1)), ((.4, 2.5), (.4, 6.2), (-1, 0)), ((.2, Z_INT), (.7, Z_INT), (0, -1)), ((-1.4, Z_INT), (-.7, Z_INT), (0, -1)),
+                    ((-1.4, 6.715), (-1.4, Z_INT), (1, 0)), ((-1.4, 3.13), (-1.4, 3.715), (1, 0)), ((-1.4, 3.13), (-.5, 3.13), (0, 1))):
+        rodape('rodape-gres', a, b, n, 'gres', .10, .009)
+    # portas interiores abertas, para as divisões se lerem; a da entrada abre contra o armário
+    porta_em((-.225, 1.2), '+z', .90, .20, c, math.radians(85))
+    porta_em((4.575, 2.5), '+z', .85, .10, c, math.radians(92))
+    porta_em((7.575, 2.5), '+z', .85, .10, c, math.radians(92))
+    porta_em((7.7, 1.525), '+x', .85, .115, c, math.radians(95))
+    porta_em((5.425, 1.4), '-z', .85, .10, c, math.radians(80))
+    # mobiliário e equipamento, os mesmos dos capítulos de cada divisão
+    roupeiro((-1.4, -1.195), (1.4, 3.03), '+x', 3, 2.2, c)                                 # armário de entrada, do projeto
+    mobiliario_cozinha(c)
+    mobiliario_sala(c)
+    mobiliario_quarto(c)
+    mobiliario_quarto_b(c)
+    mobiliario_banho(c, porta=False)
+    mobiliario_varanda()
+
+
+CONSTRUTORES = {'sala': sala, 'cozinha': cozinha, 'quarto': quarto, 'banho': banho, 'materiais-interior': materiais_interior, 'casa-inteira': casa_inteira}
 
 
 # ---------------------------------------------------------------- render
@@ -2599,6 +2828,7 @@ MOVIMENTOS = {
         (20, 30, 'Entram a sanita, o lavatório, as torneiras e o espelho.'),
         (27, 33, 'Entram a cortina do duche e os acessórios.')],
     'materiais-interior': [],
+    'casa-inteira': [],
 }
 
 
