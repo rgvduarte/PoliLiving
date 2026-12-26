@@ -1,4 +1,5 @@
 """Pessoas da capa: corpo e esqueleto do MakeHuman (CC0), roupa simples feita sobre o corpo e passo calculado.
+As marchas medidas (Estilo) vêm da base de captura de movimento da CMU (mocap.cs.cmu.edu, uso livre; ver marcha.py e ciclos.json).
 
 Pessoa(...).pose(andar=fase, ...) devolve os vértices em metros, com a pessoa virada para +z, os pés no chão (y = 0) e a bacia em x = z = 0.
 Só numpy. O passo segue as curvas correntes da anca, do joelho e do tornozelo ao longo de um ciclo.
@@ -6,7 +7,7 @@ Só numpy. O passo segue as curvas correntes da anca, do joelho e do tornozelo a
 import gzip, json, math, os, re
 import numpy as np
 
-DADOS = os.environ.get('POLI_CORPO', 'corpo')
+DADOS = os.environ.get('POLI_CORPO', '/home/user/makehumancommunity/mpfb2/src/mpfb/data')
 _base = None
 
 
@@ -74,6 +75,45 @@ def _curva(pontos):
     return lambda u: float(np.interp((u % 1.0) * 200, np.arange(201), np.append(f, f[0])))
 
 
+class Estilo:
+    """Um ciclo de marcha medido (ver tools/obra/capa/marcha.py): curvas periódicas em graus, fase 0 quando o calcanhar esquerdo pousa.
+    Convenções: flexão para a frente positiva (anca, ombro, tronco, cabeça, inclinação da bacia); joelho flexão positiva; tornozelo flexão plantar
+    positiva; obliquidade da bacia positiva com a anca esquerda mais alta; rotação da bacia e do tronco positiva com o lado esquerdo à frente;
+    inclinação lateral do tronco positiva para a esquerda; abdução do ombro positiva para fora; lateral em comprimentos de perna, para a esquerda."""
+
+    def __init__(s, d, suavidade=12):
+        s.d = d
+        s.fase_direita = d.get('_fase_direita', 0.5)
+        def periodica(y):
+            y = np.asarray(y, float); k = np.fft.rfft(y); k[suavidade:] = 0
+            f = np.fft.irfft(k, len(y))
+            return lambda u: float(np.interp((u % 1.0) * len(f), np.arange(len(f) + 1), np.append(f, f[0])))
+        def media(a, b, desl):
+            """curva simétrica: média do lado esquerdo com o direito deslocado de meio ciclo"""
+            a, b = np.asarray(a, float), np.asarray(b, float); n = len(a)
+            return 0.5 * (a + np.roll(b, -int(round(desl * n))))
+        s.anca = periodica(media(d['anca_rel'], d['ancaR_rel'], s.fase_direita))
+        jo = media(d['joelho'], d['joelhoR'], s.fase_direita)
+        jo = jo - max(jo.min() - 8.0, 0.0)                 # alguns esqueletos da captura andam de joelho um pouco dobrado
+        s.joelho = periodica(jo)
+        s.tornozelo = periodica(media(d['tornozelo'], d['tornozeloR'], s.fase_direita))
+        s.ombro = periodica(media(d['ombro'], d['ombroR'], s.fase_direita))
+        s.abducao = periodica(media(d['ombro_abd'], d['ombro_abdR'], s.fase_direita))
+        s.cotovelo = periodica(media(d['cotovelo'], d['cotoveloR'], s.fase_direita))
+        # bacia e tronco: anti-simétricos de meio em meio ciclo, mantidos como medidos (menos a média, que é postura)
+        for k in ('bacia_incl', 'bacia_obl', 'bacia_rot', 'tronco_incl', 'tronco_lat', 'tronco_rot', 'cabeca_incl', 'cabeca_lat', 'lateral'):
+            y = np.asarray(d[k], float)
+            setattr(s, k, periodica(y - y.mean()))
+            setattr(s, k + '_media', float(y.mean()))
+        s.cadencia = d.get('_cadencia', 110.0)
+
+
+def rodrigues(eixo, g):
+    k = np.asarray(eixo, float); k = k / np.linalg.norm(k)
+    a = math.radians(g); K = np.array(((0, -k[2], k[1]), (k[2], 0, -k[0]), (-k[1], k[0], 0)))
+    return np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+
+
 # fase 0: o calcanhar pousa; 0,60: o pé larga o chão. Graus, flexão positiva
 ANCA = _curva([(0, 28), (.1, 24), (.2, 15), (.3, 5), (.4, -5), (.5, -11), (.6, -5), (.7, 10), (.8, 24), (.87, 30), (.94, 29)])
 JOELHO = _curva([(0, 4), (.08, 14), (.15, 17), (.25, 11), (.35, 5), (.42, 5), (.5, 13), (.6, 38), (.7, 60), (.75, 60), (.85, 36), (.93, 10)])
@@ -83,7 +123,8 @@ TORNOZELO = _curva([(0, 1), (.07, -5), (.2, 3), (.35, 8), (.46, 10), (.55, -4), 
 class Pessoa:
     """tipo: 'mulher', 'homem' ou 'crianca'. roupa: 'casaco' (até à anca), 'comprido' (sobretudo) ou 'camisola'. cabelo: 'curto', 'medio' ou 'comprido'."""
 
-    def __init__(s, tipo, altura, roupa='casaco', cabelo='curto', saco=None, largo=1.0):
+    def __init__(s, tipo, altura, roupa='casaco', cabelo='curto', saco=None, largo=1.0, estilo=None):
+        s.estilo = estilo
         v, g, w = _le()
         n = len(v)
         v = v.copy()
@@ -100,6 +141,14 @@ class Pessoa:
             l = o[-1] if o[-1] in 'LR' and o[:-1] in JUNTA else ''
             k = 'joint-' + (l.lower() + '-' if l else '') + JUNTA[o[:-1] if l else o]
             s.j[o] = v[np.unique(np.array(g[k]))].mean(0)
+        s.perna = float(np.linalg.norm(s.j['coxaL'] - s.j['peL']))
+        s.repouso = {}
+        for l in 'LR':
+            u, f = s.j['antebraco' + l] - s.j['braco' + l], s.j['mao' + l] - s.j['antebraco' + l]
+            n_ = np.cross(f, u)                                     # rodar f por +teta em torno de n_ alinha-o com u
+            teta = math.degrees(math.acos(np.clip(np.dot(u, f) / np.linalg.norm(u) / np.linalg.norm(f), -1, 1)))
+            fora = math.degrees(math.atan2(abs(u[0]), -u[1]))     # braço aberto para o lado, em graus da vertical
+            s.repouso[l] = (n_ / np.linalg.norm(n_), teta, fora)
         W = np.zeros((n, len(OSSOS)))
         for k, x in w.items():
             for i, p in x:
@@ -233,6 +282,8 @@ class Pessoa:
 
     def angulos(s, andar=None, passo=1.0, bracos=1.0, extra=None):
         """andar: fase do ciclo (0 a 1) ou None parado. passo: amplitude. extra: rotações a somar, por osso."""
+        if s.estilo is not None and andar is not None:
+            return s._angulos_medidos(andar, passo, bracos, extra)
         r = {}
         for l, sinal, d in (('L', 1, 0.0), ('R', -1, 0.5)):
             u = (andar or 0) + d
@@ -258,6 +309,40 @@ class Pessoa:
             r[o] = R @ r.get(o, np.eye(3))
         return r
 
+    def _angulos_medidos(s, andar, passo, bracos, extra):
+        E, r = s.estilo, {}
+        parado = andar is None
+        for l, sinal, d in (('L', 1, 0.0), ('R', -1, 0.5)):
+            u = (andar or 0) + d
+            n_, teta, fora = s.repouso[l]
+            if parado:
+                a, jo, to, om, ab, co = 2.0, 4.0, 0.0, 0.0, 6.0, 22.0
+            else:
+                a, jo, to = E.anca(u) * passo, E.joelho(u) * (0.4 + 0.6 * passo), -E.tornozelo(u) * passo
+                om, ab, co = E.ombro(u) * bracos, max(E.abducao(u), 3.0), E.cotovelo(u)
+            junta = _roda('z', -5.0 * sinal)
+            r['coxa' + l] = _roda('x', -a) @ junta
+            r['perna' + l] = _roda('x', jo)
+            r['pe' + l] = _roda('z', 4.0 * sinal) @ _roda('x', -to)
+            r['braco' + l] = _roda('x', -om) @ _roda('z', -(fora - ab) * sinal)
+            r['antebraco' + l] = rodrigues(n_, teta - co)
+            r['mao' + l] = _roda('z', -8.0 * sinal)
+        if not parado:
+            u = andar
+            ti, tl, tr = E.tronco_incl(u), E.tronco_lat(u), E.tronco_rot(u) - E.bacia_rot(u)
+            r['bacia'] = _roda('y', -E.bacia_rot(u)) @ _roda('z', E.bacia_obl(u)) @ _roda('x', E.bacia_incl(u) + 3.0)
+            r['tronco'] = _roda('y', -0.5 * tr) @ _roda('z', -0.5 * tl) @ _roda('x', 0.5 * ti)
+            r['peito'] = _roda('y', -0.5 * tr) @ _roda('z', -0.5 * tl) @ _roda('x', 0.5 * ti)
+            r['cabeca'] = _roda('y', 0.7 * tr) @ _roda('z', 0.6 * tl) @ _roda('x', E.cabeca_incl(u) - ti - 1.0)
+        else:
+            r['bacia'] = _roda('x', 2.0); r['peito'] = _roda('x', 1.0); r['cabeca'] = _roda('x', -2.0)
+        for o, q in (extra or {}).items():
+            R = np.eye(3)
+            for eixo, g in q:
+                R = _roda(eixo, g) @ R
+            r[o] = R @ r.get(o, np.eye(3))
+        return r
+
     def pose(s, andar=None, passo=1.0, bracos=1.0, extra=None, altura_chao=True):
         T = s._fk(s.angulos(andar, passo, bracos, extra))
         R = np.stack([T[o][0] for o in OSSOS])
@@ -269,6 +354,8 @@ class Pessoa:
         c = T['bacia'][0] @ s.j['bacia'] + T['bacia'][1]
         x[:, 0] -= c[0]
         x[:, 2] -= c[2]
+        if s.estilo is not None and andar is not None:
+            x[:, 0] += s.estilo.lateral(andar) * s.perna
         s.desl = np.array((c[0], 0, c[2]))
         return x
 

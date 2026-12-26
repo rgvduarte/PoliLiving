@@ -77,21 +77,40 @@ class Percurso:
 PELE = {'a': (0.46, 0.27, 0.18), 'b': (0.33, 0.18, 0.11), 'c': (0.50, 0.31, 0.21)}
 # cores: pele, calças, casaco, sapatos, cabelo
 ELENCO = {
-    'chega': dict(corpo=('mulher', 1.68, 'comprido', 'medio'), cores=(PELE['a'], (0.035, 0.037, 0.05), (0.33, 0.19, 0.095), (0.03, 0.025, 0.02), (0.045, 0.026, 0.016))),
-    'pai': dict(corpo=('homem', 1.80, 'casaco', 'curto'), cores=(PELE['b'], (0.05, 0.065, 0.10), (0.10, 0.125, 0.135), (0.03, 0.03, 0.03), (0.02, 0.015, 0.012))),
-    'filha': dict(corpo=('crianca', 1.16, 'casaco', 'medio'), cores=(PELE['b'], (0.07, 0.085, 0.14), (0.42, 0.095, 0.045), (0.45, 0.44, 0.42), (0.035, 0.02, 0.014))),
-    'varanda': dict(corpo=('homem', 1.76, 'camisola', 'curto'), cores=(PELE['c'], (0.06, 0.06, 0.07), (0.44, 0.42, 0.38), (0.05, 0.04, 0.03), (0.06, 0.035, 0.02))),
-    'casa1': dict(corpo=('mulher', 1.66, 'camisola', 'medio'), cores=(PELE['c'], (0.05, 0.05, 0.06), (0.12, 0.16, 0.18), (0.05, 0.04, 0.03), (0.05, 0.03, 0.018))),
-    'casa2': dict(corpo=('homem', 1.78, 'camisola', 'curto'), cores=(PELE['a'], (0.05, 0.05, 0.06), (0.20, 0.10, 0.07), (0.05, 0.04, 0.03), (0.03, 0.02, 0.014))),
+    'chega': dict(estilo='35_01', vel=1.22, corpo=('mulher', 1.68, 'comprido', 'medio'), cores=(PELE['a'], (0.035, 0.037, 0.05), (0.33, 0.19, 0.095), (0.03, 0.025, 0.02), (0.045, 0.026, 0.016))),
+    'pai': dict(estilo='16_15', vel=1.15, corpo=('homem', 1.80, 'casaco', 'curto'), cores=(PELE['b'], (0.05, 0.065, 0.10), (0.10, 0.125, 0.135), (0.03, 0.03, 0.03), (0.02, 0.015, 0.012))),
+    'filha': dict(estilo='02_01', vel=1.15, corpo=('crianca', 1.16, 'casaco', 'medio'), cores=(PELE['b'], (0.07, 0.085, 0.14), (0.42, 0.095, 0.045), (0.45, 0.44, 0.42), (0.035, 0.02, 0.014))),
+    'varanda': dict(estilo='02_01', vel=0.95, corpo=('homem', 1.76, 'camisola', 'curto'), cores=(PELE['c'], (0.06, 0.06, 0.07), (0.44, 0.42, 0.38), (0.05, 0.04, 0.03), (0.06, 0.035, 0.02))),
+    'casa1': dict(estilo='16_16', vel=1.0, corpo=('mulher', 1.66, 'camisola', 'medio'), cores=(PELE['c'], (0.05, 0.05, 0.06), (0.12, 0.16, 0.18), (0.05, 0.04, 0.03), (0.05, 0.03, 0.018))),
+    'casa2': dict(estilo='02_01', vel=1.0, corpo=('homem', 1.78, 'camisola', 'curto'), cores=(PELE['a'], (0.05, 0.05, 0.06), (0.20, 0.10, 0.07), (0.05, 0.04, 0.03), (0.03, 0.02, 0.014))),
+    'sai2': dict(estilo='08_01', vel=1.65, corpo=('homem', 1.78, 'casaco', 'curto'), cores=(PELE['c'], (0.09, 0.09, 0.10), (0.05, 0.06, 0.08), (0.04, 0.035, 0.03), (0.04, 0.03, 0.02))),
+    'chega2': dict(estilo='07_01', vel=1.38, corpo=('mulher', 1.70, 'casaco', 'comprido'), cores=(PELE['b'], (0.06, 0.07, 0.09), (0.36, 0.30, 0.22), (0.05, 0.04, 0.035), (0.025, 0.018, 0.012))),
+    'espera': dict(estilo='16_16', vel=1.65, corpo=('mulher', 1.66, 'comprido', 'medio'), cores=(PELE['b'], (0.05, 0.05, 0.06), (0.16, 0.17, 0.19), (0.04, 0.035, 0.03), (0.03, 0.02, 0.014))),
+    'varanda2': dict(estilo='16_16', vel=0.9, corpo=('mulher', 1.64, 'camisola', 'medio'), cores=(PELE['a'], (0.07, 0.06, 0.06), (0.30, 0.12, 0.10), (0.05, 0.04, 0.03), (0.04, 0.025, 0.015))),
 }
+VEL = {n: e['vel'] for n, e in ELENCO.items()}
 PORTA = (-0.05, 7.3)                                     # eixo da porta da rua
 PASSEIO = 1.24                                           # metros por segundo
 CHEGA = Percurso([(17.2, 11.75), (9.0, 11.75), (7.0, 9.75), (0.9, 9.55), (-0.02, 8.4), (-0.08, 6.6), (-0.10, 2.6)], 1.0)
 SAI = Percurso([(-0.10, 2.8), (-0.06, 6.6), (0.0, 8.3), (0.9, 9.45), (6.8, 9.6), (8.6, 10.62), (17.4, 10.62)], 1.0)
-T_SAI, T_CHEGA = 2.2, 7.6
+T_SAI, T_CHEGA = 5.0, 13.0
+CHEGA2 = Percurso([(17.2, 12.0), (9.2, 12.0), (7.0, 9.9), (0.9, 9.55), (-0.02, 8.4), (-0.08, 6.6), (-0.10, 3.6)], 1.0)
+VIAGENS = [('sai2', SAI, 4.3), ('chega2', CHEGA2, 17.0)]
+ESPERA_VEM = Percurso([(17.2, 11.75), (11.0, 11.1), (9.6, 10.75)], 1.0)   # quem espera à porta: vem da direita, fica no passeio e vai-se embora com quem sai
+ESPERA_VAI = Percurso([(9.6, 10.75), (17.4, 10.75)], 1.0)
+T_ESPERA = (26.0, 12.7)                                  # quando aparece e quando volta a partir    # quem anda sozinho na rua, por onde e quando parte (o ciclo fecha: o que passa dos 30 s continua no princípio)
 SACADA = (-4.165, 2)                                     # sala do piso 2, à esquerda
-T_VARANDA = (14.8, 29.2)
-DENTRO = [('casa1', 0.7, 1, -5.6, -1.9, 5.7), ('casa2', 14.6, 3, 3.0, -1.0, 5.6), ('casa2', 24.0, 1, 2.6, -1.0, 5.6), ('casa1', 17.2, 0, -2.0, -5.6, 5.7)]     # quem, quando, piso, de x, até x, z
+T_VARANDA = (16.0, 31.5)
+SACADA2 = (4.165, 1)                                     # sala do piso 1, à direita
+T_VARANDA2 = (1.5, 12.5)
+VARANDAS = [('varanda', SACADA, T_VARANDA, -1), ('varanda2', SACADA2, T_VARANDA2, 1)]
+DENTRO = [('casa1', 0.7, 1, -5.6, -1.9, 5.7), ('casa2', 14.6, 3, 3.0, -1.0, 5.6), ('casa2', 24.0, 1, 2.6, -1.0, 5.6), ('casa1', 17.2, 0, -2.0, -5.6, 5.7),
+          ('sai2', 21.0, 2, 2.8, -1.0, 5.6), ('chega2', 8.0, 0, 3.0, -0.8, 5.6), ('varanda2', 19.5, 3, -5.6, -2.0, 5.7), ('pai', 26.0, 2, -2.0, -5.6, 5.7)]     # quem, quando, piso, de x, até x, z
+
+
+def rel(t, t0):
+    """Tempo desde t0 dentro do ciclo de 30 s: o que começa perto do fim continua no princípio."""
+    return (t - t0) % CICLO
 
 
 def suave(u):
@@ -100,14 +119,65 @@ def suave(u):
 
 
 def folha(t, abre, fecha, ate=82.0):
-    """Ângulo de uma porta: abre em 0,8 s e fecha devagar, com mola."""
-    return ate * suave((t - abre) / 0.8) * (1 - suave((t - fecha) / 1.7))
+    """Ângulo de uma porta: abre em 0,8 s e fecha devagar, com mola. Periódica no ciclo."""
+    return max(ate * suave((t + k * CICLO - abre) / 0.8) * (1 - suave((t + k * CICLO - fecha) / 1.7)) for k in (-1, 0, 1))
+
+
+def espera(t, C):
+    n, a, b = 'espera', *T_ESPERA
+    d = rel(t, a) * 1.3
+    if d <= ESPERA_VEM.total:
+        (x, z), g = ESPERA_VEM(d)
+        k = suave((ESPERA_VEM.total - d) / 0.5)
+        return [(n, x, altura_chao(x, z), z, g, dict(andar=C[n].fase(d), passo=0.35 + 0.65 * k, bracos=0.8))]
+    tt, t2 = a + rel(t, a), b + CICLO
+    if tt < t2:                                          # parada, a olhar para o telemóvel e de vez em quando para a porta
+        (x, z), g = ESPERA_VEM(ESPERA_VEM.total)
+        t1 = a + ESPERA_VEM.total / 1.3
+        k = suave((tt - t1) / 0.7) * (1 - suave((tt - (t2 - 1.6)) / 0.7))
+        vira = 180 * suave((tt - (t2 - 0.9)) / 0.9)
+        olha = (14 + 10 * math.sin((tt - t1) * 0.5)) * k
+        return [(n, x, altura_chao(x, z), z, g + vira, dict(andar=None, extra={
+            'cabeca': [('x', -12 * k), ('y', olha)], 'peito': [('x', 1.5 * math.sin((tt - t1) * 1.4) * k)],
+            'bracoR': [('x', -30 * k), ('z', 6 * k)], 'antebracoR': [('x', -68 * k), ('y', 24 * k)], 'bracoL': [('x', -12 * k)], 'antebracoL': [('x', -36 * k), ('y', -30 * k)]}))]
+    d = (tt - t2) * VEL[n]
+    if d <= ESPERA_VAI.total:
+        (x, z), g = ESPERA_VAI(d)
+        return [(n, x, altura_chao(x, z), z, g, dict(andar=C[n].fase(d), passo=0.35 + 0.65 * suave(d / 0.5), bracos=0.8))]
+    return []
+
+
+def na_varanda(t, nome, sacada, janela, lado, C):
+    """Sai à varanda, encosta-se à guarda e volta para dentro. lado: -1 à esquerda, 1 à direita."""
+    a, b = janela
+    tt = a + rel(t, a)
+    if not (a <= tt <= b):
+        return []
+    x0, f = sacada
+    ida = Percurso([(x0 + 0.5 * lado, 4.9), (x0, 6.3), (x0, 7.9), (x0 + 0.22 * lado, 8.42)], 0.5)
+    v = VEL[nome]
+    d1, d2 = (tt - a) * v, (b - tt) * v
+    if d1 < ida.total:
+        (x, z), g = ida(d1)
+        k = suave((ida.total - d1) / 0.5)
+        return [(nome, x, f * PP - (0.03 if z > 7.65 else 0), z, g, dict(andar=C[nome].fase(d1), passo=0.35 + 0.65 * k))]
+    if d2 < ida.total:
+        (x, z), g = ida(d2)
+        return [(nome, x, f * PP - (0.03 if z > 7.65 else 0), z, g + 180, dict(andar=C[nome].fase(ida.total - d2), passo=0.35 + 0.65 * suave((ida.total - d2) / 0.5)))]
+    (x, z), g = ida(ida.total)
+    t1, t2 = a + ida.total / v, b - ida.total / v
+    k = suave((tt - t1) / 0.8) * (1 - suave((tt - (t2 - 1.5)) / 0.7))
+    vira = 180 * suave((tt - (t2 - 0.9)) / 0.9)
+    olha = 24 * math.sin((tt - t1) * 0.9) * k
+    return [(nome, x, f * PP - 0.03, z, g + vira, dict(andar=None, extra={
+        'bacia': [('x', 7 * k)], 'peito': [('x', 8 * k)], 'cabeca': [('x', -6 * k), ('y', olha)], 'coxaL': [('x', -7 * k)], 'coxaR': [('x', -7 * k)],
+        'bracoL': [('x', -46 * k), ('z', 8 * k)], 'bracoR': [('x', -46 * k), ('z', -8 * k)], 'antebracoL': [('x', -34 * k), ('y', -28 * k)], 'antebracoR': [('x', -34 * k), ('y', 28 * k)]}))]
 
 
 def quem(t, C):
     """Pessoas em cena no instante t: (nome, x, y do chão, z, rumo, argumentos da pose), e o ângulo de cada porta."""
     r = []
-    d = (t - T_SAI) * PASSEIO
+    d = rel(t, T_SAI) * VEL['pai']
     if 0 <= d <= SAI.total:                              # adulto e criança de mão dada
         (x, z), g = SAI(d)
         a = math.radians(g)
@@ -115,51 +185,50 @@ def quem(t, C):
         for n, lado, frente, extra in (('pai', -0.25, -0.30 * (1 - junto), {'bracoL': [('z', -3)]}), ('filha', 0.27, 0.32 * (1 - junto), {'bracoR': [('x', -10), ('z', -46)], 'antebracoR': [('z', -30)]})):
             px, pz = x + math.cos(a) * lado * junto + math.sin(a) * frente, z - math.sin(a) * lado * junto + math.cos(a) * frente
             r.append((n, px, altura_chao(px, pz), pz, g, dict(andar=C[n].fase(d), bracos=0.7, extra=extra)))
-    d = (t - T_CHEGA) * PASSEIO * 1.04
+    d = rel(t, T_CHEGA) * VEL['chega']
     if 0 <= d <= CHEGA.total:
         (x, z), g = CHEGA(d)
         r.append(('chega', x, altura_chao(x, z), z, g, dict(andar=C['chega'].fase(d), bracos=0.75)))
-    a, b = T_VARANDA
-    if a <= t <= b:                                      # sai à varanda, encosta-se à guarda e volta para dentro
-        x0, f = SACADA
-        ida = Percurso([(x0 - 0.5, 4.9), (x0, 6.3), (x0, 7.9), (x0 - 0.22, 8.42)], 0.5)
-        v = 0.95
-        d1, d2 = (t - a) * v, (b - t) * v
-        dentro = lambda z: f * PP + (0.0 if z < 7.35 else 0.0 if z > 7.62 else 0.10)
-        if d1 < ida.total:
-            (x, z), g = ida(d1)
-            k = suave((ida.total - d1) / 0.5)
-            r.append(('varanda', x, f * PP - (0.03 if z > 7.65 else 0), z, g, dict(andar=C['varanda'].fase(d1), passo=0.35 + 0.65 * k)))
-        elif d2 < ida.total:
-            (x, z), g = ida(d2)
-            r.append(('varanda', x, f * PP - (0.03 if z > 7.65 else 0), z, g + 180, dict(andar=C['varanda'].fase(ida.total - d2), passo=0.35 + 0.65 * suave((ida.total - d2) / 0.5))))
-        else:
-            (x, z), g = ida(ida.total)
-            t1, t2 = a + ida.total / v, b - ida.total / v
-            k = suave((t - t1) / 0.8) * (1 - suave((t - (t2 - 1.5)) / 0.7))
-            vira = 180 * suave((t - (t2 - 0.9)) / 0.9)
-            olha = 24 * math.sin((t - t1) * 0.9) * k
-            r.append(('varanda', x, f * PP - 0.03, z, g + vira, dict(andar=None, extra={
-                'bacia': [('x', 7 * k)], 'peito': [('x', 8 * k)], 'cabeca': [('x', -6 * k), ('y', olha)], 'coxaL': [('x', -7 * k)], 'coxaR': [('x', -7 * k)],
-                'bracoL': [('x', -46 * k), ('z', 8 * k)], 'bracoR': [('x', -46 * k), ('z', -8 * k)], 'antebracoL': [('x', -34 * k), ('y', -28 * k)], 'antebracoR': [('x', -34 * k), ('y', 28 * k)]})))
+    for n, P, t0 in VIAGENS:
+        d = rel(t, t0) * VEL[n]
+        if 0 <= d <= P.total:
+            (x, z), g = P(d)
+            r.append((n, x, altura_chao(x, z), z, g, dict(andar=C[n].fase(d))))
+    r += espera(t, C)
+    for n, sacada, janela, lado in VARANDAS:
+        r += na_varanda(t, n, sacada, janela, lado, C)
     for n, q, f, xa, xb, z in DENTRO:
-        d = (t - q) * 1.0
+        d = rel(t, q) * VEL[n]
         if 0 <= d <= abs(xb - xa):
             r.append((n, xa + math.copysign(d, xb - xa), f * PP, z, 90 if xb > xa else -90, dict(andar=C[n].fase(d), passo=0.85, bracos=0.7)))
-    # portas: a da rua abre à passagem de cada grupo; a da sacada quando a pessoa sai e quando volta
-    ts, tc = T_SAI + 3.6 / PASSEIO, T_CHEGA + (CHEGA.total - 5.4) / (PASSEIO * 1.04)
-    rua = max(folha(t, ts - 0.9, ts + 1.3), folha(t, tc - 0.9, tc + 1.5))
-    sac = folha(t, a + 0.9, b - 0.9, 86)
-    return r, {'rua': rua, 'sacada': sac}
+    # portas: a da rua abre à passagem de cada pessoa; cada sacada quando a pessoa sai e quando volta
+    passagens = [(T_SAI + 3.6 / VEL['pai'], 1.3), (T_CHEGA + (CHEGA.total - 5.4) / VEL['chega'], 1.5)]
+    passagens += [(t0 + (3.6 if P is SAI else P.total - 5.4) / VEL[n], 1.3 if P is SAI else 1.5) for n, P, t0 in VIAGENS]   # a porta fica a 3,6 m do início de SAI e a 5,4 m do fim das chegadas
+    portas = {'rua': max(folha(t, tp - 0.9, tp + dur) for tp, dur in passagens)}
+    for n, sacada, (a, b), lado in VARANDAS:
+        portas[n] = folha(t, a + 0.9, b - 0.9, 86)
+    return r, portas
 
 
 # ---------------------------------------------------------------- cena e traçado
+
+_ESTILOS = {}
+
+
+def estilo(nome):
+    """Marcha medida (captura de movimento da CMU), uma por pessoa, partilhada entre corpos."""
+    if nome not in _ESTILOS:
+        import json
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ciclos.json')) as f:
+            _ESTILOS[nome] = G.Estilo(json.load(f)[nome])
+    return _ESTILOS[nome]
+
 
 def corpos(so=None):
     C = {}
     for n, e in ELENCO.items():
         if so is None or n in so:
-            C[n] = G.Pessoa(*e['corpo'])
+            C[n] = G.Pessoa(*e['corpo'], estilo=estilo(e['estilo']))
             C[n].passada()
     return C
 
@@ -232,7 +301,9 @@ class Cena:
         s.obj['saco'] = o = bpy.data.objects.new('saco', me)
         sc.collection.objects.link(o)
         o.hide_render = True
-        s.portas = {'rua': s._porta('porta-entrada'), 'sacada': s._porta_em(SACADA)}
+        s.portas = {'rua': s._porta('porta-entrada')}
+        for n, sacada, _, _ in VARANDAS:
+            s.portas[n] = s._porta_em(sacada)
 
     def _marca(s, m):
         """Os materiais das pessoas escrevem na passagem 'gente': é o recorte da figura, com os bordos lisos."""
@@ -307,7 +378,7 @@ class Cena:
         for k, g in portas.items():
             s.abre(s.portas[k], g)
             if g > 0.05:
-                x, f = (PORTA[0], 0) if k == 'rua' else SACADA
+                x, f = (PORTA[0], 0) if k == 'rua' else dict((n, sc) for n, sc, _, _ in VARANDAS)[k]
                 q = np.array([(x + dx, f * PP + dy, dz) for dx in (-0.75, 0.75) for dy in (-0.05, 2.7) for dz in ((7.6, 9.8) if k == 'rua' and dy < 0 else (7.6,))])
                 b = s.caixa(q)
                 cx.append((b[0] - 14, b[1] - 10, b[2] + 14, b[3] + 14))
