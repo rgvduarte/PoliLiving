@@ -48,8 +48,8 @@ const FOLHAS = [
     amostras: [
       ['Painéis fotovoltaicos', 'Na cobertura do edifício', ['cobertura', 500, 150, 1400], 'Limpeza periódica; sem partes móveis'],
       ['Energia repartida', 'A produção reparte-se pelas casas através da plataforma', ['plataforma-energia', 1330, 1030, 780], 'Produção e partilha visíveis na plataforma, casa a casa'],
-      ['Plataforma', 'Instalada com o edifício: estados, alertas e manutenção', ['plataforma', 1640, 300, 1000], 'A gestão fica com quem arrenda: a Câmara, no portal, ou a nossa equipa'],
-      ['Infraestrutura', 'Sensores por cabo, rede própria e servidor no edifício', 'rede', 'Sensores de ligar e usar, substituíveis um a um; os dados ficam no edifício'],
+      ['Plataforma', 'Instalada com o edifício: estados, alertas e manutenção', ['plataforma', 1640, 300, 1000], 'Gestão incluída: pela Câmara, no portal, ou pela nossa equipa; só a ligação à internet fica a cargo do condomínio'],
+      ['Infraestrutura', 'Sensores por cabo, rede própria e servidor no edifício', 'rede', 'Sensores de ligar e usar, substituíveis um a um; os dados ficam no edifício. Pouca manutenção: uma avaria é a troca de uma peça'],
       ['Elevador', 'Serve todos os pisos', 'elevador', 'Manutenção periódica por contrato']],
     notas: ['O modelo de inteligência artificial corre no servidor local.', 'Os sensores ligam-se por cabo de rede e ficam a funcionar ao ligar.'] },
 ];

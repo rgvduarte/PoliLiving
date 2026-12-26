@@ -1584,7 +1584,7 @@
    "ordem": 22,
    "titulo": "32 casas no terreno 2.",
    "texto": "Terreno 2 (Rua Quinta dos Pereiras): dois blocos lado a lado, com entrada pela rua que já existe.",
-   "nota": "Estudo preliminar, sobre o mapa público do Município. A confirmar: topografia, linhas elétricas, condições da cedência e altura face à envolvente. Fotografia aérea: Direção-Geral do Território.",
+   "nota": "Estudo preliminar, sobre o mapa público do Município. A confirmar: topografia, linhas elétricas e altura face à envolvente. Fotografia aérea: Direção-Geral do Território.",
    "alt": "Dois blocos encostados no terreno 2, ao anoitecer, com a rua em frente e a cidade de Pombal ao fundo.",
    "foco": [
     0.55,
@@ -1594,7 +1594,7 @@
     {
      "rotulo": "Implantação",
      "material": "Dois blocos, num terreno de 2 158 m²",
-     "detalhe": "Quatro pisos, abaixo do máximo do PDM. A zona verde cedida fica livre.",
+     "detalhe": "Quatro pisos, abaixo do máximo do PDM. A zona verde fica livre.",
      "no3d": "planta de implantação",
      "p3d": null,
      "sem_marca": true,
@@ -1713,9 +1713,9 @@
     },
     {
      "rotulo": "Plataforma",
-     "material": "Instalada, com a infraestrutura do edifício",
-     "detalhe": "Sensores por cabo, rede e servidor local. A gestão fica com quem arrenda.",
-     "no3d": "do cliente, 26 dez 2026: RJ45, plug and play, modelo local",
+     "material": "Instalada, com a infraestrutura e a gestão",
+     "detalhe": "Sensores por cabo, rede e servidor local. Gestão incluída: a Câmara, no portal, ou a nossa equipa. Pouca manutenção: uma avaria é a troca de uma peça.",
+     "no3d": "do cliente, 26 dez 2026: RJ45, plug and play, modelo local; gestão no preço",
      "p3d": null,
      "de": "plataforma",
      "sem_marca": true
@@ -1799,9 +1799,9 @@
     },
     {
      "rotulo": "Plataforma",
-     "material": "Instalada e a funcionar, com a infraestrutura do edifício",
-     "detalhe": "Sensores por cabo, rede e servidor local. A gestão fica com quem arrenda as casas: a Câmara, no portal, ou a nossa equipa.",
-     "no3d": "do cliente, 26 dez 2026",
+     "material": "Instalada e a funcionar, com a gestão incluída",
+     "detalhe": "Sensores por cabo, rede e servidor local. A gestão faz-se pela Câmara, no portal, ou pela nossa equipa. O único custo corrente é a ligação à internet do edifício, repartida pelo condomínio.",
+     "no3d": "do cliente, 26 dez 2026: gestão no preço; internet pela rede pública ou por satélite",
      "p3d": null,
      "de": "plataforma",
      "sem_marca": true
