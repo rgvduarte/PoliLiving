@@ -1,7 +1,7 @@
 /* Provas de comportamento: node testes.js [nome ...]   (NODE_PATH com playwright) */
 const {chromium}=require('playwright'),srv=require('./srv'),path=require('path'),fs=require('fs'),os=require('os'),{execFileSync}=require('child_process');let n=0,mau=0;
 const ok=(c,t,x)=>{n++;if(!c)mau++;console.log((c?'ok    ':'FALHA ')+t+(c||x===undefined?'':' '+JSON.stringify(x)))};
-const quais=process.argv.slice(2),IDS=['capa','terreno','nucleo','paredes','lajes','fachada','varandas','cobertura','corte','plantas','folhas','sala','cozinha','quarto','banho','materiais-exterior','materiais-interior','plataforma','parceiros','prazo','bairro','terreno-2','equipamentos','preco'],N=IDS.length,I=id=>IDS.indexOf(id);
+const quais=process.argv.slice(2),IDS=['capa','terreno','nucleo','paredes','lajes','fachada','varandas','cobertura','corte','plantas','folhas','sala','cozinha','quarto','banho','materiais-exterior','materiais-interior','plataforma','equipamentos','parceiros','prazo','bairro','terreno-2-sitio','terreno-2-implantacao','terreno-2-lugares','terreno-2','preco'],N=IDS.length,I=id=>IDS.indexOf(id);
 /* CAPA=pasta: experimenta outra capa sem a pôr na página */
 const CAPA=process.env.CAPA&&path.resolve(process.env.CAPA);
 const TAMANHOS=[[1920,1080],[1440,900],[1366,768],[1024,768],[820,1180],[890,503],[890,626],[626,767],[466,560],[844,390],[667,375],[390,664],[375,553],[360,560]];

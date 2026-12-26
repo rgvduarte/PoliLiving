@@ -1462,214 +1462,8 @@
    "indice": "Plataforma."
   },
   {
-   "id": "parceiros",
-   "ordem": 19,
-   "titulo": "Parceiros.",
-   "texto": "",
-   "nota": "",
-   "alt": "Logótipos das entidades parceiras, cada uma com o seu papel.",
-   "pontos": [],
-   "duracao_s": 0,
-   "peca": "parceiros"
-  },
-  {
-   "id": "prazo",
-   "ordem": 20,
-   "titulo": "6 a 8 meses de obra.",
-   "texto": "Por edifício, do início da obra à entrega. As peças fazem-se em fábrica enquanto o terreno se prepara.",
-   "nota": "Faseamento indicativo, desenhado para 8 meses. Não conta o projeto nem o licenciamento.",
-   "alt": "O edifício com a fachada, os postes e a rede das varandas montados.",
-   "foco": [
-    0.48,
-    0.55
-   ],
-   "pontos": [],
-   "imagem": "O edifício com as varandas montadas: a imagem final do capítulo das varandas. Por baixo, o diagrama das fases.",
-   "movimento": [
-    {
-     "de": 0,
-     "ate": 1,
-     "acao": "O edifício cresce de seguida, do terreno às varandas. O cursor do diagrama anda ao mesmo passo."
-    }
-   ],
-   "duracao_s": 6,
-   "camara": {
-    "posicao": [
-     21,
-     12,
-     29
-    ],
-    "alvo": [
-     0,
-     5.5,
-     0
-    ],
-    "lente_mm": 32,
-    "intencao": "Mesma câmara de obra dos capítulos 2 a 7."
-   },
-   "peca": "prazo",
-   "imagem_de": "varandas",
-   "pontos_nome": "Fases da obra",
-   "fases": {
-    "fabrico": "Fabrico",
-    "terreno": "Fundações",
-    "estrutura": "Estrutura",
-    "fachada": "Fachada",
-    "interiores": "Interiores",
-    "entrega": "Entrega"
-   },
-   "indice": "Prazo."
-  },
-  {
-   "id": "bairro",
-   "ordem": 21,
-   "titulo": "Do bloco ao bairro.",
-   "texto": "O mesmo bloco repete-se lado a lado e em fileiras, à medida do terreno e da procura.",
-   "nota": "Implantação indicativa.",
-   "alt": "Três fileiras de blocos encostados, ao anoitecer, vistas de cima, com ruas, jardins e as luzes das casas acesas.",
-   "foco": [
-    0.5,
-    0.55
-   ],
-   "pontos": [
-    {
-     "rotulo": "Lado a lado",
-     "material": "Blocos encostados, em grupos",
-     "detalhe": "As paredes laterais não têm janelas. Cabem mais casas na mesma rua, com jardim entre grupos.",
-     "no3d": "fileira da frente",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Por fases",
-     "material": "Cada bloco funciona sozinho",
-     "detalhe": "Entrega-se um e arrenda-se, enquanto se constrói o seguinte.",
-     "no3d": "fileira da frente",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Um só projeto",
-     "material": "As mesmas peças em todos",
-     "detalhe": "Muda o número de blocos e a cor das paredes. A Câmara escolhe.",
-     "no3d": "fileira da frente",
-     "p3d": null,
-     "sem_marca": true
-    }
-   ],
-   "imagem": "Três fileiras de blocos ao anoitecer, vistas de cima, com ruas, jardins e casas acesas.",
-   "movimento": [
-    {
-     "de": 0,
-     "ate": 0.2,
-     "acao": "O bloco da capa, visto da rua."
-    },
-    {
-     "de": 0.2,
-     "ate": 1,
-     "acao": "A câmara recua e sobe: aparece a fileira, depois a segunda e a terceira, e as luzes acendem-se."
-    }
-   ],
-   "duracao_s": 10,
-   "camara": {
-    "posicao": null,
-    "alvo": null,
-    "lente_mm": 32,
-    "intencao": "Da rua até à vista de conjunto."
-   },
-   "indice": "Vários blocos."
-  },
-  {
-   "id": "terreno-2",
-   "ordem": 22,
-   "titulo": "32 casas no terreno 2.",
-   "texto": "Terreno 2 (Rua Quinta dos Pereiras): dois blocos lado a lado, com entrada pela rua que já existe.",
-   "nota": "Estudo preliminar, sobre o mapa público do Município. A confirmar: topografia, linhas elétricas e altura face à envolvente. Fotografia aérea: Direção-Geral do Território.",
-   "alt": "Dois blocos encostados no terreno 2, ao anoitecer, com a rua em frente e a cidade de Pombal ao fundo.",
-   "foco": [
-    0.55,
-    0.62
-   ],
-   "pontos": [
-    {
-     "rotulo": "Implantação",
-     "material": "Dois blocos, num terreno de 2 158 m²",
-     "detalhe": "Quatro pisos, abaixo do máximo do PDM. A zona verde fica livre.",
-     "no3d": "planta de implantação",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "terreno-2-planta"
-    },
-    {
-     "rotulo": "Casas",
-     "material": "18 T1 e 14 T2",
-     "detalhe": "Dois blocos iguais, com dezasseis casas cada um.",
-     "no3d": "planta de implantação",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "47 lugares",
-     "material": "Estacionamento",
-     "detalhe": "Os que o PDM pede para estas casas: 30 dentro do terreno e 17 à face da rua.",
-     "no3d": "planta de implantação",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "terreno-2-planta"
-    }
-   ],
-   "imagem": "O terreno 2 visto do ar ao anoitecer, com os dois blocos no sítio e a cidade de Pombal ao fundo.",
-   "movimento": [
-    {
-     "de": 0,
-     "ate": 0.15,
-     "acao": "O mapa: a fotografia aérea, com o limite do terreno a branco."
-    },
-    {
-     "de": 0.15,
-     "ate": 0.4,
-     "acao": "Os dois blocos nascem no terreno."
-    },
-    {
-     "de": 0.4,
-     "ate": 1,
-     "acao": "A câmara desce até à rua enquanto anoitece."
-    }
-   ],
-   "duracao_s": 9,
-   "camara": {
-    "posicao": null,
-    "alvo": null,
-    "lente_mm": 31,
-    "intencao": "De cima, a pique, até à vista de rua."
-   },
-   "nota_fixa": true,
-   "pontos_nome": "O estudo",
-   "ligacoes": [
-    {
-     "texto": "Plantas em PDF",
-     "curto": "Plantas",
-     "href": "plantas/PoliLiving-plantas.pdf",
-     "descarregar": true
-    },
-    {
-     "texto": "Acabamentos em PDF",
-     "curto": "Acabamentos",
-     "href": "acabamentos/PoliLiving-acabamentos.pdf",
-     "descarregar": true
-    },
-    {
-     "texto": "Equipamentos em PDF",
-     "curto": "Equipamentos",
-     "href": "acabamentos/PoliLiving-equipamentos.pdf",
-     "descarregar": true
-    }
-   ],
-   "indice": "Terreno 2."
-  },
-  {
    "id": "equipamentos",
-   "ordem": 23,
+   "ordem": 19,
    "titulo": "Cada casa entrega-se equipada.",
    "texto": "No terreno 2, o preço inclui os equipamentos, a plataforma e a sua infraestrutura.",
    "nota": "Marcas e modelos não estão definidos nesta fase.",
@@ -1759,8 +1553,387 @@
    "indice": "Equipamentos incluídos."
   },
   {
-   "id": "preco",
+   "id": "parceiros",
+   "ordem": 20,
+   "titulo": "Parceiros.",
+   "texto": "",
+   "nota": "",
+   "alt": "Logótipos das entidades parceiras, cada uma com o seu papel.",
+   "pontos": [],
+   "duracao_s": 0,
+   "peca": "parceiros"
+  },
+  {
+   "id": "prazo",
+   "ordem": 21,
+   "titulo": "6 a 8 meses de obra.",
+   "texto": "Por edifício, do início da obra à entrega. As peças fazem-se em fábrica enquanto o terreno se prepara.",
+   "nota": "Faseamento indicativo, desenhado para 8 meses. Não conta o projeto nem o licenciamento.",
+   "alt": "O edifício com a fachada, os postes e a rede das varandas montados.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [],
+   "imagem": "O edifício com as varandas montadas: a imagem final do capítulo das varandas. Por baixo, o diagrama das fases.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 1,
+     "acao": "O edifício cresce de seguida, do terreno às varandas. O cursor do diagrama anda ao mesmo passo."
+    }
+   ],
+   "duracao_s": 6,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "Mesma câmara de obra dos capítulos 2 a 7."
+   },
+   "peca": "prazo",
+   "imagem_de": "varandas",
+   "pontos_nome": "Fases da obra",
+   "fases": {
+    "fabrico": "Fabrico",
+    "terreno": "Fundações",
+    "estrutura": "Estrutura",
+    "fachada": "Fachada",
+    "interiores": "Interiores",
+    "entrega": "Entrega"
+   },
+   "indice": "Prazo."
+  },
+  {
+   "id": "bairro",
+   "ordem": 22,
+   "titulo": "Do bloco ao bairro.",
+   "texto": "O mesmo bloco repete-se lado a lado e em fileiras, à medida do terreno e da procura.",
+   "nota": "Implantação indicativa.",
+   "alt": "Três fileiras de blocos encostados, ao anoitecer, vistas de cima, com ruas, jardins e as luzes das casas acesas.",
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Lado a lado",
+     "material": "Blocos encostados, em grupos",
+     "detalhe": "As paredes laterais não têm janelas. Cabem mais casas na mesma rua, com jardim entre grupos.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Por fases",
+     "material": "Cada bloco funciona sozinho",
+     "detalhe": "Entrega-se um e arrenda-se, enquanto se constrói o seguinte.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Um só projeto",
+     "material": "As mesmas peças em todos",
+     "detalhe": "Muda o número de blocos e a cor das paredes. A Câmara escolhe.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "Três fileiras de blocos ao anoitecer, vistas de cima, com ruas, jardins e casas acesas.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.2,
+     "acao": "O bloco da capa, visto da rua."
+    },
+    {
+     "de": 0.2,
+     "ate": 1,
+     "acao": "A câmara recua e sobe: aparece a fileira, depois a segunda e a terceira, e as luzes acendem-se."
+    }
+   ],
+   "duracao_s": 10,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 32,
+    "intencao": "Da rua até à vista de conjunto."
+   },
+   "indice": "Vários blocos."
+  },
+  {
+   "id": "terreno-2-sitio",
+   "ordem": 23,
+   "titulo": "O terreno 2.",
+   "texto": "Rua Quinta dos Pereiras: 2 158 m² numa rua que já existe, entre moradias, com uma zona verde ao lado.",
+   "nota": "Estudo preliminar, sobre o mapa público do Município. Fotografia aérea: Direção-Geral do Território.",
+   "alt": "Fotografia aérea da envolvente do terreno 2, esbatida, com o limite do terreno, os dois blocos e a zona verde ao lado.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Rua",
+     "material": "Rua Quinta dos Pereiras",
+     "detalhe": "Entrada pela rua que já existe, sem abrir arruamentos novos.",
+     "no3d": "planta do sítio",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Área",
+     "material": "2 158 m²",
+     "detalhe": "Cerca de 50 m de frente para a rua.",
+     "no3d": "planta do sítio",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "À volta",
+     "material": "Moradias e uma zona verde",
+     "detalhe": "A zona verde ao lado fica livre.",
+     "no3d": "planta do sítio",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "A fotografia aérea da envolvente, esbatida, com o limite do terreno 2, os dois blocos e a zona verde ao lado.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": null,
+    "intencao": "Planta, de cima."
+   },
+   "nota_fixa": true,
+   "pontos_nome": "O terreno",
+   "indice": "O terreno 2."
+  },
+  {
+   "id": "terreno-2-implantacao",
    "ordem": 24,
+   "titulo": "Dois blocos lado a lado.",
+   "texto": "Os dois blocos encostam pela empena, de frente para a rua. A zona verde fica livre.",
+   "nota": "Estudo preliminar. A confirmar: topografia, linhas elétricas e altura face à envolvente.",
+   "alt": "Planta de implantação do terreno 2: dois blocos encostados, a entrada de carros, o estacionamento, a zona verde e as linhas elétricas.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Blocos",
+     "material": "Dois, encostados: 39,2 x 17,6 m no conjunto",
+     "detalhe": "Quatro pisos, abaixo do máximo do PDM.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Entrada",
+     "material": "Pela rua que já existe",
+     "detalhe": "Um só acesso para os carros. As pessoas entram pelo passeio, em frente.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Zona verde",
+     "material": "Fica livre",
+     "detalhe": "Os blocos e o estacionamento ocupam só o terreno 2.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Linhas elétricas",
+     "material": "Uma de média tensão passa sobre o terreno",
+     "detalhe": "A confirmar com a empresa da rede, no projeto.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "A planta de implantação: os dois blocos, a entrada, o estacionamento, a zona verde e as linhas elétricas.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": null,
+    "intencao": "Planta, de cima."
+   },
+   "nota_fixa": true,
+   "pontos_nome": "A implantação",
+   "indice": "Implantação."
+  },
+  {
+   "id": "terreno-2-lugares",
+   "ordem": 25,
+   "titulo": "47 lugares.",
+   "texto": "Os que o PDM pede para 32 casas: 30 dentro do terreno e 17 à face da rua.",
+   "nota": "Estudo preliminar. A solução de estacionamento fecha-se com a Câmara, no projeto.",
+   "alt": "Planta do terreno 2 com os 47 lugares de estacionamento em destaque: 30 dentro do terreno e 17 à face da rua.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [
+    {
+     "rotulo": "Regra",
+     "material": "1 lugar por T1, 1,5 por T2 e mais 20% públicos",
+     "detalhe": "Para 18 T1 e 14 T2 dá 47 lugares.",
+     "no3d": "planta do estacionamento",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Dentro do terreno",
+     "material": "30 lugares",
+     "detalhe": "Em fila ao lado dos blocos, pela entrada de carros.",
+     "no3d": "planta do estacionamento",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Na rua",
+     "material": "17 lugares",
+     "detalhe": "À face da Rua Quinta dos Pereiras, em frente aos blocos.",
+     "no3d": "planta do estacionamento",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Passeio",
+     "material": "Em frente aos blocos, ao longo da rua",
+     "detalhe": "As pessoas entram pelo passeio; os carros pela entrada própria.",
+     "no3d": "planta do estacionamento",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "A planta de implantação com os lugares de estacionamento em destaque: a fila dentro do terreno e a fila à face da rua.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": null,
+    "intencao": "Planta, de cima."
+   },
+   "nota_fixa": true,
+   "pontos_nome": "O estacionamento",
+   "indice": "Estacionamento."
+  },
+  {
+   "id": "terreno-2",
+   "ordem": 26,
+   "titulo": "32 casas no terreno 2.",
+   "texto": "Dois blocos iguais, 18 T1 e 14 T2, vistos do ar ao anoitecer.",
+   "nota": "Estudo preliminar, sobre o mapa público do Município. Fotografia aérea: Direção-Geral do Território.",
+   "alt": "Dois blocos encostados no terreno 2, ao anoitecer, com a rua em frente e a cidade de Pombal ao fundo.",
+   "foco": [
+    0.55,
+    0.62
+   ],
+   "pontos": [
+    {
+     "rotulo": "Casas",
+     "material": "18 T1 e 14 T2",
+     "detalhe": "Dois blocos iguais, com dezasseis casas cada um.",
+     "no3d": "vista aérea",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Por fases",
+     "material": "Um bloco de cada vez",
+     "detalhe": "Entrega-se o primeiro e arrenda-se, enquanto se constrói o segundo.",
+     "no3d": "vista aérea",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Prazo",
+     "material": "6 a 8 meses de obra por bloco",
+     "detalhe": "Só o tempo de obra, por bloco.",
+     "no3d": "vista aérea",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "O terreno 2 visto do ar ao anoitecer, com os dois blocos no sítio e a cidade de Pombal ao fundo.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.15,
+     "acao": "O mapa: a fotografia aérea, com o limite do terreno a branco."
+    },
+    {
+     "de": 0.15,
+     "ate": 0.4,
+     "acao": "Os dois blocos nascem no terreno."
+    },
+    {
+     "de": 0.4,
+     "ate": 1,
+     "acao": "A câmara desce até à rua enquanto anoitece."
+    }
+   ],
+   "duracao_s": 9,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 31,
+    "intencao": "De cima, a pique, até à vista de rua."
+   },
+   "nota_fixa": true,
+   "pontos_nome": "O estudo",
+   "ligacoes": [
+    {
+     "texto": "Implantação em DXF",
+     "curto": "Implantação (DXF)",
+     "href": "pecas/PoliLiving-terreno-2-implantacao.dxf",
+     "descarregar": true
+    },
+    {
+     "texto": "Plantas em PDF",
+     "curto": "Plantas",
+     "href": "plantas/PoliLiving-plantas.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Acabamentos em PDF",
+     "curto": "Acabamentos",
+     "href": "acabamentos/PoliLiving-acabamentos.pdf",
+     "descarregar": true
+    },
+    {
+     "texto": "Equipamentos em PDF",
+     "curto": "Equipamentos",
+     "href": "acabamentos/PoliLiving-equipamentos.pdf",
+     "descarregar": true
+    }
+   ],
+   "indice": "32 casas."
+  },
+  {
+   "id": "preco",
+   "ordem": 27,
    "titulo": "Chave na mão.",
    "texto": "Para o terreno 2 (Rua Quinta dos Pereiras).",
    "nota": "Preço de venda chave na mão, para o terreno 2 e com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
