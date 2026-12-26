@@ -27,17 +27,17 @@ def cota(a,b,s,fora):
     a,b=np.array(a),np.array(b); d=(b-a)/np.linalg.norm(b-a); r=-math.degrees(math.atan2(d[1],d[0])); r=(r+90)%180-90; p,q=a+fora,b+fora
     return ln([p,q],fill='none',stroke='#141414',stroke_width=1.6)+''.join(ln([z-(d+np.array([-d[1],d[0]]))*.5,z+(d+np.array([-d[1],d[0]]))*.5],fill='none',stroke='#141414',stroke_width=2.4) for z in(p,q))+tx((p+q)/2,s,22,600,rot=r)
 o.append(cota(can(-L,PF/2),can(L,PF/2),'39,2 m',wb*2.2)); o.append(cota(can(L,-PF/2),can(L,PF/2),'17,6 m',ub*1.9))
-o+=[tx((22.6,4),'Zona verde cedida',26,600,cor='#2c4f23'),tx((22.6,.2),'3 013 m²',24,cor='#2c4f23')]
+o+=[tx((19.8,-4),'Zona verde cedida',26,600,cor='#2c4f23'),tx((19.8,-7.8),'3 013 m²',24,cor='#2c4f23')]
 json.dump({},open('/dev/null','w'))
 rua=(-50.5,-6); o.append(tx((-45.8,-2.5),'Rua Quinta dos Pereiras',22,rot=-86))
 o+=[tx((-31,22),'Terreno 2',26,600),tx((-31,18.2),'2 158 m²',24),ln([(-27,16),(-20.5,8.8)],fill='none',stroke='#141414',stroke_width=1.8)]
-o+=[tx((-55,-28),'17 lugares',24,600),tx((-55,-31.8),'à face da rua',22),ln([(-47.6,-28),(-41.0,-26.6)],fill='none',stroke='#141414',stroke_width=1.8)]
+o+=[tx((-51.4,-28),'17 lugares',24,600),tx((-51.4,-31.8),'à face da rua',22),ln([(-44.6,-27.6),(-41.0,-26.6)],fill='none',stroke='#141414',stroke_width=1.8)]
 o+=[tx((19.5,-31.5),'30 lugares',24,600),tx((19.5,-35.3),'dentro do terreno',22),ln([(11.5,-31),(-.4,-27)],fill='none',stroke='#141414',stroke_width=1.8)]
 o+=[tx((-20,-45.6),'Entrada de carros',22),ln([(-29.6,-45.6),(-35.8,-43.6)],fill='none',stroke='#141414',stroke_width=1.8)]
-o+=[tx((24.5,-42.2),'Linha elétrica de alta tensão',22,anc='end',cor='#b4460c'),ln([(26,-42.2),(33,-42.2)],fill='none',stroke='#cd500e',stroke_width=3.5,stroke_dasharray='14 7'),tx((24.5,-46),'Linha elétrica de média tensão',22,anc='end',cor='#b4460c'),ln([(26,-46),(33,-46)],fill='none',stroke='#cd500e',stroke_width=2.2,stroke_dasharray='6 8')]
+o+=[tx((21.5,-42.2),'Linha elétrica de alta tensão',22,anc='end',cor='#b4460c'),ln([(23,-42.2),(30,-42.2)],fill='none',stroke='#cd500e',stroke_width=3.5,stroke_dasharray='14 7'),tx((21.5,-46),'Linha elétrica de média tensão',22,anc='end',cor='#b4460c'),ln([(23,-46),(30,-46)],fill='none',stroke='#cd500e',stroke_width=2.2,stroke_dasharray='6 8')]
 # escala e norte
-x,y=f((-50,26.4)); s10=10*e; o.append(f'<g stroke="#141414" stroke-width="2.4" fill="none"><path d="M{x-s10} {y}h{2*s10}M{x-s10} {y-7}v14M{x} {y-7}v14M{x+s10} {y-7}v14"/></g><text x="{x+s10+12}" y="{y}" font-size="27" dominant-baseline="middle">20 m</text>')
-x,y=f((-60.5,19)); o.append(f'<g fill="none" stroke="#141414" stroke-width="2.4"><path d="M{x} {y+34}V{y-30}M{x-11} {y-14}L{x} {y-32}L{x+11} {y-14}"/></g><text x="{x}" y="{y-48}" font-size="30" font-weight="600" text-anchor="middle">N</text>')
+x,y=f((-47.2,26.4)); s10=10*e; o.append(f'<g stroke="#141414" stroke-width="2.4" fill="none"><path d="M{x-s10} {y}h{2*s10}M{x-s10} {y-7}v14M{x} {y-7}v14M{x+s10} {y-7}v14"/></g><text x="{x+s10+12}" y="{y}" font-size="27" dominant-baseline="middle">20 m</text>')
+x,y=f((-57.2,19)); o.append(f'<g fill="none" stroke="#141414" stroke-width="2.4"><path d="M{x} {y+34}V{y-30}M{x-11} {y-14}L{x} {y-32}L{x+11} {y-14}"/></g><text x="{x}" y="{y-48}" font-size="30" font-weight="600" text-anchor="middle">N</text>')
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 F=sys.argv[1]; fontes=''.join(f"@font-face{{font-family:Aileron;font-weight:{w};src:url(data:font/{x};base64,{b64(F+'/'+n)})}}" for w,n,x in json.loads(sys.argv[2]))
 open('planta.html','w').write(f'<!doctype html><meta charset=utf-8><style>{fontes}*{{margin:0}}svg{{display:block;font-family:Aileron}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'+''.join(o)+'</svg>')

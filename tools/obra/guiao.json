@@ -59,7 +59,7 @@
    "id": "terreno",
    "ordem": 2,
    "titulo": "Começa com fundações superficiais.",
-   "texto": "Mais simples de construir, com menos tempo e menos surpresas no custo.",
+   "texto": "Obra mais simples, em menos tempo e com menos surpresas.",
    "nota": "Sequência de montagem ilustrativa.",
    "alt": "Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.",
    "foco": [
@@ -1594,7 +1594,7 @@
     {
      "rotulo": "Implantação",
      "material": "Dois blocos, num terreno de 2 158 m²",
-     "detalhe": "Quatro pisos, dentro do máximo do PDM. A zona verde cedida, ao lado, fica livre.",
+     "detalhe": "Quatro pisos, dentro do PDM. A zona verde cedida fica livre.",
      "no3d": "planta de implantação",
      "p3d": null,
      "sem_marca": true,
@@ -1609,8 +1609,8 @@
      "sem_marca": true
     },
     {
-     "rotulo": "Estacionamento",
-     "material": "47 lugares",
+     "rotulo": "47 lugares",
+     "material": "Estacionamento",
      "detalhe": "Os que o PDM pede para estas casas: 30 dentro do terreno e 17 à face da rua.",
      "no3d": "planta de implantação",
      "p3d": null,
@@ -1651,8 +1651,8 @@
    "id": "preco",
    "ordem": 23,
    "titulo": "Chave na mão.",
-   "texto": "Para o terreno 2 (Rua Quinta dos Pereiras): projeto, obra e plataforma.",
-   "nota": "Preço de venda para o terreno 2, com fundações superficiais. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "texto": "Para o terreno 2 (Rua Quinta dos Pereiras).",
+   "nota": "Preço de venda chave na mão: projeto, obra, plataforma e fundações superficiais. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,

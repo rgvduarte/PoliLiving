@@ -92,6 +92,7 @@ A pasta de trabalho, com as imagens por montar, fica fora do repositório e indi
 - Paredes exteriores com forra interior de gesso laminado e lã de rocha, também nas empenas. Rede das varandas com 1,50 m desde o fundo da laje. Base de duche em resina branca ao nível do chão. Na casa de banho, cerâmico só nas paredes do duche e tinta branca lavável nas outras; toalheiro na parede do fundo, entre a sanita e o duche (26 de dezembro de 2026).
 - Folhas de acabamentos para descarregar (26 de dezembro de 2026): cinco folhas A3 no papel das plantas, só com imagens nossas e sem marcas. Fazem-se com `tools/obra/gerar-acabamentos.js` e a ligação está nos capítulos 16 e 17. Correr de novo sempre que mudar uma imagem final ou um material.
 - Acabamentos do mapa como referência de qualidade, sem marcas na página. Sem valores de Uw, de potência solar nem tipos de sensores. Notas "Acabamentos de referência. Mobiliário indicativo." e "Fotovoltaico indicativo."
+- O logótipo PoliLiving volta à capa da apresentação, sem sair dela (pedido do cliente, 26 de dezembro de 2026).
 - Desenho simples: texto numa coluna, imagem grande, uma cápsula de navegação. Tem de servir em telemóvel, telemóvel dobrável, tablet, portátil e televisão.
 
 **Verificar.** `node tools/obra/testes/cortes.js docs 1920x1080,1440x900,820x1180,890x503,466x678,390x664` tem de dar `total 0`. Depois `testes.js` e, antes de uma entrega, `varre.js` e `offline.js`. O Safari do iPhone não se simula aqui: arrastar, dar dois toques e rodar o ecrã confirmam-se num aparelho.
