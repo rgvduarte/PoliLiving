@@ -1343,7 +1343,7 @@
    "id": "plataforma",
    "ordem": 18,
    "titulo": "Plataforma incluída.",
-   "texto": "Uma só página para gerir as dezasseis casas, com assistente local e sensores por cabo, simples de trocar.",
+   "texto": "Uma só página para gerir as dezasseis casas, com assistente local e sensores por cabo de rede RJ45, simples de trocar.",
    "nota": "Simulação com dados fictícios.",
    "alt": "Ecrã da plataforma: a lista das casas por piso, com o estado de cada uma, e o modelo do edifício ao lado.",
    "foco": [
