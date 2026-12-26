@@ -35,7 +35,7 @@ const guiao = ler('guiao.json').capitulos.slice().sort((a, b) => a.ordem - b.ord
 const interiores = Object.fromEntries(ler('guiao-interiores.json', { capitulos: [] }).capitulos.map(c => [c.id, c]));
 const ancoras = Object.assign({}, ler('ancoras.json', {}), ler('ancoras-montagem.json', {}), ler('ancoras-interiores.json', {}));
 /* Nomes que mudaram no guião, para caberem nas pílulas ou para se perceberem: as âncoras continuam a sair das cenas com o nome antigo */
-const CURTO = { 'Casa de banho e cozinha': 'Banho e cozinha', 'Portas, móveis e rodapé': 'Portas e móveis', 'Platibanda': 'Remate' };
+const CURTO = { 'Casa de banho e cozinha': 'Duche e cozinha', 'Portas, móveis e rodapé': 'Portas e móveis', 'Platibanda': 'Remate' };
 for (const k in ancoras) if (Array.isArray(ancoras[k])) for (const p of ancoras[k]) p.rotulo = CURTO[p.rotulo] || p.rotulo;
 const avisos = [], erros = [], porAcabar = [];
 const FINAL = process.argv.includes('--final'), TRABALHO = process.env.POLI_OBRA || path.join(AQUI, '.trabalho'), VALORES = process.argv.includes('--com-valores');
@@ -285,7 +285,10 @@ const capitulos = guiao.map(c => {
   if (c.peca) s.peca = c.peca;
   if (c.peca === 'plantas') { s.folhas = folhas(); if (marcado(PDF)) s.ligacao = { texto: 'Abrir as folhas em PDF', curto: 'PDF', href: marcado(PDF) }; }
   if (fases) s.prazo = fases.dados;
-  if (c.ligacao) s.ligacao = { texto: t(c.ligacao.texto), href: c.ligacao.href };
+  if (c.ligacao) {
+    const l = c.ligacao, dentro = !/^(\.\.\/|https:)/.test(l.href), href = dentro ? marcado(l.href) : l.href;
+    if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacao = { texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined };
+  }
   if (c.pontos_nome) s.pontosNome = t(c.pontos_nome);
   if (c.cheia) { s.cheia = 1; s.botao = t(c.botao); s.textoAos = c.texto_s; }
   if (ZONA[id + '-m']) s.zonaM = ZONA[id + '-m'];

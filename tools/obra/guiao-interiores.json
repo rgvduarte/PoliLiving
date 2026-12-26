@@ -162,9 +162,9 @@
      3.5
     ],
     "direcao": [
-     -0.0785,
+     -0.068,
      0.0,
-     -0.9969
+     -0.9977
     ],
     "lente_mm": 22.0,
     "sensor_mm": 36,
@@ -174,8 +174,8 @@
    "movimento": [
     {
      "de": 0.0,
-     "ate": 0.545,
-     "acao": "O cerâmico cobre as paredes, fiada a fiada. No duche vê-se antes a impermeabilização."
+     "ate": 0.485,
+     "acao": "No duche, o cerâmico sobe fiada a fiada sobre a impermeabilização. As outras paredes passam a tinta branca."
     },
     {
      "de": 0.424,
@@ -215,7 +215,7 @@
      -0.939,
      -0.3438
     ],
-    "lente_mm": 74.0,
+    "lente_mm": 42.0,
     "sensor_mm": 36,
     "deslocamento_vertical": 0.0,
     "parada": true

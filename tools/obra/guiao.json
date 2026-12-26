@@ -1080,19 +1080,30 @@
    "id": "banho",
    "ordem": 15,
    "titulo": "A casa de banho fica pronta.",
-   "texto": "Cerâmico branco, louças brancas, torneiras cromadas e base de duche ao nível do chão. O pavimento é o mesmo do resto da casa.",
+   "texto": "Cerâmico branco no duche e tinta branca lavável nas outras paredes. A base de duche fica ao nível do chão, sem degrau.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Casa de banho branca com lavatório suspenso, sanita e duche ao fundo.",
+   "alt": "Casa de banho com paredes pintadas de branco, lavatório suspenso, sanita e duche em cerâmico branco ao fundo.",
    "pontos": [
     {
      "rotulo": "Paredes",
-     "material": "Cerâmico branco mate 30 x 60",
-     "detalhe": "Altura a definir.",
+     "material": "Tinta branca mate lavável",
+     "detalhe": "Em todas as paredes fora do duche.",
      "no3d": "parede do lavatório, x 9,60",
      "p3d": [
       9.6,
       4.6,
       2.0
+     ]
+    },
+    {
+     "rotulo": "Duche",
+     "material": "Cerâmico branco mate 30 x 60",
+     "detalhe": "Só nas paredes do duche.",
+     "no3d": "parede do fundo do nicho, z 0,285",
+     "p3d": [
+      7.71,
+      4.74,
+      0.3
      ]
     },
     {
@@ -1118,8 +1129,8 @@
      ]
     },
     {
-     "rotulo": "Duche",
-     "material": "Base de resina branca",
+     "rotulo": "Base de duche",
+     "material": "Resina branca",
      "detalhe": "Ao nível do chão, sem degrau.",
      "no3d": "nicho do duche, x 7,015 a 7,815, z 0,285 a 1,285",
      "p3d": [
@@ -1129,12 +1140,12 @@
      ]
     }
    ],
-   "imagem": "Casa de banho completa: lavatório suspenso, sanita, nicho do duche em cerâmico branco com base de resina branca ao nível do chão de grés, com espaço livre ao centro.",
+   "imagem": "Casa de banho completa: lavatório suspenso, sanita, duche com paredes em cerâmico branco e base de resina branca ao nível do chão de grés, outras paredes pintadas de branco e espaço livre ao centro.",
    "movimento": [
     {
      "de": 0,
-     "ate": 0.35,
-     "acao": "O cerâmico cobre as paredes, fiada a fiada."
+     "ate": 0.5,
+     "acao": "No duche o cerâmico sobe fiada a fiada. As outras paredes passam a tinta branca."
     },
     {
      "de": 0.35,
@@ -1253,6 +1264,12 @@
     ],
     "lente_mm": 70,
     "intencao": "Cinco enquadramentos próximos, lente longa, sem céu. Só imagem final."
+   },
+   "ligacao": {
+    "texto": "Descarregar os acabamentos em PDF",
+    "curto": "PDF",
+    "href": "acabamentos/PoliLiving-acabamentos.pdf",
+    "descarregar": true
    }
   },
   {
@@ -1278,7 +1295,7 @@
      "p3d": null
     },
     {
-     "rotulo": "Banho e cozinha",
+     "rotulo": "Duche e cozinha",
      "material": "Cerâmico branco mate 30 x 60",
      "detalhe": "Junta fina.",
      "no3d": "imagem próxima",
@@ -1314,13 +1331,19 @@
     "alvo": null,
     "lente_mm": 70,
     "intencao": "Vista de cima, tipo mesa de amostras. Só imagem final."
+   },
+   "ligacao": {
+    "texto": "Descarregar os acabamentos em PDF",
+    "curto": "PDF",
+    "href": "acabamentos/PoliLiving-acabamentos.pdf",
+    "descarregar": true
    }
   },
   {
    "id": "plataforma",
    "ordem": 18,
    "titulo": "Plataforma incluída.",
-   "texto": "Uma só página para gerir as dezasseis casas: estado, alertas, energia e manutenção.",
+   "texto": "Uma só página para gerir as dezasseis casas, com assistente local e sensores por cabo, simples de trocar.",
    "nota": "Simulação com dados fictícios.",
    "alt": "Ecrã da plataforma: a lista das casas por piso, com o estado de cada uma, e o modelo do edifício ao lado.",
    "foco": [
@@ -1340,7 +1363,7 @@
     {
      "rotulo": "Alertas",
      "material": "Causa provável e passo seguinte",
-     "detalhe": "Cada alerta diz onde é e o que fazer.",
+     "detalhe": "O assistente trabalha no servidor do edifício e diz onde é e o que fazer.",
      "no3d": "ecrã dos alertas",
      "p3d": null,
      "sem_marca": true,
@@ -1468,32 +1491,14 @@
    "id": "preco",
    "ordem": 21,
    "titulo": "Chave na mão.",
-   "texto": "Chave na mão: projeto, obra e gestão do edifício.",
-   "nota": "Para terrenos com escavação reduzida e fundações superficiais. Outras condições são avaliadas caso a caso. Não inclui terreno nem arruamentos. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "texto": "Chave na mão: projeto, obra e plataforma.",
+   "nota": "Preço de venda, para terrenos com escavação reduzida e fundações superficiais. Outras condições são avaliadas caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
     0.55
    ],
    "pontos": [
-    {
-     "rotulo": "Projeto",
-     "material": "Arquitetura e especialidades",
-     "detalhe": "Inclui o projeto de execução.",
-     "no3d": "o que está incluído",
-     "p3d": null,
-     "de": "corte",
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Fundações",
-     "material": "Superficiais, com escavação reduzida",
-     "detalhe": "Outras condições de terreno são avaliadas caso a caso, para apurar o custo real.",
-     "no3d": "condição do preço, do cliente, 26 dez 2026",
-     "p3d": null,
-     "de": "terreno",
-     "sem_marca": true
-    },
     {
      "rotulo": "Acabamentos",
      "material": "Os desta apresentação, como referência",
@@ -1504,19 +1509,28 @@
      "sem_marca": true
     },
     {
+     "rotulo": "Equipamentos",
+     "material": "Painéis solares, ar condicionado, água quente e elevador",
+     "detalhe": "Ar condicionado na sala, com pré-instalação nos quartos.",
+     "no3d": "o que está incluído, do cliente, 26 dez 2026",
+     "p3d": null,
+     "de": "cobertura",
+     "sem_marca": true
+    },
+    {
      "rotulo": "Exterior",
-     "material": "Passeio em frente ao edifício",
-     "detalhe": "Arruamentos e outras obras de urbanização não estão incluídos.",
+     "material": "Passeio e estacionamento em frente, ligações às redes",
+     "detalhe": "Ramais, arruamentos e outras obras de urbanização não estão incluídos.",
      "no3d": "condição do preço, do cliente, 26 dez 2026",
      "p3d": null,
      "de": "varandas",
      "sem_marca": true
     },
     {
-     "rotulo": "Gestão",
-     "material": "Com a plataforma",
-     "detalhe": "O prazo da gestão fica no contrato.",
-     "no3d": "o que está incluído",
+     "rotulo": "Plataforma",
+     "material": "Instalada e a funcionar",
+     "detalhe": "A gestão fica com quem arrenda as casas: a Câmara, no portal, ou a nossa equipa.",
+     "no3d": "do cliente, 26 dez 2026",
      "p3d": null,
      "de": "plataforma",
      "sem_marca": true

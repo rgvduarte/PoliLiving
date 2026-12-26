@@ -92,31 +92,38 @@
  "banho": [
   {
    "rotulo": "Paredes",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "Em todas as paredes fora do duche.",
+   "x": 0.4717,
+   "y": 0.1918
+  },
+  {
+   "rotulo": "Duche",
    "material": "Cerâmico branco mate 30 x 60",
-   "detalhe": "Altura a definir.",
-   "x": 0.4779,
-   "y": 0.214
+   "detalhe": "Só nas paredes do duche.",
+   "x": 0.3303,
+   "y": 0.228
   },
   {
    "rotulo": "Louças",
    "material": "Cerâmica branca",
    "detalhe": "Lavatório suspenso e sanita compacta.",
-   "x": 0.5855,
-   "y": 0.5259
+   "x": 0.5789,
+   "y": 0.525
   },
   {
    "rotulo": "Torneiras",
    "material": "Cromado",
    "detalhe": "Com limitador de caudal.",
-   "x": 0.8067,
-   "y": 0.5683
+   "x": 0.8021,
+   "y": 0.6031
   },
   {
-   "rotulo": "Duche",
-   "material": "Base de resina branca",
+   "rotulo": "Base de duche",
+   "material": "Resina branca",
    "detalhe": "Ao nível do chão, sem degrau.",
-   "x": 0.3045,
-   "y": 0.7332
+   "x": 0.2974,
+   "y": 0.7347
   }
  ],
  "materiais-interior": [
@@ -128,7 +135,7 @@
    "y": 0.3607
   },
   {
-   "rotulo": "Casa de banho e cozinha",
+   "rotulo": "Duche e cozinha",
    "material": "Cerâmico branco mate 30 x 60",
    "detalhe": "Junta fina.",
    "x": 0.467,
@@ -159,8 +166,52 @@
    "rotulo": "Torneiras",
    "material": "Cromado",
    "detalhe": "Lavatório e duche.",
-   "x": 0.6532,
+   "x": 0.6533,
    "y": 0.6261
+  }
+ ],
+ "materiais-interior-m": [
+  {
+   "rotulo": "Chão",
+   "material": "Grés porcelânico mate 60 x 60, cinza claro",
+   "detalhe": "Toda a casa.",
+   "x": 0.224,
+   "y": 0.2407
+  },
+  {
+   "rotulo": "Duche e cozinha",
+   "material": "Cerâmico branco mate 30 x 60",
+   "detalhe": "Junta fina.",
+   "x": 0.6235,
+   "y": 0.2314
+  },
+  {
+   "rotulo": "Bancada",
+   "material": "Compacto cor cimento, 12 mm",
+   "detalhe": "Cozinha.",
+   "x": 0.1992,
+   "y": 0.4718
+  },
+  {
+   "rotulo": "Portas, móveis e rodapé",
+   "material": "Branco liso",
+   "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
+   "x": 0.6316,
+   "y": 0.5293
+  },
+  {
+   "rotulo": "Paredes e tetos",
+   "material": "Tinta branca mate lavável",
+   "detalhe": "Todas as divisões.",
+   "x": 0.282,
+   "y": 0.7455
+  },
+  {
+   "rotulo": "Torneiras",
+   "material": "Cromado",
+   "detalhe": "Lavatório e duche.",
+   "x": 0.6452,
+   "y": 0.7687
   }
  ]
 }

@@ -131,3 +131,7 @@ ${mapa && `<div class="corpo">${mapa}</div>`}
   }).join('\n');
   return `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>PoliLiving. Plantas</title><style>${letra}\n${CSS}</style></head><body>${paginas}</body></html>`;
 };
+
+/* O mesmo papel serve as folhas de acabamentos (gerar-acabamentos.js) */
+module.exports.CSS = CSS;
+module.exports.CORPO = CORPO;

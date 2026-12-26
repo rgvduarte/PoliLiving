@@ -63,7 +63,7 @@ CAPITULOS = {
                  'movimento': 'câmara parada', 'exposicao': 0.10, 'revelacao': 'High Contrast', 'salpico': 1.6},
     'quarto':   {'n': 1, 'ips': 15, 'cam': (6.90, 1.36, 2.72), 'rumo': 25.5, 'lente': 23.0, 'desl': -0.06, 'foco': [0.66, 0.5],
                  'movimento': 'só imagem final', 'exposicao': 0.28, 'revelacao': 'High Contrast', 'salpico': 1.6},
-    'banho':    {'n': 60, 'n0': 34, 'ips': 15, 'cam': (8.84, 1.35, 3.50), 'rumo': 184.5, 'lente': 22.0, 'desl': -0.125, 'foco': [0.60, 0.5],
+    'banho':    {'n': 60, 'n0': 34, 'ips': 15, 'cam': (8.84, 1.35, 3.50), 'rumo': 183.9, 'lente': 22.0, 'desl': -0.125, 'foco': [0.60, 0.5],
                  'movimento': 'câmara parada', 'exposicao': -0.35, 'revelacao': 'High Contrast'},
     'materiais-interior': {'n': 1, 'ips': 15, 'cam': None, 'de': (0, 1.95, .72), 'para': (0, 0, .006), 'lente': 42.0, 'foco': [0.5, 0.5],
                  'movimento': 'só imagem final', 'exposicao': 0.65, 'alto': {'lente': 79.0, 'para': (0, 0, .004)}},
@@ -476,6 +476,8 @@ def materiais():
     MT['tinta-rolo'] = liso('tinta-rolo', '#f1f0ed', .82, relevo=(420, .35, .0009))
     MT['bandeira'] = liso('bandeira', '#6d6b68', .9)       # só para reflexos, nunca aparece
     MT['placa-hidro'] = placa_hidro()
+    MT['hidro-tinta'] = placa_hidro(True)                                        # casa de banho, fora do duche
+    MT['cortina-duche'] = liso('cortina-duche', '#d9d3c6', .9)
     MT['impermeavel'] = liso('impermeavel', '#8fa3ad', .55, relevo=(40, .35, .002))
     s = Nos('luz')
     s.b.inputs['Emission Color'].default_value = (1, .985, .955, 1)
@@ -530,9 +532,10 @@ def parede_obra(nome, eixo, largura):
     return s.m
 
 
-def placa_hidro():
-    """Placa de gesso hidrófuga (verde) com juntas barradas a massa, antes do cerâmico."""
-    s = Nos('placa-hidro')
+def placa_hidro(pintar=False):
+    """Placa de gesso hidrófuga (verde) com juntas barradas a massa. Fica por baixo do cerâmico do duche; com pintar, passa a tinta branca
+    mate por faixas de rolo, com o valor 'pintura' (0 a 1), a partir do canto do fundo."""
+    s = Nos('hidro-tinta' if pintar else 'placa-hidro')
     g = s.n('NewGeometry')
     sp = s.n('SeparateXYZ')
     s.l(g.outputs['Position'], sp.inputs[0])
@@ -541,9 +544,19 @@ def placa_hidro():
     d = s.mat('PINGPONG', s.mat('ADD', u, 20.35), .6)
     larg = s.mat('ADD', .05, s.mat('MULTIPLY', s.mat('SUBTRACT', n1, .5), .07))
     f = s.mat('SUBTRACT', 1.0, s.rampa(s.mat('SUBTRACT', d, larg), 0, .018))
-    s.l(s.mistura(f, s.mistura(s.rampa(n1, .3, .7), lin('#a3b5a2'), lin('#abbca9')), lin('#e4e4de')), s.b.inputs['Base Color'])
-    s.b.inputs['Roughness'].default_value = .9
+    bruto = s.mistura(f, s.mistura(s.rampa(n1, .3, .7), lin('#a3b5a2'), lin('#abbca9')), lin('#e4e4de'))
+    s.b.inputs['Roughness'].default_value = .84 if pintar else .9
     s.m['media'] = lin('#adbcab')
+    if not pintar:
+        s.l(bruto, s.b.inputs['Base Color'])
+        return s.m
+    vec = g.outputs['Position']
+    corre = s.mat('SUBTRACT', s.mat('SUBTRACT', sp.outputs[0], sp.outputs[1]), 7.90)      # x + z: do canto do fundo para a câmara
+    faixa = s.mat('FLOOR', s.mat('MAXIMUM', s.mat('DIVIDE', corre, .30), 0.0))
+    ordem = s.mat('ADD', s.mat('ADD', faixa, s.mat('DIVIDE', sp.outputs[2], 2.75)), s.mat('MULTIPLY', s.mat('SUBTRACT', s.ruido(vec, 22, 3), .5), .16))
+    frente = s.mat('SUBTRACT', s.mat('MULTIPLY', s.valor(1.0, 'pintura'), 4.3 / .30 + 1.6), ordem)
+    s.l(s.mistura(s.rampa(frente, -.02, .05), bruto, lin('#f1f0ed')), s.b.inputs['Base Color'])
+    s.l(s.relevo(s.ruido(vec, 260, 4, .6), .10, .0006), s.b.inputs['Normal'])
     return s.m
 
 
@@ -1821,50 +1834,47 @@ def banho(geo):
     """Casa de banho acessível do T2, com a parede z = 2,50 retirada só para a câmara.
 
     O nicho do duche lê-se nas folhas 3 e 13: 0,80 m (x 7,015 a 7,815) por 1,00 m (z 0,285 a 1,285), aberto para a casa de banho.
-    A geometria mestre tinha-o como corete, com uma forra de 3 cm a tapá-lo; aqui segue-se a folha."""
+    A geometria mestre tinha-o como corete, com uma forra de 3 cm a tapá-lo; aqui segue-se a folha.
+    Cerâmico só nas três paredes do duche; as outras são pintadas (decisão do cliente de 26 dez 2026)."""
     XE, XO, ZN, ZS = 9.6, 7.815, .105, 2.5
     nx, nz = (7.015, 7.815), (.285, 1.285)
-    W = 'placa-hidro'
-    def par(n, x, z, y=(-.012, 2.72)):
-        return caixa(n, x, y, z, W, 0)
-    par('norte', (7.7, 9.6), (-.1, ZN))
-    par('leste', (9.6, 9.7), (-.1, 2.6))
-    par('ombreira-n', (7.7, 7.815), (ZN, nz[0]))
+    def par(n, x, z, y=(-.012, 2.72), m='placa-hidro'):
+        return caixa(n, x, y, z, m, 0)
+    T = 'hidro-tinta'
+    par('norte', (7.7, 9.6), (-.1, ZN), m=T)
+    par('leste', (9.6, 9.7), (-.1, 2.6), m=T)
+    par('ombreira-n', (7.7, 7.815), (ZN, nz[0]), m=T)
     par('nicho-n', (nx[0], 7.7), (.185, nz[0]))
     par('nicho-o', (6.9, nx[0]), (.185, 1.385))
     par('nicho-s', (nx[0], 7.7), (nz[1], 1.385))
-    par('ombreira-a', (7.7, 7.815), (nz[1], 1.525))
+    par('ombreira-a', (7.7, 7.815), (nz[1], 1.525), m=T)
     caixa('corredor-parede', (6.4, 7.699), (0, 2.70), (1.3855, 1.39), 'tinta', 0)
     pavimento((6.4, 7.7), (1.39, 2.5), XO, ZN + 2.4)
-    par('ombreira-b', (7.7, 7.815), (2.375, 2.6))
-    par('verga', (7.7, 7.815), (1.525, 2.375), (2.125, 2.72))
+    par('ombreira-b', (7.7, 7.815), (2.375, 2.6), m='tinta')     # já pintada: vista de tão perto, seria uma nesga verde à frente da porta
+    par('verga', (7.7, 7.815), (1.525, 2.375), (2.125, 2.72), T)
     sul = [par('sul', (7.7, 9.7), (ZS, 2.6)), caixa('sul-branco', (7.7, 9.7), (0, 2.70), (ZS - .004, ZS), 'bandeira', 0)]
     caixa('teto', (6.9, 9.7), (TETO, TETO + .0125), (-.1, 2.6), 'tinta', 0)
     caixa('corredor', (6.4, 6.42), (0, 2.7), (1.3, 2.6), 'tinta', 0)
     caixa('laje-chao', (6.4, 9.7), (-.06, -.0115), (-.1, 2.6), 'betonilha', 0)
     imp = [caixa('impermeabilizacao', (nx[0], 8.05), (-.0112, -.0105), nz, 'impermeavel', 0)]
-    # pintura acima do cerâmico
-    for n, x, z in (('n', (XO, XE), (ZN, ZN + .001)), ('e', (XE - .001, XE), (ZN, ZS)), ('o1', (XO, XO + .001), (ZN, nz[0])), ('o2', (XO, XO + .001), (nz[1], ZS)),
-                    ('nn', nx, (nz[0], nz[0] + .001)), ('no', (nx[0], nx[0] + .001), nz), ('ns', nx, (nz[1] - .001, nz[1]))):
-        caixa('pintura-' + n, x, (2.10, 2.70), z, 'tinta', 0)
+    # no duche, pintura acima do cerâmico
+    for n, x, z in (('nn', nx, (nz[0], nz[0] + .001)), ('no', (nx[0], nx[0] + .001), nz), ('ns', nx, (nz[1] - .001, nz[1]))):
+        caixa('pintura-' + n, x, (2.10, 2.70), z, T, 0)
+    pinta([T], 3, 13)
     # impermeabilização das zonas de duche, sob o revestimento
     for x, z in ((nx, (nz[0], nz[0] + .0008)), ((nx[0], nx[0] + .0008), nz), (nx, (nz[1] - .0008, nz[1]))):
         imp.append(caixa('impermeabilizacao', x, (-.011, 2.10), z, 'impermeavel', 0))
-    # cerâmico 30 x 60 até 2,10 m, com as juntas a seguir as do chão; em baixo, rodapé de 10 cm cortado do pavimento
-    panos = [(('z', ZN, 1), (XO, XE), XO), (('x', XE, -1), (ZN, ZS), ZN), (('x', XO, 1), (ZN, nz[0]), ZN), (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN),
-             (('z', nz[0], 1), nx, nx[1] - .6 * 2), (('x', nx[0], 1), nz, ZN), (('z', nz[1], -1), nx, nx[1] - .6 * 2)]
-    for face, u, ou in panos:
-        # o topo entre a porta e a câmara já vem revestido: visto de tão perto, era uma nesga verde e peças a voar à frente da porta
-        ja_feito = u == (2.375, ZS)
-        for o, i, j in azulejo(face, u, (.10, 2.10), ou, 0):
-            if ja_feito:
-                continue
-            entra(o, 1 + j * 1.9 + (i % 4) * .35, 4, (0, 0, .12) if face[0] == 'z' else (.12 * face[2], 0, 0))
-        no_nicho = u in (nx, nz)
-        for o, i, j in azulejo(face, u, (0, .10), ou, 0, alt=.10, **({} if no_nicho else dict(mat='gres', mj='junta'))):
-            if ja_feito:
-                continue
-            entra(o, 1 + (i % 4) * .35 if no_nicho else 17.5, 4, (0, .08, 0))
+    # no duche, cerâmico 30 x 60 até 2,10 m, do chão para cima, com perfil de remate nas duas arestas
+    for face, u, ou in ((('z', nz[0], 1), nx, nx[1] - .6 * 2), (('x', nx[0], 1), nz, ZN), (('z', nz[1], -1), nx, nx[1] - .6 * 2)):
+        for o, i, j in azulejo(face, u, (.10, 2.10), ou, 0) + azulejo(face, u, (0, .10), ou, 0, alt=.10):
+            entra(o, 1 + j * 1.3 + (i % 4) * .35, 4, (0, 0, .12 * face[2]) if face[0] == 'z' else (.12 * face[2], 0, 0))
+    pf = [caixa('perfil-remate', (nx[1] - .0025, nx[1] + .0012), (0, 2.103), z, 'aluminio', .0004) for z in ((nz[0] - .001, nz[0] + .0105), (nz[1] - .0105, nz[1] + .001))]
+    entra(pf, 10, 4, (0, 0, 0))
+    # nas outras paredes, só o rodapé de 10 cm cortado do pavimento
+    for face, u, ou in ((('z', ZN, 1), (XO, XE), XO), (('x', XE, -1), (ZN, ZS), ZN), (('x', XO, 1), (ZN, nz[0]), ZN), (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN)):
+        for o, i, j in azulejo(face, u, (0, .10), ou, 0, alt=.10, mat='gres', mj='junta'):
+            if u != (2.375, ZS):
+                entra(o, 17.5, 4, (0, .08, 0))
     # pavimento; no nicho, base de duche em resina branca, com o topo ao nível do grés
     ch = pavimento((XO, XE), (ZN, ZS), XO, ZN + 2.4)
     pavimento((7.7, XO), (1.525, 2.375), XO, ZN + 2.4)
@@ -1886,10 +1896,10 @@ def banho(geo):
           torno('base-valvula', [(.0001, .0045), (.050, .0045), (.056, .0030), (.057, -.004)], 'cromado', (dx, yd, dz), 56)]
     entra(rl, 16, 4, (0, .10, 0))
     # sanita compacta com tanque
-    sx, sz = 9.135, ZN + .009
+    sx, sz = 9.135, ZN + .001
     k = 44
     pe = [anel(a, b, y, n, k, 0, c, corte) for a, b, y, n, c, corte in (
-        (.118, .235, .0, 2.8, .33, None), (.120, .238, .02, 2.8, .33, None), (.128, .250, .12, 2.7, .335, None), (.150, .282, .26, 2.5, .345, None),
+        (.138, .250, .0, 3.0, .33, None), (.140, .253, .02, 3.0, .33, None), (.146, .262, .12, 2.9, .335, None), (.160, .286, .26, 2.6, .345, None),
         (.176, .305, .37, 2.4, .345, None), (.180, .309, .392, 2.4, .345, None), (.176, .305, .400, 2.4, .345, None))]
     wc = [loft('sanita', [[(x, y, max(z, .0)) for x, y, z in a] for a in pe], 'louca', (sx, 0, sz), sub=1)]
     for h0, h1, a, b, m in ((.402, .420, .180, .235, 'plastico'), (.422, .444, .183, .239, 'plastico')):
@@ -1899,24 +1909,26 @@ def banho(geo):
     wc.append(caixa('sanita-tanque-tampa', (sx - .190, sx + .190), (.778, .808), (sz, sz + .172), 'louca', .010, 4))
     wc.append(torno('sanita-botao', [(.024, 0), (.024, .004), (.021, .006), (.0001, .006)], 'cromado', (sx, .808, sz + .085), 40))
     entra(wc, 20, 5, (0, .20, .05))
-    # lavatório suspenso de 55 cm
-    lz, lx = 1.95, XE - .009
+    # lavatório suspenso de 55 cm, com o bordo a 0,80 m do chão e 0,65 m livres por baixo
+    lz, lx = 1.95, XE - .001
     def d(a, b, y, n, cz=0, m=.0):               # forma em D: a ao longo da parede, b para fora
         r = []
-        for x, yy, z in anel(a, b, y, n, 56):
-            z2 = z if z > 0 else z * .92
-            r.append((-max(z2 + cz + .22, m), yy, x))
+        for (x, yy, z), (xq, _, zq) in zip(anel(a, b, y, n, 56), anel(a, b, y, 9.0, 56)):
+            if z < 0 and cz <= 0:                # costas direitas, encostadas à parede em toda a largura
+                x, z = xq, zq
+            r.append((-max((z if z > 0 else z * .92) + cz + .22, m), .80 - (.852 - yy) * .78, x))
         return r
     lv = [loft('lavatorio', [d(.09, .07, .665, 2.4, .00, 0), d(.17, .14, .675, 2.5, -.01, 0), d(.235, .195, .735, 2.7, 0, 0), d(.268, .222, .80, 2.9, 0, 0), d(.275, .229, .838, 3.0, 0, 0),
                              d(.272, .226, .848, 3.0, 0, 0), d(.262, .216, .852, 3.0, 0, 0), d(.222, .150, .851, 2.5, .036, .06), d(.212, .141, .842, 2.4, .036, .07), d(.185, .118, .775, 2.3, .036, .09),
                              d(.120, .078, .735, 2.1, .036, .12), d(.030, .030, .728, 2, .030, .15)], 'louca', (lx, 0, lz), sub=1),
-          torno('lavatorio-valvula', [(.031, 0), (.031, .003), (.022, .006), (.0001, .006)], 'cromado', (lx - .25, .729, lz), 40),
-          tubo('sifao', [(lx - .25, .67, lz), (lx - .25, .50, lz), (lx - .20, .47, lz), (lx, .47, lz)], .016, 'cromado'),
+          torno('lavatorio-valvula', [(.031, 0), (.031, .003), (.022, .006), (.0001, .006)], 'cromado', (lx - .25, .705, lz), 40),
+          tubo('sifao', [(lx - .25, .665, lz), (lx - .25, .50, lz), (lx - .20, .47, lz), (lx, .47, lz)], .016, 'cromado'),
+          tubo('sifao-rosacea', [(lx, .47, lz), (lx - .006, .47, lz)], .030, 'cromado'),
           torno('sifao-copo', [(.0001, 0), (.030, 0), (.032, .01), (.032, .085), (.020, .095), (.0001, .095)], 'cromado', (lx - .25, .455, lz), 40)]
     entra(lv, 23, 4, (-.20, 0, 0))
-    tl = monocomando(lx - .062, .851, lz)
+    tl = monocomando(lx - .062, .799, lz)
     entra(tl, 25, 4, (0, .14, 0))
-    es = [caixa('espelho', (XE - .026, XE - .021), (1.12, 1.92), (1.675, 2.225), 'espelho', .0008), caixa('espelho-costas', (XE - .021, XE - .009), (1.13, 1.91), (1.685, 2.215), 'aluminio', 0)]
+    es = [caixa('espelho', (XE - .026, XE - .021), (.90, 1.90), (1.675, 2.225), 'espelho', .0008), caixa('espelho-costas', (XE - .021, XE - .001), (.91, 1.89), (1.685, 2.215), 'aluminio', 0)]     # base a 0,90 m: serve quem está sentado e protege a tinta por trás do lavatório
     entra(es, 26, 4, (-.14, 0, 0))
     # duche: misturadora termostática e rampa, na parede da corete
     dx, dz = 7.415, nz[0] + .009
@@ -1939,22 +1951,23 @@ def banho(geo):
     du.append(tubo('bicha', [(rx, 1.665, dz + .068), (rx - .01, 1.45, dz + .085), (rx + .035, .95, dz + .10), (rx - .06, .72, dz + .10), (dx + .06, .80, dz + .085), (dx + .015, 1.00, dz + .066), (dx + .01, 1.045, dz + .062)], .0068, 'cromado', True))
     entra(du, 24, 4, (0, 0, .16))
     # cortina recolhida: deixa o nicho aberto e a rotação livre
-    ct = [tubo('varao-duche', [(7.86, 2.02, nz[0] - .02), (7.86, 2.02, nz[1] + .03)], .011, 'inox'), cortinado((nz[0] + .02, nz[0] + .20), (.03, 2.01), 7.862, 6, .028, 'cortina', 'z', 5)]
+    ct = [tubo('varao-duche', [(7.86, 2.02, nz[0] - .02), (7.86, 2.02, nz[1] + .03)], .011, 'inox'), cortinado((nz[0] + .02, nz[0] + .20), (.03, 2.01), 7.862, 6, .028, 'cortina-duche', 'z', 5)]
     entra(ct, 28, 4, (0, .10, 0))
     # porta interior lisa, lacada a branco, com ferragens em aço inox
     porta_interior((7.7, 7.815), (1.525, 2.375))      # montada desde a primeira imagem: ocupa um quarto do enquadramento
-    ac = [tubo('toalheiro', [(XE - .009, 1.25, 1.17), (XE - .06, 1.25, 1.17), (XE - .06, 1.25, .75), (XE - .009, 1.25, .75)], .007, 'cromado'),
-          tubo('papel-suporte', [(sx - .33, .74, ZN + .009), (sx - .33, .74, ZN + .06), (sx - .20 - .03, .74, ZN + .06)], .005, 'cromado')]
+    tx = 8.36                                         # toalheiro na parede do fundo, entre a sanita e o duche (pedido do cliente de 26 dez 2026)
+    ac = [tubo('toalheiro', [(tx - .21, 1.25, ZN + .001), (tx - .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .06), (tx + .21, 1.25, ZN + .001)], .007, 'cromado'),
+          tubo('papel-suporte', [(sx - .33, .74, ZN + .001), (sx - .33, .74, ZN + .06), (sx - .20 - .03, .74, ZN + .06)], .005, 'cromado')]
     def toalha(u, v):
         s = (u - .5) * 2
         q = max(-1, min(1, s * 1.0))
         frente = -.011 if s < 0 else .011
         t = abs(s)
-        return (XE - .06 + (frente * min(1, t * 6)) + (.004 * math.sin(v * 9 + t * 3) * t), 1.258 - max(0, t - .02) * (.50 if s < 0 else .40), .82 + v * .28 + .004 * math.sin(t * 5))
+        return (tx + .14 - v * .28 + .004 * math.sin(t * 5), 1.258 - max(0, t - .02) * (.40 if s < 0 else .50), ZN + .06 + (frente * min(1, t * 6)) + (.004 * math.sin(v * 9 + t * 3) * t))
     ac.append(folha('toalha', toalha, 60, 24, .006, 'toalha'))
     o = tubo('papel-rolo', [(sx - .325, .745, ZN + .06), (sx - .235, .745, ZN + .06)], .048, 'papel')
     ac.append(o)
-    ac.append(torno('sabonete', [(0, 0), (.032, 0), (.034, .004), (.034, .105), (.028, .115), (.010, .118), (.010, .135), (0, .135)], 'ceramica-cinza', (XE - .075, .852, 1.76), sub=0))
+    ac.append(torno('sabonete', [(0, 0), (.032, 0), (.034, .004), (.034, .105), (.028, .115), (.010, .118), (.010, .135), (0, .135)], 'ceramica-cinza', (XE - .075, .800, 1.76), sub=0))
     entra(ac, 28.4, 4, (0, .10, 0))
     # luz: a casa de banho é interior; plafond liso no teto e luz de reforço do lado da câmara
     for x, z, r, w in ((8.62, 1.25, .12, 30), (7.415, .80, .06, 13)):
@@ -1975,10 +1988,11 @@ def banho(geo):
     bpy.context.scene.world = w
     w.use_nodes = True
     next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND').inputs[0].default_value = (.035, .035, .035, 1)
-    alvo('banho', 'Paredes', 'Cerâmico branco mate 30 x 60', 'Altura a definir.', (8.45, 1.55, ZN + .009))
+    alvo('banho', 'Paredes', 'Tinta branca mate lavável', 'Em todas as paredes fora do duche.', (8.45, 1.62, ZN))
+    alvo('banho', 'Duche', 'Cerâmico branco mate 30 x 60', 'Só nas paredes do duche.', (7.71, 1.50, nz[0] + .009))
     alvo('banho', 'Louças', 'Cerâmica branca', 'Lavatório suspenso e sanita compacta.', (sx - .10, .62, sz + .165))
-    alvo('banho', 'Torneiras', 'Cromado', 'Com limitador de caudal.', (lx - .12, .95, lz))
-    alvo('banho', 'Duche', 'Base de resina branca', 'Ao nível do chão, sem degrau.', (7.56, 0, .37))
+    alvo('banho', 'Torneiras', 'Cromado', 'Com limitador de caudal.', (lx - .12, .90, lz))
+    alvo('banho', 'Base de duche', 'Resina branca', 'Ao nível do chão, sem degrau.', (7.56, 0, .37))
 
 
 def monocomando(x, y, z):
@@ -1990,16 +2004,17 @@ def monocomando(x, y, z):
             loft('monocomando-manipulo', f(((-.020, .139, .014, .015), (.03, .147, .013, .015), (.085, .159, .009, .012), (.105, .163, .006, .010))), 'cromado', (x, y, z), sub=2)]
 
 
-def porta_interior(x, z, abre='+x'):
-    """Porta de batente lisa em parede ao longo de z, vista do lado +x: aro, guarnições, folha, puxador e dobradiças em inox."""
+def porta_interior(x, z, rev=0.0):
+    """Porta de batente lisa em parede ao longo de z, vista do lado +x: aro, guarnições, folha, puxador e dobradiças em inox.
+    rev: espessura do revestimento da parede, em que as guarnições encostam."""
     x1 = x[1]
     r = [caixa('porta-folha', (x1 - .048, x1 - .008), (.006, 2.075), (z[0] + .022, z[1] - .022), 'lacado', .0015, 2)]
     for a, b in ((z[0], z[0] + .020), (z[1] - .020, z[1])):
-        r.append(caixa('porta-aro', (x[0], x1 + .009), (0, 2.097), (a, b), 'lacado', .001))
-    r.append(caixa('porta-aro', (x[0], x1 + .009), (2.078, 2.098), z, 'lacado', .001))
+        r.append(caixa('porta-aro', (x[0], x1 + rev), (0, 2.097), (a, b), 'lacado', .001))
+    r.append(caixa('porta-aro', (x[0], x1 + rev), (2.078, 2.098), z, 'lacado', .001))
     for a, b in ((z[0] - .055, z[0] + .012), (z[1] - .012, z[1] + .055)):
-        r.append(caixa('guarnicao', (x1 + .009, x1 + .020), (0, 2.16), (a, b), 'lacado', .002, 2, veio='y'))
-    r.append(caixa('guarnicao', (x1 + .009, x1 + .020), (2.09, 2.16), (z[0] - .055, z[1] + .055), 'lacado', .002, 2))
+        r.append(caixa('guarnicao', (x1 + rev, x1 + rev + .011), (0, 2.16), (a, b), 'lacado', .002, 2, veio='y'))
+    r.append(caixa('guarnicao', (x1 + rev, x1 + rev + .011), (2.09, 2.16), (z[0] - .055, z[1] + .055), 'lacado', .002, 2))
     hz = z[0] + .085
     r.append(torno('puxador-roseta', [(.025, 0), (.025, .006), (.022, .008), (.0001, .008)], 'inox', (x1 - .008, 1.05, hz), 40))
     r[-1].rotation_euler = (0, math.radians(90), 0)
@@ -2059,7 +2074,7 @@ def materiais_interior(geo):
     mundo(forca=.55, rot=150, forca_sol=0, satura=.12)
     m = 'materiais-interior'
     alvo(m, 'Chão', 'Grés porcelânico mate 60 x 60, cinza claro', 'Toda a casa.', (cx[0] - .06, .0085, cz[0] - .02))
-    alvo(m, 'Casa de banho e cozinha', 'Cerâmico branco mate 30 x 60', 'Junta fina.', (cx[1] - .06, .009, cz[1] - .03))
+    alvo(m, 'Duche e cozinha', 'Cerâmico branco mate 30 x 60', 'Junta fina.', (cx[1] - .06, .009, cz[1] - .03))
     alvo(m, 'Bancada', 'Compacto cor cimento, 12 mm', 'Cozinha.', (cx[2] - .07, .012, cz[2] - .02))
     alvo(m, 'Portas, móveis e rodapé', 'Branco liso', 'Rodapé branco na sala, nos quartos e no corredor.', (cx[3] - .06, .033, cz[3] + .045))
     alvo(m, 'Paredes e tetos', 'Tinta branca mate lavável', 'Todas as divisões.', (cx[4], .013, cz[4]))
@@ -2450,7 +2465,7 @@ MOVIMENTOS = {
         (31, 37, 'A cozinha fica pronta a usar.')],
     'quarto': [],
     'banho': [
-        (0, 18, 'O cerâmico cobre as paredes, fiada a fiada. No duche vê-se antes a impermeabilização.'),
+        (0, 16, 'No duche, o cerâmico sobe fiada a fiada sobre a impermeabilização. As outras paredes passam a tinta branca.'),
         (14, 22, 'O grés entra no chão. No duche assenta a base de resina branca, ao mesmo nível.'),
         (20, 30, 'Entram a sanita, o lavatório, as torneiras e o espelho.'),
         (27, 33, 'Entram a cortina do duche e os acessórios.')],
