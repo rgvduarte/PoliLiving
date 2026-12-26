@@ -2,7 +2,7 @@
 # Pára se faltar algum ficheiro que a página pede, ou se houver uma ligação para fora que não esteja prevista. Os ficheiros a mais da pasta media não entram.
 import base64, json, pathlib, re, sys, zipfile
 P = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(__file__).resolve().parents[2] / 'docs/obra-pombal-7f3k'; R = P.resolve().parent; T = 'PoliLiving-obra/'
-CAPITULOS = 21
+CAPITULOS = 27
 SITE = 'https://poli.living/'
 PLATAFORMA = SITE + 'plataforma.html?perfil=administrador#edificio'
 # O que se pode abrir com internet: as entidades parceiras e a plataforma

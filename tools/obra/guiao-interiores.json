@@ -222,6 +222,34 @@
    },
    "movimento": [],
    "nota": "Acabamentos de referência."
+  },
+  {
+   "id": "casa-inteira",
+   "imagens": 1,
+   "ips": 15,
+   "duracao_s": 0,
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "camara": {
+    "posicao": [
+     4.1,
+     17.004,
+     13.22
+    ],
+    "direcao": [
+     0.0,
+     -0.848,
+     -0.5299
+    ],
+    "lente_mm": 32.0,
+    "sensor_mm": 36,
+    "deslocamento_vertical": 0.0,
+    "parada": true
+   },
+   "movimento": [],
+   "nota": "Acabamentos de referência. Mobiliário indicativo."
   }
  ]
 }

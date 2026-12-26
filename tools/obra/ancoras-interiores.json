@@ -64,6 +64,13 @@
    "detalhe": "Edifício todo elétrico.",
    "x": 0.7002,
    "y": 0.6916
+  },
+  {
+   "rotulo": "Aparelhagem",
+   "material": "Branco mate, série plana",
+   "detalhe": "Tomadas e interruptores iguais em toda a casa.",
+   "x": 0.5887,
+   "y": 0.502
   }
  ],
  "quarto": [
@@ -170,6 +177,7 @@
    "y": 0.6261
   }
  ],
+ "casa-inteira": [],
  "materiais-interior-m": [
   {
    "rotulo": "Chão",

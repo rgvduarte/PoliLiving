@@ -431,8 +431,8 @@ def materiais():
     MT['ceramico'] = ceramico()
     MT['tinta'] = liso('tinta', '#f1f0ed', .82, relevo=(260, .10, .0006))        # 5.1, 6.1 branco mate
     MT['lacado'] = liso('lacado', '#f1f1ee', .30, relevo=(90, .03, .0004))       # 9.1, 10.1 branco liso acetinado
-    # frentes e corpos da cozinha, altos e baixos iguais: cinza médio tirado das lascas do grés (decisão do cliente de 26 dez 2026); COZ_FRENTES muda a cor para provas
-    MT['frente'] = liso('frente', os.environ.get('COZ_FRENTES', '#969289'), .42, relevo=(90, .03, .0004))
+    # frentes e corpos da cozinha, altos e baixos iguais: cinza claro tirado das lascas do grés (decisão do cliente de 26 dez 2026, 19h30); COZ_FRENTES muda a cor para provas
+    MT['frente'] = liso('frente', os.environ.get('COZ_FRENTES', '#aaa69e'), .42, relevo=(90, .03, .0004))
     MT['rodape'] = liso('rodape', '#f3f3f1', .36)                                # 7.2 rodapé branco
     MT['compacto'] = com_textura('compacto', tex_compacto(), '#8f908f', .9, rug=.42)    # 10.2 compacto cor cimento
     MT['compacto-bordo'] = liso('compacto-bordo', '#26241f', .5)
@@ -1799,6 +1799,7 @@ def cozinha(geo):
     alvo('cozinha', 'Bancada', 'Compacto cor cimento, 12 mm', 'Resiste à água, ao calor e a riscos.', (-.86, .90, 5.22))
     alvo('cozinha', 'Parede', 'Cerâmico branco mate 30 x 60', 'Entre a bancada e os móveis altos.', (X0 + .01, 1.38, 4.80))
     alvo('cozinha', 'Placa', 'Indução', 'Edifício todo elétrico.', (-1.08, .905, 4.62))
+    alvo('cozinha', 'Aparelhagem', 'Branco mate, série plana', 'Tomadas e interruptores iguais em toda a casa.', (X0 + .012, 1.10, 5.70))
 
 
 def tecido_simulado(nome, fn_colisao, nx, nz, x, z, y, quadros=70, massa=.35, rigidez=12, semente=1, pinos=None):
