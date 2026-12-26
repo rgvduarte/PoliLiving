@@ -59,7 +59,7 @@
    "id": "terreno",
    "ordem": 2,
    "titulo": "Primeiro, as fundações.",
-   "texto": "Fundações em betão armado. O tipo e as dimensões saem do estudo do terreno e do projeto de estabilidade.",
+   "texto": "Fundações superficiais em betão armado. As dimensões saem do estudo do terreno e do projeto de estabilidade.",
    "nota": "Sequência de montagem ilustrativa.",
    "alt": "Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.",
    "foco": [
@@ -69,8 +69,8 @@
    "pontos": [
     {
      "rotulo": "Fundação",
-     "material": "Betão armado",
-     "detalhe": "Tipo e dimensões a definir no projeto de estabilidade.",
+     "material": "Betão armado, superficial",
+     "detalhe": "Dimensões a definir no projeto de estabilidade.",
      "no3d": "faixa de betão sob as empenas, a parede central e o núcleo, topo a y = -0,75",
      "p3d": [
       9.7,
@@ -1468,8 +1468,8 @@
    "id": "preco",
    "ordem": 21,
    "titulo": "Chave na mão.",
-   "texto": "Projeto, obra e gestão do edifício.",
-   "nota": "Não inclui terreno.",
+   "texto": "Chave na mão: projeto, obra e gestão do edifício.",
+   "nota": "Para terrenos com escavação reduzida e fundações superficiais. Outras condições são avaliadas caso a caso. Não inclui terreno nem arruamentos. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
@@ -1486,21 +1486,30 @@
      "sem_marca": true
     },
     {
-     "rotulo": "Obra",
-     "material": "Das fundações à cobertura",
-     "detalhe": "Com os acabamentos de referência desta apresentação.",
-     "no3d": "o que está incluído",
+     "rotulo": "Fundações",
+     "material": "Superficiais, com escavação reduzida",
+     "detalhe": "Outras condições de terreno são avaliadas caso a caso, para apurar o custo real.",
+     "no3d": "condição do preço, do cliente, 26 dez 2026",
      "p3d": null,
-     "de": "varandas",
+     "de": "terreno",
      "sem_marca": true
     },
     {
-     "rotulo": "Cozinha",
-     "material": "Móveis, bancada e placa de indução",
-     "detalhe": "Os outros aparelhos não estão incluídos.",
+     "rotulo": "Acabamentos",
+     "material": "Os desta apresentação, como referência",
+     "detalhe": "Cozinha com móveis, bancada e placa de indução. Os outros aparelhos não estão incluídos.",
      "no3d": "o que está incluído",
      "p3d": null,
      "de": "cozinha",
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Exterior",
+     "material": "Passeio em frente ao edifício",
+     "detalhe": "Arruamentos e outras obras de urbanização não estão incluídos.",
+     "no3d": "condição do preço, do cliente, 26 dez 2026",
+     "p3d": null,
+     "de": "varandas",
      "sem_marca": true
     },
     {
@@ -1524,7 +1533,21 @@
    },
    "imagem_de": "capa",
    "nota_fixa": true,
-   "pontos_nome": "O que está incluído"
+   "pontos_nome": "O que está incluído",
+   "valores": [
+    {
+     "valor": "2 350 000 €",
+     "legenda": "por edifício, com 16 apartamentos."
+    },
+    {
+     "valor": "128 500 €",
+     "legenda": "por T1. São 9."
+    },
+    {
+     "valor": "170 500 €",
+     "legenda": "por T2. São 7."
+    }
+   ]
   }
  ]
 }

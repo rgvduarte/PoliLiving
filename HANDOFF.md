@@ -75,7 +75,8 @@ A pasta de trabalho, com as imagens por montar, fica fora do repositório e indi
 
 **Decisões do cliente (25 e 26 de dezembro de 2026).**
 
-- Chave na mão: projeto, obra, acabamentos e gestão do edifício. O terreno não está incluído. Os valores só entram na página quando o cliente os der, sempre sem IVA e com a nota "Valores sem IVA; acresce IVA à taxa em vigor."
+- Chave na mão: projeto, obra, acabamentos e gestão do edifício. O terreno não está incluído. Valores dados pelo cliente a 26 de dezembro de 2026, por edifício, T1 e T2: estão em `guiao.json`, no capítulo do preço, e a página gera-se com `--com-valores`. O preço de cada tipo sai do preço por m² bruto com varanda, arredondado aos 500 €, e as 16 casas somam o edifício. Sempre sem IVA e com a nota "Valores sem IVA; acresce IVA à taxa em vigor."
+- Condições do preço (cliente, 26 de dezembro de 2026): terrenos com escavação reduzida e fundações superficiais; outras condições avaliadas caso a caso. No exterior, só o passeio em frente ao edifício; arruamentos e outras obras de urbanização não estão incluídos.
 - Dezasseis casas, nove T1 e sete T2, como no projeto.
 - Prazo: 6 a 8 meses de obra por edifício. As fases do diagrama são indicativas e a página diz que não contam projeto nem licenciamento.
 - Paredes exteriores com forra interior de gesso laminado e lã de rocha, também nas empenas. Rede das varandas com 1,50 m desde o fundo da laje. Base de duche em resina branca ao nível do chão.
@@ -339,7 +340,7 @@ Só o cliente ou o projeto as resolvem. Até lá, o site marca como indicativo o
 - Rede: malha real com o fornecedor (a quadrícula do desenho pode ser simbólica) e a faixa de rede abaixo do patamar exterior, não modelada.
 - Vista explodida da landing (passo 1): validar a sequência de montagem com o engenheiro.
 - Casa do inquilino: o alerta de humidade está no quarto junto à empena ("Quarto"); é um pressuposto.
-- Custos por casa (T1, T2), por piso e por edifício: em estudo. A secção "Custos por casa." saiu da landing a 18 de dezembro de 2026, a pedido do cliente ("tira para já a parte dos custos por casa"); para a repor, ver Pedidos de 18 de dezembro de 2026, tarde. Quando houver valores, mostrar sem IVA com a nota "Acresce IVA à taxa em vigor."
+- Custos por casa (T1, T2), por piso e por edifício: em estudo. A secção "Custos por casa." saiu da landing a 18 de dezembro de 2026, a pedido do cliente ("tira para já a parte dos custos por casa"); para a repor, ver Pedidos de 18 de dezembro de 2026, tarde. Os valores de 26 de dezembro de 2026 estão só na apresentação da obra, não na landing. Quando houver valores, mostrar sem IVA com a nota "Acresce IVA à taxa em vigor."
 - Confirmar com a E-REDES se aceita coeficientes de partilha dinâmicos a cada 15 minutos; caso contrário a sobra de uma fração é vendida em vez de passar às outras.
 - Decidir o cenário da energia solar: A (solar gratuito para as frações, só o excedente para o fundo) ou B (tarifa solar a metade do preço da rede, a favor do fundo).
 - Modelo de gestão do edifício por definir; a plataforma foi desenhada para servir qualquer um.
