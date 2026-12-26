@@ -827,25 +827,43 @@ function por(s, q, seco){
   if(s.c.recorte){ var r = q.r || [0, 0, 1, 1]; s.plano.style.clipPath = 'inset(' + [r[1], 1 - r[2], 1 - r[3], r[0]].map(function(v){ return (100 * v).toFixed(2) + '%'; }).join(' ') + ')'; }
   if(seco){ void s.plano.offsetWidth; s.plano.style.transition = ''; }
 }
-/* A tela por trás de uma imagem inteira: a imagem no sítio em que está, e as beiras dela esticadas até às bordas da janela, como as
-   faixas de cima e de baixo da plataforma. Com recorte, as beiras são as do recorte. Só se desenha; nunca se lê, por isso serve para
-   qualquer imagem do mesmo sítio */
+/* A tela por trás de uma imagem inteira: a imagem no sítio em que está e, à volta, o fundo do capítulo; uma beira lisa ou de gradação
+   suave (céu, chão, margem de estúdio) estica-se até à borda da janela, como as faixas de cima e de baixo da plataforma; uma beira com
+   textura (a grelha das amostras) não, porque esticada dava riscas. Com recorte, as beiras são as do recorte. Serve para qualquer imagem
+   do mesmo sítio: só se lê a imagem para medir as beiras */
+function bordas(s){
+  var im = s.img, q = s.q, r = (s.c.recorte && q.r) || [0, 0, 1, 1], nw = im.naturalWidth, nh = im.naturalHeight;
+  var sx = r[0] * nw, sy = r[1] * nh, sw = (r[2] - r[0]) * nw, sh = (r[3] - r[1]) * nh, e = Math.max(1, Math.min(6, sw / 4, sh / 4)), N = 32;
+  var oc = document.createElement('canvas');
+  function suave(a, b, c, d, vert){
+    oc.width = vert ? 1 : N; oc.height = vert ? N : 1;
+    var g = oc.getContext('2d'); g.drawImage(im, a, b, c, d, 0, 0, oc.width, oc.height);
+    var px = g.getImageData(0, 0, oc.width, oc.height).data, t = 0;
+    for(var i = 0; i < N - 1; i++) t += Math.abs(px[4 * i] - px[4 * i + 4]) + Math.abs(px[4 * i + 1] - px[4 * i + 5]) + Math.abs(px[4 * i + 2] - px[4 * i + 6]);
+    return t / (3 * (N - 1)) <= 6;
+  }
+  try{ return {l: suave(sx, sy, e, sh, true), r: suave(sx + sw - e, sy, e, sh, true), t: suave(sx, sy, sw, e, false), b: suave(sx, sy + sh - e, sw, e, false)}; }
+  catch(err){ return {l: false, r: false, t: false, b: false}; }
+}
 function ambiente(s){
   var q = s.q, im = s.img, j = q && q.j; if(!j || !im.naturalWidth || s.vazia) return;
   var k = Math.min(2, window.devicePixelRatio || 1), W = Math.max(1, Math.round(j.w * k)), Hh = Math.max(1, Math.round(j.h * k)), t = s.amb;
   if(t.width !== W || t.height !== Hh){ t.width = W; t.height = Hh; }
   t.style.left = j.x + 'px'; t.style.top = j.y + 'px'; t.style.width = j.w + 'px'; t.style.height = j.h + 'px';
   var g = t.getContext('2d'), r = (s.c.recorte && q.r) || [0, 0, 1, 1], nw = im.naturalWidth, nh = im.naturalHeight;
-  var sx = r[0] * nw, sy = r[1] * nh, sw = (r[2] - r[0]) * nw, sh = (r[3] - r[1]) * nh, e = Math.min(6, sw / 4, sh / 4);
+  var sx = r[0] * nw, sy = r[1] * nh, sw = (r[2] - r[0]) * nw, sh = (r[3] - r[1]) * nh, e = Math.max(1, Math.min(6, sw / 4, sh / 4));
   var x = (q.x - j.x + r[0] * q.w) * k, y = (q.y - j.y + r[1] * q.h) * k, w = (r[2] - r[0]) * q.w * k, h = (r[3] - r[1]) * q.h * k;
-  function d(a, b, c, f, X, Y, Wd, Hd){ if(Wd > 0 && Hd > 0) g.drawImage(im, a, b, c, f, X, Y, Wd, Hd); }
+  var chave = (im.currentSrc || im.src) + '|' + r.join(','); if(s.bordasDe !== chave){ s.bordas = bordas(s); s.bordasDe = chave; }
+  var b = s.bordas;
+  function d(a, bb, c, f, X, Y, Wd, Hd){ if(Wd > 0 && Hd > 0) g.drawImage(im, a, bb, c, f, X, Y, Wd, Hd); }
   try{
-    g.clearRect(0, 0, W, Hh);
+    /* com uma extensão de modo escuro, o que não é imagem leva a cor que ela deu ao painel, para não ficar um bloco branco */
+    g.fillStyle = (document.documentElement.classList.contains('escurecido') && G.corEscura) || (s.f.m ? s.c.fundoM : s.c.fundo) || '#fff'; g.fillRect(0, 0, W, Hh);
     d(sx, sy, sw, sh, x, y, w, h);
-    d(sx, sy, e, sh, 0, y, x, h); d(sx + sw - e, sy, e, sh, x + w, y, W - x - w, h);                          /* esquerda e direita */
-    d(sx, sy, sw, e, x, 0, w, y); d(sx, sy + sh - e, sw, e, x, y + h, w, Hh - y - h);                          /* cima e baixo */
-    d(sx, sy, e, e, 0, 0, x, y); d(sx + sw - e, sy, e, e, x + w, 0, W - x - w, y);                            /* cantos */
-    d(sx, sy + sh - e, e, e, 0, y + h, x, Hh - y - h); d(sx + sw - e, sy + sh - e, e, e, x + w, y + h, W - x - w, Hh - y - h);
+    if(b.l) d(sx, sy, e, sh, 0, y, x, h); if(b.r) d(sx + sw - e, sy, e, sh, x + w, y, W - x - w, h);                  /* esquerda e direita */
+    if(b.t) d(sx, sy, sw, e, x, 0, w, y); if(b.b) d(sx, sy + sh - e, sw, e, x, y + h, w, Hh - y - h);                  /* cima e baixo */
+    if(b.l && b.t) d(sx, sy, e, e, 0, 0, x, y); if(b.r && b.t) d(sx + sw - e, sy, e, e, x + w, 0, W - x - w, y);      /* cantos */
+    if(b.l && b.b) d(sx, sy + sh - e, e, e, 0, y + h, x, Hh - y - h); if(b.r && b.b) d(sx + sw - e, sy + sh - e, e, e, x + w, y + h, W - x - w, Hh - y - h);
   }catch(err){ t.hidden = true; }
 }
 function tamanho(s){
@@ -1541,7 +1559,13 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
 function vigiarEscuro(){
   var el = document.querySelector('.painel') || document.body, m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(getComputedStyle(el).backgroundColor || '');
   var esc = !!m && (m[4] === undefined || +m[4] > .5) && (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255 < .45;
+  /* ou a página inteira invertida por um filtro, ou por uma camada em diferença */
+  var raiz = document.documentElement, cs = getComputedStyle;
+  if(!esc) esc = /invert/.test(cs(raiz).filter + ' ' + cs(document.body).filter) || /difference|exclusion/.test(cs(raiz, '::before').mixBlendMode + ' ' + cs(raiz, '::after').mixBlendMode + ' ' + cs(document.body, '::before').mixBlendMode);
+  var antes_ = document.documentElement.classList.contains('escurecido');
+  G.corEscura = esc && m ? getComputedStyle(el).backgroundColor : null;
   document.documentElement.classList.toggle('escurecido', esc);
+  if(antes_ !== esc) [cena, cena && cena.outra, antes].forEach(function(s){ if(s && s.amb && s.q) ambiente(s); });
 }
 [0, 400, 1500, 4000].forEach(function(t){ setTimeout(vigiarEscuro, t); });
 document.addEventListener('visibilitychange', vigiarEscuro);
