@@ -118,6 +118,9 @@ button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cu
 /* Atrás de uma imagem que se mostra inteira, uma tela do tamanho da janela repete a imagem e prolonga as beiras dela até às bordas:
    a faixa à volta é sempre da própria imagem, mesmo quando uma extensão de modo escuro troca as cores de fundo da página */
 .ambiente{position:absolute;pointer-events:none}
+/* Quando uma extensão de modo escuro troca as cores da página (o painel deixa de ser claro), ao alto a faixa da imagem esbate-se em baixo
+   para o fundo que a extensão escolheu, em vez de acabar numa aresta contra ele. Na página clara não acontece nada */
+.escurecido .cenas.esbate{-webkit-mask-image:linear-gradient(#000 calc(var(--fim) - var(--esb)),transparent var(--fim));mask-image:linear-gradient(#000 calc(var(--fim) - var(--esb)),transparent var(--fim))}
 .margem{position:absolute;left:0;right:0;height:101%;background:center/100% 100% no-repeat}
 .margem.t{bottom:99.9%}
 .margem.b{top:99.9%}
@@ -820,6 +823,7 @@ function por(s, q, seco){
   if(seco) s.plano.style.transition = 'none';
   s.plano.style.transform = t;
   if(s.amb && q.j){ s.q = q; ambiente(s); }
+  if(q.j){ var cs = $('cenas'); if(G.alto && s.c.inteira){ cs.style.setProperty('--fim', (q.j.y + q.j.h) + 'px'); cs.style.setProperty('--esb', Math.max(48, Math.round(q.j.h * .22)) + 'px'); cs.classList.add('esbate'); } else cs.classList.remove('esbate'); }
   if(s.c.recorte){ var r = q.r || [0, 0, 1, 1]; s.plano.style.clipPath = 'inset(' + [r[1], 1 - r[2], 1 - r[3], r[0]].map(function(v){ return (100 * v).toFixed(2) + '%'; }).join(' ') + ')'; }
   if(seco){ void s.plano.offsetWidth; s.plano.style.transition = ''; }
 }
@@ -1532,6 +1536,15 @@ var pedido = 0;
 addEventListener('resize', function(){ cancelAnimationFrame(pedido); pedido = requestAnimationFrame(function(){ if(rolo.clientWidth !== G.W || rolo.clientHeight !== G.H) recompor(); }); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ recompor(); });
 
+/* Uma extensão de modo escuro troca as cores de fundo da página. Nota-se pela cor calculada do painel, que deixa de ser clara; a classe
+   escurecido só muda o que faria uma aresta feia contra o fundo da extensão (ver .esbate) */
+function vigiarEscuro(){
+  var el = document.querySelector('.painel') || document.body, m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(getComputedStyle(el).backgroundColor || '');
+  var esc = !!m && (m[4] === undefined || +m[4] > .5) && (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255 < .45;
+  document.documentElement.classList.toggle('escurecido', esc);
+}
+[0, 400, 1500, 4000].forEach(function(t){ setTimeout(vigiarEscuro, t); });
+document.addEventListener('visibilitychange', vigiarEscuro);
 medir(); porNota();
 var inicio = doEndereco();
 ir(Math.max(0, inicio), {clip: inicio < 0});
