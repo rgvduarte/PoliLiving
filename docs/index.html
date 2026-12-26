@@ -2143,10 +2143,21 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     /* Um intervalo longo isolado é uma pausa no scroll, não um quadro lento: conta a partir do segundo seguido */
     if (d > 120) { if (++rit.n < 2) return; } else rit.n = 0;
     rit.ema = rit.ema ? 0.7 * rit.ema + 0.3 * d : d;
-    if (rit.ema > 34) rit.f = Math.max(0.5, rit.f - 0.125);
+    /* A descer vai de uma vez para a fração que traria os quadros a 24 ms (o custo cresce com a área da tela, por isso a raiz), pelo
+       menos um oitavo: cada degrau refaz a tela, e descer um oitavo por quadro custava quatro telas seguidas num aparelho lento */
+    if (rit.ema > 34) rit.f = Math.max(0.5, Math.min(rit.f - 0.125, Math.floor(rit.f * Math.sqrt(24 / rit.ema) * 8) / 8));
     else if (rit.ema < 21) rit.f = Math.min(1, rit.f + 0.125);
   }
-  function quadroNitido() { tNitido = 0; if (!motor || pendente) return; nitido = true; quadro(); nitido = false; }
+  /* O quadro nítido só com o guião parado: enquanto o guião ainda anda atrás do scroll (o scrub a chegar) ou um salto de página decorre,
+     volta a esperar. Num aparelho lento os quadros ficam mais afastados do que a espera, e cada quadro em movimento era seguido de um
+     quadro à resolução inteira e de duas telas refeitas (26 de dezembro de 2026) */
+  function guiaoAnda() { var tw = guiao && guiao.scrollTrigger && guiao.scrollTrigger.getTween && guiao.scrollTrigger.getTween(); return !!(navT || (tw && tw.isActive && tw.isActive())); }
+  function quadroNitido() {
+    tNitido = 0;
+    if (!motor || pendente) return;
+    if (guiaoAnda()) { tNitido = setTimeout(quadroNitido, 220); return; }
+    nitido = true; quadro(); nitido = false;
+  }
   /* O aviso (mobiliário indicativo, a legenda dos sensores ou os dados fictícios do ecrã): o do passo mais perto, do lado do edifício
      no ecrã largo (do texto, no passo com foco) e logo abaixo da faixa no telemóvel; no passo do ecrã, logo por baixo dele; apaga-se a meio de cada transição, onde o texto troca. Passo sem aviso: escondido */
   var avisoK = -1;
@@ -2665,6 +2676,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     if (parado) return;
     if (!podeGL() || !window.gsap || !window.ScrollTrigger) { avaria = true; modoParado(); return; }
     gsap.registerPlugin(ScrollTrigger);
+    /* Sem o amortecimento de atrasos da biblioteca: por omissão, um quadro que demore mais de 500 ms conta como 33 ms, e num aparelho
+       lento (iPad com a tela a 2x, 26 de dezembro de 2026) o guião atrás do scroll (scrub de 1,2 s) e o salto de página levavam dezenas
+       de segundos a chegar, cada quadro a desenhar o 3D outra vez. Com o tempo real, chegam no tempo marcado, poucos quadros, e a
+       página fica livre */
+    gsap.ticker.lagSmoothing(0);
     ScrollTrigger.config({ignoreMobileResize: true});
     ScrollTrigger.addEventListener('refreshInit', guardarProgresso);
     ScrollTrigger.addEventListener('refresh', reporProgresso);
