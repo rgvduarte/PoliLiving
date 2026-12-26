@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const R=process.argv[2],D=process.argv[3];
+const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.mp4':'video/mp4','.pdf':'application/pdf','.json':'application/json','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2'};
+const s=http.createServer((q,r)=>{let f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}const b=fs.readFileSync(f),h={'content-type':T[path.extname(f)]||'application/octet-stream','accept-ranges':'bytes'},m=/bytes=(\d+)-(\d*)/.exec(q.headers.range||'');if(m){const a=+m[1],z=m[2]?+m[2]:b.length-1;h['content-range']=`bytes ${a}-${z}/${b.length}`;r.writeHead(206,h);return r.end(b.subarray(a,z+1))}r.writeHead(200,h);r.end(b)}).listen(0,async()=>{
+const u='http://localhost:'+s.address().port+'/obra-pombal-7f3k/';const b=await chromium.launch();
+async function corre(w,h,tel){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel});const p=await c.newPage();const er=[],f4=[];p.on('pageerror',e=>er.push(e.message));p.on('response',r=>{if(r.status()>=400)f4.push(r.url())});await p.goto(u);
+await p.waitForTimeout(500);await p.screenshot({path:`${D}/nav-${w}-ini.png`});const o=[];
+for(let i=1;i<21;i++){await (tel?p.tap('#seg'):p.keyboard.press('ArrowDown'));await p.waitForTimeout(700);const e=await p.evaluate(()=>{const e=__obra.estado();return [e.k,e.aTocar]});o.push(e[0]+(e[1]?'f':''));if([1,6,14,17,19].includes(i))await p.screenshot({path:`${D}/nav-${w}-${i}.png`})}
+for(let i=0;i<20;i++){await (tel?p.tap('#ant'):p.keyboard.press('ArrowUp'));await p.waitForTimeout(150)}const f=await p.evaluate(()=>__obra.estado().k);
+console.log(w+'x'+h,o.join(' '),'volta:',f,'erros:',er.length,er.slice(0,2),'404:',f4.length,f4.slice(0,3));await c.close()}
+await Promise.all([corre(1920,1080,false),corre(390,664,true),corre(890,503,true)]);await b.close();s.close()});

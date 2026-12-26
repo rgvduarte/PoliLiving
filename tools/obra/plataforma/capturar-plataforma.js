@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
-const REPO = process.env.POLI_REPO || '/home/user/PoliLiving';
+const REPO = process.env.POLI_REPO || require('path').join(__dirname, '../../..');
 const DOCS = path.resolve(arg('docs', path.join(REPO, 'docs')));
 const VEND = path.resolve(arg('bibliotecas', path.join(REPO, 'tools/preview/vendor')));
 const SAIDA = path.resolve(arg('saida', path.join(__dirname, 'media')));
