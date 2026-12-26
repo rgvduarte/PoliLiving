@@ -1519,7 +1519,7 @@ def compoe(cap, a):
     brutos = {int(os.path.basename(p)[:4]): p for p in glob.glob(os.path.join(pasta, 'bruto', '[0-9][0-9][0-9][0-9].png'))}
     antes = ORDEM[ORDEM.index(cap) - 1]
     p = os.path.join(a.saida, antes + '.png')
-    P = _amplia(_le(p), w, h).astype('f') if cap != 'capa' and os.path.exists(p) else None
+    P = _amplia(_le(p), w, h).astype('f') if cap not in ('capa', 'terreno') and os.path.exists(p) else None      # da capa para o terreno é a página que dissolve
     dt = CAPITULOS[cap]['dur'] / (n - 1)                    # quantas imagens, desde o início, têm a câmara em que o capítulo anterior parou
     fixa = 0 if P is None else next((i for i in range(n) if camara_em(cap, i * dt) != camara_em(antes, 99)), n + funde)
     L0 = _amplia(_le(brutos[0]), w, h).astype('f')

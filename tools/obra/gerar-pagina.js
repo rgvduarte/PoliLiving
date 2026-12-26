@@ -115,7 +115,9 @@ const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada:
   /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. O fecho mostra a mesma imagem */
   capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79],
   /* Ao alto, os dois pisos ocupam a altura toda da janela */
-  'plantas-m': [0.03, 0.055, 0.97, 0.945] };
+  'plantas-m': [0.03, 0.055, 0.97, 0.945],
+  /* A mesa das amostras: as seis inteiras, com mesa à volta */
+  'materiais-interior': [0.21, 0.255, 0.775, 0.755] };
 /* Os ecrãs da plataforma: a parte de cada imagem que se mostra com o texto à vista, [x0, y0, x1, y1]. De fora ficam a barra da plataforma e o título do
    topo, que ao lado do texto pareciam ser da página. O filme passa inteiro. "-baixa" é para ecrãs largos com pouca altura, onde a tabela toda ficava
    com a letra pequena de mais; "pontos", para os que se veem na própria imagem do capítulo. Medir outra vez se as capturas mudarem */

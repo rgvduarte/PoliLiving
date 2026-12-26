@@ -65,7 +65,7 @@ CAPITULOS = {
                  'movimento': 'só imagem final', 'exposicao': 0.28, 'revelacao': 'High Contrast', 'salpico': 1.6},
     'banho':    {'n': 60, 'n0': 34, 'ips': 15, 'cam': (8.84, 1.35, 3.50), 'rumo': 184.5, 'lente': 22.0, 'desl': -0.125, 'foco': [0.60, 0.5],
                  'movimento': 'câmara parada', 'exposicao': -0.35, 'revelacao': 'High Contrast'},
-    'materiais-interior': {'n': 1, 'ips': 15, 'cam': None, 'de': (0, 1.95, .72), 'para': (0, 0, .006), 'lente': 74.0, 'foco': [0.5, 0.5],
+    'materiais-interior': {'n': 1, 'ips': 15, 'cam': None, 'de': (0, 1.95, .72), 'para': (0, 0, .006), 'lente': 42.0, 'foco': [0.5, 0.5],
                  'movimento': 'só imagem final', 'exposicao': 0.65, 'alto': {'lente': 79.0, 'para': (0, 0, .004)}},
 }
 PERFIS = {

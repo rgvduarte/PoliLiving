@@ -11,7 +11,7 @@
    "ordem": 1,
    "titulo": "Dezasseis casas para Pombal.",
    "texto": "Do terreno à chave na mão, peça a peça.",
-   "nota": "Envolvente indicativa.",
+   "nota": "Envolvente e mobiliário indicativos.",
    "alt": "O edifício de quatro pisos ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.6,
@@ -1262,7 +1262,6 @@
    "texto": "Poucos materiais, claros, laváveis e fáceis de repor. São iguais nas dezasseis casas.",
    "nota": "Acabamentos de referência.",
    "alt": "Amostras pousadas lado a lado: grés claro, cerâmico branco, bancada cor cimento, porta branca com puxador e rodapé, parede branca e torneira cromada.",
-   "inteira": true,
    "pontos": [
     {
      "rotulo": "Chão",

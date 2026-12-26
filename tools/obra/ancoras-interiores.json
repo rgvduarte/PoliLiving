@@ -124,87 +124,43 @@
    "rotulo": "Chão",
    "material": "Grés porcelânico mate 60 x 60, cinza claro",
    "detalhe": "Toda a casa.",
-   "x": 0.1363,
-   "y": 0.2546
+   "x": 0.2936,
+   "y": 0.3607
   },
   {
    "rotulo": "Casa de banho e cozinha",
    "material": "Cerâmico branco mate 30 x 60",
    "detalhe": "Junta fina.",
-   "x": 0.4419,
-   "y": 0.2384
+   "x": 0.467,
+   "y": 0.3515
   },
   {
    "rotulo": "Bancada",
    "material": "Compacto cor cimento, 12 mm",
    "detalhe": "Cozinha.",
-   "x": 0.738,
-   "y": 0.2521
+   "x": 0.6351,
+   "y": 0.3593
   },
   {
    "rotulo": "Portas, móveis e rodapé",
    "material": "Branco liso",
    "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
-   "x": 0.1127,
-   "y": 0.7576
+   "x": 0.2802,
+   "y": 0.6462
   },
   {
    "rotulo": "Paredes e tetos",
    "material": "Tinta branca mate lavável",
    "detalhe": "Todas as divisões.",
    "x": 0.5,
-   "y": 0.6894
+   "y": 0.6075
   },
   {
    "rotulo": "Torneiras",
    "material": "Cromado",
    "detalhe": "Lavatório e duche.",
-   "x": 0.77,
-   "y": 0.7222
-  }
- ],
- "materiais-interior-m": [
-  {
-   "rotulo": "Chão",
-   "material": "Grés porcelânico mate 60 x 60, cinza claro",
-   "detalhe": "Toda a casa.",
-   "x": 0.224,
-   "y": 0.2407
-  },
-  {
-   "rotulo": "Casa de banho e cozinha",
-   "material": "Cerâmico branco mate 30 x 60",
-   "detalhe": "Junta fina.",
-   "x": 0.6235,
-   "y": 0.2314
-  },
-  {
-   "rotulo": "Bancada",
-   "material": "Compacto cor cimento, 12 mm",
-   "detalhe": "Cozinha.",
-   "x": 0.1992,
-   "y": 0.4718
-  },
-  {
-   "rotulo": "Portas, móveis e rodapé",
-   "material": "Branco liso",
-   "detalhe": "Rodapé branco na sala, nos quartos e no corredor.",
-   "x": 0.6316,
-   "y": 0.5293
-  },
-  {
-   "rotulo": "Paredes e tetos",
-   "material": "Tinta branca mate lavável",
-   "detalhe": "Todas as divisões.",
-   "x": 0.282,
-   "y": 0.7455
-  },
-  {
-   "rotulo": "Torneiras",
-   "material": "Cromado",
-   "detalhe": "Lavatório e duche.",
-   "x": 0.6452,
-   "y": 0.7687
+   "x": 0.6532,
+   "y": 0.6261
   }
  ]
 }

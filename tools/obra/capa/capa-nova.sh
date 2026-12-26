@@ -2,7 +2,7 @@
 # A nova capa, do traçado ao filme. Interrompido, o mesmo comando retoma onde ia: cada passo só se faz se faltar o resultado.
 #
 #   capa-nova.sh                 tudo na qualidade final (FIOS=3): capa-g.webp, capa.webp, capa.mp4, capa-m-g.webp, capa-m.webp e capa-m.mp4 em media/
-#                                e ainda capa-inicio.webp e capa-m-inicio.webp, a primeira imagem de cada filme (tudo apagado)
+#                                e ainda capa-inicio.webp e capa-m-inicio.webp, a primeira imagem de cada filme (só a primeira casa acesa)
 #   capa-nova.sh larga           só a versão ao baixo          (alta: só a versão ao alto)
 #   capa-nova.sh --compor        refaz imagens e filmes a partir do que já está traçado (mudar luzes, cor, ritmo, céu: não volta a traçar)
 #   MINI=1 capa-nova.sh          ensaio: 960x540 e 540x960, poucas amostras, em ensaio/
@@ -37,7 +37,7 @@ filme() {   # vista nome tamanho saída: compõe para um intermédio sem perdas 
     mv "$T/$v.parte.mkv" "$T/$v.mkv"
   fi
   for crf in 14 15 16 17 18 19 20 21 22 23 24; do
-    ffmpeg -hide_banner -loglevel error -y -i "$T/$v.mkv" -an -c:v libx264 -preset slow -crf $crf -threads "$FIOS" -profile:v high -pix_fmt yuv420p -g 48 -bf 2 \
+    ffmpeg -hide_banner -loglevel error -y -i "$T/$v.mkv" -an -c:v libx264 -preset slow -crf $crf -threads "$FIOS" -profile:v high -pix_fmt yuv420p -g 240 -keyint_min 240 -sc_threshold 0 -bf 2 \
       -x264-params "aq-mode=3:aq-strength=0.9:deblock=-1,-1" -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart -f mp4 "$sai.parte" || return 1
     q=$(($(stat -c %s "$sai.parte") / 1024)); echo "$sai  crf $crf  $q KB"
     [ $q -le "$TETO" ] && break

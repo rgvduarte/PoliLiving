@@ -114,6 +114,8 @@ def interiores(B, ed, cam):
         if 'frente' not in k['fracao'] or 'varanda' in k['id'] or 'lavar' in k['nome'] or 'frigor' in k['nome'] or 'planta' in k['nome']:
             continue                                    # o vão da máquina e do frigorífico fica livre: não estão incluídos
         B.caixa('mob-' + k['id'], k['x'], k['y'], k['z'], mats[k['papel']], 'mobilia', 0.01)
+    for j in range(4):                                  # folha 2: quatro armários encostados à parede central do átrio, 0,60 x 3,26 m; altura indicativa
+        B.caixa('atrio-armario-%d' % j, (-1.40, -0.80), (0.0, 2.20), (4.05 + 0.815 * j + 0.004, 4.05 + 0.815 * (j + 1) - 0.004), mats['lacado'], 'mobilia', 0.003)
 
 
 def luzes(B, bpy, ed, cam):
@@ -168,6 +170,50 @@ def luzes(B, bpy, ed, cam):
         poe('luz-atrio-%d' % j, chapa, (0.0, N['teto'] - 0.03, z), tecto, 'atrio', False)
 
 
+def varandas(B, bpy):
+    """Sinais de vida nas varandas e à entrada: vasos e cadeiras, no tamanho real. Indicativo, não é do projeto."""
+    import interiores as I
+    from mathutils import Matrix, Vector
+
+    def pega(ident, so=None):
+        antes = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=I.modelo(ident, '1k'))
+        novos = [o for o in bpy.data.objects if o not in antes]
+        ms = [(o.data, o.matrix_world.copy()) for o in novos if o.type == 'MESH' and (so is None or o.name.endswith(so))]
+        for o in novos:
+            bpy.data.objects.remove(o)
+        return ms
+    M = {'cadeira': pega('dining_chair_02'), 'vaso-alto': pega('potted_plant_01'), 'vaso-baixo': pega('potted_plant_02')}
+    # a árvore de interior traz quatro plantas soltas e sem vaso: fica uma, centrada no tronco e metida num vaso liso
+    p = pega('pachira_aquatica_01', '_d')
+    tronco = np.array([w @ q.co for me, w in p if 'bark' in me.materials[0].name for q in me.vertices])
+    pe = tronco[tronco[:, 2] < tronco[:, 2].min() + 0.10].mean(0)
+    r0, r1, alt, bordo = 0.155, 0.205, 0.40, 0.018      # raio em baixo, raio em cima, altura e espessura do vaso
+    n = 48
+    voltas = [(r0, 0.0), (r1, alt), (r1 - bordo, alt), (r1 - bordo - 0.004, alt - 0.05)]
+    vs = [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), y) for r, y in voltas for i in range(n)]
+    me = bpy.data.meshes.new('vaso-liso')
+    me.from_pydata(vs, [], [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(voltas) - 1) for i in range(n)] + [tuple(range((len(voltas) - 1) * n, len(voltas) * n))])
+    me.materials.append(B._simples('capa-vaso', (0.42, 0.40, 0.37), 0.75))
+    me.materials.append(B._simples('capa-terra', (0.03, 0.022, 0.016), 0.95))
+    me.polygons[-1].material_index = 1
+    M['arvore'] = [(me, Matrix.Identity(4))] + [(m, Matrix.Translation((-pe[0], -pe[1], alt - 0.06 - pe[2])) @ w) for m, w in p]
+    # (modelo, x, piso, z, rumo em graus, altura total em metros)
+    for j, (k, x, f, z, g, a) in enumerate(VARANDAS):
+        c = [(w @ v.co).z for m, w in M[k] for v in m.vertices]
+        e = a / (max(c) - min(c))
+        for i, (m, w) in enumerate(M[k]):
+            o = bpy.data.objects.new('varanda-%d-%s-%d' % (j, k, i), m)
+            bpy.context.scene.collection.objects.link(o)
+            o.matrix_world = Matrix.Translation(Vector(B.P(x, f * 3.24 - 0.03 - min(c) * e, z))) @ Matrix.Rotation(math.radians(g), 4, 'Z') @ Matrix.Scale(e, 4) @ w
+
+
+# as janelas da sala do piso 2 à direita da coluna central ficam livres: é daí que parte o filme da plataforma
+VARANDAS = [('arvore', 3.1, 1, 8.22, 20, 1.75), ('cadeira', 0.45, 1, 8.2, 30, 0.90), ('vaso-baixo', 6.1, 0, 8.2, 0, 0.92), ('cadeira', -3.45, 2, 8.2, -25, 0.90),
+            ('vaso-alto', -5.2, 2, 8.2, 80, 1.15), ('arvore', -1.10, 0, 8.05, 140, 1.50), ('vaso-alto', 2.4, 3, 8.2, 200, 1.25), ('vaso-baixo', -6.1, 1, 8.2, 120, 0.95),
+            ('cadeira', 5.0, 2, 8.2, 200, 0.90), ('vaso-alto', 8.3, 2, 8.2, 10, 1.30)]
+
+
 def _humido(B, nome, cor, laje=None, rug=(0.26, 0.60), manchas=1.0, brilho=0.5):
     """Chão liso depois da chuva: seco nas zonas altas, com brilho nas baixas. Reflete um pouco do céu e das janelas."""
     m, n, s = B._novo(nome)
@@ -176,14 +222,19 @@ def _humido(B, nome, cor, laje=None, rug=(0.26, 0.60), manchas=1.0, brilho=0.5):
     f = n.conta('MULTIPLY', B._variacao(n, 'Asphalt031' if laje is None else 'Concrete047A', co, 1.6, 0.28), n.faixa(q, 0.8, 1.2, 0.84, 1.14))
     alt = n.conta('MULTIPLY', n.imagem(B.textura('Asphalt031' if laje is None else 'Concrete047A')['altura'], B._escala(n, co, 1 / 1.6), caixa=False), 0.0040 if laje is None else 0.0012)
     if laje:
-        t = n.no('ShaderNodeTexBrick', {'Vector': co, 'Scale': 1.0, 'Mortar Size': 0.004, 'Mortar Smooth': 0.2, 'Brick Width': laje[0], 'Row Height': laje[1],
-                                        'Color1': (0.90, 0.90, 0.90), 'Color2': (1.08, 1.08, 1.08), 'Mortar': (0.35, 0.35, 0.35), 'Bias': 0.0}, offset=0.5)
-        f = n.conta('MULTIPLY', f, n.no('ShaderNodeRGBToBW', {0: t.outputs[0]}).outputs[0])
-        alt = n.conta('ADD', alt, n.conta('MULTIPLY', t.outputs[1], -0.003))
+        t = n.no('ShaderNodeTexBrick', {'Vector': co, 'Scale': 1.0, 'Mortar Size': 0.004 if laje[0] < 0.5 else 0.010, 'Mortar Smooth': 0.1, 'Brick Width': laje[0], 'Row Height': laje[1],
+                                        'Color1': (0.70, 0.70, 0.70), 'Color2': (1.25, 1.25, 1.25), 'Mortar': (0.12, 0.12, 0.12), 'Bias': 0.0}, offset=0.5)
+        tom = n.no('ShaderNodeRGBToBW', {0: t.outputs[0]}).outputs[0]
+        f = n.conta('MULTIPLY', f, tom)
+        alt = n.conta('ADD', alt, n.conta('MULTIPLY', t.outputs[1], -0.005))
     molha = n.faixa(q, 0.80, 1.20, 0.5 + 0.5 * manchas, 0.5 - 0.5 * manchas)
     b = n.no('ShaderNodeBump', {'Height': alt, 'Strength': n.faixa(molha, 0, 1, 1.0, 0.35), 'Distance': 1.0})
     c = n.vezes(cor, n.conta('MULTIPLY', f, n.faixa(molha, 0, 1, 1.0, 0.72)))
-    B._principal(n, s, Base_Color=c, Roughness=n.faixa(molha, 0, 1, rug[1], rug[0]), Normal=b.outputs[0], Specular_IOR_Level=brilho)
+    r = n.faixa(molha, 0, 1, rug[1], rug[0])
+    if laje:                                            # visto de rasante, o que se lê são as juntas, que não brilham, e o polimento desigual de peça para peça
+        r = n.conta('ADD', r, n.conta('MULTIPLY', n.conta('SUBTRACT', tom, 0.975), 0.30))
+        brilho = n.conta('MULTIPLY', brilho, n.conta('SUBTRACT', 1.0, n.conta('MULTIPLY', t.outputs[1], 0.9)))
+    B._principal(n, s, Base_Color=c, Roughness=r, Normal=b.outputs[0], Specular_IOR_Level=brilho)
     return m
 
 
@@ -192,7 +243,7 @@ def chao(B, bpy, t, v):
     B.pintar(t['estrada'], _humido(B, 'capa-asfalto', (0.052, 0.052, 0.054), None, (0.28, 0.50), 0.8))
     for k in ('passeio', 'passeio-oposto'):
         B.pintar(t[k], _humido(B, 'capa-' + k, (0.20, 0.195, 0.185), (0.40, 0.20), (0.34, 0.62), 0.7))
-    B._obj('largo', B.Malha().plano(-62, 62, 22.30, 62, B.TERRENO + 0.002).fazer('largo'), (0, 0, 0), [_humido(B, 'capa-largo', (0.13, 0.128, 0.122), (1.20, 0.60), (0.34, 0.56), 0.7, 0.35)], 'terreno')
+    B._obj('largo', B.Malha().plano(-62, 62, 22.30, 62, B.TERRENO + 0.002).fazer('largo'), (0, 0, 0), [_humido(B, 'capa-largo', (0.13, 0.128, 0.122), (0.60, 0.40), (0.30, 0.58), 0.55, 0.45)], 'terreno')
     import bmesh
     for k, o in t.items():
         if k.startswith('relva-'):                       # sem erva por cima do largo
@@ -319,6 +370,7 @@ def cena(v, res, amostras, fios, limiar, rapido=False):
         vl.lightgroups.add(name=g)
     interiores(B, ed, cam)
     luzes(B, bpy, ed, cam)
+    varandas(B, bpy)
     ceu(B, bpy, {**CEU, **v.get('ceu', {})})
     o = B.camara((0, 0, 0), (0, 1, 0), 35, vertical=False)
     o.location = B.P(*cam.p)
@@ -401,7 +453,7 @@ def limpar(p, fios):
     P = c('Position', 'XYZ')
     alfa = np.clip(c('Combined', 'A'), 0, 1)
     m = ((P[..., 1] < -8.95) & (P[..., 2] < -0.25) & (alfa[..., 0] > 0.5)).astype(np.float32)[..., None]          # o chão à frente do edifício
-    e = ((np.abs(P[..., 0]) > 10.0) | (P[..., 1] > 8.95)).astype(np.float32)[..., None] * (1 - m)                  # árvores, relva e serra
+    e = ((np.abs(P[..., 0]) > 10.6) | (P[..., 1] > 8.95)).astype(np.float32)[..., None] * (1 - m)                  # árvores, relva e serra
     fora = {'chao': I._media_caixa(m, 1)[..., 0].astype(np.float16), 'longe': I._media_caixa(e, 1)[..., 0].astype(np.float16)}
     del P, m, e
 
@@ -424,24 +476,23 @@ def limpar(p, fios):
 
 EXPOSICAO, TEMPERATURA, REVELACAO = 2.0, 6500, 'AgX - Medium High Contrast'
 FUNDO = (0.42, 0.49, 0.42)           # o céu à vista
-CEU_LUZ = (6.0, 3.7, 2.0)            # o que o céu dá ao edifício: mais aberto e menos azul do que o céu à vista
+CEU_LUZ = (4.6, 2.95, 1.7)            # o que o céu dá ao edifício: mais aberto e menos azul do que o céu à vista
 CEU_CHAO = (0.15, 0.25, 0.36)        # parte dessa luz que fica no chão da frente
-CEU_LONGE = (0.36, 0.52, 0.80)        # e nas árvores e na serra, para o edifício se destacar
+CEU_LONGE = (0.34, 0.41, 0.86)        # e nas árvores e na serra, para o edifício se destacar
 CEU_CURVA = {'larga': (0.124, 0.58), 'alta': (0.08, 0.25)}  # (luz que não muda, força): o céu à vista escurece mais depressa para cima do que para o horizonte
 CHAO = {'larga': (0.80, 0.10), 'alta': (0.50, 0.024)}      # luz das casas no chão: quanto fica e onde começa a dobrar, para o texto se ler
 VIDRO = 0.52                         # o céu refletido nos vidros é muito ciano: o vermelho não desce abaixo desta parte do verde
-CASAS, ATRIO, TRAS = (9.0, 8.2, 5.4), (4.0, 3.6, 2.9), 3.0
+CASAS, ATRIO, TRAS = (9.4, 7.9, 4.7), (4.0, 3.6, 2.9), 3.0
 # divisão: (quanto acende, tom de 0 mais amarelo a 1 mais claro, segundo em que acende). Ritmo irregular, que começa devagar e acelera
 ACENDE = {
-    'casa-d1-sala': (1.05, 0.35, 0.60), 'casa-e3-sala': (0.52, 0.80, 1.25), 'casa-e0-sala': (0.85, 0.15, 1.78),
-    'atrio': (0.75, 0.90, 2.05),
-    'casa-d3-quarto': (0.70, 0.55, 2.24), 'casa-d1-quarto2': (0.34, 0.05, 2.50), 'casa-d2-sala': (0.66, 0.70, 2.66), 'casa-e2-quarto': (0.30, 0.10, 2.86),
-    'casa-d0-sala': (1.10, 0.85, 3.00), 'casa-e3-quarto': (0.16, 0.05, 3.16), 'casa-e1-sala': (1.00, 0.45, 3.26), 'casa-d3-sala': (0.78, 0.25, 3.40),
-    'casa-d2-quarto': (0.82, 0.95, 3.50), 'casa-e2-sala': (1.22, 0.50, 3.60), 'casa-e0-quarto': (0.42, 0.65, 3.70), 'casa-d0-quarto': (0.30, 0.05, 3.80),
-    'casa-d3-quarto2': (0.24, 0.20, 3.88), 'casa-e1-quarto': (0.48, 0.30, 3.98), 'casa-d1-quarto': (0.20, 0.05, 4.05), 'casa-d2-quarto2': (0.13, 0.05, 4.10),
+    'casa-d1-sala': (1.05, 0.35, -1.0), 'casa-e3-sala': (0.62, 0.80, 1.00), 'casa-e0-sala': (0.85, 0.15, 1.90), 'atrio': (0.75, 0.90, 2.30),
+    'casa-d3-sala': (0.78, 0.25, 2.90), 'casa-d2-sala': (0.70, 0.70, 3.70), 'casa-d1-quarto2': (0.62, 0.50, 4.10), 'casa-d0-sala': (1.10, 0.85, 4.50),
+    'casa-e1-sala': (1.00, 0.45, 5.10), 'casa-e0-quarto': (0.66, 0.70, 5.40), 'casa-d2-quarto': (0.82, 0.95, 5.60), 'casa-e2-sala': (1.22, 0.50, 5.90),
+    'casa-d1-quarto': (0.58, 0.40, 6.20), 'casa-e1-quarto': (0.62, 0.45, 6.40), 'casa-d3-quarto2': (0.58, 0.60, 6.60),
 }
+HALO = 0.45                          # brilho da objetiva em volta do que está muito claro
 SAI_COMPOE = (1.0, 1.0, 1.0)         # só com --separa
-DURACAO, IPS = 5.5, 24
+DURACAO, IPS = 8.0, 24
 
 
 def suave(u):
@@ -453,10 +504,10 @@ def pesos(t=None):
     """Quanto pesa cada grupo no instante t do filme. Sem t: a imagem final."""
     t = DURACAO if t is None else t
     sai = np.array(SAI_COMPOE)
-    noite = suave(t / 4.6)                               # entretanto o dia acaba de cair
+    noite = suave(t / 6.8)                               # entretanto o dia acaba de cair
     r = {'fundo': np.array(FUNDO) * (1.03 - 0.03 * noite), 'ceu': np.array(CEU_LUZ) * (1.22 - 0.22 * noite), 'tras': TRAS * noite}
     for g, (q, tom, quando) in ACENDE.items():
-        u = min(max((t - quando) / 0.30, 0.0), 1.0)
+        u = min(max((t - quando) / 0.45, 0.0), 1.0)
         k = q * (1 - (1 - u) ** 3)                       # acende depressa e assenta
         r[g] = k * np.array(ATRIO if g == 'atrio' else CASAS) * (1 + (tom - 0.4) * np.array((-0.10, 0.06, 0.45)))
         r['sai-' + g] = r[g] * sai
@@ -524,7 +575,20 @@ class Luzes:
         x, a = np.maximum(s.soma, 0), s.joelho           # as manchas de luz no chão dobram com suavidade, sem estourar
         lum = x @ s.L
         k = np.where(lum > a, (a + (lum - a) / (1 + (lum - a) / a)) / np.maximum(lum, 1e-6), 1)[..., None]
-        return x * (1 + s.ch * (k - 1))
+        x = x * (1 + s.ch * (k - 1))
+        if not HALO:
+            return x
+        from PIL import Image
+        import interiores as I
+        h, w = x.shape[:2]
+        b = x * np.clip((x @ s.L - 0.8) / 0.8, 0, 1)[..., None]
+        b = np.stack([np.asarray(Image.fromarray(b[..., c]).resize((w // 4, h // 4), Image.BOX)) for c in range(3)], -1)
+        def borra(q, r):
+            for _ in range(3):
+                q = I._media_caixa(q, r)
+            return q
+        g = 0.6 * borra(b, max(1, round(w * 0.00055))) + 0.4 * borra(b, max(1, round(w * 0.0025)))
+        return x + HALO * np.stack([np.asarray(Image.fromarray(g[..., c].astype(np.float32)).resize((w, h), Image.BILINEAR)) for c in range(3)], -1)
 
 
 def grao(rng, h, w, forca):
