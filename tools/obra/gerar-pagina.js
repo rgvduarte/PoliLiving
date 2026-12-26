@@ -313,6 +313,7 @@ const capitulos = guiao.map(c => {
   }
   s.img = versao(im + '.webp', im); s.clip = versao(id + '.mp4', id);
   s.imgM = versao(im + '-m.webp', im); s.clipM = versao(id + '-m.mp4', id);
+  s.vida = versao(id + '-vida.mp4', id); s.vidaM = versao(id + '-vida-m.mp4', id);          // o filme em ciclo que continua por cima da imagem final
   s.imgG = versao(im + '-g.webp', im);
   if (s.imgM) s.imgMG = versao(im + '-m-g.webp', im);
   if (s.img && c.inteira) Object.assign(s, margens(im + '.webp'));
@@ -342,7 +343,7 @@ for (const f of Object.values(pecas).flat().filter(f => /\.js\?/.test(f)).map(f 
 }
 
 const usados = new Set(Object.values(soltas).concat(capitulos.map(c => Object.assign({}, c, { id: c.imagemDe || c.id, clip: '', clipM: '' }))).flatMap(m => [m.img && m.id + '.webp', m.imgM && m.id + '-m.webp', m.imgG && m.id + '-g.webp', m.imgMG && m.id + '-m-g.webp'])
-  .concat(capitulos.flatMap(c => [c.img && c.id + '.webp', c.clip && c.id + '.mp4', c.imgM && c.id + '-m.webp', c.clipM && c.id + '-m.mp4', c.imgG && c.id + '-g.webp', c.imgMG && c.id + '-m-g.webp'])).filter(f => f && fs.existsSync(path.join(MEDIA, f))));
+  .concat(capitulos.flatMap(c => [c.img && c.id + '.webp', c.clip && c.id + '.mp4', c.imgM && c.id + '-m.webp', c.clipM && c.id + '-m.mp4', c.vida && c.id + '-vida.mp4', c.vidaM && c.id + '-vida-m.mp4', c.imgG && c.id + '-g.webp', c.imgMG && c.id + '-m-g.webp'])).filter(f => f && fs.existsSync(path.join(MEDIA, f))));
 if (provisorios.length) porAcabar.push((provisorios.length === usados.size ? 'todos os ficheiros de media são provisórios' : 'provisórios: ' + provisorios.join(', ')) + (registo ? '' : ' (não há registo de origem em ' + TRABALHO + ')'));
 for (const s of Object.keys(antigos)) avisos.push('mais antigos do que ' + s + ' (alterado em ' + hora(alterado(s)) + '): ' + antigos[s].join(', '));
 for (const f of fs.existsSync(MEDIA) ? fs.readdirSync(MEDIA) : []) if (!usados.has(f)) avisos.push('media/' + f + ' não é usado por nenhum capítulo');

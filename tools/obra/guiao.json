@@ -9,7 +9,7 @@
   {
    "id": "capa",
    "ordem": 1,
-   "titulo": "Dezasseis casas para Pombal.",
+   "titulo": "Habitação acessível para Pombal.",
    "texto": "Do terreno à chave na mão, peça a peça.",
    "nota": "Envolvente e mobiliário indicativos.",
    "alt": "O edifício de quatro pisos ao anoitecer, visto da rua, com as luzes das casas acesas.",
@@ -58,8 +58,8 @@
   {
    "id": "terreno",
    "ordem": 2,
-   "titulo": "Primeiro, as fundações.",
-   "texto": "Fundações superficiais em betão armado. As dimensões saem do estudo do terreno e do projeto de estabilidade.",
+   "titulo": "Começa com pouca escavação.",
+   "texto": "Menos terra a mexer, menos tempo e menos surpresas no custo.",
    "nota": "Sequência de montagem ilustrativa.",
    "alt": "Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.",
    "foco": [
@@ -70,7 +70,7 @@
     {
      "rotulo": "Fundação",
      "material": "Betão armado, superficial",
-     "detalhe": "Dimensões a definir no projeto de estabilidade.",
+     "detalhe": "As dimensões saem do estudo do terreno e do projeto de estabilidade.",
      "no3d": "faixa de betão sob as empenas, a parede central e o núcleo, topo a y = -0,75",
      "p3d": [
       9.7,
@@ -111,13 +111,14 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara de obra dos capítulos 2 a 8, para o edifício crescer sempre no mesmo sítio do ecrã."
-   }
+   },
+   "indice": "Fundações."
   },
   {
    "id": "nucleo",
    "ordem": 3,
-   "titulo": "Elevador e escada ao centro.",
-   "texto": "Duas caixas de betão pré-fabricado, uma para o elevador e outra para a escada. Servem as quatro casas de cada piso.",
+   "titulo": "Para todas as idades.",
+   "texto": "Rampa à entrada e elevador em todos os pisos.",
    "nota": "",
    "alt": "As duas caixas de betão do elevador e da escada, de pé sobre as fundações, sem mais nada montado.",
    "foco": [
@@ -180,13 +181,14 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara. Entre as duas caixas vê-se o vazio do patamar."
-   }
+   },
+   "indice": "Elevador e escada."
   },
   {
    "id": "paredes",
    "ordem": 4,
-   "titulo": "As paredes mestras vêm de fábrica.",
-   "texto": "Duas paredes laterais cegas e uma ao centro, em painéis pré-fabricados de altura total. É nelas e no núcleo que as lajes se apoiam.",
+   "titulo": "Vem de fábrica. Menos obra na rua.",
+   "texto": "Menos ruído, menos pó e menos tempo de estaleiro para os vizinhos.",
    "nota": "",
    "alt": "As duas paredes laterais, a parede central e o núcleo de pé, ainda sem lajes. Nas faces interiores veem-se as saliências de apoio.",
    "foco": [
@@ -260,13 +262,14 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara. As faces interiores com os apoios têm de ficar visíveis: é a informação do capítulo."
-   }
+   },
+   "indice": "Paredes."
   },
   {
    "id": "lajes",
    "ordem": 5,
-   "titulo": "As lajes entram piso a piso.",
-   "texto": "Lajes alveolares pré-fabricadas, sem pilares dentro das casas. Uma camada de betão feita em obra liga cada piso.",
+   "titulo": "Uma estrutura feita para durar.",
+   "texto": "Sem pilares dentro das casas.",
    "nota": "",
    "alt": "Estrutura completa em betão, com as lajes dos quatro pisos e a da cobertura, ainda sem fachada.",
    "foco": [
@@ -288,7 +291,7 @@
     {
      "rotulo": "Camada de betão",
      "material": "Betão feito em obra",
-     "detalhe": "Enche as juntas entre as lajes.",
+     "detalhe": "Liga cada piso e enche as juntas entre as lajes.",
      "no3d": "superfície do piso 3 em acabamento",
      "p3d": [
       4.0,
@@ -334,39 +337,55 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara. Ritmo regular: cinco vezes o mesmo gesto."
-   }
+   },
+   "indice": "Lajes."
   },
   {
    "id": "fachada",
    "ordem": 6,
-   "titulo": "A fachada fecha-se a branco.",
-   "texto": "Paredes da frente e de trás em Baupanel: núcleo isolante e malha de aço, com betão aplicado em obra dos dois lados. Acabamento branco mate.",
+   "titulo": "A cor é a que Pombal escolher.",
+   "texto": "A parede isola do frio e do calor e aceita qualquer cor.",
    "nota": "",
-   "alt": "Edifício com as paredes da frente brancas e as portas de sacada montadas, ainda sem postes nem rede.",
+   "alt": "Edifício com as paredes da frente pintadas de branco e as portas de sacada montadas, ainda sem postes nem rede.",
    "foco": [
     0.48,
     0.55
    ],
    "pontos": [
     {
+     "rotulo": "Branco",
+     "material": "Tinta acrílica mate",
+     "detalhe": "A cor desta apresentação.",
+     "no3d": "imagem do capítulo",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Ocre",
+     "material": "Tinta acrílica mate",
+     "detalhe": "Exemplo. A cor escolhe-se com a Câmara.",
+     "no3d": "fachada-ocre",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "fachada-ocre"
+    },
+    {
+     "rotulo": "Terracota",
+     "material": "Tinta acrílica mate, RAL 8024",
+     "detalhe": "Exemplo. A cor escolhe-se com a Câmara.",
+     "no3d": "fachada-terracota",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "fachada-terracota"
+    },
+    {
      "rotulo": "Parede Baupanel",
      "material": "Núcleo isolante, malha de aço e betão",
-     "detalhe": "Isola e fecha a casa na mesma parede.",
+     "detalhe": "O betão aplica-se em obra dos dois lados. Isola e fecha a casa na mesma parede.",
      "no3d": "fachada-frente-p2",
      "p3d": [
       -5.6,
       8.0,
-      7.645
-     ]
-    },
-    {
-     "rotulo": "Acabamento",
-     "material": "Tinta acrílica branca mate",
-     "detalhe": "Parede recuada, atrás da varanda.",
-     "no3d": "fachada-frente-p1",
-     "p3d": [
-      -5.6,
-      4.9,
       7.645
      ]
     },
@@ -419,13 +438,15 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara, ligeiramente mais perto da fachada da frente."
-   }
+   },
+   "pontos_nome": "Cores e materiais",
+   "indice": "Fachada e cor."
   },
   {
    "id": "varandas",
    "ordem": 7,
    "titulo": "Cada casa tem a sua varanda.",
-   "texto": "Postes contínuos e rede em alumínio natural. A laje da varanda está separada da laje da casa por isolamento.",
+   "texto": "Ar livre em todas as casas, em alumínio natural, sem pintura para refazer.",
    "nota": "",
    "alt": "Edifício com os postes e as bandas de rede em alumínio à frente das varandas.",
    "foco": [
@@ -499,13 +520,14 @@
     ],
     "lente_mm": 32,
     "intencao": "Mesma câmara, com uma rotação curta no fim."
-   }
+   },
+   "indice": "Varandas."
   },
   {
    "id": "cobertura",
    "ordem": 8,
-   "titulo": "A cobertura encaminha a água.",
-   "texto": "Duas águas de pendente suave, com caleiras à frente e atrás. A rede da fachada sobe e remata a cobertura.",
+   "titulo": "Energia do sol para todas as casas.",
+   "texto": "Painéis partilhados, para baixar a conta de quem lá mora.",
    "nota": "Fotovoltaico indicativo.",
    "alt": "Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.",
    "foco": [
@@ -590,13 +612,14 @@
     ],
     "lente_mm": 35,
     "intencao": "De cima, três quartos. Ver a pendente, a caleira da frente e a rede como limite da cobertura."
-   }
+   },
+   "indice": "Cobertura."
   },
   {
    "id": "corte",
    "ordem": 9,
-   "titulo": "Por dentro, camada a camada.",
-   "texto": "Teto a 2,70 m do chão. Entre a laje da casa e a laje da varanda há isolamento: as duas não se tocam.",
+   "titulo": "Conforto que não se vê.",
+   "texto": "Isolamento, lã de rocha e tetos a 2,70 m.",
    "nota": "Composição a confirmar com as especialidades.",
    "alt": "Corte vertical por um quarto e pela varanda, com a laje, o teto falso, a parede da fachada e o isolamento à vista.",
    "foco": [
@@ -662,7 +685,7 @@
     {
      "rotulo": "Separação",
      "material": "Isolamento contínuo",
-     "detalhe": "Entre a laje interior e a da varanda.",
+     "detalhe": "Entre a laje da casa e a da varanda: as duas não se tocam.",
      "no3d": "junta z 7,40 a 7,60 na cota da laje",
      "p3d": [
       7.35,
@@ -703,13 +726,14 @@
     ],
     "lente_mm": 40,
     "intencao": "Quase de frente para o plano de corte, como um desenho de arquitetura, com pouca perspetiva."
-   }
+   },
+   "indice": "Camadas e isolamento."
   },
   {
    "id": "plantas",
    "ordem": 10,
-   "titulo": "Quatro casas por piso.",
-   "texto": "Pisos 1 a 3: dois T1 e dois T2. Piso 0: três T1 e um T2. Dezasseis casas, nove T1 e sete T2.",
+   "titulo": "Um bloco, dezasseis casas. Repete-se em linha.",
+   "texto": "T1 e T2, para jovens, casais, famílias e seniores.",
    "nota": "",
    "alt": "Dois pisos abertos por cima, lado a lado, com quatro casas cada um, coloridas por tipologia.",
    "foco": [
@@ -720,7 +744,7 @@
    "pontos": [
     {
      "rotulo": "T1",
-     "material": "Um quarto",
+     "material": "Um quarto. São nove",
      "detalhe": "Cerca de 66 m² brutos, com varanda.",
      "no3d": "fração T1-frente, piso 1",
      "p3d": [
@@ -731,7 +755,7 @@
     },
     {
      "rotulo": "T2",
-     "material": "Dois quartos",
+     "material": "Dois quartos. São sete",
      "detalhe": "Cerca de 87 m² brutos, com varanda.",
      "no3d": "fração T2-frente, piso 1",
      "p3d": [
@@ -798,7 +822,8 @@
     ],
     "lente_mm": 38,
     "intencao": "Quase de cima, com um pouco de perspetiva para se perceberem as paredes. A frente do edifício fica em baixo."
-   }
+   },
+   "indice": "Casas por piso."
   },
   {
    "id": "folhas",
@@ -814,8 +839,8 @@
   {
    "id": "sala",
    "ordem": 12,
-   "titulo": "Da obra à sala pronta.",
-   "texto": "O teto falso fecha por baixo da laje. No chão entra o grés. Paredes e teto acabam em branco mate lavável.",
+   "titulo": "Uma casa onde apetece viver.",
+   "texto": "Luz natural e materiais que se lavam e se repõem depressa.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
    "alt": "Sala pronta, com chão de grés claro, paredes e teto brancos, mesa, sofá e uma porta de sacada ao fundo.",
    "pontos": [
@@ -922,13 +947,14 @@
     ],
     "lente_mm": 22,
     "intencao": "Altura dos olhos, do corredor para a porta de sacada. A sala fica entre o septo da cozinha (x 0,50) e a divisória do quarto (x 3,50). Câmara fixa: só a sala muda."
-   }
+   },
+   "indice": "Sala."
   },
   {
    "id": "cozinha",
    "ordem": 13,
-   "titulo": "A cozinha fica montada.",
-   "texto": "Móveis brancos lisos, bancada cor cimento, cerâmico branco e placa de indução. Sem gás em todo o edifício.",
+   "titulo": "A cozinha já vem com a casa.",
+   "texto": "Móveis, bancada e placa incluídos. Sem gás no edifício.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
    "alt": "Cozinha em linha com móveis brancos, bancada cor cimento, placa de indução e porta de sacada ao fundo.",
    "pontos": [
@@ -1014,7 +1040,8 @@
     ],
     "lente_mm": 22,
     "intencao": "Ao longo da linha da cozinha, com a porta de sacada (x -0,25) ao fundo. A zona tem 1,80 m entre a parede central e o septo."
-   }
+   },
+   "indice": "Cozinha."
   },
   {
    "id": "quarto",
@@ -1074,13 +1101,14 @@
     ],
     "lente_mm": 22,
     "intencao": "Do lado da porta para a varanda, com a cabeceira na empena. Só imagem final."
-   }
+   },
+   "indice": "Quarto."
   },
   {
    "id": "banho",
    "ordem": 15,
-   "titulo": "A casa de banho fica pronta.",
-   "texto": "Cerâmico branco no duche e tinta branca lavável nas outras paredes. A base de duche fica ao nível do chão, sem degrau.",
+   "titulo": "Duche sem degrau.",
+   "texto": "Serve a família hoje e os avós amanhã.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
    "alt": "Casa de banho com paredes pintadas de branco, lavatório suspenso, sanita e duche em cerâmico branco ao fundo.",
    "pontos": [
@@ -1177,13 +1205,14 @@
     ],
     "lente_mm": 24,
     "intencao": "De frente para o fundo, com a parede z 2,50 retirada só para a câmara. Lavatório à direita, sanita ao fundo, nicho do duche à esquerda."
-   }
+   },
+   "indice": "Casa de banho."
   },
   {
    "id": "materiais-exterior",
    "ordem": 16,
-   "titulo": "Cinco materiais por fora.",
-   "texto": "Betão pré-fabricado, parede branca, alumínio natural, vidro duplo e chão antiderrapante.",
+   "titulo": "Pouca manutenção, durante muitos anos.",
+   "texto": "Betão pré-fabricado, alumínio natural, vidro duplo e a cor que Pombal escolher.",
    "nota": "",
    "alt": "Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e chão da varanda.",
    "foco": [
@@ -1205,8 +1234,8 @@
     },
     {
      "rotulo": "Fachada",
-     "material": "Tinta acrílica branca mate",
-     "detalhe": "Sobre a parede Baupanel.",
+     "material": "Tinta acrílica mate, na cor escolhida",
+     "detalhe": "Sobre a parede Baupanel. Na imagem, branco.",
      "no3d": "imagem próxima: parede branca recuada",
      "p3d": [
       -5.6,
@@ -1270,13 +1299,14 @@
     "curto": "PDF",
     "href": "acabamentos/PoliLiving-acabamentos.pdf",
     "descarregar": true
-   }
+   },
+   "indice": "Materiais do exterior."
   },
   {
    "id": "materiais-interior",
    "ordem": 17,
-   "titulo": "A mesma paleta em todas as casas.",
-   "texto": "Poucos materiais, claros, laváveis e fáceis de repor. São iguais nas dezasseis casas.",
+   "titulo": "Sai um inquilino, entra outro.",
+   "texto": "Limpa-se, repõe-se e entrega-se.",
    "nota": "Acabamentos de referência.",
    "alt": "Amostras pousadas lado a lado: grés claro, cerâmico branco, bancada cor cimento, porta branca com puxador e rodapé, parede branca e torneira cromada.",
    "pontos": [
@@ -1337,13 +1367,14 @@
     "curto": "PDF",
     "href": "acabamentos/PoliLiving-acabamentos.pdf",
     "descarregar": true
-   }
+   },
+   "indice": "Materiais do interior."
   },
   {
    "id": "plataforma",
    "ordem": 18,
-   "titulo": "Plataforma incluída.",
-   "texto": "Uma só página para gerir as dezasseis casas, com assistente local e sensores por cabo de rede RJ45, simples de trocar.",
+   "titulo": "A Câmara sabe sempre como está o edifício.",
+   "texto": "Avisa cedo e diz o que fazer. Incluída no preço.",
    "nota": "Simulação com dados fictícios.",
    "alt": "Ecrã da plataforma: a lista das casas por piso, com o estado de cada uma, e o modelo do edifício ao lado.",
    "foco": [
@@ -1355,7 +1386,7 @@
     {
      "rotulo": "Estado",
      "material": "Dezasseis casas, piso a piso",
-     "detalhe": "Vê-se logo qual precisa de atenção.",
+     "detalhe": "Vê-se logo qual precisa de atenção. Sensores por cabo de rede RJ45, simples de trocar.",
      "no3d": "ecrã do edifício",
      "p3d": null,
      "sem_marca": true
@@ -1427,7 +1458,8 @@
    "ligacao": {
     "texto": "Abrir a plataforma",
     "href": "../plataforma.html?perfil=administrador#edificio"
-   }
+   },
+   "indice": "Plataforma."
   },
   {
    "id": "parceiros",
@@ -1485,7 +1517,8 @@
     "fachada": "Fachada",
     "interiores": "Interiores",
     "entrega": "Entrega"
-   }
+   },
+   "indice": "Prazo."
   },
   {
    "id": "preco",
@@ -1561,7 +1594,8 @@
      "valor": "170 500 €",
      "legenda": "por T2. São 7."
     }
-   ]
+   ],
+   "indice": "O preço."
   }
  ]
 }
