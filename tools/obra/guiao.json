@@ -58,8 +58,8 @@
   {
    "id": "terreno",
    "ordem": 2,
-   "titulo": "Começa com pouca escavação.",
-   "texto": "Menos terra a mexer, menos tempo e menos surpresas no custo.",
+   "titulo": "Começa com fundações superficiais.",
+   "texto": "Mais simples de construir, com menos tempo e menos surpresas no custo.",
    "nota": "Sequência de montagem ilustrativa.",
    "alt": "Terreno nivelado, com as faixas de betão das fundações a desenhar a planta do edifício.",
    "foco": [
@@ -1521,11 +1521,138 @@
    "indice": "Prazo."
   },
   {
-   "id": "preco",
+   "id": "bairro",
    "ordem": 21,
+   "titulo": "Do bloco ao bairro.",
+   "texto": "O mesmo bloco repete-se lado a lado e em fileiras, à medida do terreno e da procura.",
+   "nota": "Implantação indicativa.",
+   "alt": "Três fileiras de blocos encostados, ao anoitecer, vistas de cima, com ruas, jardins e as luzes das casas acesas.",
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "pontos": [
+    {
+     "rotulo": "Lado a lado",
+     "material": "Blocos encostados, em grupos",
+     "detalhe": "As paredes laterais não têm janelas. Cabem mais casas na mesma rua, com jardim entre grupos.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Por fases",
+     "material": "Cada bloco funciona sozinho",
+     "detalhe": "Entrega-se um e arrenda-se, enquanto se constrói o seguinte.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Um só projeto",
+     "material": "As mesmas peças em todos",
+     "detalhe": "Muda o número de blocos e a cor das paredes. A Câmara escolhe.",
+     "no3d": "fileira da frente",
+     "p3d": null,
+     "sem_marca": true
+    }
+   ],
+   "imagem": "Três fileiras de blocos ao anoitecer, vistas de cima, com ruas, jardins e casas acesas.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.2,
+     "acao": "O bloco da capa, visto da rua."
+    },
+    {
+     "de": 0.2,
+     "ate": 1,
+     "acao": "A câmara recua e sobe: aparece a fileira, depois a segunda e a terceira, e as luzes acendem-se."
+    }
+   ],
+   "duracao_s": 10,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 32,
+    "intencao": "Da rua até à vista de conjunto."
+   },
+   "indice": "Vários blocos."
+  },
+  {
+   "id": "terreno-2",
+   "ordem": 22,
+   "titulo": "32 casas no terreno 2.",
+   "texto": "Terreno 2 (Rua Quinta dos Pereiras): dois blocos lado a lado, com entrada pela rua que já existe.",
+   "nota": "Estudo preliminar, sobre o mapa público do Município. A confirmar: topografia, linhas elétricas, condições da cedência e altura face à envolvente. Fotografia aérea: Direção-Geral do Território.",
+   "alt": "Dois blocos encostados no terreno 2, ao anoitecer, com a rua em frente e a cidade de Pombal ao fundo.",
+   "foco": [
+    0.55,
+    0.62
+   ],
+   "pontos": [
+    {
+     "rotulo": "Implantação",
+     "material": "Dois blocos, num terreno de 2 158 m²",
+     "detalhe": "Quatro pisos, dentro do máximo do PDM. A zona verde cedida, ao lado, fica livre.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "terreno-2-planta"
+    },
+    {
+     "rotulo": "Casas",
+     "material": "18 T1 e 14 T2",
+     "detalhe": "Dois blocos iguais, com dezasseis casas cada um.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true
+    },
+    {
+     "rotulo": "Estacionamento",
+     "material": "47 lugares",
+     "detalhe": "Os que o PDM pede para estas casas: 30 dentro do terreno e 17 à face da rua.",
+     "no3d": "planta de implantação",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "terreno-2-planta"
+    }
+   ],
+   "imagem": "O terreno 2 visto do ar ao anoitecer, com os dois blocos no sítio e a cidade de Pombal ao fundo.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 0.15,
+     "acao": "O mapa: a fotografia aérea, com o limite do terreno a branco."
+    },
+    {
+     "de": 0.15,
+     "ate": 0.4,
+     "acao": "Os dois blocos nascem no terreno."
+    },
+    {
+     "de": 0.4,
+     "ate": 1,
+     "acao": "A câmara desce até à rua enquanto anoitece."
+    }
+   ],
+   "duracao_s": 9,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 31,
+    "intencao": "De cima, a pique, até à vista de rua."
+   },
+   "nota_fixa": true,
+   "pontos_nome": "O estudo",
+   "indice": "Terreno 2."
+  },
+  {
+   "id": "preco",
+   "ordem": 23,
    "titulo": "Chave na mão.",
-   "texto": "Chave na mão: projeto, obra e plataforma.",
-   "nota": "Preço de venda, para terrenos com escavação reduzida e fundações superficiais. Outras condições são avaliadas caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "texto": "Para o terreno 2 (Rua Quinta dos Pereiras): projeto, obra e plataforma.",
+   "nota": "Preço de venda para o terreno 2, com fundações superficiais. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
