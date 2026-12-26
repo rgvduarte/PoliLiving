@@ -390,6 +390,7 @@ def main():
     p.add_argument('--quando', type=float, default=1.0)
     p.add_argument('--imagens', default='0-%d' % (N - 1))
     p.add_argument('--passo', type=int, default=1)
+    p.add_argument('--lista', help='índices de imagens separados por vírgula; substitui --imagens e --passo')
     p.add_argument('--res', default='1920x1080')
     p.add_argument('--amostras', type=int, default=48)
     p.add_argument('--fios', type=int, default=4)
@@ -404,8 +405,12 @@ def main():
         fila = [(a.quando, DUR + 1 if a.quando >= 1 else a.quando * DUR, a.saida)]
     else:
         os.makedirs(a.saida, exist_ok=True)
-        i0, i1 = map(int, a.imagens.split('-'))
-        fila = [(ritmo(i), i / IPS, os.path.join(a.saida, 'b%04d.png' % i)) for i in range(i0, i1 + 1, a.passo)]
+        if a.lista:
+            indices = [int(x) for x in a.lista.split(',')]
+        else:
+            i0, i1 = map(int, a.imagens.split('-'))
+            indices = range(i0, i1 + 1, a.passo)
+        fila = [(ritmo(i), i / IPS, os.path.join(a.saida, 'b%04d.png' % i)) for i in indices]
     for u, t, f in fila:
         if a.que == 'filme' and os.path.exists(f):
             continue

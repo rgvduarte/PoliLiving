@@ -1686,9 +1686,9 @@
   {
    "id": "terreno-2-sitio",
    "ordem": 23,
-   "titulo": "O terreno da Rua Quinta dos Pereiras.",
-   "texto": "2 158 m² numa rua que já existe, entre moradias, com uma zona verde ao lado.",
-   "nota": "Estudo preliminar, sobre o mapa público do Município.",
+   "titulo": "Um terreno pronto para 32 casas.",
+   "texto": "Rua Quinta dos Pereiras: 2 158 m² numa rua que já existe, entre moradias e com uma zona verde ao lado.",
+   "nota": "Estudo preliminar sobre o mapa público do Município.",
    "alt": "Planta de localização, só a traço: a Rua Quinta dos Pereiras, as casas à volta em cinzento claro, o limite do terreno a laranja, os dois blocos a preto e a zona verde tramada ao lado.",
    "foco": [
     0.5,
@@ -1698,8 +1698,8 @@
    "pontos": [
     {
      "rotulo": "Rua",
-     "material": "Rua Quinta dos Pereiras",
-     "detalhe": "Entrada pela rua que já existe, sem abrir arruamentos novos.",
+     "material": "Já existe",
+     "detalhe": "A obra começa no terreno, não na infraestrutura: sem abrir arruamentos novos.",
      "no3d": "planta do sítio",
      "p3d": null,
      "sem_marca": true
@@ -1737,9 +1737,9 @@
   {
    "id": "terreno-2-implantacao",
    "ordem": 24,
-   "titulo": "Dois blocos lado a lado.",
-   "texto": "Os dois blocos encostam pela empena, de frente para a rua. A zona verde fica livre.",
-   "nota": "Estudo preliminar. A confirmar: topografia, linhas elétricas e altura face à envolvente.",
+   "titulo": "Dois blocos de frente para a rua. 47 lugares.",
+   "texto": "Encostados pela empena, com quatro pisos dentro do PDM. O estacionamento que o PDM pede cabe no terreno e à face da rua.",
+   "nota": "Estudo preliminar. Topografia, linhas elétricas e altura face à envolvente confirmam-se no projeto. O estacionamento fecha-se com a Câmara.",
    "alt": "Planta de implantação do terreno da Rua Quinta dos Pereiras: dois blocos encostados, a entrada de carros, o estacionamento, a zona verde e as linhas elétricas.",
    "foco": [
     0.5,
@@ -1764,6 +1764,15 @@
      "sem_marca": true
     },
     {
+     "rotulo": "Lugares",
+     "material": "47: 30 dentro do terreno e 17 à face da rua",
+     "detalhe": "1 lugar por T1, 1,5 por T2 e mais 20% públicos: para 18 T1 e 14 T2 dá 47.",
+     "no3d": "planta do estacionamento; regra e contas: PDM (Aviso 310/2024, quadro do estacionamento)",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "terreno-2-lugares"
+    },
+    {
      "rotulo": "Zona verde",
      "material": "Fica livre",
      "detalhe": "Os blocos e o estacionamento ocupam só o terreno.",
@@ -1774,7 +1783,7 @@
     {
      "rotulo": "Linhas elétricas",
      "material": "Média e alta tensão passam sobre o terreno",
-     "detalhe": "A de alta tensão corta o canto norte. A confirmar com a empresa da rede, no projeto.",
+     "detalhe": "A de alta tensão corta o canto norte. Confirma-se com a empresa da rede, no projeto.",
      "no3d": "planta de implantação e camadas do mapa do Município",
      "p3d": null,
      "sem_marca": true
@@ -1791,72 +1800,13 @@
    },
    "nota_fixa": true,
    "pontos_nome": "A implantação",
-   "indice": "Implantação."
-  },
-  {
-   "id": "terreno-2-lugares",
-   "ordem": 25,
-   "titulo": "47 lugares.",
-   "texto": "Os que o PDM pede para 32 casas: 30 dentro do terreno e 17 à face da rua.",
-   "nota": "Estudo preliminar. A solução de estacionamento fecha-se com a Câmara, no projeto.",
-   "alt": "Planta do terreno da Rua Quinta dos Pereiras com os 47 lugares de estacionamento em destaque: 30 dentro do terreno e 17 à face da rua.",
-   "foco": [
-    0.5,
-    0.5
-   ],
-   "inteira": true,
-   "pontos": [
-    {
-     "rotulo": "Regra",
-     "material": "1 lugar por T1, 1,5 por T2 e mais 20% públicos",
-     "detalhe": "Para 18 T1 e 14 T2 dá 47 lugares.",
-     "no3d": "planta do estacionamento",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Dentro do terreno",
-     "material": "30 lugares",
-     "detalhe": "Em fila ao lado dos blocos, pela entrada de carros.",
-     "no3d": "planta do estacionamento",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Na rua",
-     "material": "17 lugares",
-     "detalhe": "À face da Rua Quinta dos Pereiras, em frente aos blocos.",
-     "no3d": "planta do estacionamento",
-     "p3d": null,
-     "sem_marca": true
-    },
-    {
-     "rotulo": "Passeio",
-     "material": "Em frente aos blocos, ao longo da rua",
-     "detalhe": "As pessoas entram pelo passeio; os carros pela entrada própria.",
-     "no3d": "planta do estacionamento",
-     "p3d": null,
-     "sem_marca": true
-    }
-   ],
-   "imagem": "A planta de implantação com os lugares de estacionamento em destaque: a fila dentro do terreno e a fila à face da rua.",
-   "movimento": [],
-   "duracao_s": 0,
-   "camara": {
-    "posicao": null,
-    "alvo": null,
-    "lente_mm": null,
-    "intencao": "Planta, de cima."
-   },
-   "nota_fixa": true,
-   "pontos_nome": "O estacionamento",
-   "indice": "Estacionamento."
+   "indice": "Implantação e lugares."
   },
   {
    "id": "terreno-2",
-   "ordem": 26,
-   "titulo": "32 casas na Rua Quinta dos Pereiras.",
-   "texto": "Dois blocos iguais, 18 T1 e 14 T2, vistos do ar ao anoitecer.",
+   "ordem": 25,
+   "titulo": "As primeiras 16 casas em 6 a 8 meses de obra.",
+   "texto": "Dois blocos iguais, 18 T1 e 14 T2. Entrega-se o primeiro e arrenda-se, enquanto se constrói o segundo.",
    "nota": "Estudo preliminar, sobre o mapa público do Município. Fotografia aérea: Direção-Geral do Território.",
    "alt": "Dois blocos encostados no terreno da Rua Quinta dos Pereiras, ao anoitecer, com a rua em frente e a cidade de Pombal ao fundo.",
    "foco": [
@@ -1875,7 +1825,7 @@
     {
      "rotulo": "Por fases",
      "material": "Um bloco de cada vez",
-     "detalhe": "Entrega-se o primeiro e arrenda-se, enquanto se constrói o segundo.",
+     "detalhe": "O primeiro entrega-se e arrenda-se enquanto o segundo se constrói.",
      "no3d": "vista aérea",
      "p3d": null,
      "sem_marca": true
@@ -1883,7 +1833,7 @@
     {
      "rotulo": "Prazo",
      "material": "6 a 8 meses de obra por bloco",
-     "detalhe": "Só o tempo de obra, por bloco.",
+     "detalhe": "Só o tempo de obra. As peças fazem-se em fábrica enquanto o terreno se prepara.",
      "no3d": "vista aérea",
      "p3d": null,
      "sem_marca": true
@@ -1936,11 +1886,11 @@
      "descarregar": true
     }
    ],
-   "indice": "32 casas."
+   "indice": "32 casas por fases."
   },
   {
    "id": "preco",
-   "ordem": 27,
+   "ordem": 26,
    "titulo": "Chave na mão.",
    "texto": "Para o terreno da Rua Quinta dos Pereiras.",
    "nota": "Preço de venda chave na mão, para o terreno da Rua Quinta dos Pereiras e com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
@@ -2001,15 +1951,19 @@
    "pontos_nome": "O que está incluído",
    "valores": [
     {
-     "valor": "2 350 000 €",
+     "valor": "2 389 600 €",
      "legenda": "por edifício, com dezasseis casas."
     },
     {
-     "valor": "128 500 €",
+     "valor": "149 350 €",
+     "legenda": "por casa, em média."
+    },
+    {
+     "valor": "140 317 €",
      "legenda": "por T1, nove em cada edifício."
     },
     {
-     "valor": "170 500 €",
+     "valor": "160 964 €",
      "legenda": "por T2, sete em cada edifício."
     }
    ],

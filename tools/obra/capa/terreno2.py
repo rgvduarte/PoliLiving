@@ -14,8 +14,9 @@ import capa as K
 import bairro as BR
 
 DADOS = os.path.join(AQUI, '../../../terreno2')
-IPS, DUR = 24, 9.0
+IPS, DUR = 24, 12.0                                       # 12 s: os blocos veem-se de dia e depois de noite (pedido do cliente de 26 dez 2026)
 N = round(IPS * DUR)
+SOL = 1.6                                                # força do sol de dia (a exposição é a do crepúsculo)
 FIO = 0.14                                               # meia largura do fio que marca o limite, em m
 # instante, alvo (E, N, altura), distância, azimute da câmara visto do alvo (graus, 180 = a sul), elevação, lente
 CHAVES = [(0.0, (4.0, -2.0, 0.0), 430.0, 180.0, 89.5, 36.0),
@@ -426,9 +427,24 @@ def cena(res, amostras, fios, limiar=0.02):
     lp = no.no('ShaderNodeLightPath').outputs['Is Camera Ray']
     dia = no.no('ShaderNodeValue')
     dia.name = 'dia'
-    g1 = no.no('ShaderNodeBackground', {0: no.no('ShaderNodeMix', {0: 1.0, 6: cor, 7: (*tuple(float(q) * 1.5 for q in K.CEU_LUZ), 1.0)}, data_type='RGBA', blend_type='MULTIPLY').outputs[2], 1: dia.outputs[0]})
-    g2 = no.no('ShaderNodeBackground', {0: no.no('ShaderNodeMix', {0: 1.0, 6: cor, 7: (*tuple(float(q) for q in K.FUNDO), 1.0)}, data_type='RGBA', blend_type='MULTIPLY').outputs[2], 1: 1.0})
+    # de dia o céu é claro e neutro; ao anoitecer passa ao clarão da capa (nó 'noite', animado em mover)
+    noite_w = no.no('ShaderNodeValue')
+    noite_w.name = 'noite'
+    noite_w.outputs[0].default_value = 1.0
+    # de dia: o mesmo céu, quase sem cor e um pouco mais claro, para a luz ficar na mesma ordem de grandeza
+    cor_luz = no.no('ShaderNodeMix', {0: noite_w.outputs[0], 6: no.no('ShaderNodeHueSaturation', {'Color': cor, 'Saturation': 0.25, 'Value': 1.4}).outputs[0], 7: cor}, data_type='RGBA').outputs[2]
+    cor_vista = no.no('ShaderNodeMix', {0: noite_w.outputs[0], 6: no.no('ShaderNodeHueSaturation', {'Color': cor, 'Saturation': 0.35, 'Value': 2.0}).outputs[0], 7: cor}, data_type='RGBA').outputs[2]
+    g1 = no.no('ShaderNodeBackground', {0: no.no('ShaderNodeMix', {0: 1.0, 6: cor_luz, 7: (*tuple(float(q) * 1.5 for q in K.CEU_LUZ), 1.0)}, data_type='RGBA', blend_type='MULTIPLY').outputs[2], 1: dia.outputs[0]})
+    g2 = no.no('ShaderNodeBackground', {0: no.no('ShaderNodeMix', {0: 1.0, 6: cor_vista, 7: (*tuple(float(q) for q in K.FUNDO), 1.0)}, data_type='RGBA', blend_type='MULTIPLY').outputs[2], 1: 1.0})
     w.links.new(no.no('ShaderNodeMixShader', {0: lp, 1: g1.outputs[0], 2: g2.outputs[0]}).outputs[0], next(q for q in w.nodes if q.type == 'OUTPUT_WORLD').inputs[0])
+    # sol de tarde, de sudoeste, que se apaga com a noite
+    from mathutils import Vector
+    l = bpy.data.lights.new('sol-dia', 'SUN')
+    l.energy, l.color, l.angle = SOL, (1.0, 0.94, 0.86), math.radians(0.7)
+    sol = bpy.data.objects.new('sol-dia', l)
+    s.collection.objects.link(sol)
+    az, el = math.radians(-45.0), math.radians(38.0)
+    sol.rotation_euler = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el))).to_track_quat('Z', 'Y').to_euler()
     o = B.camara((0, 0, 0), (0, 1, 0), 35, vertical=False)
     o.data.dof.use_dof = False
     o.data.clip_end = 6000
@@ -445,10 +461,16 @@ def mover(B, bpy, o, u, t):
     for m in bpy.data.materials:
         if m.use_nodes and 'agora' in m.node_tree.nodes:
             m.node_tree.nodes['agora'].outputs[0].default_value = t
+    noite = suave((u - 0.50) / 0.38)                      # dia até meio do filme, noite fechada no fim
     n = bpy.data.materials['t2-limite'].node_tree.nodes['fio']
-    n.inputs[1].default_value = 5.0 + (0.9 - 5.0) * suave((u - 0.25) / 0.6)   # forte no mapa, discreto ao pé
-    noite = suave((u - 0.12) / 0.62)
-    bpy.context.scene.world.node_tree.nodes['dia'].outputs[0].default_value = 3.4 + (1.0 - 3.4) * noite
+    # forte no mapa, discreto ao pé; de noite esbate-se para não parecer uma luz (pedido do cliente de 26 dez 2026)
+    n.inputs[1].default_value = (5.0 + (0.7 - 5.0) * suave((u - 0.25) / 0.6)) * (1.0 - 0.8 * noite)
+    bpy.context.scene.world.node_tree.nodes['dia'].outputs[0].default_value = 2.4 + (0.75 - 2.4) * noite
+    bpy.context.scene.world.node_tree.nodes['noite'].outputs[0].default_value = noite
+    sol = bpy.data.objects['sol-dia']
+    sol.data.energy = SOL * (1 - noite) ** 1.5
+    sol.hide_render = noite >= 0.999
+    bpy.context.scene.view_settings.exposure = 0.85 + (1.6 - 0.85) * noite
     for m in bpy.data.materials:
         if m.use_nodes and 'noite' in m.node_tree.nodes:
             q = m.node_tree.nodes['noite']
@@ -472,6 +494,7 @@ def main():
     p.add_argument('--quando', type=float, default=1.0)
     p.add_argument('--imagens', default='0-%d' % (N - 1))
     p.add_argument('--passo', type=int, default=1)
+    p.add_argument('--lista', help='índices de imagens separados por vírgula; substitui --imagens e --passo')
     p.add_argument('--res', default='1920x1080')
     p.add_argument('--amostras', type=int, default=32)
     p.add_argument('--fios', type=int, default=4)
@@ -487,8 +510,12 @@ def main():
         fila = [(ritmo(i), DUR + 1 if a.quando >= 1 else i / IPS, a.saida)]
     else:
         os.makedirs(a.saida, exist_ok=True)
-        i0, i1 = map(int, a.imagens.split('-'))
-        fila = [(ritmo(i), i / IPS, os.path.join(a.saida, 'b%04d.png' % i)) for i in range(i0, i1 + 1, a.passo)]
+        if a.lista:
+            indices = [int(x) for x in a.lista.split(',')]
+        else:
+            i0, i1 = map(int, a.imagens.split('-'))
+            indices = range(i0, i1 + 1, a.passo)
+        fila = [(ritmo(i), i / IPS, os.path.join(a.saida, 'b%04d.png' % i)) for i in indices]
     for u, t, f in fila:
         if a.que == 'filme' and os.path.exists(f):
             continue
