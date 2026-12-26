@@ -1,0 +1,10 @@
+p='prepara.py'; s=open(p).read()
+def t(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+t("from parque import *\no=monta(-12.0,7.5,35.5); b,ub,wb,c,atras=estudo(-12.0,7.5,35.5); A=ang-12.0","from lugares47 import *\nLUG=(-12.5,7.5,35.0); o=conta(*LUG); b,ub,wb,c,atras=estudo(*LUG); A=ang+LUG[0]\no['tras'],o['frente']=o['L']['nascente']+o['L']['norte']+o['L']['sul'],o['L']['rua']; print({k:len(v) for k,v in o['L'].items()})")
+t("faixa(ex+wE*5+uE*.4,uE,wE,57.5,5.9)","faixa(ex+wE*5+uE*.4,uE,wE,57.5,5.65)")
+t("faixa(pS-ES*6.5+w*0,ES,np.array([-ES[1],ES[0]]),math.dist(pS,ex)+5.5,4.0)","faixa(pS-ES*6.5+w*0,ES,np.array([-ES[1],ES[0]]),math.dist(pS,ex)+5.5,5.85)")
+t("u*4.6-w*-.0,u,w,math.dist(s,n)-5,2.2)","u*6.1,u,w,math.dist(s,n)-6.4,2.2)")
+t("frente_zona=Polygon([np.array(s)+u*4.4","frente_zona=Polygon([np.array(s)+u*6.1")
+t("ent.append(faixa(m-ub*1.6,ub,-wb,3.2,14))","ent.append(faixa(m-ub*1.3,ub,-wb,2.6,14))")
+open(p,'w').write(s)
