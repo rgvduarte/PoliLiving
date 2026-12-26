@@ -35,7 +35,7 @@ const guiao = ler('guiao.json').capitulos.slice().sort((a, b) => a.ordem - b.ord
 const interiores = Object.fromEntries(ler('guiao-interiores.json', { capitulos: [] }).capitulos.map(c => [c.id, c]));
 const ancoras = Object.assign({}, ler('ancoras.json', {}), ler('ancoras-montagem.json', {}), ler('ancoras-interiores.json', {}));
 /* Nomes que mudaram no guião, para caberem nas pílulas ou para se perceberem: as âncoras continuam a sair das cenas com o nome antigo */
-const CURTO = { 'Casa de banho e cozinha': 'Duche e cozinha', 'Portas, móveis e rodapé': 'Portas e móveis', 'Platibanda': 'Remate' };
+const CURTO = { 'Casa de banho e cozinha': 'Duche', 'Duche e cozinha': 'Duche', 'Portas, móveis e rodapé': 'Portas e móveis', 'Platibanda': 'Remate' };   /* o cerâmico ficou só no duche (26 dez 2026): a cozinha leva o grés do chão */
 for (const k in ancoras) if (Array.isArray(ancoras[k])) for (const p of ancoras[k]) p.rotulo = CURTO[p.rotulo] || p.rotulo;
 const avisos = [], erros = [], porAcabar = [];
 const FINAL = process.argv.includes('--final'), TRABALHO = process.env.POLI_OBRA || path.join(AQUI, '.trabalho'), VALORES = process.argv.includes('--com-valores');
@@ -126,13 +126,13 @@ const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada:
    topo, que ao lado do texto pareciam ser da página. O filme passa inteiro. "-baixa" é para ecrãs largos com pouca altura, onde a tabela toda ficava
    com a letra pequena de mais; "pontos", para os que se veem na própria imagem do capítulo. Medir outra vez se as capturas mudarem */
 const RECORTE = {
-  plataforma: [0.05, 0.03, 0.9, 0.98], 'plataforma-baixa': [0.05, 0.1, 0.9, 0.95], 'plataforma-m': [0, 0.02, 1, 0.98],   /* a cena: etiquetas à esquerda, edifício à direita */
+  'plataforma-m': [0, 0.02, 1, 0.98],   /* a cena ao alto. Ao baixo mostra-se inteira, com o céu e o chão a continuarem para lá dela (margens) */
   'plataforma-alertas': [0.243, 0.094, 0.915, 0.985], 'plataforma-alertas-m': [0, 0.235, 1, 0.845],
-  'plataforma-energia': [0.243, 0.19, 0.918, 0.99], 'plataforma-energia-m': [0, 0.335, 1, 0.815],
-  'plataforma-casa': [0.243, 0.094, 0.925, 1], 'plataforma-casa-m': [0, 0.235, 1, 0.85],
+  'plataforma-energia': [0.243, 0.575, 0.918, 0.99],      /* só a cadeia de permilagens: sem o gráfico de potência (nunca se mostram kW) */
+  'plataforma-casa': [0.243, 0.094, 0.69, 1], 'plataforma-casa-m': [0, 0.235, 1, 0.85],      /* a planta e o aviso; sem a coluna da direita (kWh) */
   'plataforma-privacidade': [0.548, 0.22, 0.929, 0.907], 'plataforma-privacidade-m': [0, 0.145, 1, 0.85],
   'materiais-exterior-m': [0, 0, 1, 1],      /* o mosaico ao alto: inteiro, com a mesma folga à volta */
-  pontos: { plataforma: { Estado: [0.05, 0.03, 0.9, 0.98] }, 'plataforma-baixa': { Estado: [0.05, 0.1, 0.9, 0.95] }, 'plataforma-m': { Estado: [0, 0.02, 1, 0.98] } }
+  pontos: { 'plataforma-m': { Estado: [0, 0.02, 1, 0.98] } }
 };
 /* Letras escritas sobre a imagem: [texto, x, y, lado]. e: começa ali, por cima do ponto; d: acaba ali; c: centrado */
 const LETRAS = {
@@ -212,18 +212,20 @@ function miuda(id, img) {
 }
 /* Uma imagem que se mostra inteira não enche o ecrã. Se as margens dela forem um fundo liso, o fundo continua para lá da imagem: guarda-se a cor
    e, quando a luz varia, a primeira e a última linha de píxeis. Um mosaico de imagens fica sobre branco */
-function margens(ficheiro) {
-  const f = path.join(MEDIA, ficheiro), N = 24;
-  const linha = (y, fim) => execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', 'crop=iw:4:0:' + y + ',scale=' + N + ':1:flags=area', '-frames:v', '1'].concat(fim));
+function margens(ficheiro, forcar) {
+  /* forcar: as margens continuam a imagem mesmo que as beiras variem (a cena da plataforma: céu em cima, chão molhado em baixo), medidas numa
+     faixa mais alta para não ficarem riscas */
+  const f = path.join(MEDIA, ficheiro), N = 24, alt = forcar ? 40 : 4;
+  const linha = (y, fim) => execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', 'crop=iw:' + alt + ':0:' + y + ',scale=' + N + ':1:flags=area', '-frames:v', '1'].concat(fim));
   const cru = ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], png = ['-f', 'image2pipe', '-c:v', 'png', '-pix_fmt', 'rgb24', '-'];
   try {
     const dif = b => Math.max(...[...Array(N - 1).keys()].map(i => Math.max(...[0, 1, 2].map(k => Math.abs(b[3 * i + k] - b[3 * i + 3 + k])))));
-    const t = linha('0', cru), b = linha('ih-4', cru);
-    if (Math.max(dif(t), dif(b)) > 9) return { fundo: '#ffffff' };
+    const t = linha('0', cru), b = linha('ih-' + alt, cru);
+    if (!forcar && Math.max(dif(t), dif(b)) > 9) return { fundo: '#ffffff' };
     const meio = k => Math.round([...Array(N).keys()].reduce((s, i) => s + t[3 * i + k] + b[3 * i + k], 0) / (2 * N));
     const cor = '#' + [0, 1, 2].map(k => meio(k).toString(16).padStart(2, '0')).join('');
     const varia = Math.max(...[t, b].map(l => Math.max(...[...l].map((v, i) => Math.abs(v - meio(i % 3))))));
-    return varia < 5 ? { fundo: cor } : { fundo: cor, margens: [linha('0', png).toString('base64'), linha('ih-4', png).toString('base64')] };
+    return varia < 5 && !forcar ? { fundo: cor } : { fundo: cor, margens: [linha('0', png).toString('base64'), linha('ih-' + alt, png).toString('base64')] };
   } catch (e) { avisos.push(ficheiro + ': margens por medir (falta o ffmpeg)'); return { fundo: '#ffffff' }; }
 }
 
@@ -328,7 +330,7 @@ const capitulos = guiao.map(c => {
   s.vida = versao(id + '-vida.mp4', id); s.vidaM = versao(id + '-vida-m.mp4', id);          // o filme em ciclo que continua por cima da imagem final
   s.imgG = versao(im + '-g.webp', im);
   if (s.imgM) s.imgMG = versao(im + '-m-g.webp', im);
-  if (s.img && c.inteira) Object.assign(s, margens(im + '.webp'));
+  if (s.img && c.inteira) Object.assign(s, margens(im + '.webp', c.id === 'plataforma'));
   if (s.imgM) s.am = +proporcao(im + '-m.webp').toFixed(4);
   if (s.imgM && c.inteira) { const f = margens(im + '-m.webp'); s.fundoM = f.fundo; if (f.margens) s.margensM = f.margens; }
   recortar(s, id);

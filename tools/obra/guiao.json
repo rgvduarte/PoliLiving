@@ -1675,8 +1675,8 @@
    "ordem": 23,
    "titulo": "O terreno da Rua Quinta dos Pereiras.",
    "texto": "2 158 m² numa rua que já existe, entre moradias, com uma zona verde ao lado.",
-   "nota": "Estudo preliminar, sobre o mapa público do Município. Fotografia aérea: Direção-Geral do Território.",
-   "alt": "Fotografia aérea da envolvente do terreno da Rua Quinta dos Pereiras, esbatida, com o limite do terreno, os dois blocos e a zona verde ao lado.",
+   "nota": "Estudo preliminar, sobre o mapa público do Município.",
+   "alt": "Planta de localização, só a traço: a Rua Quinta dos Pereiras, as casas à volta em cinzento claro, o limite do terreno a laranja, os dois blocos a preto e a zona verde tramada ao lado.",
    "foco": [
     0.5,
     0.5
@@ -1760,9 +1760,9 @@
     },
     {
      "rotulo": "Linhas elétricas",
-     "material": "Uma de média tensão passa sobre o terreno",
-     "detalhe": "A confirmar com a empresa da rede, no projeto.",
-     "no3d": "planta de implantação",
+     "material": "Média e alta tensão passam sobre o terreno",
+     "detalhe": "A de alta tensão corta o canto norte. A confirmar com a empresa da rede, no projeto.",
+     "no3d": "planta de implantação e camadas do mapa do Município",
      "p3d": null,
      "sem_marca": true
     }

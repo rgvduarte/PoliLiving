@@ -31,8 +31,10 @@ const CENAS = {
     base: 'capa-m-g.webp', w: 1620, h: 2880, T: { nome: 34, valor: 64, pormenor: 44, sup: 34, linha: 76 },
     cabecalho: { x: 140, y: 300, linhas: ['1 alerta · 1 tarefa', '14 casas sem avisos'] },
     etiquetas: [
-      { nome: 'Cobertura · fotovoltaico', valor: 'A produzir', pormenor: 'Partilha por casa, hora a hora', tipo: 'ok', x: 140, y: 650, lado: 'e', px: 900, py: 1222 },
-      { nome: 'Fração 2.1 · alerta', valor: 'Humidade alta no quarto', pormenor: '6 noites seguidas · verificar a ventilação', tipo: 'alerta', x: 140, y: 890, lado: 'e', px: 470, py: 1668 },
+      /* Ao alto os fios nunca atravessam outra etiqueta: o alerta sai pela direita do valor (saida: 'd', medido na página) para a esquerda da
+         fachada; o fotovoltaico, por baixo, sai pela esquerda para a ponta esquerda da cobertura */
+      { nome: 'Fração 2.1 · alerta', valor: 'Humidade alta no quarto', pormenor: '6 noites seguidas', tipo: 'alerta', x: 140, y: 650, lado: 'e', saida: 'd', px: 240, py: 1668 },
+      { nome: 'Cobertura · fotovoltaico', valor: 'A produzir', pormenor: 'Partilha por casa', tipo: 'ok', x: 140, y: 890, lado: 'e', px: 320, py: 1340 },
       { nome: 'Fração 3.2 · tarefa', valor: 'Filtro da ventilação a 12 %', pormenor: 'Trocar nos próximos 12 dias', tipo: 'tarefa', x: 1480, y: 1115, lado: 'd', px: 1160, py: 1400 }],
   },
 };
@@ -49,9 +51,9 @@ function etiqueta(e, i, T) {
     : e.tipo === 'tarefa' ? `<circle cx="${e.px}" cy="${e.py}" r="${11 * s}" fill="none" stroke="#fff" stroke-width="${3.5 * s}"/>`
     : `<circle cx="${e.px}" cy="${e.py}" r="${8 * s}" fill="#fff"/>`;
   const L = Math.hypot(e.px - fim, e.py - (e.y + 12 * s));
-  return `<g class="et" data-i="${i}">
+  return `<g class="et" data-i="${i}"${e.saida === 'd' ? ` data-saida="d" data-folga="${34 * s}"` : ''}>
   <text x="${e.x}" y="${e.y - 50 * s}" text-anchor="${anc}" font-size="${T.nome}" font-weight="600" letter-spacing="${T.nome * 0.144}" fill="rgba(255,255,255,.72)">${esc(e.nome.toUpperCase())}</text>
-  <text x="${e.x}" y="${e.y}" text-anchor="${anc}" font-size="${T.valor}" font-weight="600" fill="#fff">${esc(e.valor)}</text>
+  <text class="valor" x="${e.x}" y="${e.y}" text-anchor="${anc}" font-size="${T.valor}" font-weight="600" fill="#fff">${esc(e.valor)}</text>
   <text x="${e.x}" y="${e.y + T.valor}" text-anchor="${anc}" font-size="${T.pormenor}" font-weight="400" fill="rgba(255,255,255,.86)">${esc(e.pormenor)}</text>
   <line class="fio" x1="${e.px}" y1="${e.py}" x2="${fim}" y2="${e.y + 12 * s}" stroke="#fff" stroke-width="${2 * s}" stroke-dasharray="${L}" stroke-dashoffset="${L}" opacity=".9"/>
   <g class="ponto">${ponto}</g></g>`;
@@ -75,6 +77,12 @@ function pagina(nome) {
   </style><div class="cena" id="cena"><img src="data:image/webp;base64,${b64(path.join(MEDIA, c.base))}">${svg}</div>
   <script>
   const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x) };
+  /* Um fio que sai pela direita de um texto alinhado à esquerda: o fim mede-se com a letra carregada */
+  window.ajustar = () => document.querySelectorAll('.et[data-saida="d"]').forEach(g => {
+    const t = g.querySelector('text.valor'), l = g.querySelector('.fio'), x2 = parseFloat(t.getAttribute('x')) + t.getComputedTextLength() + parseFloat(g.dataset.folga);
+    const L = Math.hypot(parseFloat(l.getAttribute('x1')) - x2, parseFloat(l.getAttribute('y1')) - parseFloat(l.getAttribute('y2')));
+    l.setAttribute('x2', x2); l.setAttribute('stroke-dasharray', L); l.setAttribute('stroke-dashoffset', L);
+  });
   /* t em [0, 1]: o cabeçalho primeiro, depois cada etiqueta: o ponto, o fio a desenhar-se, o texto a subir */
   window.momento = t => {
     const cena = document.getElementById('cena'); cena.classList.remove('pronta');
@@ -93,10 +101,10 @@ function pagina(nome) {
   const { chromium } = require('playwright');
   fs.mkdirSync(TRABALHO, { recursive: true });
   const b = await chromium.launch();
-  for (const nome of Object.keys(CENAS)) {
+  for (const nome of Object.keys(CENAS).filter(n => !process.env.SO || n === process.env.SO)) {   // SO=plataforma-m: só essa cena
     const c = CENAS[nome], alto = c.h > c.w, W = alto ? 1080 : 1920, H = alto ? 1920 : 1080, html = pagina(nome);
     const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: alto ? 1 : 1.5 });
-    await p.setContent(html); await p.evaluate(() => document.fonts.ready);
+    await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.evaluate(() => window.ajustar());
     await p.evaluate(z => document.getElementById('cena').style.setProperty('--z', z), W / c.w);
     // a imagem final: tudo aceso
     await p.evaluate(() => { window.momento(1); document.getElementById('cena').classList.add('pronta') });
@@ -107,7 +115,7 @@ function pagina(nome) {
     const pasta = path.join(TRABALHO, 'cena-' + nome); fs.rmSync(pasta, { recursive: true, force: true }); fs.mkdirSync(pasta);
     await p.setViewportSize({ width: W, height: H });
     const p1 = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-    await p1.setContent(html); await p1.evaluate(() => document.fonts.ready);
+    await p1.setContent(html); await p1.evaluate(() => document.fonts.ready); await p1.evaluate(() => window.ajustar());
     await p1.evaluate(z => document.getElementById('cena').style.setProperty('--z', z), W / c.w);
     for (let i = 0; i < N; i++) {
       const t = Math.min(1, i / (N - 1) / 0.86);                     // chega a 1 a 86% do filme e fica
