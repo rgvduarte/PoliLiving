@@ -1552,7 +1552,7 @@ def ancoras():
     g = json.load(open(os.path.join(AQUI, 'guiao.json'), encoding='utf8'))
     r = {}
     for c in g['capitulos']:
-        if c['id'] in CAPITULOS and c['pontos']:
+        if c['id'] in CAPITULOS and any(p.get('p3d') for p in c['pontos']):
             q = Projecao(camara_em(c['id'], 99))
             r[c['id']] = []
             for p in c['pontos']:
@@ -1574,10 +1574,9 @@ MUDA = {
     ('lajes', 'Camada de betão'): (4.8, 3.24, 6.4),
     ('varandas', 'Postes'): (3.6, 8.4, 8.86),
     ('varandas', 'Rede'): (6.2, 7.0, 8.9),
-    ('varandas', 'Chão'): (0.6, 0.0, 8.25),
     ('cobertura', 'Camadas'): (5.4, 13.2, 6.0),
     ('cobertura', 'Caleira'): (3.0, 13.25, 8.45),
-    ('cobertura', 'Platibanda'): (-6.0, 13.6, 8.88),
+    ('cobertura', 'Remate'): (-6.0, 13.6, 8.88),
     ('cobertura', 'Fotovoltaico'): (5.2, 13.37, -2.7),
 }
 

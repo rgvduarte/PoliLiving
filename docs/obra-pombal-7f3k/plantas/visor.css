@@ -58,6 +58,9 @@
 .vp-visor[data-ampliado] .vp-pe{margin:-.5em;padding:.5em;background:var(--surface)}
 .vp-visor:is([data-pilha],[data-justo]) .vp-pe span{width:min-content}
 .vp-visor[data-justo] .vp-regua span{white-space:nowrap}
+/* Sem "Ver tudo" à vista, a nota cabe numa linha entre a régua e os botões; com os botões em pilha fica por baixo da régua, longe da palavra "Entrada" */
+.vp-visor[data-justo]:not([data-ampliado],[data-pilha]) .vp-pe span{width:max-content}
+.vp-visor[data-pilha] .vp-pe{flex-direction:column-reverse}
 .vp-regua{color:var(--ink)}
 .vp-regua i{position:relative;display:block;height:.42em;margin-top:.25em;border:1px solid var(--ink);background:var(--ink)}
 .vp-regua i::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--surface)}
@@ -73,7 +76,7 @@
 .alto :is(.vp-pe,.vp-zoom){bottom:calc(.4 * var(--mar))}
 
 /* O cartucho, à direita e de cima a baixo, como na folha impressa */
-.vp-cart{position:relative;display:none;flex:none;flex-direction:column;width:14.5em;padding:calc(1.05 * var(--mar)) calc(.55 * var(--mar)) calc(.8 * var(--mar));overflow:hidden;border-left:1px solid var(--line);background:var(--concrete-100)}
+.vp-cart{position:relative;display:none;flex:none;flex-direction:column;width:15.6em;padding:calc(1.05 * var(--mar)) calc(.55 * var(--mar)) calc(.8 * var(--mar));overflow:hidden;border-left:1px solid var(--line);background:var(--concrete-100)}
 .vp-visor[data-cart] .vp-cart{display:flex}
 .vp-numero{display:flex;align-items:baseline;gap:.5em}
 .vp-numero b{color:var(--ink);font-size:2.8em;font-weight:600;line-height:.8;letter-spacing:-.03em}
@@ -85,11 +88,14 @@
 .vp-quadro .vp-soma td{font-weight:700;border-bottom-color:var(--ink)}
 .vp-legenda{display:grid;grid-template-columns:2em 1fr;gap:.55em .8em;margin-top:1.6em;font-size:.86em;line-height:1.2}
 .vp-legenda i{display:block;height:.9em;margin-top:.12em;border:1px solid var(--ink)}
-.vp-campos{display:grid;grid-template-columns:auto 1fr;gap:.2em 1em;margin:auto 0 0;padding-top:1em;font-size:.86em;line-height:1.35}
+.vp-campos{display:grid;grid-template-columns:auto 1fr;gap:.2em .7em;margin:auto 0 0;padding-top:1em;font-size:.86em;line-height:1.35}
 .vp-campos dd{margin:0;color:var(--ink)}
 .vp-cart[data-corta~="1"] .vp-legenda,.vp-cart[data-corta~="2"] .vp-numero span,.vp-cart[data-corta~="3"] .vp-campos{display:none}
 .vp-cart[data-corta~="2"] .vp-numero{position:absolute;top:calc(1.05 * var(--mar));right:calc(.55 * var(--mar))}
 .vp-cart[data-corta~="2"] .vp-numero b{font-size:1.6em}
 .vp-cart[data-corta~="2"] .vp-quadro{margin-top:0}
+
+/* Com o cartucho à vista, nenhuma letra abaixo do que se lê a cinco metros (ver corpo() em visor.js) */
+.vp-visor[data-cart] :is(.vp-pe,.vp-quadro,.vp-legenda,.vp-campos){font-size:.97em}
 
 @media (prefers-reduced-motion:reduce){.vp-veu{transition:none}.vp-letras > g{animation:none}}

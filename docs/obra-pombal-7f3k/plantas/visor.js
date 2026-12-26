@@ -62,7 +62,7 @@
     }
 
     /* ---------- Estado ---------- */
-    var W = 0, H = 0, b = 16, M = [16, 16], bot = 44, canto = 0, pilha = false, cotado = false, folha = null, casa = null, cam = null, meta = null, inteira = null, kMax = 400, passoAnim = 0, rotulos = [], cotas = [], listaAlvos = [], medidor = document.createElement('canvas').getContext('2d'), vivo = true, larguras = {};
+    var W = 0, H = 0, b = 16, M = [16, 16], bot = 44, canto = 0, pilha = false, cotado = false, amplo = false, folha = null, casa = null, cam = null, meta = null, inteira = null, kMax = 400, passoAnim = 0, rotulos = [], cotas = [], listaAlvos = [], medidor = document.createElement('canvas').getContext('2d'), vivo = true, larguras = {};
     function ampliado() { return !!(inteira && meta && meta.k > inteira.k * 1.02); }
 
     /* ---------- Câmara: k em píxeis por metro, x e z o ponto do edifício no centro do palco ---------- */
@@ -206,6 +206,9 @@
 
     /* ---------- Letras: tamanho fixo no ecrã, e só aparecem onde cabem ---------- */
     var TAM = {div: .92, duche: .84, nota: .84, mini: .74, lado: .86, casa: 2.3, cota: .8};
+    /* Num ecrã grande, com o cartucho à vista, a planta pode estar a ser vista a cinco metros: nenhuma letra do piso inteiro desce de .97, que são 24 px em
+       1920. O que não couber assim não aparece */
+    function corpo(k) { return amplo ? Math.max(TAM[k], .97) : TAM[k]; }
     function largura(t, peso, px) {
       var c = peso + t; if (!(c in larguras)) { medidor.font = peso + ' 100px Aileron, "Helvetica Neue", Arial, sans-serif'; larguras[c] = medidor.measureText(t.replace('²', '1')).width / 100; }
       return larguras[c] * px;
@@ -252,12 +255,12 @@
       mundo.setAttribute('transform', 'matrix(' + k.toFixed(4) + ' 0 0 ' + k.toFixed(4) + ' ' + tx.toFixed(2) + ' ' + tz.toFixed(2) + ')');
       var piso = folha.casas.length, perto = piso && !casa && k > inteira.k * 1.4 && k * 2.2 > b * 4.6;
       rotulos.forEach(function (o) {
-        var r = o.r, ve, px = b * TAM[r.k], casaR = r.k === 'casa', rx = r.x, rz = r.z;
+        var r = o.r, ve, px = b * corpo(r.k), casaR = r.k === 'casa', rx = r.x, rz = r.z;
         if (casa) ve = r.casa === casa.id && !casaR;
         else if (!piso) ve = true;
         else ve = r.casa ? casaR !== !!perto : true;
         if (ve) {
-          var cabe = r.w * k / o.w, cabeNome = r.w * k / o.wNome, minimo = casaR ? .3 : Math.max(r.k === 'duche' ? .64 : .68, 10.5 / px), alto = r.h * k / o.h;
+          var cabe = r.w * k / o.w, cabeNome = r.w * k / o.wNome, minimo = casaR ? .3 : amplo && piso && !r.casa ? .99 : Math.max(r.k === 'duche' ? .64 : .68, 10.5 / px), alto = r.h * k / o.h;
           /* O sinal de mais por baixo da área diz que a casa se abre. Se não couber, a área fica com o espaço dele */
           if (casaR) { var e = Math.max(.8, b / 16 * .95), sobra = (4.4 * k - 24 * e - 4) / o.h * .56 >= 10.5; alto = (4.4 * k - (sobra ? 24 * e + 4 : .8 * k)) / o.h; }
           var s = Math.min(px, cabe, alto), semArea = false;
@@ -276,7 +279,7 @@
         }
         if (ve !== o.ve) { o.g.style.display = ve ? '' : 'none'; o.ve = ve; }
       });
-      var cc = !casa && (cotado || (!piso && k > inteira.k * 1.5)), pc = b * TAM.cota;
+      var cc = !casa && (cotado || (!piso && k > inteira.k * 1.5)), pc = b * corpo('cota');
       cotas.forEach(function (o) {
         var ax = X(o.q.a[0]), ay = Z(o.q.a[1]), bx = X(o.q.b[0]), by = Z(o.q.b[1]), d = b * .22, w = o.m * k, ve = cc && w > largura(o.q.t, 400, pc) + 4;
         o.g.style.display = ve ? '' : 'none'; if (!ve) return;
@@ -301,18 +304,18 @@
       b = parseFloat(estilo.fontSize); M = [parseFloat(z.right) || 0, parseFloat(z.bottom) || 0]; bot = mais.offsetHeight || 44;
       raiz.style.setProperty('--vp-t', limitar(b / 16, .9, 3.2).toFixed(2));
       cotado = r.width >= 700 && r.height >= 600;
-      /* O cartucho entra se o desenho não perder com isso mais de um quinto */
-      var larg = 14.5 * b, piso = comMedidas(por['pisos-1-a-3'] || folhas[0]);
+      /* O cartucho entra se o desenho não perder com isso mais de um quarto */
+      var larg = 15.6 * b, piso = comMedidas(por['pisos-1-a-3'] || folhas[0]);
       H = r.height; W = r.width; var k0 = Math.max(acima(piso).k, aoLado(piso).k); W = r.width - larg;
-      var cartucho = H >= 600 && Math.max(acima(piso).k, aoLado(piso).k) >= .8 * k0;
+      var cartucho = H >= 600 && Math.max(acima(piso).k, aoLado(piso).k) >= .74 * k0;
       if (!cartucho) W = r.width;
-      raiz.toggleAttribute('data-cart', cartucho);
+      raiz.toggleAttribute('data-cart', cartucho); amplo = cartucho;
       pilha = aoLado(piso).k > acima(piso).k;
       raiz.toggleAttribute('data-pilha', pilha);
       /* O que sobra no canto da régua ao lado dos botões, já a contar com "Ver tudo". Se a nota não couber numa linha, fica em duas */
       canto = palco.clientWidth - parseFloat(getComputedStyle(pe).left) - M[0] - zoom.offsetWidth - .8 * b;
-      raiz.toggleAttribute('data-justo', largura(NOTA_MOB, 400, .84 * b) + 2 > canto);
-      canto = pilha ? M[0] + bot : Math.min(W * .3, b * 7, canto);
+      raiz.toggleAttribute('data-justo', largura(NOTA_MOB, 400, corpo('nota') * b) + 2 > canto);
+      canto = pilha ? M[0] + bot - b : Math.min(W * .3, b * 7, canto);
       caberCartucho();
       kMax = Math.max(W, H) / 2.6;
       if (!folha) return;

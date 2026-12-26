@@ -3,7 +3,7 @@
    var d = diagramaPrazo(el, {dados, escolher, calmo})
      el        elemento vazio com largura e altura; a letra preferida é o font-size dele (na página, var(--fs-p)). Encolhe se for preciso,
                nunca abaixo de 12 px, e o desenho fica centrado na altura que sobrar
-     dados     o conteúdo de prazo.json
+     dados     o conteúdo de prazo.json; cada fase pode trazer um nome curto (curto), para quando o espaço não chega
      escolher  escolher(i): chamada quando se toca na barra da fase i. Não muda nada sozinha: quem a recebe decide e responde com d.escolher(i)
      calmo     true para não haver transições nem cursor (prefers-reduced-motion)
 
@@ -36,7 +36,7 @@
     var D = o.dados, F = D.fases, M = D.meses, calmo = !!o.calmo, escolhida = -1, agora = null, corre = 0, larg = 0, alt = 0;
     var doFilme = D.filme && D.filme.marcas ? curva(D.filme.marcas) : function(t){ return t * M; };
     var raiz = no('div', 'dprazo' + (calmo ? ' calmo' : '')), campo = no('div', 'dprazo-campo'), janela = no('div', 'dprazo-entrega'), lista = no('ol', 'dprazo-fases'),
-      eixo = no('div', 'dprazo-eixo'), cursor = no('div', 'dprazo-cursor'), marca = no('span', '', 'Entrega'), nums = [], caixas = [];
+      eixo = no('div', 'dprazo-eixo'), cursor = no('div', 'dprazo-cursor'), marca = no('span', '', D.entrega[0] + ' a ' + D.entrega[1] + ' meses'), nums = [], caixas = [];
     raiz.setAttribute('role', 'group');
     raiz.setAttribute('aria-label', 'Fases da obra ao longo de ' + M + ' meses. Entrega entre o mês ' + D.entrega[0] + ' e o mês ' + D.entrega[1] + '.');
     [janela, eixo, cursor].forEach(function(e){ e.setAttribute('aria-hidden', 'true'); });
@@ -49,12 +49,12 @@
     }
     function dito(m){ return String(m).replace('.', ','); }
     F.forEach(function(f, i){
-      var li = no('li'), b = no('button', 'dprazo-fase'), s = no('span', '', f.rotulo), e = no('i'); e.setAttribute('aria-hidden', 'true');
+      var li = no('li'), b = no('button', 'dprazo-fase'), s = no('span'), n = no('b', '', f.rotulo), c = no('b', '', f.curto || f.rotulo), e = no('i'); e.setAttribute('aria-hidden', 'true');
       b.type = 'button'; b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-label', f.rotulo + ', do mês ' + dito(f.inicio) + ' ao mês ' + dito(f.fim));
-      b.appendChild(s); b.appendChild(e); li.appendChild(b); lista.appendChild(li);
+      s.appendChild(n); s.appendChild(c); b.appendChild(s); b.appendChild(e); li.appendChild(b); lista.appendChild(li);
       b.addEventListener('click', function(ev){ if(o.escolher) o.escolher(i); else escolher(i === escolhida ? -1 : i); if(ev.detail) b.blur(); });
-      caixas.push({li: li, b: b, s: s, e: e, f: f});
+      caixas.push({li: li, b: b, s: s, n: n, c: c, e: e, f: f});
     });
     campo.appendChild(janela); campo.appendChild(lista); campo.appendChild(eixo); campo.appendChild(cursor); raiz.appendChild(campo); el.appendChild(raiz);
 
@@ -64,7 +64,7 @@
        fase na primeira linha livre. Se os dados mudarem e duas fases se tocarem, há mais linhas.
        Devolve a linha de cada fase e a posição do nome, em píxeis, ou null se algum nome não couber */
     function arrumar(k, W, nomes, f){
-      var postas = [], folga = .55 * f;
+      var postas = [], folga = .9 * f;
       function livre(q){ return postas.every(function(p){ return p.k !== q.k || (q.x0 >= p.x1 - .5 || q.x1 <= p.x0 + .5) && (q.a >= p.b + folga || q.b + folga <= p.a); }); }
       return F.every(function(fase, i){
         var x0 = fase.inicio / M * W, x1 = fase.fim / M * W, n = nomes[i] * f, a = x0;
@@ -73,7 +73,7 @@
         for(var v = 0; v < k && !livre(q); v++) q.k = (q.k + 1) % k;             /* o degrau dela está ocupado: a linha livre seguinte */
         if(!livre(q)) return false;
         /* na primeira linha, o nome de uma fase não pode bater no da janela de entrega */
-        if(q.k === 0 && fase.inicio < D.entrega[0] && q.b + folga > D.entrega[0] / M * W + .6 * f) return false;
+        if(q.k === 0 && fase.inicio < D.entrega[0] && q.b + .6 * f > D.entrega[0] / M * W) return false;
         return postas.push(q);
       }) ? postas : null;
     }
@@ -91,9 +91,17 @@
       var quer = parseFloat(getComputedStyle(el).fontSize) || 16, f, k, a, l, e;
       /* mede os nomes uma vez, numa letra de referência */
       raiz.style.setProperty('--f', '100px');
-      var nomes = caixas.map(function(c){ return c.s.getBoundingClientRect().width / 100; }), entrega = marca.getBoundingClientRect().width / 100, num = nums[M].getBoundingClientRect().width / 100;
-      var r = melhor(3, W, H, nomes, quer, 44), s2 = r && r.f >= Math.max(.92 * quer, Math.min(quer, 22)) ? null : melhor(2, W, H, nomes, quer, 44);
-      if(s2 && (!r || s2.f > r.f)) r = s2;
+      function mede(q){ return caixas.map(function(c){ return c[q].getBoundingClientRect().width / 100; }); }
+      raiz.classList.remove('curtos'); var nomes = mede('n'); raiz.classList.add('curtos'); var curtos = mede('c'); raiz.classList.remove('curtos');
+      var entrega = marca.getBoundingClientRect().width / 100, num = nums[M].getBoundingClientRect().width / 100;
+      function tenta(nomes){
+        var r = melhor(3, W, H, nomes, quer, 44), s2 = r && r.f >= Math.max(.92 * quer, Math.min(quer, 22)) ? null : melhor(2, W, H, nomes, quer, 44);
+        return s2 && (!r || s2.f > r.f) ? s2 : r;
+      }
+      /* Os nomes inteiros se couberem com a letra preferida; se não, os curtos, quando com eles a letra é maior */
+      var r = tenta(nomes), c2 = r && r.f >= .92 * quer ? null : tenta(curtos);
+      if(c2 && (!r || c2.f > r.f)){ r = c2; nomes = curtos; raiz.classList.add('curtos'); }
+      if(!r){ nomes = curtos; raiz.classList.add('curtos'); }
       for(k = 4; k <= F.length && !r; k++) r = melhor(k, W, H, nomes, quer, 44);
       for(k = 3; k <= F.length && !r; k++) r = melhor(k, W, H, nomes, quer, 0);   /* não há altura para alvos de 44 px: os maiores possíveis */
       if(!r){                                                                     /* espaço a menos: uma linha por fase, com a letra mínima */
@@ -113,9 +121,9 @@
       });
       /* os números do eixo: todos, ou só os pares quando não há largura */
       var passo = W / M > (num + .8) * f ? 1 : 2;
-      nums.forEach(function(b, i){ b.hidden = i % passo !== 0; b.style.display = b.hidden ? 'none' : ''; });
+      nums.forEach(function(b, i){ b.hidden = i % passo !== 0 || i === M - 1 && i / M * W + .8 * f > W - num * f;      /* o penúltimo não encosta a "8 meses" */ b.style.display = b.hidden ? 'none' : ''; });
       marca.hidden = marca.style.display = '';
-      /* o nome da janela sai quando não cabe, ou quando a última fase, que diz o mesmo, fica na linha dele e a linha é baixa */
+      /* o nome da janela sai quando não cabe, ou quando a última fase fica na linha dele e a linha é baixa: o traço laranja e o título dizem o mesmo */
       if((entrega + .8) * f > (D.entrega[1] - D.entrega[0]) / M * W || a.some(function(q){ return q.k === 0 && q.n + nomes[q.i] * f > D.entrega[0] / M * W; }) && l - barra - pe < 3.2 * f) marca.style.display = 'none';
       mostrar(agora);
       return {letra: f, linhas: k, linha: l, barra: barra, eixo: e, alto: l * k + e};

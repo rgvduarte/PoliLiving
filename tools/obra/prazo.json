@@ -1,14 +1,14 @@
 {
  "meses": 8,
  "entrega": [6, 8],
- "nota": "O prazo é de 6 a 8 meses por edifício. O princípio e o fim de cada fase são indicativos: mudam-se aqui e em mais lado nenhum.",
+ "nota": "O prazo é de 6 a 8 meses por edifício; o desenho é o caso de 8 meses. O princípio e o fim de cada fase são indicativos: mudam-se aqui e em mais lado nenhum.",
  "fases": [
   {"id": "fabrico", "rotulo": "Fabrico das peças", "inicio": 0, "fim": 2.5, "imagem": "lajes", "material": "Paredes e lajes em betão pré-fabricado", "detalhe": "Fazem-se em fábrica enquanto o terreno se prepara."},
-  {"id": "terreno", "rotulo": "Terreno e fundações", "inicio": 0, "fim": 2, "imagem": "terreno", "material": "Fundações em betão armado", "detalhe": "Saem do estudo do terreno e do projeto de estabilidade."},
+  {"id": "terreno", "rotulo": "Terreno e fundações", "inicio": 0, "fim": 2, "imagem": "terreno", "material": "Fundações em betão armado", "detalhe": "Definem-se com o estudo do terreno e o projeto de estabilidade."},
   {"id": "estrutura", "rotulo": "Estrutura", "inicio": 2, "fim": 3.5, "imagem": "lajes", "material": "Núcleo, paredes e lajes", "detalhe": "As peças chegam prontas e montam-se com grua."},
   {"id": "fachada", "rotulo": "Fachada e cobertura", "inicio": 3, "fim": 5, "imagem": "varandas", "material": "Paredes Baupanel, caixilhos, rede e cobertura", "detalhe": "Fecham o edifício à chuva e ao vento."},
   {"id": "interiores", "rotulo": "Interiores e instalações", "inicio": 4, "fim": 7.5, "imagem": "sala", "material": "Água, eletricidade e acabamentos", "detalhe": "Os mesmos materiais nas dezasseis casas."},
-  {"id": "entrega", "rotulo": "Ensaios e entrega", "inicio": 7, "fim": 8, "imagem": "preco", "material": "Verificação casa a casa", "detalhe": "O edifício entrega-se entre o mês 6 e o mês 8."}
+  {"id": "entrega", "rotulo": "Ensaios e entrega", "inicio": 7, "fim": 8, "imagem": "preco", "material": "Verificação casa a casa", "detalhe": "No caso de 8 meses, o último mês."}
  ],
  "filme": {"imagens": 159, "ips": 24, "segundos": 6.625, "marcas": [[0, 0], [0.1772, 2.0], [0.2595, 2.4], [0.3608, 2.9], [0.4747, 3.5], [0.5696, 4.15], [0.7025, 5.0], [1, 6.6]]}
 }

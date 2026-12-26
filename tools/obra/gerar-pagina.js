@@ -34,8 +34,8 @@ function ler(nome, falta) {
 const guiao = ler('guiao.json').capitulos.slice().sort((a, b) => a.ordem - b.ordem);
 const interiores = Object.fromEntries(ler('guiao-interiores.json', { capitulos: [] }).capitulos.map(c => [c.id, c]));
 const ancoras = Object.assign({}, ler('ancoras.json', {}), ler('ancoras-montagem.json', {}), ler('ancoras-interiores.json', {}));
-/* Nomes encurtados no guião para caberem nas pílulas: as âncoras continuam a sair das cenas com o nome comprido */
-const CURTO = { 'Casa de banho e cozinha': 'Banho e cozinha', 'Portas, móveis e rodapé': 'Portas e móveis' };
+/* Nomes que mudaram no guião, para caberem nas pílulas ou para se perceberem: as âncoras continuam a sair das cenas com o nome antigo */
+const CURTO = { 'Casa de banho e cozinha': 'Banho e cozinha', 'Portas, móveis e rodapé': 'Portas e móveis', 'Platibanda': 'Remate' };
 for (const k in ancoras) if (Array.isArray(ancoras[k])) for (const p of ancoras[k]) p.rotulo = CURTO[p.rotulo] || p.rotulo;
 const avisos = [], erros = [], porAcabar = [];
 const FINAL = process.argv.includes('--final'), TRABALHO = process.env.POLI_OBRA || path.join(AQUI, '.trabalho'), VALORES = process.argv.includes('--com-valores');
@@ -110,10 +110,31 @@ const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fa
   ['Para fechar', ['plataforma', 'parceiros', 'prazo', 'preco']]];
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
-const OBRA = [0.17, 0.1, 0.765, 0.95];
-const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada: OBRA, varandas: OBRA, prazo: [0.17, 0.1, 0.765, 0.88], preco: OBRA, cobertura: [0.12, 0.08, 0.82, 1],
-  /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. Nos ecrãs da plataforma é tudo menos a barra lateral */
-  capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], plataforma: [0.222, 0, 0.926, 1] };
+const OBRA = [0.086, 0.1, 0.681, 0.95];
+const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada: OBRA, varandas: OBRA, prazo: [0.086, 0.1, 0.681, 0.88], cobertura: [0.12, 0.08, 0.82, 1],
+  /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. O fecho mostra a mesma imagem */
+  capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79],
+  /* Ao alto, os dois pisos ocupam a altura toda da janela */
+  'plantas-m': [0.03, 0.055, 0.97, 0.945] };
+/* Os ecrãs da plataforma: a parte de cada imagem que se mostra com o texto à vista, [x0, y0, x1, y1]. De fora ficam a barra da plataforma e o título do
+   topo, que ao lado do texto pareciam ser da página. O filme passa inteiro. "-baixa" é para ecrãs largos com pouca altura, onde a tabela toda ficava
+   com a letra pequena de mais; "pontos", para os que se veem na própria imagem do capítulo. Medir outra vez se as capturas mudarem */
+const RECORTE = {
+  plataforma: [0.243, 0.094, 0.922, 1], 'plataforma-baixa': [0.552, 0.225, 0.9, 0.85], 'plataforma-m': [0, 0.235, 1, 0.85],
+  'plataforma-alertas': [0.243, 0.094, 0.915, 0.985], 'plataforma-alertas-m': [0, 0.235, 1, 0.845],
+  'plataforma-energia': [0.243, 0.19, 0.918, 0.99], 'plataforma-energia-m': [0, 0.335, 1, 0.815],
+  'plataforma-casa': [0.243, 0.094, 0.925, 1], 'plataforma-casa-m': [0, 0.235, 1, 0.85],
+  'plataforma-privacidade': [0.548, 0.22, 0.929, 0.907], 'plataforma-privacidade-m': [0, 0.145, 1, 0.85],
+  'materiais-exterior-m': [0, 0, 1, 1],      /* o mosaico ao alto: inteiro, com a mesma folga à volta */
+  pontos: { plataforma: { Estado: [0.2425, 0.218, 0.5415, 1] }, 'plataforma-baixa': { Estado: [0.2425, 0.66, 0.5415, 1] }, 'plataforma-m': { Estado: [0.15, 0.365, 0.85, 0.79] } }
+};
+/* Letras escritas sobre a imagem: [texto, x, y, lado]. e: começa ali, por cima do ponto; d: acaba ali; c: centrado */
+const LETRAS = {
+  plantas: [['Pisos 1 a 3', 0.047, 0.098, 'e'], ['Piso 0', 0.533, 0.098, 'e'], ['T1', 0.1488, 0.33, 'c'], ['T2', 0.304, 0.33, 'c'], ['T1', 0.1488, 0.587, 'c'], ['T2', 0.304, 0.587, 'c'],
+    ['T1', 0.6345, 0.33, 'c'], ['T2', 0.786, 0.33, 'c'], ['T1', 0.6345, 0.587, 'c'], ['T1', 0.837, 0.587, 'c']],
+  'plantas-m': [['Pisos 1 a 3', 0.205, 0.095, 'd'], ['Piso 0', 0.205, 0.505, 'd'], ['T1', 0.3627, 0.17, 'c'], ['T2', 0.563, 0.17, 'c'], ['T1', 0.3627, 0.328, 'c'], ['T2', 0.563, 0.328, 'c'],
+    ['T1', 0.3627, 0.585, 'c'], ['T2', 0.563, 0.585, 'c'], ['T1', 0.3627, 0.755, 'c'], ['T1', 0.62, 0.755, 'c']]
+};
 /* Ver de perto: onde a câmara para quando não é no próprio ponto: [x, y, parte da largura da imagem que se vê]. Com "marca: 0" o quadrado
    não aparece (o ponto é a legenda de um piso inteiro) */
 const VISTA = {
@@ -142,7 +163,7 @@ function folhas() {
   if (!marcado(PECAS.plantas[1])) return [];
   const janela = {}; new Function('window', fs.readFileSync(path.join(DOCS, PECAS.plantas[1]), 'utf8'))(janela);
   const t = s => visivel('folhas', s), F = janela.POLI_PLANTAS.folhas, quartos = tipo => F.find(f => f.titulo === tipo).resumo.split(',')[0];
-  return F.map(f => ({ id: f.id, rotulo: t(f.separador), titulo: t(f.titulo), detalhe: t(f.resumo),
+  return F.map(f => ({ id: f.id, rotulo: t(f.separador), titulo: t(f.titulo), detalhe: t(f.resumo), nota: f.aviso ? t(f.aviso) : undefined,
     casas: f.casas.map(c => ({ id: c.id, titulo: t(c.titulo), material: t(quartos(c.tipo)), detalhe: t('Cerca de ' + c.area + ' m² brutos, com varanda.') })) }));
 }
 
@@ -158,7 +179,7 @@ function prazo(c) {
   if (marcas && !marcas.every((q, i) => q[0] >= 0 && q[0] <= 1 && n(q[1]) && (!i || q[0] > marcas[i - 1][0] && q[1] >= marcas[i - 1][1]))) mal('as marcas do filme não andam sempre para a frente');
   return {
     pontos: p.fases.map(f => ({ rotulo: f.rotulo, material: f.material, detalhe: f.detalhe, de: f.imagem, pilula: curto[f.id], sem_marca: true })),
-    dados: { meses: M, entrega: p.entrega, fases: p.fases.map(f => ({ rotulo: t(f.rotulo), inicio: f.inicio, fim: f.fim })), filme: marcas ? { marcas } : undefined }
+    dados: { meses: M, entrega: p.entrega, fases: p.fases.map(f => ({ rotulo: t(f.rotulo), curto: curto[f.id] ? t(curto[f.id]) : undefined, inicio: f.inicio, fim: f.fim })), filme: marcas ? { marcas } : undefined }
   };
 }
 
@@ -218,6 +239,13 @@ function solta(nome, c) {
   for (const k of ['imgM', 'imgG']) if (!m[k]) delete m[k];
   if (c.inteira) m.inteira = 1;
   if (ZONA[c.id]) m.zona = ZONA[c.id];
+  recortar(m, nome);
+}
+/* A janela à volta de um recorte é cinzenta, para o ecrã se destacar da coluna do texto, que é branca */
+function recortar(m, nome) {
+  if (RECORTE[nome]) Object.assign(m, { recorte: RECORTE[nome], fundo: '#f1efeb' });
+  if (RECORTE[nome + '-baixa']) m.recorteB = RECORTE[nome + '-baixa'];
+  if (m.imgM && RECORTE[nome + '-m']) Object.assign(m, { recorteM: RECORTE[nome + '-m'], fundoM: '#f1efeb' });
 }
 
 const capitulos = guiao.map(c => {
@@ -241,6 +269,7 @@ const capitulos = guiao.map(c => {
     if (g.sem_marca) p.semMarca = 1;
     if (g.pilula) p.pilula = t(g.pilula);
     if (g.de) { p.de = g.de; solta(g.de, c); }
+    for (const [fim, campo] of [['', 'recorte'], ['-baixa', 'recorteB'], ['-m', 'recorteM']]) { const q = RECORTE.pontos[id + fim]; if (q && q[r]) p[campo] = q[r]; }
     return p;
   });
   const s = { id, titulo: t(c.titulo).replace(/(\p{L})-(?=\p{L})/gu, '$1\u2060-\u2060'), indice: t(c.indice || c.titulo), texto: t(c.texto), nota: t(c.nota), alt: t(c.alt || c.titulo), pontos };
@@ -256,7 +285,11 @@ const capitulos = guiao.map(c => {
   if (fases) s.prazo = fases.dados;
   if (c.ligacao) s.ligacao = { texto: t(c.ligacao.texto), href: c.ligacao.href };
   if (c.pontos_nome) s.pontosNome = t(c.pontos_nome);
-  if (c.cheia) { s.cheia = 1; s.botao = t(c.botao); s.textoAos = c.texto_s; if (ZONA[id + '-m']) s.zonaM = ZONA[id + '-m']; }
+  if (c.cheia) { s.cheia = 1; s.botao = t(c.botao); s.textoAos = c.texto_s; }
+  if (ZONA[id + '-m']) s.zonaM = ZONA[id + '-m'];
+  if (c.nota_fixa) s.notaFixa = 1;
+  if (LETRAS[id]) s.letras = LETRAS[id];
+  if (LETRAS[id + '-m']) s.letrasM = LETRAS[id + '-m'];
   /* As peças que tomam o lugar da imagem não precisam dela */
   const semImagem = c.peca === 'plantas' || c.peca === 'parceiros', im = c.imagem_de || id;
   if (semImagem) s.semImagem = 1;
@@ -280,6 +313,9 @@ const capitulos = guiao.map(c => {
   if (s.img && c.inteira) Object.assign(s, margens(im + '.webp'));
   if (s.imgM) s.am = +proporcao(im + '-m.webp').toFixed(4);
   if (s.imgM && c.inteira) { const f = margens(im + '-m.webp'); s.fundoM = f.fundo; if (f.margens) s.margensM = f.margens; }
+  recortar(s, id);
+  if (s.recorte) delete s.margens;
+  if (s.recorteM) delete s.margensM;
   if (s.img && !c.imagem_de) s.mini = miniatura(id, s.img, '');
   if (c.cheia && s.imgM) s.miniM = miniatura(id, s.imgM, '-m');
   if (c.cheia && s.img) { s.topo = topo(id + '.webp'); if (s.imgM) s.topoM = topo(id + '-m.webp'); }

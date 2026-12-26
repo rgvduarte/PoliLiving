@@ -334,6 +334,8 @@ const incl = (D.piso0.rampa.y[0] - D.piso0.rampa.y[1]) / 6;
 if (num(incl * 100, 1) !== '5,7') throw new Error('A inclinação da rampa mudou: rever o texto');
 
 const VAOS = `Larguras livres: entrada ${num(D.nucleo.portas[0].x[1] - D.nucleo.portas[0].x[0])} m, portas interiores ${num(D.fracoes[0].portas[0].l)} m.`;
+/* As paredes laterais levam por dentro uma forra que o desenho não mostra e cuja espessura se fecha no projeto de execução */
+const FORRA = 'Áreas e cotas medidas ao betão, sem a forra interior das paredes laterais.', AVISO = 'Áreas e cotas ao betão, sem a forra das paredes laterais.';      /* o aviso toma o lugar da nota do capítulo, na página: cabe numa linha num telemóvel */
 const FOLHAS = [
   { id: 'piso-0', n: '01', separador: 'Piso 0', titulo: 'Piso 0', resumo: 'Entrada, três T1 e um T2.', desenho: 'Planta do piso 0', escala: 100, piso: 0,
     caixa: [-9.8, -8.895, 9.8, 10.3],
@@ -347,12 +349,12 @@ const FOLHAS = [
     cotas: [cota([-9.8, -9.75], [9.8, -9.75]), cota([-10.45, -8.8], [-10.45, 8.8])] },
   { id: 't1', n: '03', separador: 'T1', titulo: 'T1', resumo: 'Um quarto, sala com cozinha e varanda.', desenho: 'Planta do T1', escala: 50, piso: 1, casa: 'T1-tras', caixa: [-9.8, -8.895, -1.4, 0.105],
     quadro: { titulo: 'Áreas', ...areasTipo('T1-tras') },
-    notas: ['Nove casas: três no piso 0 e duas em cada piso de 1 a 3. As da frente são o espelho desta.', 'No piso 0, à frente e à direita, a sala e a cozinha não têm divisória.', VAOS],
+    aviso: AVISO, notas: [FORRA, 'Nove casas: três no piso 0 e duas em cada piso de 1 a 3. As da frente são o espelho desta.', 'No piso 0, à frente e à direita, a sala e a cozinha não têm divisória.', VAOS],
     cotas: [cota([-9.6, -9.4], [-6.6, -9.4]), cota([-6.5, -9.4], [-1.6, -9.4]), cota([-10.3, -8.8], [-10.3, -7.645]), cota([-10.3, -7.315], [-10.3, -2.6]), cota([-10.3, -2.5], [-10.3, -0.105]),
       cota([-9.6, 0.6], [-7.815, 0.6]), cota([-7.815, 0.6], [-7.015, 0.6]), cota([-6.9, 0.6], [-5.3, 0.6]), cota([-0.9, -7.315], [-0.9, -1.4]), cota([-4.2, -2.5], [-4.2, -1.4])] },
   { id: 't2', n: '04', separador: 'T2', titulo: 'T2', resumo: 'Dois quartos, sala com cozinha e varanda.', desenho: 'Planta do T2', escala: 50, piso: 1, casa: 'T2-tras', caixa: [-1.6, -8.895, 9.8, 0.105],
     quadro: { titulo: 'Áreas', ...areasTipo('T2-tras') },
-    notas: ['Sete casas: uma no piso 0 e duas em cada piso de 1 a 3. As da frente são o espelho desta.', VAOS],
+    aviso: AVISO, notas: [FORRA, 'Sete casas: uma no piso 0 e duas em cada piso de 1 a 3. As da frente são o espelho desta.', VAOS],
     cotas: [cota([-1.4, -9.4], [3.5, -9.4]), cota([3.6, -9.4], [6.5, -9.4]), cota([6.6, -9.4], [9.6, -9.4]), cota([10.3, -8.8], [10.3, -7.645]), cota([10.3, -7.315], [10.3, -2.6]), cota([10.3, -2.5], [10.3, -0.105]),
       cota([7.815, 0.6], [9.6, 0.6]), cota([7.015, 0.6], [7.815, 0.6]), cota([5.3, 0.6], [6.9, 0.6]), cota([-2.1, -7.315], [-2.1, -1.4]), cota([2.2, -2.5], [2.2, -1.4])] }
 ].map(f => {
@@ -371,7 +373,7 @@ const FOLHAS = [
 
 /* ---------- Dados para o visor ---------- */
 const NOTA = 'Desenho de apresentação. Projeto de execução em curso.';
-const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'Dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
+const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'Dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
 const ficheiro = '/* Plantas do edifício: gerado por tools/obra/gerar-plantas.js a partir da geometria mestre. Não editar à mão. */\nwindow.POLI_PLANTAS=' + JSON.stringify(dados) + ';\n';
 const ALVO = path.join(SAIDA, 'plantas-dados.js');
 {
