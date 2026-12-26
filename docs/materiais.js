@@ -13,6 +13,8 @@
    resolucao(w, h, opc)         resolução de uma tela de w por h CSS pelo orçamento de píxeis: {razao, teto, piso, mov, dpr, orcamento}.
                                 teto: parada (até 3x); mov: em movimento; piso: nunca abaixo de 1x do ecrã. opc.movimento: true
                                 (orçamento de movimento) ou um número de 0 a 1 (fração do teto, para a resolução adaptada).
+                                Num ecrã táctil (pointer: coarse) o orçamento não passa de TOQUE (2,4 e 1,5 milhões): o telemóvel
+                                não muda (a tela é pequena); um tablet desce para 1,5x parado e cerca de 1x em movimento.
    razao(w, h, opc)             só o pixelRatio de resolucao().
    dimensionar(ren, w, h, opc)  setPixelRatio e setSize(w, h, false) pelo orçamento, só quando mudam; com MSAA num ecrã de 2,5x ou mais,
                                 no máximo MSAA_PX píxeis do aparelho. Devolve o pixelRatio.
@@ -84,6 +86,15 @@ var POLI_MAT = (function () {
      O perfil baixa o mapa de sombras, a sombra recortada da rede e o tamanho das texturas; a resolução do telemóvel não muda.
      teto: densidade máxima aceite (o devicePixelRatio acima disto não se usa). redeSombra: a rede faz a sombra recortada. */
   var DPR_MAX = 3;
+  /* Ecrãs tácteis: a placa gráfica de um tablet não acompanha a de um portátil com a mesma área de ecrã, e no iPad a 2x
+     (1180 x 820 CSS, 3,9 milhões de píxeis; 1366 x 1024, 5,6 milhões) cada quadro demorava tanto que o scroll e as páginas não
+     respondiam (26 de dezembro de 2026). Com este teto a tela de um iPad fica a 1,5x parada (1,25x no de 12,9 polegadas) e perto
+     de 1x em movimento; a tela do telemóvel é pequena e não chega ao teto (390 x 300 CSS a 3x são 1,05 milhões). */
+  var TOQUE = {orcamento: 2.4e6, orcamentoMov: 1.5e6}, mqToque = null;
+  function toque() {
+    if (mqToque === null) { try { mqToque = window.matchMedia ? window.matchMedia('(pointer: coarse)') : {matches: false}; } catch (e) { mqToque = {matches: false}; } }
+    return !!mqToque.matches;
+  }
   var PERFIS = {
     alta: {textura: 512, sombra: 2048, teto: DPR_MAX, orcamento: 5.4e6, orcamentoMov: 3.4e6, rede: 'alpha', redeSombra: true, aniso: 8},
     media: {textura: 512, sombra: 2048, teto: DPR_MAX, orcamento: 5.2e6, orcamentoMov: 2.2e6, rede: 'alpha', redeSombra: true, aniso: 4},
@@ -119,11 +130,13 @@ var POLI_MAT = (function () {
     var dpr = opc.dpr || window.devicePixelRatio || 1, area = Math.max(1, cssW) * Math.max(1, cssH);
     var cima = Math.min(dpr, P.teto || DPR_MAX), piso = Math.min(dpr, 1);
     function porOrcamento(o) { return Math.max(piso, Math.min(cima, Math.floor(Math.sqrt(o / area) * 8) / 8)); }
-    var teto = porOrcamento(P.orcamento || 3.4e6), mov = Math.min(teto, porOrcamento(P.orcamentoMov || P.orcamento || 2.1e6));
+    var oP = P.orcamento || 3.4e6, oM = P.orcamentoMov || P.orcamento || 2.1e6;
+    if (toque()) { oP = Math.min(oP, TOQUE.orcamento); oM = Math.min(oM, TOQUE.orcamentoMov); }
+    var teto = porOrcamento(oP), mov = Math.min(teto, porOrcamento(oM));
     var r = teto, f = opc.movimento;
     if (f === true) r = mov;
     else if (typeof f === 'number' && f < 1) r = Math.max(piso, Math.floor(teto * Math.max(0, f) * 8) / 8);
-    return {razao: r, teto: teto, piso: piso, mov: mov, dpr: dpr, orcamento: P.orcamento};
+    return {razao: r, teto: teto, piso: piso, mov: mov, dpr: dpr, orcamento: oP};
   }
   function razao(cssW, cssH, opc) { return resolucao(cssW, cssH, opc).razao; }
   /* MSAA (antialias do renderizador). Abaixo de 2,5x liga-se sempre: o serrilhado nota-se e os postes finos cintilam ao rodar.
@@ -1313,7 +1326,7 @@ var POLI_MAT = (function () {
   }
 
   var api = {
-    versao: '1.1',
+    versao: '1.2',
     qualidade: qualidade,
     perfil: perfil,
     resolucao: resolucao,

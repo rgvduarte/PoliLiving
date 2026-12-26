@@ -509,7 +509,7 @@ h1{font-size:28px}
     <a class="logo" href="index.html" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></a>
     <p class="tagline">Acessível. Inteligente. Para durar.</p>
     <h1 id="lt">Entrar na demonstração</h1>
-    <p id="ld">Escolha um perfil para ver o edifício de renda acessível em Pombal.</p>
+    <p id="ld">Escolha um perfil para ver um edifício de renda acessível em funcionamento.</p>
     <noscript><p>A demonstração precisa de JavaScript. Ative-o no navegador para escolher um perfil.</p></noscript>
     <div class="who">
       <button type="button" data-role="admin"><span class="who-t">Administrador do edifício</span><span class="who-d">Estado, energia, fundo, alertas e relatórios. Detalhe das casas só com alerta ou pedido, e motivo registado.</span></button>
@@ -735,21 +735,19 @@ const fundBalance = () => fundRows().reduce((a, x) => a + x.v, 0);
 const sunShare = i => { const t = DT.units[i]; return t.solar + t.grid > 0 ? t.solar / (t.solar + t.grid) * 100 : 0; };
 const avgSun = () => { const occ = units.map((u, i) => [u, i]).filter(([u]) => u.occupied); return occ.reduce((a, [, i]) => a + sunShare(i), 0) / occ.length; };
 
-/* Pombal: tempo, feriados e agenda */
+/* Tempo, feriados e agenda do concelho (exemplo) */
 const WXT = c => c === 0 ? 'Céu limpo' : c <= 2 ? 'Pouco nublado' : c === 3 ? 'Nublado' : c <= 48 ? 'Nevoeiro' : c <= 67 ? 'Chuva fraca' : c <= 82 ? 'Aguaceiros' : 'Trovoada';
 function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
 function holidays(y) {
   const E = easter(y), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-  return [[new Date(y, 0, 1), 'Ano Novo', 'nacional'], [add(E, -2), 'Sexta-feira Santa', 'nacional'], [E, 'Páscoa', 'nacional'], [new Date(y, 3, 25), 'Dia da Liberdade', 'nacional'], [new Date(y, 4, 1), 'Dia do Trabalhador', 'nacional'], [add(E, 60), 'Corpo de Deus', 'nacional'], [new Date(y, 5, 10), 'Dia de Portugal', 'nacional'], [new Date(y, 7, 15), 'Assunção de Nossa Senhora', 'nacional'], [new Date(y, 9, 5), 'Implantação da República', 'nacional'], [new Date(y, 10, 1), 'Dia de Todos os Santos', 'nacional'], [new Date(y, 10, 11), 'São Martinho, feriado municipal de Pombal', 'municipal'], [new Date(y, 11, 1), 'Restauração da Independência', 'nacional'], [new Date(y, 11, 8), 'Imaculada Conceição', 'nacional'], [new Date(y, 11, 25), 'Natal', 'nacional']];
+  return [[new Date(y, 0, 1), 'Ano Novo', 'nacional'], [add(E, -2), 'Sexta-feira Santa', 'nacional'], [E, 'Páscoa', 'nacional'], [new Date(y, 3, 25), 'Dia da Liberdade', 'nacional'], [new Date(y, 4, 1), 'Dia do Trabalhador', 'nacional'], [add(E, 60), 'Corpo de Deus', 'nacional'], [new Date(y, 5, 10), 'Dia de Portugal', 'nacional'], [new Date(y, 7, 15), 'Assunção de Nossa Senhora', 'nacional'], [new Date(y, 9, 5), 'Implantação da República', 'nacional'], [new Date(y, 10, 1), 'Dia de Todos os Santos', 'nacional'], [new Date(y, 11, 1), 'Restauração da Independência', 'nacional'], [new Date(y, 11, 8), 'Imaculada Conceição', 'nacional'], [new Date(y, 11, 25), 'Natal', 'nacional']];
 }
 const TODAY = new Date(2026, 11, 1);
 const t0 = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
 const inDays = n => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + n);
 const HOL = [...holidays(t0.getFullYear()), ...holidays(t0.getFullYear() + 1)].filter(x => x[0] >= t0);
 const holidayOn = d => HOL.find(h => sameDay(h[0], d));
-const nextMunicipal = () => HOL.find(h => h[2] === 'municipal');
-const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro-Cine de Pombal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao Celeiro do Marquês', 'Museu Municipal'], [inDays(9), 'Sessão do cineclube', 'Auditório Municipal']];
-const AGENDA_URL = 'https://www.cm-pombal.pt';
+const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro Municipal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao centro histórico', 'Museu Municipal'], [inDays(9), 'Sessão do cineclube', 'Auditório Municipal']];
 const SIMWX = [2, 15, 7];
 let wx = {live: false, now: 13, days: [{d: t0, code: SIMWX[0], max: SIMWX[1], min: SIMWX[2]}]};
 const wxCredit = () => `Dados meteorológicos: Open-Meteo.${wx.live ? '' : ' Sem ligação ao serviço: valores simulados.'}`;
@@ -1455,7 +1453,7 @@ function municipal() {
     `Conforto: humidade fora do intervalo recomendado em menos de 2${NB}% das noites, todas tratadas.`,
     'O relatório não contém dados de nenhuma fração em particular.'];
 }
-const SHEET = {pt: ['Renda Acessível, Pombal', 'Simulação. Dados fictícios.'], en: ['Affordable rent, Pombal', 'Simulation. Fictitious data.'], fr: ['Loyer abordable, Pombal', 'Simulation. Données fictives.'], uk: ['Доступне житло, Помбал', 'Симуляція. Вигадані дані.']};
+const SHEET = {pt: ['Renda acessível, edifício de demonstração', 'Simulação. Dados fictícios.'], en: ['Affordable rent, demonstration building', 'Simulation. Fictitious data.'], fr: ['Loyer abordable, bâtiment de démonstration', 'Simulation. Données fictives.'], uk: ['Доступне житло, демонстраційний будинок', 'Симуляція. Вигадані дані.']};
 function sheet(lines, lang = 'pt', hid = '') {
   const S = SHEET[lang] || SHEET.pt;
   return `<article class="a4" lang="${lang}" aria-label="Pré-visualização em folha A4"><div class="a4h">${LOGO}<span>${S[0]}</span></div><h3${hid ? ` id="${hid}" tabindex="-1"` : ''}>${esc(lines[0])}</h3>${lines.slice(1).map(l => `<p>${esc(l)}</p>`).join('')}<footer>${S[1]}</footer></article>`;
@@ -2070,8 +2068,8 @@ function estMais() {
       <div class="c17"><p class="lbl">Produção agora ${kw(pv(readAt(null, 'energy') / 60))} ${stamp(null, 'energy')}</p><p class="cap">Hoje ${kwh(DT.P)}, em intervalos de 15 minutos</p>${spark()}<p class="legend"><span><i class="ln"></i>Produção</span><span><i class="ln con"></i>Consumo do edifício</span></p></div>
       <div class="c812"><p class="lbl">Usada no edifício, ${pct(used)}</p>${bullet(used, 80, `objetivo 80${NB}%`, `${pct(used)} da produção usada no edifício; objetivo de 80${NB}%`)}<p><a href="#energia">Ver a partilha solar</a></p></div>
     </div></section>
-    <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Pombal hoje</h2>${part('wx-line', wxLine)}</section>
-    <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p><a href="${AGENDA_URL}" rel="noopener">${esc(n)}</a></p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section>
+    <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Hoje no concelho</h2>${part('wx-line', wxLine)}</section>
+    <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p>${esc(n)}</p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section>
     <p class="cap sp">O detalhe do interior de uma casa só abre com um alerta ou pedido de manutenção nessa fração e um motivo escrito; cada consulta fica registada e o inquilino vê-a.</p>`;
 }
 function energiaStatus() {
@@ -2169,7 +2167,7 @@ function csLine() {
 function hoje() {
   const d0 = wx.days[0], th = holidayOn(t0), nh = HOL.find(h => h[0] > t0), ag = agenda[0];
   return `<p>${un(wx.now, 0, '°C')}, ${WXT(d0.code).toLowerCase()}.${th ? ` Hoje é feriado: ${esc(th[1])}.` : ''}${nh ? ` Próximo feriado: ${dDay(nh[0])}.` : ''}</p>
-  <p class="mt16">Agenda, exemplo: <a href="${AGENDA_URL}" rel="noopener">${esc(ag[1])}</a>, ${dDay(ag[0])}.</p>
+  <p class="mt16">Agenda, exemplo: ${esc(ag[1])}, ${dDay(ag[0])}.</p>
   <p class="cap">${wxCredit()}</p>`;
 }
 /* A regra do contrato numa frase, no lugar do antigo bloco de consentimento: não há autorização a dar nem a retirar */
@@ -2337,7 +2335,7 @@ const VIEWS = {
         </div>
       </div>
       ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2><p class="txt">${RULE}</p>${part('acc-log', accLog, 'div', 'class="mt24"')}<p class="cap">Os dados nunca servem para saber se está em casa nem os seus hábitos. Não há sensores de movimento.</p><button type="button" class="tbtn" data-dl="copia-casa">Transferir cópia dos seus dados</button></section>
-      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje em Pombal</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
+      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje no concelho</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
     mount() { mountPlan(); }
   },
@@ -2474,7 +2472,7 @@ function setRole(r) {
   role = r; try { sessionStorage.setItem('plv-role', r); } catch (_) {}
   $('#login').removeAttribute('data-cedo'); document.querySelectorAll('#login [aria-busy]').forEach(b => b.removeAttribute('aria-busy'));
   $('#login').hidden = true; $('#shell').inert = false;
-  $('#whoami').innerHTML = r === 'admin' ? '<strong>Administrador do edifício</strong>Renda Acessível, Pombal' : `<strong>Inquilino da fração ${ME}</strong>Renda Acessível, Pombal`;
+  $('#whoami').innerHTML = r === 'admin' ? '<strong>Administrador do edifício</strong>Renda acessível, demonstração' : `<strong>Inquilino da fração ${ME}</strong>Renda acessível, demonstração`;
   $('#side-sim').textContent = SIMLINE;
   if (r === 'tenant') state.repUnit = ME;
   closeMenus(); reset3D();
