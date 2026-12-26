@@ -76,13 +76,13 @@ if modo == 'implantacao':
     o += [mai((xa - 1.5, -49.4), 'Alta tensão', 'end'), mai((-47, -21.8), 'Média tensão', 'end')]
 if SITIO:
     o += [mai((40, 8), 'Zona verde'), mai((-47, -16), 'Rua Quinta dos Pereiras', rot=-86)]
-    o += [tx((-64, 41), 'Terreno 2', 22, 600, anc='start'), tx((-64, 36), '2 158 m²', 19, 400, anc='start'), chamada((-46, 33), (-27.5, 5.2))]
+    o += [tx((-64, 43.5), 'Terreno', 22, 600, anc='start'), tx((-64, 38.6), 'Rua Quinta dos Pereiras', 19, 400, anc='start'), tx((-64, 34.0), '2 158 m²', 19, 400, anc='start'), chamada((-46, 31), (-27.5, 5.2))]
     xs, ys = f((-114, -90)); s = 50 * e
     o.append(f'<g stroke="{INK}" stroke-width=".9" fill="none"><path d="M{xs} {ys}h{s}M{xs} {ys-5}v10M{xs+s/2} {ys-3}v6M{xs+s} {ys-5}v10"/></g>' + mai((-114 + 50 + 2.5, -90), '50 m', 'start'))
     xn, yn = f((-110, -70))
 else:
     o += [mai((23, -3), 'Zona verde', 'start'), mai((-45.8, -3), 'Rua Quinta dos Pereiras', rot=-86)]
-    o += [tx((-14, 29.2), 'Terreno 2', 22, 600, anc='start'), tx((-14, 25.9), '2 158 m²', 19, 400, anc='start'), chamada((-10, 23.6), (-8, 14.1))]
+    o += [tx((-14, 30.6), 'Terreno', 22, 600, anc='start'), tx((-14, 27.5), 'Rua Quinta dos Pereiras', 19, 400, anc='start'), tx((-14, 24.6), '2 158 m²', 19, 400, anc='start'), chamada((-10, 22.4), (-8, 14.1))]
     o += [tx((-53.2, -28), '17 lugares', 20, 600), tx((-53.2, -31.1), 'à face da rua', 18, 400), chamada((-46.4, -27.6), (-41.6, -26.4))]
     o += [tx((19.5, -31.5), '30 lugares', 20, 600), tx((19.5, -34.6), 'dentro do terreno', 18, 400), chamada((11.4, -31.2), (-.6, -27.2))]
     o += [mai((-17, -46.4), 'Entrada de carros'), chamada((-29.4, -46.4), (-35.6, -43.8))]

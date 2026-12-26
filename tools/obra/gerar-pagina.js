@@ -108,7 +108,7 @@ function proporcao(nome) {
 const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
   ['Para fechar', ['plataforma', 'equipamentos', 'parceiros', 'prazo', 'bairro']],
-  ['Terreno 2', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2-lugares', 'terreno-2', 'preco']]];
+  ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2-lugares', 'terreno-2', 'preco']]];
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
 const OBRA = [0.086, 0.1, 0.681, 0.95];
