@@ -70,8 +70,9 @@ const lerJson = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } ca
 const registo = lerJson(path.join(TRABALHO, 'registo-media.json')), hora = d => new Date(d).toLocaleString('pt-PT').replace(',', '');
 const sha = f => cripto.createHash('sha1').update(fs.readFileSync(f)).digest('hex'), data = f => fs.statSync(f).mtimeMs;
 const SCRIPT = { 'interiores.py': ['sala', 'cozinha', 'quarto', 'banho', 'materiais-interior'], 'pormenores.py': ['corte', 'plantas', 'materiais-exterior'],
-  'capa.py': ['capa'], 'montar-prazo.py': ['prazo'], 'capturar-plataforma.js': ['plataforma'] };
-const scriptDe = id => Object.keys(SCRIPT).find(k => SCRIPT[k].some(n => id === n || id.startsWith(n + '-') && n === 'plataforma')) || 'montagem.py';
+  'capa.py': ['capa'], 'montar-prazo.py': ['prazo'], 'cena-plataforma.js': ['plataforma'], 'capturar-plataforma.js': ['plataforma-'] };
+/* um nome acabado em "-" cobre os ids que começam por ele (os ecrãs da plataforma: plataforma-alertas, ...) */
+const scriptDe = id => Object.keys(SCRIPT).find(k => SCRIPT[k].some(n => id === n || n.endsWith('-') && id.startsWith(n))) || 'montagem.py';
 /* base.py é a cena comum da montagem, dos pormenores e da capa. Um script que ainda não esteja nesta pasta não conta */
 const alterado = s => Math.max(0, ...[s, /montagem|pormenores|capa/.test(s) ? 'base.py' : s].map(f => path.join(AQUI, f)).filter(f => fs.existsSync(f)).map(data));
 const provisorios = [], antigos = {};
@@ -125,13 +126,13 @@ const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada:
    topo, que ao lado do texto pareciam ser da página. O filme passa inteiro. "-baixa" é para ecrãs largos com pouca altura, onde a tabela toda ficava
    com a letra pequena de mais; "pontos", para os que se veem na própria imagem do capítulo. Medir outra vez se as capturas mudarem */
 const RECORTE = {
-  plataforma: [0.243, 0.094, 0.922, 1], 'plataforma-baixa': [0.552, 0.225, 0.9, 0.85], 'plataforma-m': [0, 0.235, 1, 0.85],
+  plataforma: [0.05, 0.03, 0.9, 0.98], 'plataforma-baixa': [0.05, 0.1, 0.9, 0.95], 'plataforma-m': [0, 0.02, 1, 0.98],   /* a cena: etiquetas à esquerda, edifício à direita */
   'plataforma-alertas': [0.243, 0.094, 0.915, 0.985], 'plataforma-alertas-m': [0, 0.235, 1, 0.845],
   'plataforma-energia': [0.243, 0.19, 0.918, 0.99], 'plataforma-energia-m': [0, 0.335, 1, 0.815],
   'plataforma-casa': [0.243, 0.094, 0.925, 1], 'plataforma-casa-m': [0, 0.235, 1, 0.85],
   'plataforma-privacidade': [0.548, 0.22, 0.929, 0.907], 'plataforma-privacidade-m': [0, 0.145, 1, 0.85],
   'materiais-exterior-m': [0, 0, 1, 1],      /* o mosaico ao alto: inteiro, com a mesma folga à volta */
-  pontos: { plataforma: { Estado: [0.2425, 0.218, 0.5415, 1] }, 'plataforma-baixa': { Estado: [0.2425, 0.66, 0.5415, 1] }, 'plataforma-m': { Estado: [0.15, 0.365, 0.85, 0.79] } }
+  pontos: { plataforma: { Estado: [0.05, 0.03, 0.9, 0.98] }, 'plataforma-baixa': { Estado: [0.05, 0.1, 0.9, 0.95] }, 'plataforma-m': { Estado: [0, 0.02, 1, 0.98] } }
 };
 /* Letras escritas sobre a imagem: [texto, x, y, lado]. e: começa ali, por cima do ponto; d: acaba ali; c: centrado */
 const LETRAS = {

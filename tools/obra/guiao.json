@@ -1376,7 +1376,7 @@
    "titulo": "A Câmara sabe sempre como está o edifício.",
    "texto": "Avisa cedo e diz o que fazer. Incluída no preço.",
    "nota": "Simulação com dados fictícios.",
-   "alt": "Ecrã da plataforma: a lista das casas por piso, com o estado de cada uma, e o modelo do edifício ao lado.",
+   "alt": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio: fotovoltaico a produzir, tarefa na fração 3.2, alerta de humidade na fração 2.1, uma casa sem avisos e o servidor do edifício no átrio.",
    "foco": [
     0.5,
     0.5
@@ -1428,30 +1428,30 @@
      "de": "plataforma-privacidade"
     }
    ],
-   "imagem": "O ecrã do estado do edifício, tirado da plataforma simulada.",
+   "imagem": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele: um alerta, uma tarefa, o fotovoltaico, uma casa sem avisos e o servidor do edifício, cada uma ligada por um fio ao seu sítio.",
    "movimento": [
     {
      "de": 0,
-     "ate": 0.45,
-     "acao": "A câmara aproxima-se de uma janela do edifício pronto."
+     "ate": 0.2,
+     "acao": "O edifício ao anoitecer, com as janelas acesas."
     },
     {
-     "de": 0.45,
-     "ate": 0.6,
-     "acao": "O quadrado laranja da marca aparece."
+     "de": 0.2,
+     "ate": 0.86,
+     "acao": "As leituras dos sensores acendem uma a uma: o ponto no edifício, o fio, o texto."
     },
     {
-     "de": 0.6,
+     "de": 0.86,
      "ate": 1,
-     "acao": "O quadrado abre-se por recorte até o ecrã da plataforma encher tudo."
+     "acao": "Tudo aceso; o filme para nesta imagem."
     }
    ],
-   "duracao_s": 4,
+   "duracao_s": 5,
    "camara": {
     "posicao": null,
     "alvo": null,
     "lente_mm": null,
-    "intencao": "Parte da imagem final do edifício e acaba no ecrã da plataforma."
+    "intencao": "A imagem da capa ao anoitecer, com as etiquetas dos sensores por cima."
    },
    "nota_fixa": true,
    "pontos_nome": "Ecrãs",

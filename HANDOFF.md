@@ -68,7 +68,7 @@ PoliLiving é a linha de habitação acessível da Poliune para municípios, par
 | `base.py`, `montagem.py`, `interiores.py`, `pormenores.py` | As cenas em Blender 5.3 (módulo de Python), a partir da geometria mestre. |
 | `render-final.sh`, `montar-clips.sh` | Calculam e montam imagens e filmes. Interrompidos, retomam onde iam. Sem placa gráfica, um filme leva cerca de uma hora em quatro núcleos. |
 | `terreno-2/` | O estudo do terreno 2: consulta o mapa público do Município, conta os lugares e desenha a planta de implantação. |
-| `capa/`, `plataforma/`, `parceiros/`, `prazo/` | A capa ao anoitecer, com as cenas do bairro e do terreno 2 (`bairro.py`, `terreno2.py`) e o ciclo com luzes e pessoas (`vida.py`, `gente.py`), o filme que entra na plataforma, os logótipos e o diagrama do prazo. |
+| `capa/`, `plataforma/`, `parceiros/`, `prazo/` | A capa ao anoitecer, com as cenas do bairro e do terreno 2 (`bairro.py`, `terreno2.py`) e o ciclo com luzes e pessoas (`vida.py`, `gente.py`), os ecrãs da plataforma usados nos pontos do capítulo, os logótipos e o diagrama do prazo. A imagem e o filme do capítulo "Plataforma" saem de `cena-plataforma.js` (pedido do cliente de 26 de dezembro de 2026: uma cena, não uma captura): o edifício da capa ao anoitecer com as leituras dos sensores escritas por cima, cada uma ligada por um fio ao seu sítio, nos dois formatos; os dados são os da plataforma simulada (alerta de humidade na 2.1, tarefa do filtro na 3.2). |
 | `testes/` | `testes.js` (comportamento), `varre.js` (27 ecrãs, todos os pontos), `cortes.js` (texto cortado), `navega.js` (ida e volta), `cap.js` (capturas), `offline.js` (cópia sem internet). |
 | `copia-offline.py` | Faz um zip que abre do disco, sem internet, para levar para a reunião. |
 
