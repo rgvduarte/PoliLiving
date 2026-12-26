@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interiores da apresentação da obra: sala, cozinha, quarto, banho e materiais-interior.
+"""Interiores da apresentação da obra: sala, cozinha, quarto, banho, materiais-interior e casa-inteira.
 
 Corre com um Python que tenha o módulo bpy (Blender 5.3 ou superior):
 
@@ -7,6 +7,7 @@ Corre com um Python que tenha o módulo bpy (Blender 5.3 ou superior):
   python tools/obra/interiores.py --capitulo sala --perfil final --imagens 0-39 --saida .   só uma parte
   python tools/obra/interiores.py --capitulo sala --imagem-final --saida <pasta>            última imagem, 1920x1080, mais amostras
   python tools/obra/interiores.py --capitulo materiais-interior --imagem-final --vertical --saida <pasta>   versão ao alto, 1080x1350
+  python tools/obra/interiores.py --capitulo casa-inteira --imagem-final --saida <pasta>    a casa toda vista de cima, paredes cortadas
   python tools/obra/interiores.py --vista <ficheiro.exr>                                    só a vista exterior, a partir de base.py
   python tools/obra/interiores.py --ancoras                                                 volta a escrever guiao-interiores.json e ancoras-interiores.json
 
@@ -56,6 +57,9 @@ TETO, SOBLAJE = 2.70, 2.91
 
 # n: imagens do clip. cam: posição (x, y, z), rumo em graus (0 olha para a fachada, +z; positivo roda para +x), lente em mm
 # (sensor de 36 mm), deslocamento vertical da objetiva (mantém as verticais direitas). foco: centro do recorte ao alto.
+# inclinacao: graus para baixo a partir da horizontal (0 nos capítulos ao nível dos olhos). enquadra: caixa ((x, x), (y, y), (z, z)) que tem
+# de caber na imagem com a margem dada (fração de cada lado): a câmara afasta-se ou aproxima-se no seu eixo até caber e a posição em cam
+# fica como registo do resultado. alto: o que muda na versão ao alto.
 CAPITULOS = {
     'sala':     {'n': 78, 'ips': 15, 'cam': (1.08, 1.42, 1.42), 'rumo': 12.5, 'lente': 21.0, 'desl': -0.045, 'foco': [0.55, 0.5],
                  'movimento': 'câmara parada', 'exposicao': 0.50, 'revelacao': 'High Contrast', 'salpico': 1.6},
@@ -67,7 +71,13 @@ CAPITULOS = {
                  'movimento': 'câmara parada', 'exposicao': -0.35, 'revelacao': 'High Contrast'},
     'materiais-interior': {'n': 1, 'ips': 15, 'cam': None, 'de': (0, 1.95, .72), 'para': (0, 0, .006), 'lente': 42.0, 'foco': [0.5, 0.5],
                  'movimento': 'só imagem final', 'exposicao': 0.65, 'alto': {'lente': 79.0, 'para': (0, 0, .004)}},
+    # casa de bonecas: o T2 da frente visto de cima, com as paredes cortadas a CORTE; a fachada fica em baixo (ao alto: à direita)
+    'casa-inteira': {'n': 1, 'ips': 15, 'cam': (4.1, 14.5, 13.0), 'rumo': 180.0, 'inclinacao': 58.0, 'lente': 32.0, 'desl': 0.0, 'foco': [0.5, 0.5],
+                 'enquadra': ((-1.65, 9.85), (-.34, 1.42), (-.12, 8.92)), 'margem': .06,
+                 'movimento': 'só imagem final', 'exposicao': 0.15, 'revelacao': 'Medium High Contrast', 'salpico': 1.4,
+                 'alto': {'rumo': 90.0, 'cam': (-10.5, 14.5, 4.4)}},
 }
+CORTE = 1.40                 # casa-inteira: cota do corte horizontal das paredes, acima do pavimento acabado
 PERFIS = {
     'prova': {'res': (640, 360), 'amostras': 8},
     'media': {'res': (1280, 720), 'amostras': 8},
@@ -958,6 +968,71 @@ def casca(geo, vaos, mats_obra=True, teto=True):
         rede((-1.4, 9.6), PP * b - .33, 1.5, 8.865, 8.895)
 
 
+def casca_cortada(geo, corte=CORTE):
+    """Casa de bonecas: as paredes do T2 da frente, interiores e exteriores, cortadas à cota corte, a laje do chão, a varanda com os postes
+    e a rede, e os caixilhos das portas de sacada até ao corte. Sem teto nem laje de cima; o topo das paredes é branco, como numa planta
+    cortada. As paredes do núcleo entram só pelo lado do T2, com o vão da porta de entrada; à volta do duche e do arrumo seguem-se as
+    folhas, como em banho()."""
+    ya = -.012
+
+    def parede(nome, x, z, mat='tinta', y=(ya, corte)):
+        x, z = sorted(x), sorted(z)
+        if x[1] - x[0] < .004 or z[1] - z[0] < .004:
+            return None
+        o = caixa(nome, x, y, z, mat, 0)
+        if mat == 'painel':                                             # tampa branca no painel cinzento, para o corte ser todo igual
+            caixa(nome + '-corte', x, (corte - .012, corte), z, 'tinta', 0)
+        return o
+    try:
+        entrada = next(p['x'] for p in geo['dados']['nucleo']['portas'] if p['fracao'] == 'T2-frente')
+    except (KeyError, StopIteration):
+        entrada = (-1.125, -.225)
+    for k in geo['caixas']:
+        if k['f'] != PISO:
+            continue
+        i, x, z = k['id'], list(k['x']), list(k['z'])
+        if i.startswith('T2-frente-p%d-parede' % PISO):
+            if i.rsplit('-', 1)[1] in ('7', '10', '11'):                # corete e forra da geometria mestre: aqui é o nicho do duche
+                continue
+            parede(i, x, z)
+        elif i.startswith('T2-tras-p%d-parede-14' % PISO) or i == 'central-frente-p%d' % PISO:
+            parede(i, x, z)
+        elif i.startswith('central-frente') and 'varanda' in i:
+            parede(i, x, z, 'painel')
+        elif i.startswith('nucleo-p%d' % PISO) and k['z'][1] > 1.1:
+            x = [max(x[0], -1.6), min(x[1], 5.3)]
+            z = [max(z[0], -.105 if x[0] >= 5.0 else 1.19), z[1]]     # a parede da escada fecha o arrumo; as outras só o lado da casa
+            if x[0] < entrada[1] and x[1] > entrada[0] and z[0] > 1.1:
+                parede(i, (x[0], entrada[0]), z)
+                parede(i, (entrada[1], x[1]), z)
+            else:
+                parede(i, x, z)
+        elif i == 'laje-p%d' % PISO:
+            y = [v - PP * PISO for v in k['y']]
+            caixa(i, (-1.6, 9.8), (y[0], y[1] - .012), (-.105, Z_EXT - .02), 'betao', 0)
+            caixa(i + '-varanda', (-1.6, 9.8), (y[0], y[1] - .03), (Z_EXT - .02, 8.80), 'varanda', .004)
+    # casa de banho e arrumo como nas folhas (ver banho): nicho do duche aberto para a casa de banho, ombreiras da porta
+    for n, x, z in (('ombreira-n', (7.7, 7.815), (.105, .285)), ('nicho-n', (6.9, 7.7), (.105, .285)), ('nicho-o', (6.9, 7.015), (.285, 1.3)),
+                    ('nicho-s', (7.015, 7.7), (1.285, 1.3)), ('ombreira-a', (7.7, 7.815), (1.285, 1.525))):
+        parede(n, x, z)
+    parede('empena', (9.6, 9.8), (-.105, 8.8), 'painel')
+    caixa('empena-int', (9.588, 9.602), (ya, corte - .012), (.105, Z_INT), 'tinta', 0)
+    # fachada recuada: panos entre os quatro vãos, caixilhos cortados, sem vergas
+    todos = {4: (-.7, .2), 5: (.7, 1.6), 6: (3.7, 4.6), 7: (6.7, 7.6)}
+    ab = [todos[i] for i in sorted(todos)]
+    cortes = [-1.4] + [v for a in ab for v in a] + [9.6]
+    for i in range(0, len(cortes), 2):
+        caixa('fachada', (cortes[i], cortes[i + 1]), (ya, corte), (Z_INT, Z_EXT - .012), 'tinta', 0)
+        caixa('fachada-ext', (cortes[i], cortes[i + 1]), (-.02, corte), (Z_EXT - .012, Z_EXT), 'branco-ext', 0)
+    for a in ab:
+        porta_sacada(a, corte)
+    # postes e rede da varanda, só neste piso
+    for k in geo['caixas']:
+        if k['parte'] == 'poste' and k['z'][0] > 0 and k['x'][1] > -1.8:
+            caixa(k['id'], k['x'], (-.33, corte), k['z'], 'aluminio', .002, partilha='poste')
+    rede((-1.4, 9.6), -.33, 1.5, 8.865, 8.895)
+
+
 def rede(x, y0, h, z0, z1):
     """Módulos de rede de 1,00 m com aro: quadrícula de 5 cm em barra de 5 x 15 mm, igual à da cena exterior (base.py)."""
     k = 'rede-modulo'
@@ -983,22 +1058,41 @@ def rede(x, y0, h, z0, z1):
         _obj('rede', _malhas[k], 'aluminio', (x[0] + i, y0, (z0 + z1) / 2))
 
 
-def porta_sacada(a):
-    """Caixilho de alumínio natural de um batente, com vidro duplo, à face de fora da parede."""
+def cortada(corte):
+    """Devolve uma caixa() que não constrói acima da cota corte: o que começa acima não existe, o que a atravessa fica cortado.
+    Com corte None é a própria caixa()."""
+    if corte is None:
+        return caixa
+
+    def f(nome, x, y, z, mat, ch=.0015, seg=1, veio='x', pivo=None, partilha=None):
+        if y[0] >= corte - 1e-6:
+            return None
+        return caixa(nome, x, (y[0], min(y[1], corte)), z, mat, ch, seg, veio, pivo, partilha)
+    return f
+
+
+def porta_sacada(a, corte=None):
+    """Caixilho de alumínio natural de um batente, com vidro duplo, à face de fora da parede. corte: cota do corte da casa inteira."""
     x0, x1 = a
     za, zb = 7.575, 7.645
     e = .048
+    cx = cortada(corte)
     for n, x, y in (('l', (x0, x0 + e), (0, 2.6)), ('r', (x1 - e, x1), (0, 2.6)), ('t', (x0 + e, x1 - e), (2.6 - e, 2.6)), ('b', (x0 + e, x1 - e), (0, .03))):
-        caixa('aro-' + n, x, y, (za, zb), 'aluminio', .0015)
+        cx('aro-' + n, x, y, (za, zb), 'aluminio', .0015)
     # folha
     f0, f1, zc, zd = x0 + e - .008, x1 - e + .008, za - .012, zb - .02
     s = .068
     for n, x, y in (('l', (f0, f0 + s), (.024, 2.56)), ('r', (f1 - s, f1), (.024, 2.56)), ('t', (f0 + s, f1 - s), (2.56 - s, 2.56)), ('b', (f0 + s, f1 - s), (.024, .024 + s + .02))):
-        caixa('folha-' + n, x, y, (zc, zd), 'aluminio', .0025)
+        cx('folha-' + n, x, y, (zc, zd), 'aluminio', .0025)
     vx, vy = (f0 + s - .004, f1 - s + .004), (.024 + s + .016, 2.56 - s + .004)
+    topo = corte is None or vy[1] <= corte
+    if not topo:
+        vy = (vy[0], corte)
     for z in (zc + .018, zd - .012):
         malha('vidro', [(vx[0], vy[0], z), (vx[1], vy[0], z), (vx[1], vy[1], z), (vx[0], vy[1], z)], [[0, 1, 2, 3]], 'vidro', suave=False)
     for n, x, y in (('l', (f0 + s - .001, f0 + s + .006), vy), ('r', (f1 - s - .006, f1 - s + .001), vy), ('t', vx, (vy[1] - .008, vy[1])), ('b', vx, (vy[0], vy[0] + .008))):
+        if n == 't' and not topo:
+            continue
         caixa('vedante-' + n, x, y, (zc + .004, zd - .004), 'borracha', 0)
     # puxador
     hx = f0 + s / 2
@@ -1108,6 +1202,22 @@ def fundo_visivel(ganho, desfoque=.11):
     s.l(c.outputs[0], x.inputs[0])
     bg = s.n('Background')
     s.l(x.outputs[0], bg.inputs[0])
+    m = s.n('MixShader')
+    s.l(s.n('LightPath').outputs['Is Camera Ray'], m.inputs[0])
+    s.l(antes, m.inputs[1])
+    s.l(bg.outputs[0], m.inputs[2])
+    s.l(m.outputs[0], sai.inputs[0])
+
+
+def fundo_liso(cor, ganho=1.0):
+    """Troca, só para a câmara, a fotografia do céu por uma cor lisa (casa inteira: fundo neutro à volta do modelo cortado)."""
+    t = bpy.context.scene.world.node_tree
+    s = Nos.__new__(Nos)
+    s.t = t
+    sai = next(n for n in t.nodes if n.type == 'OUTPUT_WORLD')
+    antes = sai.inputs[0].links[0].from_socket
+    bg = s.n('Background')
+    bg.inputs[0].default_value = (*(v * ganho for v in lin(cor)), 1)
     m = s.n('MixShader')
     s.l(s.n('LightPath').outputs['Is Camera Ray'], m.inputs[0])
     s.l(antes, m.inputs[1])
@@ -2098,13 +2208,32 @@ def camara(cap):
     cd.clip_start = .03
     if c['cam']:
         o.location = P(*c['cam'])
-        r = math.radians(c['rumo'])
-        o.rotation_euler = P(math.sin(r), 0, math.cos(r)).to_track_quat('-Z', 'Y').to_euler()
-        cd.shift_y = c['desl']
+        r, i = math.radians(c['rumo']), math.radians(c.get('inclinacao', 0.0))
+        o.rotation_euler = P(math.sin(r) * math.cos(i), -math.sin(i), math.cos(r) * math.cos(i)).to_track_quat('-Z', 'Y').to_euler()
+        cd.shift_y = c.get('desl', 0.0)
+        if c.get('enquadra'):
+            enquadra(o, c['enquadra'], c.get('margem', .06))
     else:
         o.location = P(*c['de'])
         o.rotation_euler = (P(*c['para']) - P(*c['de'])).to_track_quat('-Z', 'Y').to_euler()
     return o
+
+
+def enquadra(o, caixa_xyz, margem):
+    """Sem rodar a câmara, põe-na onde a caixa (x, y, z) do código cabe toda na imagem, com a margem dada de cada lado.
+    A proporção da imagem é a do perfil (ao alto: RES_ALTO); a lente estreita-se temporariamente para a margem ser exata."""
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = RES_ALTO if AO_ALTO[0] else PERFIS['final']['res']
+    (x0, x1), (y0, y1), (z0, z1) = caixa_xyz
+    pts = [P(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    cd = o.data
+    lente = cd.lens
+    cd.lens = lente / (1 - 2 * margem)
+    bpy.context.view_layer.update()
+    loc, _ = o.camera_fit_coords(bpy.context.evaluated_depsgraph_get(), [v for p in pts for v in p])
+    cd.lens = lente
+    o.location = loc
+    print('CAMARA (%.2f, %.2f, %.2f) lente %.0f' % (loc.x, loc.z, -loc.y, lente), flush=True)
 
 
 def monta(cap, ao_alto=False):
@@ -2517,7 +2646,7 @@ def main():
     ap.add_argument('--saida', default='.')
     ap.add_argument('--imagem-final', action='store_true')
     ap.add_argument('--instante', type=int, help='com --imagem-final: outra imagem do clip em vez da última (provas)')
-    ap.add_argument('--vertical', action='store_true', help='com --imagem-final: <id>-m.png, 1080x1350 (só materiais-interior)')
+    ap.add_argument('--vertical', action='store_true', help='com --imagem-final: <id>-m.png, 1080x1350 (materiais-interior e casa-inteira)')
     ap.add_argument('--ancoras', action='store_true')
     ap.add_argument('--vista', help='traça só a panorâmica da frente do edifício para este ficheiro .exr (é chamado sozinho quando falta)')
     ap.add_argument('--guarda-exr', action='store_true', help='não apaga <saida>/bruto no fim')
@@ -2536,7 +2665,7 @@ def main():
     cap = CAPITULOS[a.capitulo]
     pf = PERFIS['imagem-final'] if a.imagem_final else PERFIS[a.perfil]
     if a.vertical and not (a.imagem_final and cap.get('alto')):
-        ap.error('--vertical só com --imagem-final e materiais-interior; os outros recortam-se pelo foco')
+        ap.error('--vertical só com --imagem-final e um capítulo com versão ao alto (materiais-interior, casa-inteira); os outros recortam-se pelo foco')
     res = tuple(map(int, a.res.split('x'))) if a.res else RES_ALTO if a.vertical else pf['res']
     os.makedirs(a.saida, exist_ok=True)
     n = cap['n']
