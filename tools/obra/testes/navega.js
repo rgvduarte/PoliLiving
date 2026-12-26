@@ -4,7 +4,7 @@ const s=http.createServer((q,r)=>{let f=path.join(R,decodeURIComponent(q.url.spl
 const u='http://localhost:'+s.address().port+'/obra-pombal-7f3k/';const b=await chromium.launch();
 async function corre(w,h,tel){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:tel,isMobile:tel});const p=await c.newPage();const er=[],f4=[];p.on('pageerror',e=>er.push(e.message));p.on('response',r=>{if(r.status()>=400)f4.push(r.url())});await p.goto(u);
 await p.waitForTimeout(500);await p.screenshot({path:`${D}/nav-${w}-ini.png`});const o=[];
-for(let i=1;i<23;i++){await (tel?p.tap('#seg'):p.keyboard.press('ArrowDown'));await p.waitForTimeout(700);const e=await p.evaluate(()=>{const e=__obra.estado();return [e.k,e.aTocar]});o.push(e[0]+(e[1]?'f':''));if([1,6,14,17,19].includes(i))await p.screenshot({path:`${D}/nav-${w}-${i}.png`})}
+for(let i=1;i<23;i++){const seg=()=>tel?p.tap('#seg'):p.keyboard.press('ArrowDown');await seg();if((await p.evaluate(()=>__obra.estado().k))<i)await seg();await p.waitForTimeout(700);const e=await p.evaluate(()=>{const e=__obra.estado();return [e.k,e.aTocar]});o.push(e[0]+(e[1]?'f':''));if([1,6,14,17,19].includes(i))await p.screenshot({path:`${D}/nav-${w}-${i}.png`})}
 for(let i=0;i<22;i++){await (tel?p.tap('#ant'):p.keyboard.press('ArrowUp'));await p.waitForTimeout(150)}const f=await p.evaluate(()=>__obra.estado().k);
 console.log(w+'x'+h,o.join(' '),'volta:',f,'erros:',er.length,er.slice(0,2),'404:',f4.length,f4.slice(0,3));await c.close()}
 await Promise.all([corre(1920,1080,false),corre(390,664,true),corre(890,503,true)]);await b.close();s.close()});
