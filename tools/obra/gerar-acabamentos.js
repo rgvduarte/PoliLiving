@@ -45,7 +45,7 @@ const FOLHAS = [
   { titulo: 'Cozinha', resumo: 'Frentes lisas, bancada resistente e o grés do chão na parede de trabalho.', desenho: 'Acabamentos da cozinha',
     imagens: [{ l: 312, r: ['cozinha', 0, 0, 2880] }],
     amostras: [
-      ['Móveis', 'Frentes lisas brancas', ['cozinha', 1300, 1130, 620], 'Módulo do lava-louça em material hidrófugo'],
+      ['Móveis', 'Frentes lisas em cinza médio, altas e baixas iguais', ['cozinha', 1300, 1130, 620], 'Módulo do lava-louça em material hidrófugo'],
       ['Bancada', 'Laminado compacto cor cimento, 12 mm', ['materiais-interior', 1760, 478, 300], 'Resistente à água, ao calor e a riscos'],
       ['Parede da bancada', 'O mesmo grés do chão, 60 x 60', ['cozinha', 1990, 590, 800], 'Uma fiada, entre a bancada e os móveis altos'],
       ['Placa', 'Indução', ['cozinha', 1680, 940, 760], 'Edifício todo elétrico, sem gás'],

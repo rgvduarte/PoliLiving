@@ -956,12 +956,12 @@
    "titulo": "A cozinha já vem com a casa.",
    "texto": "Móveis, bancada, placa, forno e máquina de lavar louça incluídos. Sem gás no edifício.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Cozinha em linha com móveis brancos, bancada cor cimento, grés cinza claro no chão e na parede da bancada, placa de indução e porta de sacada ao fundo.",
+   "alt": "Cozinha em linha com móveis cinza médio, altos e baixos iguais, bancada cor cimento, grés cinza claro no chão e na parede da bancada, placa de indução e porta de sacada ao fundo.",
    "pontos": [
     {
      "rotulo": "Móveis",
-     "material": "Frentes lisas brancas",
-     "detalhe": "Composição a fechar em cada tipologia.",
+     "material": "Frentes lisas em cinza médio, altas e baixas iguais",
+     "detalhe": "Tom tirado do grés. Composição a fechar em cada tipologia.",
      "no3d": "módulos baixos, x -1,40 a -0,80",
      "p3d": [
       -0.8,

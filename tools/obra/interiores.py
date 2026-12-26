@@ -431,6 +431,8 @@ def materiais():
     MT['ceramico'] = ceramico()
     MT['tinta'] = liso('tinta', '#f1f0ed', .82, relevo=(260, .10, .0006))        # 5.1, 6.1 branco mate
     MT['lacado'] = liso('lacado', '#f1f1ee', .30, relevo=(90, .03, .0004))       # 9.1, 10.1 branco liso acetinado
+    # frentes e corpos da cozinha, altos e baixos iguais: cinza médio tirado das lascas do grés (decisão do cliente de 26 dez 2026); COZ_FRENTES muda a cor para provas
+    MT['frente'] = liso('frente', os.environ.get('COZ_FRENTES', '#969289'), .42, relevo=(90, .03, .0004))
     MT['rodape'] = liso('rodape', '#f3f3f1', .36)                                # 7.2 rodapé branco
     MT['compacto'] = com_textura('compacto', tex_compacto(), '#8f908f', .9, rug=.42)    # 10.2 compacto cor cimento
     MT['compacto-bordo'] = liso('compacto-bordo', '#26241f', .5)
@@ -1687,13 +1689,13 @@ def mobiliario_cozinha(corte=None):
     X0, XF, H = -1.4, -.80, .888                    # parede, frente dos móveis, face de cima dos módulos
     cx = cortada(corte)
     g = {}
-    fr = lambda n, y, z, m='lacado': caixa(n, (XF - .018, XF), y, (z[0] + .0015, z[1] - .0015), m, .0012, 2, veio='z')
+    fr = lambda n, y, z, m='frente': caixa(n, (XF - .018, XF), y, (z[0] + .0015, z[1] - .0015), m, .0012, 2, veio='z')
     mods = []
 
     def modulo(z, frentes):
-        r = [caixa('modulo', (X0 + .02, XF - .020), (.10, .860), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
+        r = [caixa('modulo', (X0 + .02, XF - .020), (.10, .860), (z[0] + .0005, z[1] - .0005), 'frente', .001),
              caixa('modulo-topo', (X0 + .02, XF - .045), (.860, H), (z[0], z[1]), 'lacado', 0),
-             caixa('modulo-soco', (X0 + .02, XF - .060), (.002, .10), (z[0], z[1]), 'lacado', 0)]
+             caixa('modulo-soco', (X0 + .02, XF - .060), (.002, .10), (z[0], z[1]), 'frente', 0)]
         for y, zz in frentes:
             r.append(fr('frente', y, zz))
         return r
@@ -1715,8 +1717,8 @@ def mobiliario_cozinha(corte=None):
     al = []
     for i in range(6):
         z = (zb1 - (i + 1) * .6, zb1 - i * .6)
-        m = [cx('alto', (X0, -1.021), (1.522, 2.40), (z[0] + .0005, z[1] - .0005), 'lacado', .001),
-             cx('alto-frente', (-1.019, -1.001), (1.51, 2.40), (z[0] + .0015, z[1] - .0015), 'lacado', .0012, 2, veio='z')]
+        m = [cx('alto', (X0, -1.021), (1.522, 2.40), (z[0] + .0005, z[1] - .0005), 'frente', .001),
+             cx('alto-frente', (-1.019, -1.001), (1.51, 2.40), (z[0] + .0015, z[1] - .0015), 'frente', .0012, 2, veio='z')]
         m = [o for o in m if o]
         if m:
             al.append(m)

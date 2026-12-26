@@ -41,7 +41,7 @@ const FOLHAS = [
       ['Forno', 'Elétrico, encastrado nos móveis da cozinha', 'forno', 'Medida normalizada: substitui-se sem mexer nos móveis'],
       ['Máquina de lavar louça', 'Na cozinha, ligada à água e ao esgoto', 'louca', 'Filtro a limpar com regularidade'],
       ['Máquina de lavar roupa', 'No lugar previsto na planta, com água, esgoto e tomada', 'roupa', 'Ligações acessíveis, para trocar a máquina sem obras'],
-      ['Móveis e bancada', 'Frentes lisas brancas e bancada em laminado compacto cor cimento', ['cozinha', 1300, 1130, 620], 'Como na folha de acabamentos; módulo do lava-louça em material hidrófugo']],
+      ['Móveis e bancada', 'Frentes lisas em cinza médio e bancada em laminado compacto cor cimento', ['cozinha', 1300, 1130, 620], 'Como na folha de acabamentos; módulo do lava-louça em material hidrófugo']],
     notas: ['Todos os aparelhos são elétricos.', 'Entregues instalados, com os móveis e a bancada da folha de acabamentos.'] },
   { titulo: 'Energia, plataforma e elevador', resumo: 'Painéis na cobertura, a energia repartida pelas casas e o edifício gerido pela plataforma.', desenho: 'Equipamentos de energia, plataforma e elevador',
     imagens: [{ l: 312, r: ['cobertura', 0, 0, 2880] }],
