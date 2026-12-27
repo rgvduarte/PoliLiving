@@ -1,6 +1,6 @@
 /* As folhas de acabamentos (moodboards) em A3 ao baixo, no mesmo papel das plantas: imagem do edifício, amostras e cartucho.
    Só imagens nossas, as finais da apresentação: sem marcas e sem fotografias de fabricantes. Os materiais são os do mapa de acabamentos,
-   já com as decisões do cliente de 25 e 26 dez 2026 (base de duche ao nível do chão, cerâmico só no duche).
+   já com as decisões do cliente de 25 e 26 dez 2026 (base de duche ao nível do pavimento, cerâmico só no duche).
 
      node tools/obra/gerar-acabamentos.js [--ver <pasta>]      precisa do Playwright (NODE_PATH)
 
@@ -19,48 +19,49 @@ const FOLHAS = [
     amostras: [
       ['Paredes laterais', 'Betão pré-fabricado cinzento', ['materiais-exterior', 60, 500, 830], 'Juntas verticais à vista'],
       ['Fachada', 'Tinta acrílica branca mate', ['materiais-exterior', 980, 60, 900], 'Duas demãos sobre primário'],
-      ['Varandas', 'Postes e rede em alumínio natural', ['materiais-exterior', 1990, 120, 860], 'Postes de 65 x 65 mm, do chão à cobertura'],
+      ['Varandas', 'Postes e rede em alumínio natural', ['materiais-exterior', 1990, 120, 860], 'Postes de 65 x 65 mm, do pavimento à cobertura'],
       ['Portas de sacada', 'Alumínio com corte térmico e vidro duplo', ['materiais-exterior', 2010, 900, 780], '0,90 m de largura, cor a confirmar'],
-      ['Chão da varanda', 'Betonilha com pintura epóxi antiderrapante', ['materiais-exterior', 990, 880, 880], 'Estável aos raios UV, produto a confirmar']],
+      ['Pavimento da varanda', 'Betonilha com pintura epóxi antiderrapante', ['materiais-exterior', 990, 880, 880], 'Estável aos raios UV, produto a confirmar']],
     notas: ['O acabamento das paredes laterais e a cor das portas de sacada confirmam-se com a arquitetura.', 'Isolamento e vidro conforme o projeto térmico.'] },
   { titulo: 'Paleta interior', resumo: 'Poucos materiais, claros e laváveis, iguais nas dezasseis casas.', desenho: 'Paleta de materiais interiores',
     imagens: [{ l: 312, r: ['materiais-interior', 520, 330, 1840] }],
     amostras: [
-      ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10'],
+      ['Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10'],
       ['Duche', 'Cerâmico branco mate 30 x 60', ['materiais-interior', 1290, 480, 310], '7 mm, retificado, junta fina'],
       ['Bancada', 'Laminado compacto cor cimento, 12 mm', ['materiais-interior', 1760, 478, 300], 'Resistente à água, ao calor e a riscos'],
       ['Portas e móveis', 'Branco liso', ['materiais-interior', 810, 828, 330], 'Portas lacadas, ferragens em aço inox'],
       ['Paredes e tetos', 'Tinta branca mate lavável', ['materiais-interior', 1260, 850, 300], 'Duas demãos sobre primário'],
       ['Torneiras', 'Cromado', ['materiais-interior', 1790, 800, 430], 'Monocomando, com limitador de caudal']],
     notas: ['Os mesmos materiais em todas as casas, para repor e reparar com facilidade.', 'As cores confirmam-se com amostra física.'] },
-  { titulo: 'Sala e quartos', resumo: 'Um só chão em toda a casa, paredes e tetos brancos.', desenho: 'Acabamentos da sala e dos quartos',
+  { titulo: 'Sala e quartos', resumo: 'Um só pavimento em toda a casa, paredes e tetos brancos.', desenho: 'Acabamentos da sala e dos quartos',
     imagens: [{ l: 182, r: ['sala', 350, 0, 1680] }, { l: 126, r: ['quarto', 1290, 0, 1163] }],
     amostras: [
-      ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10'],
+      ['Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10'],
       ['Paredes e tetos', 'Tinta branca mate lavável', ['materiais-interior', 1260, 850, 300], 'Duas demãos sobre primário'],
       ['Rodapé', 'Branco, com 10 cm', ['sala', 2020, 1130, 420], 'Resistente à humidade, sem pintura'],
       ['Portas interiores', 'Lisas, lacadas a branco', ['materiais-interior', 810, 828, 330], 'Ferragens em aço inox'],
       ['Porta de sacada', 'Alumínio com corte térmico e vidro duplo', ['quarto', 1960, 560, 520], '0,90 m de largura, cor a confirmar'],
       ['Aparelhagem elétrica', 'Efapel Logus 90, branco mate', ['cozinha', 1550, 655, 300], 'Tomadas e interruptores da mesma série em toda a casa']],
     notas: ['Ar condicionado na sala e pré-instalação nos quartos.'] },
-  { titulo: 'Cozinha', resumo: 'Frentes lisas, bancada resistente e o grés do chão na parede de trabalho.', desenho: 'Acabamentos da cozinha',
+  { titulo: 'Cozinha', resumo: 'Frentes lisas, bancada resistente e o grés do pavimento na parede de trabalho.', desenho: 'Acabamentos da cozinha',
     imagens: [{ l: 312, r: ['cozinha', 0, 0, 2880] }],
     amostras: [
       ['Móveis', 'Frentes lisas em cinza claro, altas e baixas iguais', ['cozinha', 1300, 1130, 620], 'Módulo do lava-louça em material hidrófugo'],
       ['Bancada', 'Laminado compacto cor cimento, 12 mm', ['materiais-interior', 1760, 478, 300], 'Resistente à água, ao calor e a riscos'],
-      ['Parede da bancada', 'O mesmo grés do chão, 60 x 60', ['cozinha', 1990, 590, 800], 'Uma fiada, entre a bancada e os móveis altos'],
+      ['Parede da bancada', 'O mesmo grés do pavimento, 60 x 60', ['cozinha', 1990, 590, 800], 'Uma fiada, entre a bancada e os móveis altos'],
       ['Placa', 'Indução', ['cozinha', 1680, 940, 760], 'Edifício todo elétrico, sem gás'],
-      ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
+      ['Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
     notas: ['Rodapé cortado do próprio pavimento.', 'Placa de indução, forno e máquina de lavar louça incluídos. Ver a folha de equipamentos.'] },
-  { titulo: 'Casa de banho', resumo: 'Cerâmico só no duche, tinta lavável nas outras paredes, chão sem degraus.', desenho: 'Acabamentos da casa de banho',
+  { titulo: 'Casa de banho', resumo: 'Cerâmico só no duche, tinta lavável nas outras paredes, pavimento sem degraus.', desenho: 'Acabamentos da casa de banho',
     imagens: [{ l: 312, r: ['banho', 0, 0, 2880] }],
     amostras: [
       ['Paredes do duche', 'Cerâmico branco mate 30 x 60', ['materiais-interior', 1290, 480, 310], 'Retificado, junta fina, impermeabilização por baixo'],
       ['Outras paredes', 'Tinta branca mate lavável', ['materiais-interior', 1260, 850, 300], 'Primário e antifungos incorporados'],
-      ['Base de duche', 'Resina branca, ao nível do chão', ['banho', 770, 1130, 400], 'Antiderrapante, classe C3'],
+      ['Base de duche', 'Resina branca, ao nível do pavimento', ['banho', 770, 1130, 400], 'Antiderrapante, classe C3'],
+      ['Resguardo do duche', 'Vidro temperado 6 mm, perfis de alumínio', ['banho', 600, 60, 560], 'Porta de correr, acesso frontal, dentro do nicho'],
       ['Louças', 'Cerâmica branca, lavatório suspenso', ['banho', 1610, 700, 900], 'Sanita compacta, descarga dupla'],
       ['Torneiras', 'Cromadas, com limitador de caudal', ['banho', 2110, 800, 440], 'Monocomando no lavatório'],
-      ['Chão', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
+      ['Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
     notas: ['Rodapé cortado do próprio pavimento.', 'Espaço livre ao centro para rodar com 1,50 m.'] },
 ];
 {

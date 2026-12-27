@@ -1556,6 +1556,8 @@ def ancoras():
             q = Projecao(camara_em(c['id'], 99))
             r[c['id']] = []
             for p in c['pontos']:
+                if not p.get('p3d') and (c['id'], p['rotulo']) not in MUDA:
+                    continue                                      # ponto sem sítio na imagem (pílula): não se projeta, dava NaN no JSON
                 xy, _ = q(MUDA.get((c['id'], p['rotulo']), p['p3d']))
                 r[c['id']].append(dict(rotulo=p['rotulo'], x=round(float(xy[0]), 4), y=round(float(xy[1]), 4)))
     f = os.path.join(AQUI, 'ancoras-montagem.json')

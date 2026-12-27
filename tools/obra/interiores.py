@@ -489,7 +489,6 @@ def materiais():
     MT['bandeira'] = liso('bandeira', '#6d6b68', .9)       # só para reflexos, nunca aparece
     MT['placa-hidro'] = placa_hidro()
     MT['hidro-tinta'] = placa_hidro(True)                                        # casa de banho, fora do duche
-    MT['cortina-duche'] = liso('cortina-duche', '#d9d3c6', .9)
     MT['impermeavel'] = liso('impermeavel', '#8fa3ad', .55, relevo=(40, .35, .002))
     s = Nos('luz')
     s.b.inputs['Emission Color'].default_value = (1, .985, .955, 1)
@@ -934,7 +933,7 @@ def casca(geo, vaos, mats_obra=True, teto=True):
         x, y, z = k['x'], [v - y0 for v in k['y']], k['z']
         if k['id'].startswith('T2-frente-p%d-parede' % PISO):
             caixa(k['id'], x, (-.012, 2.72), z, par, 0)
-        elif k['id'].startswith('T2-tras-p%d-parede-14' % PISO) or (k['id'].startswith('nucleo-p%d' % PISO) and k['z'][1] > 1.1):
+        elif k['id'].startswith('T2-tras-p%d-parede-13' % PISO) or (k['id'].startswith('nucleo-p%d' % PISO) and k['z'][1] > 1.1):
             caixa(k['id'], x, (-.012, 2.905), z, par, 0)
         elif k['id'] == 'central-frente-p%d' % PISO:
             caixa(k['id'], x, (-.012, 2.905), z, par, 0)
@@ -1004,7 +1003,7 @@ def casca_cortada(geo, corte=CORTE):
             if n == '3':                                                # sobrepõe-se à parede 1: faces coincidentes dão manchas pretas
                 x[0] = max(x[0], 3.6)
             parede(i, x, z)
-        elif i.startswith('T2-tras-p%d-parede-14' % PISO) or i == 'central-frente-p%d' % PISO:
+        elif i.startswith('T2-tras-p%d-parede-13' % PISO) or i == 'central-frente-p%d' % PISO:
             parede(i, x, z)
         elif i.startswith('central-frente') and 'varanda' in i:
             parede(i, x, z, 'painel')
@@ -1018,6 +1017,8 @@ def casca_cortada(geo, corte=CORTE):
                 parede(i, (entrada[1], x[1]), z)
             else:
                 parede(i, x, z)
+    # (as paredes vêm numeradas a partir de 1 pela ordem da geometria mestre; a 13 do T2 de trás é a parede entre as duas casas, depois de
+    #  sair a divisória da cozinha, decisão do cliente de 27 dez 2026)
     # casa de banho e arrumo como nas folhas (ver banho): nicho do duche aberto para a casa de banho, ombreiras da porta
     for n, x, z in (('ombreira-n', (7.7, 7.815), (.105, .285)), ('nicho-n', (6.9, 7.7), (.105, .285)), ('nicho-o', (6.9, 7.015), (.285, 1.3)),
                     ('nicho-s', (7.015, 7.7), (1.285, 1.3)), ('ombreira-a', (7.7, 7.815), (1.285, 1.525))):
@@ -1579,32 +1580,32 @@ def sala(geo):
     for i in range(6):
         zz = Z_INT - .35 - i * 1.1
         caixa('mestra', (.5, 3.5), (2.732, 2.752), (zz - .019, zz + .019), 'aco', .001)
-        for xx in (.9, 2.0, 3.1):
+        for xx in (-.9, .0, .9, 2.0, 3.1):
             tubo('varao', [(xx, 2.75, zz), (xx, SOBLAJE, zz)], .003, 'aco', res=2)
     for k in range(9):
         zz = 2.55 + k * .60
-        for xx in (.45, 3.55):
+        for xx in (-1.35, 3.55):
             caixa('montante', (xx - .024, xx + .024), (2.72, SOBLAJE), (zz - .02, zz + .02), 'aco', .001)
-    for xx in (.45, 3.55):
-        caixa('calha', (xx - .025, xx + .025), (2.88, SOBLAJE), (2.5, 6.2 if xx < 1 else Z_INT), 'aco', .001)
+    for xx in (-1.35, 3.55):
+        caixa('calha', (xx - .025, xx + .025), (2.88, SOBLAJE), (1.4 if xx < 1 else 2.5, Z_INT), 'aco', .001)
     conduta = tubo('conduta', [(2.62, 2.815, 1.4), (2.62, 2.815, 5.6), (2.62, 2.815, 5.9), (2.9, 2.815, 6.4)], .05, 'plastico')
     for i, xx in enumerate((1.25, 1.29, 1.33)):
         tubo('tubo-eletrico', [(xx, 2.885, 1.4), (xx, 2.885, 4.2 + i * .5), (xx + .5 - i * .3, 2.80, 4.6 + i * .5)], .010, 'sombra', suave=True, res=3)
-    # 1. teto falso: placas de 3,00 x 1,20 m, da fachada para o corredor
+    # 1. teto falso: placas de 3,00 x 1,20 m, da fachada para o corredor; a sala e a cozinha são um só espaço (a divisória saiu por
+    #    decisão do cliente de 27 dez 2026), por isso cada fiada leva uma segunda placa, de 1,90 m, sobre a cozinha e o hall
     placas = []
     for i in range(5):
         zb = Z_INT - i * 1.2
         za = max(1.4, zb - 1.2)
-        placas.append(caixa('placa-teto', (.501, 3.499), (TETO, TETO + .0125), (za + .0008, zb - .0008), 'placa', 0))
-        entra(placas[-1], 3 + i * 2.6, 7, (0, -.55, -.10), tilt=math.radians(5))
-    for x, z in (((-1.4, .4), (1.4, Z_INT)), ((.4, .5), (6.2, Z_INT)), ((.4, .5), (1.4, 2.5)), ((3.5, 9.6), (1.4, 2.5))):
-        caixa('teto-resto', x, (TETO, TETO + .0125), z, 'tinta', 0)
+        for j, xs in enumerate(((.501, 3.499), (-1.399, .499))):
+            placas.append(caixa('placa-teto', xs, (TETO, TETO + .0125), (za + .0008, zb - .0008), 'placa', 0))
+            entra(placas[-1], 3 + i * 2.6 + j * 1.1, 7, (0, -.55, -.10), tilt=math.radians(5))
+    caixa('teto-resto', (3.5, 9.6), (TETO, TETO + .0125), (1.4, 2.5), 'tinta', 0)
     # 2. pintura: teto e paredes
     pinta(['placa'], 20, 12)
     pinta(['parede', 'parede-fachada'], 23, 15)
     # 3. grés, fiada a fiada, a partir da fachada; a junta parte da parede x = 0,50 (cinco peças certas) e da fachada
-    chao = pavimento((.40, 3.50), (1.40, Z_INT), .5, Z_INT, fora=((.40, .50, 2.5, 6.2),))
-    chao += pavimento((-.8, .40), (1.40, Z_INT), .5, Z_INT)
+    chao = pavimento((-.8, 3.50), (1.40, Z_INT), .5, Z_INT)                                  # sala e cozinha, num só pano
     chao += pavimento((3.50, 5.42), (1.40, 2.50), .5, Z_INT)
     nf = max(j for _, _, j in chao)
     for o, i, j in chao:
@@ -1620,8 +1621,7 @@ def sala(geo):
           torno('balde-tinta', [(.121, 0), (.121, .001), (.0001, .001)], 'tinta', (.80, .150, 4.35), 48)]
     some(bd, 39)
     # 4. rodapé branco, 10 cm x 14 mm
-    for k, (a, b, n) in enumerate((((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.7, Z_INT), (.4, Z_INT), (0, -1)),
-                                   ((.5, 6.2), (.5, 2.5), (1, 0)), ((.5, 6.2), (.4, 6.2), (0, 1)))):
+    for k, (a, b, n) in enumerate((((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.7, Z_INT), (.4, Z_INT), (0, -1)))):
         r = rodape('rodape', a, b, n)
         if n == (0, 1):
             r = r
@@ -1631,7 +1631,11 @@ def sala(geo):
     entra(eq, 54.5, 3, (0, 0, -.04))
     ac = split((2.02, 2.86), 2.22, Z_INT)
     entra(ac, 55.5, 5, (0, 0, -.22))
-    # 6. mobiliário indicativo, nas posições do projeto do mobiliário
+    # 6. cozinha, aberta para a sala: entra montada, de uma vez, antes do mobiliário da sala
+    gk = mobiliario_cozinha()
+    pecas = [o[0] if isinstance(o, tuple) else o for v in gk.values() for o in (v if isinstance(v, (list, tuple)) else [v])]
+    entra([o for o in pecas if hasattr(o, 'location')], 56, 6, (.25, 0, 0))
+    # 7. mobiliário indicativo, nas posições do projeto do mobiliário
     g = mobiliario_sala()
     entra(g['movel'], 57, 6, (0, .22, 0))
     entra(g['tv'], 60, 5, (0, .18, 0), escura=True)
@@ -1647,7 +1651,7 @@ def sala(geo):
     luz_area('enchimento', (1.6, 2.2, 1.55), (2.2, 1.1, 6.0), (1.6, .9), 45, (1, .985, .96))
     alvo('sala', 'Teto', 'Placa de gesso laminado, branco mate', '2,70 m de altura livre.', (2.10, 2.70, 6.3))
     alvo('sala', 'Paredes', 'Tinta branca mate lavável', 'A mesma cor em todas as divisões.', (3.5, 1.75, 5.7))
-    alvo('sala', 'Chão', 'Grés porcelânico 60 x 60, cinza claro', 'Contínuo em toda a casa.', (1.12, 0, 5.05))
+    alvo('sala', 'Pavimento', 'Grés porcelânico 60 x 60, cinza claro', 'Contínuo em toda a casa.', (1.12, 0, 5.05))
     alvo('sala', 'Rodapé', 'PVC branco, 10 cm', 'Resiste à humidade.', (.515, .05, 5.55))
     alvo('sala', 'Porta de sacada', 'Alumínio e vidro duplo', 'Dá para a varanda.', (1.15, 1.75, 7.6))
 
@@ -1767,10 +1771,9 @@ def cozinha(geo):
     fundo_visivel(FUNDO / 2 ** CAPITULOS['cozinha']['exposicao'])
     resto_da_casa()
     caixa('teto', (-1.4, 9.6), (TETO, TETO + .0125), (1.4, Z_INT), 'tinta', 0)
-    pavimento((-1.4, .40), (1.40, Z_INT), .5, Z_INT)
-    pavimento((.40, 3.50), (1.40, Z_INT), .5, Z_INT, fora=((.40, .50, 2.5, 6.2),))
+    pavimento((-1.4, 3.50), (1.40, Z_INT), .5, Z_INT)                   # sala e cozinha num só espaço (decisão do cliente de 27 dez 2026)
     # rodapé cortado do pavimento, na cozinha; branco na sala
-    for a, b, n in (((.4, 2.5), (.4, 6.2), (-1, 0)), ((.4, 6.2), (.5, 6.2), (0, 1)), ((.2, Z_INT), (.7, Z_INT), (0, -1))):
+    for a, b, n in (((.2, Z_INT), (.7, Z_INT), (0, -1)),):
         rodape('rodape-gres', a, b, n, 'gres', .10, .009)
     rodape('rodape', (1.6, Z_INT), (3.5, Z_INT), (0, -1))
     rodape('rodape', (3.5, 2.5), (3.5, Z_INT), (-1, 0))
@@ -2002,7 +2005,7 @@ def quarto(geo):
         rodape('rodape', a, b, n)
     mobiliario_quarto()
     luz_area('enchimento', (6.95, 2.55, 3.45), (8.6, .6, 6.0), (.7, .5), 24, (1, .985, .96))
-    alvo('quarto', 'Chão', 'Grés porcelânico 60 x 60, cinza claro', 'O mesmo da sala.', (6.95, 0, 6.35))
+    alvo('quarto', 'Pavimento', 'Grés porcelânico 60 x 60, cinza claro', 'O mesmo da sala.', (6.95, 0, 6.35))
     alvo('quarto', 'Paredes', 'Tinta branca mate lavável', 'A mesma cor em todas as divisões.', (8.75, 2.15, Z_INT))
     alvo('quarto', 'Porta de sacada', 'Alumínio e vidro duplo', 'Dá para a varanda.', (7.15, 1.75, 7.6))
 
@@ -2013,7 +2016,8 @@ BANHO = {'XE': 9.6, 'XO': 7.815, 'ZN': .105, 'ZS': 2.5, 'nx': (7.015, 7.815), 'n
 
 def mobiliario_banho(corte=None, porta=True):
     """Casa de banho: base de duche em resina ao nível do chão, sanita compacta, lavatório suspenso com monocomando, espelho, misturadora e
-    rampa do duche, cortina recolhida, porta interior e acessórios (toalheiro entre a sanita e o duche, pedido do cliente de 26 dez 2026).
+    rampa do duche, resguardo de vidro temperado com porta de correr (pedido do cliente de 27 dez 2026), porta interior e acessórios
+    (toalheiro entre a sanita e o duche, pedido do cliente de 26 dez 2026).
     Devolve os grupos com que o clip os faz entrar."""
     XE, ZN, nx, nz = BANHO['XE'], BANHO['ZN'], BANHO['nx'], BANHO['nz']
     cx = cortada(corte)
@@ -2087,10 +2091,22 @@ def mobiliario_banho(corte=None, porta=True):
         du.append(tubo('chuveiro-cabo', [(rx, 1.815, dz + .118), (rx, 1.75, dz + .078), (rx, 1.66, dz + .068)], .0115, 'cromado', True))
         du.append(tubo('bicha', [(rx, 1.665, dz + .068), (rx - .01, 1.45, dz + .085), (rx + .035, .95, dz + .10), (rx - .06, .72, dz + .10), (dx + .06, .80, dz + .085), (dx + .015, 1.00, dz + .066), (dx + .01, 1.045, dz + .062)], .0068, 'cromado', True))
     g['duche'] = du
-    # cortina recolhida: deixa o nicho aberto e a rotação livre
-    ct = [] if acima(2.0) else [tubo('varao-duche', [(7.86, 2.02, nz[0] - .02), (7.86, 2.02, nz[1] + .03)], .011, 'inox')]
-    ct.append(cortinado((nz[0] + .02, nz[0] + .20), (.03, 2.01 if corte is None else min(2.01, corte)), 7.862, 6, .028, 'cortina-duche', 'z', 5))
-    g['cortina'] = ct
+    # resguardo do duche dentro do nicho, de acesso frontal: vidro temperado de 6 mm e perfis de alumínio, painel fixo do lado da misturadora
+    # e porta de correr do lado da entrada, com puxador em barra (pedido do cliente de 27 dez 2026). O cerâmico fica 10 mm à frente das paredes
+    X0, T = nx[1] - .055, .010
+    z0, z1 = nz[0] + T, nz[1] - T
+    rs = [cx('resguardo-calha', (X0, X0 + .046), (1.905, 1.945), (z0, z1), 'aluminio', .001),
+          cx('resguardo-perfil', (X0 + .004, X0 + .026), (0, 1.905), (z0, z0 + .020), 'aluminio', .001),
+          cx('resguardo-vidro-fixo', (X0 + .012, X0 + .018), (.010, 1.905), (z0 + .018, z0 + .510), 'vidro', .0008),
+          cx('resguardo-guia', (X0 + .008, X0 + .022), (0, .010), (z0 + .018, z0 + .510), 'aluminio', .001),
+          cx('resguardo-porta', (X0 + .034, X0 + .040), (.014, 1.895), (z0 + .450, z1 - .017), 'vidro', .0008),
+          cx('resguardo-batente', (X0 + .028, X0 + .046), (0, 1.905), (z1 - .020, z1), 'aluminio', .001),
+          cx('resguardo-guia-porta', (X0 + .030, X0 + .044), (0, .018), (z0 + .480, z0 + .520), 'aluminio', .001)]
+    rs += [cx('resguardo-rolete', (X0 + .029, X0 + .045), (1.86, 1.905), (z - .025, z + .025), 'aluminio', .001) for z in (z0 + .50, z1 - .065)]
+    if corte is None or corte >= 1.32:            # puxador em barra, do lado de fora da porta, junto ao batente
+        zp = z1 - .085
+        rs.append(tubo('resguardo-puxador', [(X0 + .040, 1.00, zp), (X0 + .078, 1.00, zp), (X0 + .078, 1.30, zp), (X0 + .040, 1.30, zp)], .007, 'aluminio', res=12))
+    g['resguardo'] = [o for o in rs if o]
     # porta interior lisa, lacada a branco, com ferragens em aço inox
     g['porta'] = porta_interior((7.7, 7.815), (1.525, 2.375), corte=corte) if porta else []
     tx = 8.36                                         # toalheiro na parede do fundo, entre a sanita e o duche (pedido do cliente de 26 dez 2026)
@@ -2167,7 +2183,7 @@ def banho(geo):
     entra(g['torneira'], 25, 4, (0, .14, 0))
     entra(g['espelho'], 26, 4, (-.14, 0, 0))
     entra(g['duche'], 24, 4, (0, 0, .16))
-    entra(g['cortina'], 28, 4, (0, .10, 0))
+    entra(g['resguardo'], 28, 4, (0, .10, 0))
     entra(g['acessorios'], 28.4, 4, (0, .10, 0))
     sx, sz = BANHO['sanita']
     lx, lz = BANHO['lavatorio']
@@ -2195,6 +2211,7 @@ def banho(geo):
     alvo('banho', 'Louças', 'Cerâmica branca', 'Lavatório suspenso e sanita compacta.', (sx - .10, .62, sz + .165))
     alvo('banho', 'Torneiras', 'Cromado', 'Com limitador de caudal.', (lx - .12, .90, lz))
     alvo('banho', 'Base de duche', 'Resina branca', 'Ao nível do chão, sem degrau.', (7.56, 0, .37))
+    alvo('banho', 'Resguardo', 'Vidro temperado 6 mm e alumínio', 'Porta de correr, acesso frontal.', (7.80, 1.30, 1.00))
 
 
 def monocomando(x, y, z):
@@ -2305,7 +2322,7 @@ def materiais_interior(geo):
     luz_area('ceu', (.9, 1.9, .9), (0, 0, 0), (1.8, 1.8), 7.5, (.985, .99, 1))
     mundo(forca=.55, rot=150, forca_sol=0, satura=.12)
     m = 'materiais-interior'
-    alvo(m, 'Chão', 'Grés porcelânico mate 60 x 60, cinza claro', 'Toda a casa.', (cx[0] - .06, .0085, cz[0] - .02))
+    alvo(m, 'Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', 'Toda a casa.', (cx[0] - .06, .0085, cz[0] - .02))
     alvo(m, 'Duche e cozinha', 'Cerâmico branco mate 30 x 60', 'Junta fina.', (cx[1] - .06, .009, cz[1] - .03))
     alvo(m, 'Bancada', 'Compacto cor cimento, 12 mm', 'Cozinha.', (cx[2] - .07, .012, cz[2] - .02))
     alvo(m, 'Portas, móveis e rodapé', 'Branco liso', 'Rodapé branco na sala, nos quartos e no corredor.', (cx[3] - .06, .033, cz[3] + .045))
@@ -2377,12 +2394,18 @@ def casa_inteira(geo):
     mundo(forca=1.9, rot=0, sol=(32, 50), forca_sol=12)
     fundo_liso('#ffffff', 2.4)
     # pavimentos: grés 60 x 60 em toda a casa, com as juntas a partir da parede de cada divisão
-    pavimento((-1.4, .40), (1.40, Z_INT), .5, Z_INT)                                       # cozinha e hall
-    pavimento((.40, 3.50), (1.40, Z_INT), .5, Z_INT, fora=((.40, .50, 2.5, 6.2),))          # sala
+    pavimento((-1.4, 3.50), (1.40, Z_INT), .5, Z_INT)                                      # cozinha, hall e sala, num só espaço
     pavimento((3.50, 7.70), (1.40, 2.50), .5, Z_INT)                                       # corredor
     pavimento((3.6, 6.5), (2.6, Z_INT), 3.6, Z_INT)                                        # quarto central
     pavimento((6.6, 9.6), (2.6, Z_INT), 6.6, Z_INT)                                        # quarto junto à empena
     pavimento((5.3, 6.9), (.105, 1.3), 5.3, 1.3)                                           # arrumo
+    # âncoras do capítulo dos equipamentos (imagem_de casa-inteira): onde cada coisa fica nesta casa, à cota do corte das paredes
+    alvo('casa-inteira', 'Climatização', 'Ar condicionado na sala', 'Pré-instalação nos quartos. Edifício todo elétrico, sem gás.', (2.44, CORTE, Z_INT - .06))
+    alvo('casa-inteira', 'Água quente', 'Termoacumulador elétrico', 'No arrumo. Água quente elétrica, sem caldeira nem gás.', (6.1, CORTE, .16))
+    alvo('casa-inteira', 'Cozinha e roupa', 'Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa', 'Com os móveis e a bancada da apresentação.', (-1.08, .905, 4.62))
+    alvo('casa-inteira', 'Energia', 'Painéis fotovoltaicos na cobertura', 'Quadro elétrico à entrada. A energia reparte-se pelas casas através da plataforma.', (1.7, CORTE, 1.33))
+    alvo('casa-inteira', 'Plataforma', 'Instalada, com a infraestrutura e a gestão', 'Sensores por cabo, rede e servidor local.', (4.4, CORTE, 1.33))
+    alvo('casa-inteira', 'Acessos', 'Elevador', 'Porta de entrada ao nível do patamar. O elevador serve os quatro pisos.', (.225, CORTE, 1.26))
     XE, XO, ZN, ZS, nx, nz = (BANHO[k] for k in ('XE', 'XO', 'ZN', 'ZS', 'nx', 'nz'))
     pavimento((XO, XE), (ZN, ZS), XO, ZN + 2.4)                                            # casa de banho
     pavimento((7.7, XO), (1.525, 2.375), XO, ZN + 2.4)
@@ -2396,7 +2419,7 @@ def casa_inteira(geo):
                         (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN)):
         azulejo(face, u, (0, .10), ou, 0, alt=.10, mat='gres', mj='junta')
     # rodapés: branco na sala, no hall, no corredor e nos quartos; cortado do grés na cozinha
-    for a, b, n in (((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.5, 6.2), (.5, 2.5), (1, 0)),
+    for a, b, n in (((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)),
                     ((-1.195, 3.03), (-.5, 3.03), (0, -1)), ((-.225, 1.4), (5.425, 1.4), (0, 1)), ((6.275, 1.4), (7.7, 1.4), (0, 1)),
                     ((7.7, 1.4), (7.7, 1.525), (-1, 0)), ((7.7, 2.375), (7.7, 2.5), (-1, 0)), ((7.7, 2.5), (7.575, 2.5), (0, -1)),
                     ((6.725, 2.5), (4.575, 2.5), (0, -1)), ((3.725, 2.5), (3.5, 2.5), (0, -1)),
@@ -2404,7 +2427,7 @@ def casa_inteira(geo):
                     ((3.6, 2.6), (3.6, Z_INT), (1, 0)), ((6.5, 2.6), (6.5, Z_INT), (-1, 0)), ((4.6, Z_INT), (6.486, Z_INT), (0, -1)), ((3.614, Z_INT), (3.7, Z_INT), (0, -1)),
                     ((4.575, 2.6), (6.5, 2.6), (0, 1))):
         rodape('rodape', a, b, n)
-    for a, b, n in (((.4, 6.2), (.5, 6.2), (0, 1)), ((.4, 2.5), (.4, 6.2), (-1, 0)), ((.2, Z_INT), (.7, Z_INT), (0, -1)), ((-1.4, Z_INT), (-.7, Z_INT), (0, -1)),
+    for a, b, n in (((.2, Z_INT), (.7, Z_INT), (0, -1)), ((-1.4, Z_INT), (-.7, Z_INT), (0, -1)),
                     ((-1.4, 6.715), (-1.4, Z_INT), (1, 0)), ((-1.4, 3.13), (-1.4, 3.715), (1, 0)), ((-1.4, 3.13), (-.5, 3.13), (0, 1))):
         rodape('rodape-gres', a, b, n, 'gres', .10, .009)
     # portas interiores abertas, para as divisões se lerem; a da entrada abre contra o armário
@@ -2829,7 +2852,7 @@ MOVIMENTOS = {
         (0, 16, 'No duche, o cerâmico sobe fiada a fiada sobre a impermeabilização. As outras paredes passam a tinta branca.'),
         (14, 22, 'O grés entra no chão. No duche assenta a base de resina branca, ao mesmo nível.'),
         (20, 30, 'Entram a sanita, o lavatório, as torneiras e o espelho.'),
-        (27, 33, 'Entram a cortina do duche e os acessórios.')],
+        (27, 33, 'Entram o resguardo do duche e os acessórios.')],
     'materiais-interior': [],
     'casa-inteira': [],
 }
@@ -2860,11 +2883,11 @@ def escreve_json():
             'id': cap, 'imagens': n, 'ips': c['ips'], 'duracao_s': round(n / c['ips'], 2) if n > 1 else 0, 'foco': c['foco'], 'camara': k,
             'movimento': [{'de': round(a / (m - 1), 3), 'ate': round(b / (m - 1), 3), 'acao': t} for a, b, t in MOVIMENTOS[cap]],
             'nota': g['nota'] if real else 'Acabamentos de referência.'})
-    cap = 'materiais-interior'
-    cam = monta(cap, True)
-    prepara(cap, RES_ALTO, 8, 0)
-    estado(0)
-    anc[cap + '-m'] = ancoras(cap, cam, RES_ALTO)
+    for cap in ('materiais-interior', 'casa-inteira'):
+        cam = monta(cap, True)
+        prepara(cap, RES_ALTO, 8, 0)
+        estado(0)
+        anc[cap + '-m'] = ancoras(cap, cam, RES_ALTO)
     for nome, d in (('guiao-interiores.json', g), ('ancoras-interiores.json', anc)):
         with open(os.path.join(AQUI, nome), 'w', encoding='utf-8') as f:
             json.dump(d, f, ensure_ascii=False, indent=1)

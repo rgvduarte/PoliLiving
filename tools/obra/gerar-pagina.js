@@ -258,7 +258,7 @@ function recortar(m, nome) {
 
 const capitulos = guiao.map(c => {
   const id = c.id, t = s => visivel(id, s), foco = (interiores[id] && interiores[id].foco) || c.foco;
-  const larga = ancoras[id] || [], alta = ancoras[id + '-m'] || [];
+  const larga = ancoras[id] || (c.imagem_de && ancoras[c.imagem_de]) || [], alta = ancoras[id + '-m'] || (c.imagem_de && ancoras[c.imagem_de + '-m']) || [];      /* imagem emprestada: as âncoras dela */
   const acha = (lista, r) => lista.find(p => p.rotulo === r) || {};
   const fases = c.peca === 'prazo' ? prazo(c) : null;
   if (fases) c.pontos = fases.pontos;

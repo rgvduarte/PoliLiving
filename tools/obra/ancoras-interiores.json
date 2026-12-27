@@ -15,7 +15,7 @@
    "y": 0.3472
   },
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "material": "Grés porcelânico 60 x 60, cinza claro",
    "detalhe": "Contínuo em toda a casa.",
    "x": 0.6226,
@@ -75,7 +75,7 @@
  ],
  "quarto": [
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "material": "Grés porcelânico 60 x 60, cinza claro",
    "detalhe": "O mesmo da sala.",
    "x": 0.794,
@@ -128,14 +128,21 @@
   {
    "rotulo": "Base de duche",
    "material": "Resina branca",
-   "detalhe": "Ao nível do chão, sem degrau.",
+   "detalhe": "Ao nível do pavimento, sem degrau.",
    "x": 0.2974,
    "y": 0.7347
+  },
+  {
+   "rotulo": "Resguardo",
+   "material": "Vidro temperado 6 mm e alumínio",
+   "detalhe": "Porta de correr, acesso frontal.",
+   "x": 0.2933,
+   "y": 0.299
   }
  ],
  "materiais-interior": [
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "material": "Grés porcelânico mate 60 x 60, cinza claro",
    "detalhe": "Toda a casa.",
    "x": 0.2936,
@@ -177,10 +184,53 @@
    "y": 0.6261
   }
  ],
- "casa-inteira": [],
+ "casa-inteira": [
+  {
+   "rotulo": "Climatização",
+   "material": "Ar condicionado na sala",
+   "detalhe": "Pré-instalação nos quartos. Edifício todo elétrico, sem gás.",
+   "x": 0.3919,
+   "y": 0.6729
+  },
+  {
+   "rotulo": "Água quente",
+   "material": "Termoacumulador elétrico",
+   "detalhe": "No arrumo. Água quente elétrica, sem caldeira nem gás.",
+   "x": 0.6021,
+   "y": 0.0893
+  },
+  {
+   "rotulo": "Cozinha e roupa",
+   "material": "Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa",
+   "detalhe": "Com os móveis e a bancada da apresentação.",
+   "x": 0.2022,
+   "y": 0.451
+  },
+  {
+   "rotulo": "Energia",
+   "material": "Painéis fotovoltaicos na cobertura",
+   "detalhe": "Quadro elétrico à entrada. A energia reparte-se pelas casas através da plataforma.",
+   "x": 0.3729,
+   "y": 0.1675
+  },
+  {
+   "rotulo": "Plataforma",
+   "material": "Instalada, com a infraestrutura e a gestão",
+   "detalhe": "Sensores por cabo, rede e servidor local.",
+   "x": 0.5159,
+   "y": 0.1675
+  },
+  {
+   "rotulo": "Acessos",
+   "material": "Elevador",
+   "detalhe": "Porta de entrada ao nível do patamar. O elevador serve os quatro pisos.",
+   "x": 0.2953,
+   "y": 0.1627
+  }
+ ],
  "materiais-interior-m": [
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "material": "Grés porcelânico mate 60 x 60, cinza claro",
    "detalhe": "Toda a casa.",
    "x": 0.224,
@@ -220,6 +270,50 @@
    "detalhe": "Lavatório e duche.",
    "x": 0.6452,
    "y": 0.7687
+  }
+ ],
+ "casa-inteira-m": [
+  {
+   "rotulo": "Climatização",
+   "material": "Ar condicionado na sala",
+   "detalhe": "Pré-instalação nos quartos. Edifício todo elétrico, sem gás.",
+   "x": 0.733,
+   "y": 0.5084
+  },
+  {
+   "rotulo": "Água quente",
+   "material": "Termoacumulador elétrico",
+   "detalhe": "No arrumo. Água quente elétrica, sem caldeira nem gás.",
+   "x": 0.1928,
+   "y": 0.3201
+  },
+  {
+   "rotulo": "Cozinha e roupa",
+   "material": "Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa",
+   "detalhe": "Com os móveis e a bancada da apresentação.",
+   "x": 0.5197,
+   "y": 0.7486
+  },
+  {
+   "rotulo": "Energia",
+   "material": "Painéis fotovoltaicos na cobertura",
+   "detalhe": "Quadro elétrico à entrada. A energia reparte-se pelas casas através da plataforma.",
+   "x": 0.2429,
+   "y": 0.5524
+  },
+  {
+   "rotulo": "Plataforma",
+   "material": "Instalada, com a infraestrutura e a gestão",
+   "detalhe": "Sensores por cabo, rede e servidor local.",
+   "x": 0.2654,
+   "y": 0.402
+  },
+  {
+   "rotulo": "Acessos",
+   "material": "Elevador",
+   "detalhe": "Porta de entrada ao nível do patamar. O elevador serve os quatro pisos.",
+   "x": 0.2226,
+   "y": 0.6473
   }
  ]
 }

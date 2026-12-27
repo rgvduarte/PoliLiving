@@ -117,8 +117,8 @@
   {
    "id": "nucleo",
    "ordem": 3,
-   "titulo": "Para todas as idades.",
-   "texto": "Rampa à entrada e elevador em todos os pisos.",
+   "titulo": "Elevador para todas as idades.",
+   "texto": "O núcleo do elevador e da escada é a primeira peça a subir. Serve os quatro pisos.",
    "nota": "",
    "alt": "As duas caixas de betão do elevador e da escada, de pé sobre as fundações, sem mais nada montado.",
    "foco": [
@@ -399,6 +399,17 @@
       7.9,
       7.645
      ]
+    },
+    {
+     "rotulo": "Rampa",
+     "material": "Entrada sem degraus",
+     "detalhe": "Do passeio à porta, para carrinhos, cadeiras de rodas e compras.",
+     "no3d": "rampa do piso 0: x 0,7 a 6,7, z 8,9 a 10,3",
+     "p3d": [
+      3.7,
+      -0.12,
+      9.6
+     ]
     }
    ],
    "imagem": "Paredes da frente fechadas e brancas, com os caixilhos de alumínio natural montados. Ainda sem postes nem rede: a fachada vê-se inteira.",
@@ -477,7 +488,7 @@
      ]
     },
     {
-     "rotulo": "Chão",
+     "rotulo": "Pavimento",
      "material": "Betonilha com pintura epóxi antiderrapante",
      "detalhe": "Produto a confirmar.",
      "no3d": "varanda T2 da frente, piso 1",
@@ -628,7 +639,7 @@
    ],
    "pontos": [
     {
-     "rotulo": "Chão",
+     "rotulo": "Pavimento",
      "material": "Grés porcelânico 60 x 60",
      "detalhe": "Sobre a camada de betão feita em obra.",
      "no3d": "piso, x 7,35, z 6,0",
@@ -842,7 +853,7 @@
    "titulo": "Uma casa onde apetece viver.",
    "texto": "Luz natural e materiais que se lavam e se repõem depressa.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Sala pronta, com chão de grés claro, paredes e teto brancos, mesa, sofá e uma porta de sacada ao fundo.",
+   "alt": "Sala pronta, com pavimento de grés claro, paredes e teto brancos, mesa, sofá e uma porta de sacada ao fundo.",
    "pontos": [
     {
      "rotulo": "Teto",
@@ -867,7 +878,7 @@
      ]
     },
     {
-     "rotulo": "Chão",
+     "rotulo": "Pavimento",
      "material": "Grés porcelânico 60 x 60, cinza claro",
      "detalhe": "Contínuo em toda a casa.",
      "no3d": "pavimento da sala",
@@ -900,12 +911,12 @@
      ]
     }
    ],
-   "imagem": "Sala de um T2 pronta, com luz natural das portas de sacada: chão cinza claro contínuo, paredes e teto brancos, poucos móveis.",
+   "imagem": "Sala de um T2 pronta, com luz natural das portas de sacada: pavimento cinza claro contínuo, paredes e teto brancos, poucos móveis.",
    "movimento": [
     {
      "de": 0,
      "ate": 0.12,
-     "acao": "Sala em bruto: laje alveolar à vista em cima, camada de betão no chão, divisórias por pintar."
+     "acao": "Sala em bruto: laje alveolar à vista em cima, camada de betão no pavimento, divisórias por pintar."
     },
     {
      "de": 0.12,
@@ -956,7 +967,7 @@
    "titulo": "A cozinha já vem com a casa.",
    "texto": "Móveis, bancada, placa, forno e máquina de lavar louça incluídos. Sem gás no edifício.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Cozinha em linha com móveis cinza claro, altos e baixos iguais, bancada cor cimento, grés cinza claro no chão e na parede da bancada, placa de indução e porta de sacada ao fundo.",
+   "alt": "Cozinha em linha com móveis cinza claro, altos e baixos iguais, bancada cor cimento, grés cinza claro no pavimento e na parede da bancada, placa de indução e porta de sacada ao fundo.",
    "pontos": [
     {
      "rotulo": "Móveis",
@@ -982,7 +993,7 @@
     },
     {
      "rotulo": "Parede",
-     "material": "O mesmo grés do chão, 60 x 60",
+     "material": "O mesmo grés do pavimento, 60 x 60",
      "detalhe": "Entre a bancada e os móveis altos.",
      "no3d": "frente da cozinha, x -1,40",
      "p3d": [
@@ -1014,12 +1025,12 @@
      ]
     }
    ],
-   "imagem": "Cozinha em linha encostada à parede central, com móveis altos, bancada cor cimento, grés cinza claro no chão e na parede da bancada, e luz da porta de sacada ao fundo.",
+   "imagem": "Cozinha em linha encostada à parede central, com móveis altos, bancada cor cimento, grés cinza claro no pavimento e na parede da bancada, e luz da porta de sacada ao fundo.",
    "movimento": [
     {
      "de": 0,
      "ate": 0.3,
-     "acao": "O grés do chão sobe à parede da bancada, numa fiada."
+     "acao": "O grés do pavimento sobe à parede da bancada, numa fiada."
     },
     {
      "de": 0.3,
@@ -1058,12 +1069,12 @@
    "id": "quarto",
    "ordem": 14,
    "titulo": "O quarto abre para a varanda.",
-   "texto": "O mesmo chão de grés, as mesmas paredes brancas e uma porta de sacada em cada quarto.",
+   "texto": "O mesmo pavimento de grés, as mesmas paredes brancas e uma porta de sacada em cada quarto.",
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
-   "alt": "Quarto com cama de casal, paredes brancas, chão claro e porta de sacada para a varanda.",
+   "alt": "Quarto com cama de casal, paredes brancas, pavimento claro e porta de sacada para a varanda.",
    "pontos": [
     {
-     "rotulo": "Chão",
+     "rotulo": "Pavimento",
      "material": "Grés porcelânico 60 x 60, cinza claro",
      "detalhe": "O mesmo da sala.",
      "no3d": "pavimento do quarto",
@@ -1170,16 +1181,27 @@
     {
      "rotulo": "Base de duche",
      "material": "Resina branca",
-     "detalhe": "Ao nível do chão, sem degrau.",
+     "detalhe": "Ao nível do pavimento, sem degrau.",
      "no3d": "nicho do duche, x 7,015 a 7,815, z 0,285 a 1,285",
      "p3d": [
       7.4,
       3.32,
       0.8
      ]
+    },
+    {
+     "rotulo": "Resguardo",
+     "material": "Vidro temperado 6 mm e alumínio",
+     "detalhe": "Porta de correr, acesso frontal.",
+     "no3d": "resguardo do duche, no plano x 7,80, dentro do nicho",
+     "p3d": [
+      7.8,
+      4.54,
+      1.0
+     ]
     }
    ],
-   "imagem": "Casa de banho completa: lavatório suspenso, sanita, duche com paredes em cerâmico branco e base de resina branca ao nível do chão de grés, outras paredes pintadas de branco e espaço livre ao centro.",
+   "imagem": "Casa de banho completa: lavatório suspenso, sanita, duche com paredes em cerâmico branco, base de resina branca ao nível do pavimento de grés e resguardo de vidro com porta de correr, outras paredes pintadas de branco e espaço livre ao centro.",
    "movimento": [
     {
      "de": 0,
@@ -1189,7 +1211,7 @@
     {
      "de": 0.35,
      "ate": 0.55,
-     "acao": "O grés entra no chão. No duche assenta a base de resina branca, ao mesmo nível."
+     "acao": "O grés entra no pavimento. No duche assenta a base de resina branca, ao mesmo nível."
     },
     {
      "de": 0.55,
@@ -1197,7 +1219,12 @@
      "acao": "Entram a sanita, o lavatório e as torneiras."
     },
     {
-     "de": 0.85,
+     "de": 0.8,
+     "ate": 0.95,
+     "acao": "Fecha o duche um resguardo de vidro com porta de correr."
+    },
+    {
+     "de": 0.95,
      "ate": 1,
      "acao": "A luz acende."
     }
@@ -1225,7 +1252,7 @@
    "titulo": "Pouca manutenção, durante muitos anos.",
    "texto": "Betão pré-fabricado, alumínio natural, vidro duplo e a cor que Pombal escolher.",
    "nota": "",
-   "alt": "Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e chão da varanda.",
+   "alt": "Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e pavimento da varanda.",
    "foco": [
     0.5,
     0.5
@@ -1277,10 +1304,10 @@
      ]
     },
     {
-     "rotulo": "Chão da varanda",
+     "rotulo": "Pavimento da varanda",
      "material": "Betonilha com pintura epóxi antiderrapante",
      "detalhe": "Produto a confirmar.",
-     "no3d": "imagem próxima: chão da varanda",
+     "no3d": "imagem próxima: pavimento da varanda",
      "p3d": [
       5.0,
       -0.03,
@@ -1322,7 +1349,7 @@
    "alt": "Amostras pousadas lado a lado: grés claro, cerâmico branco, bancada cor cimento, porta branca com puxador e rodapé, parede branca e torneira cromada.",
    "pontos": [
     {
-     "rotulo": "Chão",
+     "rotulo": "Pavimento",
      "material": "Grés porcelânico mate 60 x 60, cinza claro",
      "detalhe": "Toda a casa.",
      "no3d": "imagem próxima",
@@ -1486,54 +1513,42 @@
      "material": "Ar condicionado na sala",
      "detalhe": "Pré-instalação nos quartos. Edifício todo elétrico, sem gás.",
      "no3d": "do cliente, 26 dez 2026",
-     "p3d": null,
-     "de": "sala",
-     "sem_marca": true
+     "p3d": null
     },
     {
      "rotulo": "Água quente",
      "material": "Termoacumulador elétrico",
      "detalhe": "Água quente elétrica, sem caldeira nem gás.",
      "no3d": "do cliente, 26 dez 2026: sem solar térmico, só fotovoltaico",
-     "p3d": null,
-     "de": "banho",
-     "sem_marca": true
+     "p3d": null
     },
     {
      "rotulo": "Cozinha e roupa",
      "material": "Placa de indução, forno, máquina de lavar louça e máquina de lavar roupa",
      "detalhe": "Com os móveis e a bancada da apresentação.",
      "no3d": "do cliente, 26 dez 2026",
-     "p3d": null,
-     "de": "cozinha",
-     "sem_marca": true
+     "p3d": null
     },
     {
      "rotulo": "Energia",
      "material": "Painéis fotovoltaicos na cobertura",
      "detalhe": "A energia reparte-se pelas casas através da plataforma.",
      "no3d": "sem potências; a partilha por permilagem é da plataforma",
-     "p3d": null,
-     "de": "cobertura",
-     "sem_marca": true
+     "p3d": null
     },
     {
      "rotulo": "Plataforma",
      "material": "Instalada, com a infraestrutura e a gestão",
      "detalhe": "Sensores por cabo, rede e servidor local. Gestão incluída: a Câmara, no portal, ou a nossa equipa. Pouca manutenção: uma avaria é a troca de uma peça.",
      "no3d": "do cliente, 26 dez 2026: RJ45, plug and play, modelo local; gestão no preço",
-     "p3d": null,
-     "de": "plataforma",
-     "sem_marca": true
+     "p3d": null
     },
     {
      "rotulo": "Acessos",
      "material": "Elevador",
      "detalhe": "Serve os quatro pisos.",
      "no3d": "do cliente, 26 dez 2026",
-     "p3d": null,
-     "de": "nucleo",
-     "sem_marca": true
+     "p3d": null
     }
    ],
    "imagem": "A cozinha da apresentação. Não tem imagem nem filme próprios.",

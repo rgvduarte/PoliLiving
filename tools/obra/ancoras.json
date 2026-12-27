@@ -1,7 +1,7 @@
 {
  "corte": [
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "material": "Grés porcelânico 60 x 60",
    "detalhe": "Sobre a camada de betão feita em obra.",
    "x": 0.4834,
@@ -147,7 +147,7 @@
    "y": 0.6514
   },
   {
-   "rotulo": "Chão da varanda",
+   "rotulo": "Pavimento da varanda",
    "material": "Betonilha com pintura epóxi antiderrapante",
    "detalhe": "Produto a confirmar.",
    "x": 0.4161,
@@ -184,7 +184,7 @@
    "y": 0.759
   },
   {
-   "rotulo": "Chão da varanda",
+   "rotulo": "Pavimento da varanda",
    "material": "Betonilha com pintura epóxi antiderrapante",
    "detalhe": "Produto a confirmar.",
    "x": 0.1229,

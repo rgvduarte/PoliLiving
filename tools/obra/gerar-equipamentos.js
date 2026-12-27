@@ -1,5 +1,6 @@
 /* As folhas de equipamentos em A3 ao baixo, no mesmo papel das plantas e dos acabamentos: imagem, amostras e cartucho.
-   Só imagens nossas, as finais da apresentação, e pictogramas simples onde não há imagem do equipamento: sem marcas, sem modelos
+   Só imagens nossas, as finais da apresentação, e pictogramas simples onde não há imagem do equipamento: sem modelos; a única marca é a linha
+   das máquinas de lavar louça e roupa (Candy, Hisense ou Jocel, a definir; indicação do cliente de 27 dez 2026)
    e sem fotografias de fabricantes. Os equipamentos são os que o cliente confirmou a 26 dez 2026 (sem solar térmico, só fotovoltaico;
    só o que está confirmado entra). Sem potências, capacidades nem valores.
 
@@ -39,8 +40,8 @@ const FOLHAS = [
     amostras: [
       ['Placa de indução', 'Encastrada na bancada', ['cozinha', 1680, 940, 760], 'Superfície lisa, fácil de limpar; pede tachos próprios para indução'],
       ['Forno', 'Elétrico, encastrado nos móveis da cozinha', 'forno', 'Medida normalizada: substitui-se sem mexer nos móveis'],
-      ['Máquina de lavar louça', 'Na cozinha, ligada à água e ao esgoto', 'louca', 'Filtro a limpar com regularidade'],
-      ['Máquina de lavar roupa', 'No lugar previsto na planta, com água, esgoto e tomada', 'roupa', 'Ligações acessíveis, para trocar a máquina sem obras'],
+      ['Máquina de lavar louça', 'Na cozinha, ligada à água e ao esgoto', 'louca', 'Linha Candy, Hisense ou Jocel, a definir; filtro a limpar com regularidade'],
+      ['Máquina de lavar roupa', 'No lugar previsto na planta, com água, esgoto e tomada', 'roupa', 'Linha Candy, Hisense ou Jocel, a definir; ligações acessíveis, para trocar a máquina sem obras'],
       ['Móveis e bancada', 'Frentes lisas em cinza claro e bancada em laminado compacto cor cimento', ['cozinha', 1300, 1130, 620], 'Como na folha de acabamentos; módulo do lava-louça em material hidrófugo']],
     notas: ['Todos os aparelhos são elétricos.', 'Entregues instalados, com os móveis e a bancada da folha de acabamentos.'] },
   { titulo: 'Energia, plataforma e elevador', resumo: 'Painéis na cobertura, a energia repartida pelas casas e o edifício gerido pela plataforma.', desenho: 'Equipamentos de energia, plataforma e elevador',
@@ -102,7 +103,7 @@ const EXTRA = `
     paginas.push(`<section class="folha"><div class="titulo"><h1>${f.titulo}</h1><p class="resumo">${f.resumo}</p></div>${corpo}
 <aside class="cart"><p class="marca"><b>Poli</b><span>Living</span></p><p class="numero"><b>0${k + 1}</b> de 0${FOLHAS.length}</p>
 <h2>Para a gestão</h2><table class="lista">${f.amostras.map(([o, , , m], j) => `<tr><td><i>${j + 1}</i>${o}</td><td>${m}</td></tr>`).join('')}</table>
-<h2>Notas</h2><div class="notas">${f.notas.concat('Marcas e modelos não estão definidos nesta fase.').map(t => `<p>${t}</p>`).join('')}</div>
+<h2>Notas</h2><div class="notas">${f.notas.concat('As máquinas de lavar louça e roupa são da linha Candy, Hisense ou Jocel, a definir. Os outros equipamentos não têm marca nem modelo definidos nesta fase.').map(t => `<p>${t}</p>`).join('')}</div>
 <dl class="campos">${campo('Projeto', 'Habitação acessível')}${campo('Local', 'Pombal')}${campo('Folha', f.desenho)}${campo('Data', 'dezembro de 2026')}</dl>
 <p class="fecho">Equipamentos incluídos. ${k === 0 ? 'Mobiliário indicativo.' : 'Imagens de simulação.'}</p></aside></section>`);
   }

@@ -57,6 +57,11 @@
    "rotulo": "Portas de sacada",
    "x": 0.4643,
    "y": 0.6042
+  },
+  {
+   "rotulo": "Rampa",
+   "x": 0.4311,
+   "y": 0.9138
   }
  ],
  "varandas": [
@@ -71,7 +76,7 @@
    "y": 0.4877
   },
   {
-   "rotulo": "Chão",
+   "rotulo": "Pavimento",
    "x": 0.4371,
    "y": 0.6701
   }
