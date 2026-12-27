@@ -212,11 +212,11 @@ function miniatura(id, img, forma) {
 }
 /* As imagens do índice vão num bloco à parte, no fim da página: não atrasam o primeiro ecrã nem pedem a imagem grande ao telemóvel */
 const htmlAtual = fs.readFileSync(PAGINA, 'utf8'), miudasAtuais = JSON.parse((/id="miudas">([\s\S]*?)<\/script>/.exec(htmlAtual) || [0, '{}'])[1] || '{}');
-function miuda(id, img) {
+function miuda(id, img, ficheiro) {
   const a = miudasAtuais[id];
   if (a && a[0] === img) return a;
   try {
-    return [img, execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(MEDIA, id + '.webp'), '-vf', 'scale=320:180:flags=area', '-c:v', 'libwebp', '-quality', '52', '-frames:v', '1', '-f', 'webp', '-']).toString('base64')];
+    return [img, execFileSync('ffmpeg', ['-v', 'error', '-i', path.join(MEDIA, (ficheiro || id) + '.webp'), '-vf', 'scale=320:180:flags=area', '-c:v', 'libwebp', '-quality', '52', '-frames:v', '1', '-f', 'webp', '-']).toString('base64')];
   } catch (e) { avisos.push(id + ': sem imagem no índice (falta o ffmpeg)'); return null; }
 }
 /* Uma imagem que se mostra inteira não enche o ecrã. Se as margens dela forem um fundo liso, o fundo continua para lá da imagem: guarda-se a cor
@@ -380,7 +380,7 @@ const bloco = id => new RegExp('(<script type="application/json" id="' + id + '"
 for (const id of ['dados', 'miudas']) if (!bloco(id).test(html)) { console.error('Não encontro o bloco "' + id + '" em ' + PAGINA); process.exit(1); }
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const dados = '{"grupos":' + json(GRUPOS.map(g => g[0])) + ',"pecas":' + json(pecas) + ',"soltas":' + json(soltas) + ',"capitulos":[\n' + capitulos.map(json).join(',\n') + '\n]}';
-const miudas = '{\n' + capitulos.filter(c => c.img && !c.imagemDe).map(c => [c.id, miuda(c.id, c.img)]).filter(m => m[1]).map(m => json(m[0]) + ':' + json(m[1])).join(',\n') + '\n}';
+const miudas = '{\n' + capitulos.filter(c => c.img && !c.peca).map(c => [c.id, miuda(c.id, c.img, c.imagemDe)])      /* a imagem emprestada (equipamentos) dá a sua miniatura ao capítulo; uma peça fica com o desenho */.filter(m => m[1]).map(m => json(m[0]) + ':' + json(m[1])).join(',\n') + '\n}';
 const novo = html.replace(bloco('dados'), (_, a, b) => a + dados + b).replace(bloco('miudas'), (_, a, b) => a + miudas + b)
   .replace(/<title>[^<]*<\/title>/, '<title>' + capitulos[0].indice + ' PoliLiving</title>');
 /* Última guarda: o texto fixo da página, fora dos blocos gerados e do código */
