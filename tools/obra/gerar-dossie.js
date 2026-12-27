@@ -28,7 +28,9 @@ if (!precoV || !precoV.valores || precoV.valores.some(v => /^0[0 ]*€/.test(v.v
 preco.valores = precoV.valores;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const b64 = f => fs.readFileSync(f).toString('base64');
-const img = id => { const f = path.join(M, id + '-g.webp'); if (!fs.existsSync(f)) throw new Error('falta ' + f); return 'data:image/webp;base64,' + b64(f); };
+/* --imagem id=caminho troca a imagem de um capítulo só no dossiê (por exemplo, a sala antiga enquanto a nova não está pronta) */
+const SUBST = Object.fromEntries(A.flatMap((a, i) => a === '--imagem' && A[i + 1] && A[i + 1].includes('=') ? [A[i + 1].split(/=(.*)/s).slice(0, 2)] : []));
+const img = id => { const f = SUBST[id] || path.join(M, id + '-g.webp'); if (!fs.existsSync(f)) throw new Error('falta ' + f); const e = f.toLowerCase().split('.').pop(); return 'data:image/' + (e === 'jpg' ? 'jpeg' : e) + ';base64,' + b64(f); };
 const letra = [400, 600, 700].map(w => `@font-face{font-family:"Aileron";font-weight:${w};src:url(data:font/woff2;base64,${b64(path.join(DOCS, 'fonts', `Aileron-${w}.woff2`))}) format("woff2")}`).join('');
 
 const CSS = `
@@ -101,6 +103,7 @@ dl.razoes dd{grid-column:1;margin-top:.6mm;color:var(--steel);font-size:3.1mm;li
 .numeros{display:grid;grid-template-columns:1fr 1fr;gap:6mm 6mm;align-content:start;margin-top:2mm}
 .numeros b{display:block;color:var(--ink);font-size:11mm;font-weight:600;line-height:1;letter-spacing:-.03em}
 .numeros span{display:block;margin-top:1.4mm;color:var(--muted);font-size:2.9mm;line-height:1.3}
+.folha.branca{background:#fff}
 /* páginas duplas e quadro de imagens (modo compacto) */
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin-top:5mm}
 .dupla .imagem{width:124mm;height:69.75mm}
@@ -216,7 +219,7 @@ function pagResumo(n, pags){
       <div><dt>Feito para durar e para rodar inquilinos.</dt><dd>Betão, alumínio natural e grés: limpa-se, repõe-se e entrega-se ao morador seguinte.</dd></div>
       <div><dt>Gerido desde o primeiro dia.</dt><dd>Sensores por cabo e um servidor no próprio edifício. A Câmara vê o estado de cada casa sem entrar nela, e a gestão está incluída.</dd></div>
     </dl>
-    <p class="conteudo"><b>Neste dossiê</b> · O terreno ${pags.terreno} · Os blocos ${pags.blocos} · As casas ${pags.casas} a ${pags.casas + 2} · Plataforma e equipamentos ${pags.equip} · Prazo ${pags.prazo} · Como se constrói ${pags.obra} · Bairro e parceiros ${pags.bairro} · Preço ${pags.preco} · Anexos a partir de ${pags.anexos}: plantas, acabamentos e equipamentos, folhas A3 reduzidas a A4.</p></div>
+    </div>
     <div class="numeros">
       <div><b>32</b><span>casas, em dois blocos iguais</span></div><div><b>18 + 14</b><span>T1 e T2, 66 e 87 m² brutos</span></div>
       <div><b>6 a 8</b><span>meses de obra por bloco</span></div><div><b>4</b><span>pisos, todos com elevador</span></div>
@@ -234,21 +237,31 @@ const pe = n => `<footer class="pe"><span class="marca"><b>Poli</b><span>Living<
   const paginas = [];
   const nAnexos = paginasDe(ANEXOS), letras = 'ABCDEFGH';
   if (COMPACTO) {
-    /* 12 páginas centradas no terreno; os anexos seguem-se sem folha de separação */
-    const pg = { terreno: 3, blocos: 4, casas: 5, equip: 8, prazo: 9, obra: 10, bairro: 11, preco: 12, anexos: 13 };
-    paginas.push(`<section class="folha capa"><div class="foto"><img src="${img('terreno-2')}" alt=""></div><div class="baixo"><p class="marca"><b>Poli</b><span>Living</span></p><h1>${esc(capa.titulo)}</h1><p class="sub">Rua Quinta dos Pereiras: 32 casas em dois blocos, chave na mão.</p><div class="meta"><span>Apresentação à Câmara Municipal de Pombal</span><span>${esc(DATA)}</span></div></div></section>`);
-    paginas.push(pagResumo(2, pg));
+    /* capa, folha em branco, índice (pedido do cliente de 27 dez 2026, 17h30), resumo e 11 páginas centradas no terreno; os anexos seguem-se sem folha de separação */
+    const pg = { resumo: 4, terreno: 5, blocos: 6, casas: 7, equip: 10, prazo: 11, obra: 12, bairro: 13, preco: 14, anexos: 15 };
+    /* capa: a imagem do terreno; com --imagem capa=<ficheiro> outra (pedido do cliente de 27 dez 2026, 17h40: "uma foto mais clara, de dia") */
+    paginas.push(`<section class="folha capa"><div class="foto"><img src="${SUBST.capa ? img('capa') : img('terreno-2')}" alt=""></div><div class="baixo"><p class="marca"><b>Poli</b><span>Living</span></p><h1>${esc(capa.titulo)}</h1><p class="sub">Rua Quinta dos Pereiras: 32 casas em dois blocos, chave na mão.</p><div class="meta"><span>Apresentação à Câmara Municipal de Pombal</span><span>${esc(DATA)}</span></div></div></section>`);
+    paginas.push('<section class="folha branca"></section>');
+    let pa = pg.anexos; const anexosC = ANEXOS.map((f, i) => { const a = { letra: letras[i], nome: nomeAnexo(f), pagina: pa }; pa += nAnexos[i]; return a; });
+    const seccoes = [
+      ['Rua Quinta dos Pereiras', [['Resumo', pg.resumo], ['O terreno e a implantação', pg.terreno], ['As primeiras 16 casas em 6 a 8 meses de obra', pg.blocos]]],
+      ['As casas', [['Um bloco, dezasseis casas', pg.casas], ['Sala e cozinha', pg.casas + 1], ['Quarto e casa de banho', pg.casas + 2]]],
+      ['Para fechar', [['Plataforma e equipamentos incluídos', pg.equip], ['6 a 8 meses de obra', pg.prazo], ['Como se constrói', pg.obra], ['Do bloco ao bairro. Quem faz', pg.bairro], ['Chave na mão: o preço', pg.preco]]]];
+    const coluna = g => `<h3>${esc(g[0])}</h3><ol>${g[1].map(([t, n]) => `<li><span>${esc(t)}</span><span>${n}</span></li>`).join('')}</ol>`;
+    const anexosIdx = ANEXOS.length ? `<h3>Anexos, a partir da página ${pg.anexos}</h3><ol class="anexos">${anexosC.map(a => `<li><span>${a.letra}. ${esc(a.nome)}</span><span>${a.pagina}</span></li>`).join('')}</ol>` : '';
+    paginas.push(`<section class="folha"><p class="grupo">Índice</p><h1>O que está neste dossiê.</h1><div class="indice"><div>${coluna(seccoes[0])}${coluna(seccoes[1])}</div><div>${coluna(seccoes[2])}${anexosIdx}</div></div>${pe(3)}</section>`);
+    paginas.push(pagResumo(pg.resumo, pg));
     const sitio = porId['terreno-2-sitio'], impl = porId['terreno-2-implantacao'];
-    paginas.push(pagDupla(3, 'Rua Quinta dos Pereiras', 'O terreno e a implantação.', sitio.texto + ' ' + impl.texto, impl.nota, 'terreno-2-sitio', 'terreno-2-implantacao', cap));
-    paginas.push(pagCapitulo(porId['terreno-2'], 4, cap));
-    paginas.push(pagCapitulo(porId.plantas, 5, cap).replace('</dl></div></div>', `</dl><p class="legenda">Plantas completas, implantação, corte e alçados no Anexo A, a partir da página ${pg.anexos}.</p></div></div>`));
-    paginas.push(pagDupla(6, 'As casas', 'Sala e cozinha.', porId.sala.texto + ' ' + porId.cozinha.texto, 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'cozinha', cap));
-    paginas.push(pagDupla(7, 'As casas', 'Quarto e casa de banho.', porId.quarto.texto + ' ' + porId.banho.texto, 'Acabamentos de referência. Mobiliário indicativo.', 'quarto', 'banho', cap, 'Materiais do exterior e do interior, com as fichas completas, no Anexo B.'));
-    paginas.push(pagEquip(8, cap));
-    paginas.push(pagCapitulo(porId.prazo, 9, cap));
-    paginas.push(pagQuadro(10, 'A obra', 'Como se constrói.', 'As peças fazem-se em fábrica e montam-se com grua, do núcleo à cobertura. Paredes e lajes em betão pré-fabricado, fachada Baupanel, alumínio natural e vidro duplo.', ['terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte'], 'Sequência de montagem ilustrativa. Composição das camadas a confirmar com as especialidades.'));
-    paginas.push(pagDupla(11, 'Para fechar', 'Do bloco ao bairro. Quem faz.', porId.bairro.texto, porId.bairro.nota, 'bairro', 'parceiros', cap));
-    paginas.push(pagCapitulo(preco, 12, cap));
+    paginas.push(pagDupla(pg.terreno, 'Rua Quinta dos Pereiras', 'O terreno e a implantação.', sitio.texto + ' ' + impl.texto, impl.nota, 'terreno-2-sitio', 'terreno-2-implantacao', cap));
+    paginas.push(pagCapitulo(porId['terreno-2'], pg.blocos, cap));
+    paginas.push(pagCapitulo(porId.plantas, pg.casas, cap).replace('</dl></div></div>', `</dl><p class="legenda">Plantas completas, implantação, corte e alçados no Anexo A, a partir da página ${pg.anexos}.</p></div></div>`));
+    paginas.push(pagDupla(pg.casas + 1, 'As casas', 'Sala e cozinha.', porId.sala.texto + ' ' + porId.cozinha.texto, 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'cozinha', cap));
+    paginas.push(pagDupla(pg.casas + 2, 'As casas', 'Quarto e casa de banho.', porId.quarto.texto + ' ' + porId.banho.texto, 'Acabamentos de referência. Mobiliário indicativo.', 'quarto', 'banho', cap, 'Materiais do exterior e do interior, com as fichas completas, no Anexo B.'));
+    paginas.push(pagEquip(pg.equip, cap));
+    paginas.push(pagCapitulo(porId.prazo, pg.prazo, cap));
+    paginas.push(pagQuadro(pg.obra, 'A obra', 'Como se constrói.', 'As peças fazem-se em fábrica e montam-se com grua, do núcleo à cobertura. Paredes e lajes em betão pré-fabricado, fachada Baupanel, alumínio natural e vidro duplo.', ['terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte'], 'Sequência de montagem ilustrativa. Composição das camadas a confirmar com as especialidades.'));
+    paginas.push(pagDupla(pg.bairro, 'Para fechar', 'Do bloco ao bairro. Quem faz.', porId.bairro.texto, porId.bairro.nota, 'bairro', 'parceiros', cap));
+    paginas.push(pagCapitulo(preco, pg.preco, cap));
   } else {
   paginas.push(`<section class="folha capa"><div class="foto"><img src="${img('capa')}" alt=""></div><div class="baixo"><p class="marca"><b>Poli</b><span>Living</span></p><h1>${esc(capa.titulo)}</h1><p class="sub">${esc(capa.texto)}</p><div class="meta"><span>Apresentação à Câmara Municipal de Pombal</span><span>${esc(DATA)}</span></div></div></section>`);
   /* resumo na página 2, índice na 3, capítulos a partir da 4 */
@@ -279,6 +292,7 @@ const pe = n => `<footer class="pe"><span class="marca"><b>Poli</b><span>Living<
   for (const c of lista) paginas.push(pagCapitulo(c, pag[c.id], cap));
   if (ANEXOS.length) paginas.push(`<section class="folha"><p class="grupo">Anexos</p><h1>Plantas, acabamentos e equipamentos.</h1><div class="indice" style="grid-template-columns:1fr"><div><ol class="anexos grande">${anexos.map(a => `<li><span>${a.letra}. ${esc(a.nome)}</span><span>${a.folhas} folhas, página ${a.pagina}</span></li>`).join('')}</ol><p class="nota" style="margin-top:6mm;max-width:190mm">Folhas desenhadas em A3 ao baixo, aqui reduzidas a A4 (71 %). As escalas escritas no cartucho valem para impressão em A3; a barra de escala desenhada mantém-se certa em qualquer formato.</p></div></div>${pe(n)}</section>`);
   }
+  if (A.includes('--so-capa')) paginas.length = 1;
   const html = `<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>PoliLiving, habitação acessível para Pombal</title><style>${letra}${CSS}</style></head><body>${paginas.join('')}</body></html>`;
   const p = await b.newPage(); await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   /* nada pode sair da folha nem passar por cima do rodapé */

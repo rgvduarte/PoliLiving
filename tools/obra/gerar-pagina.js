@@ -271,7 +271,8 @@ const capitulos = guiao.map(c => {
   const acha = (lista, r) => lista.find(p => p.rotulo === r) || {};
   const fases = c.peca === 'prazo' ? prazo(c) : null;
   if (fases) c.pontos = fases.pontos;
-  const nomes = c.pontos.map(p => p.rotulo).concat(larga.map(p => p.rotulo).filter(r => !c.pontos.some(p => p.rotulo === r)));
+  /* o prazo empresta a imagem das varandas mas os pontos são só as fases: os pontos da âncora emprestada não entram (27 dez 2026: as teclas 8 e 9 abriam "Postes" e "Rede" no prazo) */
+  const nomes = c.pontos.map(p => p.rotulo).concat(fases ? [] : larga.map(p => p.rotulo).filter(r => !c.pontos.some(p => p.rotulo === r)));
   const vista = Object.assign({}, VISTA[id]), vistaM = Object.assign({}, VISTA[id + '-m']);
   const pontos = nomes.map(r => {
     const g = c.pontos.find(p => p.rotulo === r) || {}, a = acha(larga, r), m = acha(alta, r);
