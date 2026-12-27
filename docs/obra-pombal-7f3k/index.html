@@ -883,7 +883,24 @@ function enquadrar(s, modo, i, outra){
       enche = cortePara(fr, eixo(o.p), eixo(o.g));
     }
   }
-  if(enche != null){ if(a < R) cy = enche; else cx = enche; }      /* o eixo que se corta; o outro encosta sozinho */
+  if(v){
+    /* A aproximação para antes de os píxeis se verem, mas nunca é tão pequena que não se perceba */
+    var fino = 2.1 * (s.f.m ? 1080 : s.f.perto ? 2880 : 1920) / (window.devicePixelRatio || 1);
+    w = Math.max(cobre, Math.min(j.w / v[2], Math.max(1.35 * cobre, fino)));
+    if(s.f.m && v[2] > .5) w = Math.max(cobre, j.w / v[2]);
+    cx = v[0]; cy = v[1];
+  }else if(z){
+    cx = (z[0] + z[2]) / 2; cy = (z[1] + z[3]) / 2;
+    if(dono.prazo || s.c.imagemDe) cy = Math.min(cy, z[1] - (dono.prazo ? 0 : .02) + .5 * j.h / (w / a));      /* numa janela baixa nunca se corta a cobertura */
+    /* Na capa o edifício encosta à direita, para o texto ter o céu, e ao alto sobe o que os comandos ocupam em baixo */
+    if(s.c.cheia){ cx = z[2] + .035 - .5 * j.w / w; if(s.f.m) cy = z[3] + (G.nav + 62) / (w / a) - .5 * j.h / (w / a); }
+  }else{
+    cx = s.foco[0]; cy = s.foco[1];
+    /* Sem zona marcada: o foco ao centro e, se couberem, todos os pontos dentro */
+    var xs = (s.c.pontos || []).map(function(p, i){ return (coordenadas(s, i) || s.foco)[0]; });
+    if(xs.length){ var meia = .5 * j.w / w - .04, x0 = Math.max.apply(0, xs) - meia, x1 = Math.min.apply(0, xs) + meia; if(x0 <= x1) cx = lim(cx, x0, x1); }
+  }
+  if(enche != null){ if(a < R) cy = enche; else cx = enche; }      /* ao baixo, o eixo que se corta: os pontos e a guarda à vista; o outro encosta sozinho */
   var h = w / a;
   function encosta(centro, lado, de, livre){ return lado <= livre + .5 ? de + (livre - lado) / 2 : lim(de + livre / 2 - centro * lado, de + livre - lado, de); }
   return {x: encosta(cx, w, j.x, j.w), y: encosta(cy, h, j.y, j.h), w: w, h: h, j: j};
