@@ -2835,14 +2835,14 @@ def ancoras(cap, cam, res=(1920, 1080)):
 
 MOVIMENTOS = {
     'sala': [
-        (0, 3, 'Sala em obra: laje à vista em cima, camada de betão no chão, placas de gesso com as juntas barradas.'),
+        (0, 3, 'Sala em obra: laje à vista em cima, camada de betão no pavimento, placas de gesso com as juntas barradas.'),
         (3, 20, 'As placas do teto falso fecham por baixo da laje, fiada a fiada.'),
         (20, 38, 'A tinta branca cobre primeiro o teto, depois as paredes.'),
         (37, 56, 'O grés assenta em fiadas, da janela para a porta.'),
         (53, 61, 'Entra o rodapé, depois as tomadas e o aparelho de ar condicionado.'),
-        (57, 77, 'Os móveis chegam e a sala fica pronta.')],
+        (56, 77, 'A cozinha, aberta para a sala, e os móveis chegam, e a sala fica pronta.')],
     'cozinha': [
-        (0, 10, 'O cerâmico branco sobe na parede, em duas fiadas.'),
+        (0, 10, 'O grés do pavimento sobe na parede da bancada, numa fiada de 60 x 60.'),
         (8, 22, 'Os módulos baixos e os altos encostam, da fachada para dentro.'),
         (20, 27, 'A bancada pousa e o copete remata a parede.'),
         (25, 33, 'Entram o lava-loiça, a placa e a torneira.'),
@@ -2888,6 +2888,16 @@ def escreve_json():
         prepara(cap, RES_ALTO, 8, 0)
         estado(0)
         anc[cap + '-m'] = ancoras(cap, cam, RES_ALTO)
+    # a casa inteira publica-se recortada ao que não é fundo (recortar-casa-inteira.py escreve o recorte): as âncoras passam para esse recorte
+    rc = os.path.join(AQUI, 'recorte-casa-inteira.json')
+    if os.path.exists(rc):
+        with open(rc) as f:
+            rec = json.load(f)
+        for k in ('casa-inteira', 'casa-inteira-m'):
+            r = rec.get(k)
+            for p in (anc.get(k) or []) if r else []:
+                if isinstance(p.get('x'), float) and p['x'] == p['x']:
+                    p['x'], p['y'] = round((p['x'] - r['l']) / r['w'], 4), round((p['y'] - r['t']) / r['h'], 4)
     for nome, d in (('guiao-interiores.json', g), ('ancoras-interiores.json', anc)):
         with open(os.path.join(AQUI, nome), 'w', encoding='utf-8') as f:
             json.dump(d, f, ensure_ascii=False, indent=1)

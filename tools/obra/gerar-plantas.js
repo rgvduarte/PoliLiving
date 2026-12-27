@@ -2,12 +2,13 @@
 /* Desenha as plantas do edifício a partir da geometria mestre e escreve:
 
      docs/obra-pombal-7f3k/plantas/plantas-dados.js        os desenhos que o visor da página mostra (visor.js)
-     docs/obra-pombal-7f3k/plantas/PoliLiving-plantas.pdf  as quatro folhas em A3 ao baixo (só com --pdf)
+     docs/obra-pombal-7f3k/plantas/PoliLiving-plantas.pdf  as sete folhas em A3 ao baixo (só com --pdf): as quatro plantas e, só no PDF,
+                                                           a implantação, o corte transversal e os alçados (folhas-obra.js)
 
      node tools/obra/gerar-plantas.js [--pdf] [--folhas <pasta>] [--verificar]
 
    --pdf precisa do Playwright (NODE_PATH) para imprimir; o resto não precisa de nada além do Node.
-   --folhas guarda a página HTML das quatro folhas numa pasta, para se ver no navegador.
+   --folhas guarda a página HTML das sete folhas numa pasta, para se ver no navegador.
    --verificar não escreve: sai com erro se plantas-dados.js ou o PDF estiverem desatualizados. O PDF leva no fim uma linha com a
    assinatura das folhas de onde saiu, que os leitores ignoram: não é preciso imprimir outra vez para saber se está em dia.
    Os textos da página (gerar-pagina.js) saem de plantas-dados.js: correr esse gerador a seguir a este.
@@ -371,18 +372,21 @@ const FOLHAS = [
   return f;
 });
 
+/* ---------- As folhas só do PDF: implantação, corte e alçados ---------- */
+const EXTRAS = require('./folhas-obra.js')({ G, num, ret, pol, lin, cir, R, nota });
+
 /* ---------- Dados para o visor ---------- */
 const NOTA = 'Desenho de apresentação. Projeto de execução em curso.';
 const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
 const ficheiro = '/* Plantas do edifício: gerado por tools/obra/gerar-plantas.js a partir da geometria mestre. Não editar à mão. */\nwindow.POLI_PLANTAS=' + JSON.stringify(dados) + ';\n';
 const ALVO = path.join(SAIDA, 'plantas-dados.js');
 {
-  const visivel = JSON.stringify(dados.folhas.map(f => ({ ...f, svg: '' }))) + NOTA, m = /[\u2013\u2014]|--|!/.exec(visivel);
+  const visivel = JSON.stringify(dados.folhas.concat(EXTRAS).map(f => ({ ...f, svg: '', extra: '' }))) + NOTA, m = /[\u2013\u2014]|--|!/.exec(visivel);
   if (m) throw new Error('Carácter fora das regras de escrita: ' + visivel.slice(Math.max(0, m.index - 30), m.index + 30));
 }
 
 /* ---------- As folhas em A3 ---------- */
-const html = require('./folha-plantas.js')({ folhas: FOLHAS, nota: NOTA, projeto: dados.projeto, local: dados.local, data: dados.data, fontes: path.join(DOCS, 'fonts'), chave: chave() });
+const html = require('./folha-plantas.js')({ folhas: FOLHAS.concat(EXTRAS), nota: NOTA, projeto: dados.projeto, local: dados.local, data: dados.data, fontes: path.join(DOCS, 'fonts'), chave: chave() });
 /* Planta-chave das folhas T1 e T2: o contorno de cada casa do piso tipo */
 function chave() { return casas(1).map(c => ({ id: c.id, tipo: c.tipo, d: pol(G.zona(c.f)) })); }
 const ALVO_PDF = path.join(SAIDA, 'PoliLiving-plantas.pdf'), ASSINATURA = '% folhas ' + cripto.createHash('sha1').update(html).digest('hex') + '\n';

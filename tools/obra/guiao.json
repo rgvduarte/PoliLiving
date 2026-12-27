@@ -957,7 +957,7 @@
      7.3
     ],
     "lente_mm": 22,
-    "intencao": "Altura dos olhos, do corredor para a porta de sacada. A sala fica entre o septo da cozinha (x 0,50) e a divisória do quarto (x 3,50). Câmara fixa: só a sala muda."
+    "intencao": "Altura dos olhos, do corredor para a porta de sacada. A sala e a cozinha são um só espaço, da parede central (x -1,40) à divisória do quarto (x 3,50); a divisória curta da cozinha saiu a 27 dez 2026. Câmara fixa: só a sala muda."
    },
    "indice": "Sala."
   },
