@@ -524,7 +524,10 @@ def parede_obra(nome, eixo, largura):
         pv = s.mat('PINGPONG', s.mat('ADD', y, .15), .15)
         seq = s.mat('DIVIDE', s.mat('SUBTRACT', Z_INT if eixo == 'x' else 3.55, u), largura)
         frac = s.mat('DIVIDE', y, 2.75)
-        total = (5.0 if eixo == 'x' else 3.0) / largura
+        # comprimento pintado com pintura = 1: a fachada desde x = 3,55 até à parede da cozinha em x = -1,4 (a sala e a cozinha são um só
+        # espaço desde 27 dez 2026; com 3,0 m o rolo parava em x = 0 e a parede da cozinha ficava em placa por pintar), as paredes
+        # ao longo de z do fundo até à fachada
+        total = (7.5 if eixo == 'x' else 5.2) / largura
     larg = s.mat('ADD', .055, s.mat('MULTIPLY', s.mat('SUBTRACT', n1, .5), .07))
     massa = s.mat('SUBTRACT', 1.0, s.rampa(s.mat('SUBTRACT', dist, larg), 0, .018))
     par = s.mat('SQRT', s.mat('ADD', s.mat('MULTIPLY', pu, pu), s.mat('MULTIPLY', pv, pv)))
