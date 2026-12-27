@@ -1908,7 +1908,7 @@
    "ordem": 26,
    "titulo": "Chave na mão.",
    "texto": "Para o terreno da Rua Quinta dos Pereiras.",
-   "nota": "Preço de venda chave na mão, para o terreno da Rua Quinta dos Pereiras e com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "nota": "Preço de venda chave na mão, para o terreno da Rua Quinta dos Pereiras e com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Noutros terrenos, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais de água, esgotos, eletricidade e telecomunicações, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
@@ -1936,7 +1936,7 @@
     {
      "rotulo": "Exterior",
      "material": "Passeio e estacionamento em frente",
-     "detalhe": "Instalações do edifício prontas a ligar às redes. Ramais, arruamentos e outras obras de urbanização não estão incluídos.",
+     "detalhe": "Instalações do edifício prontas a ligar às redes. Ramais de água, esgotos, eletricidade e telecomunicações, arruamentos e outras obras de urbanização não estão incluídos.",
      "no3d": "condição do preço, do cliente, 26 dez 2026",
      "p3d": null,
      "de": "varandas",

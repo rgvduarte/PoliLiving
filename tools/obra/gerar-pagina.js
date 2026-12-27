@@ -113,6 +113,15 @@ const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fa
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
 const OBRA = [0.086, 0.1, 0.681, 0.95];
+/* Ao baixo (tablet deitado, computador, televisão) a imagem enche a janela e o que sobra corta-se: a guarda é o que tem de ficar à vista nesse corte,
+   quando é mais do que a zona. Na obra é o edifício com a grua e os camiões; na plataforma são as etiquetas e o edifício (pedido do cliente de
+   27 dez 2026: sem faixas ao lado da imagem, e a grua à vista) */
+const OBRA_GRUA = [0.086, 0.1, 0.96, 0.95];
+const GUARDA = { terreno: OBRA_GRUA, nucleo: OBRA_GRUA, paredes: OBRA_GRUA, lajes: OBRA_GRUA, fachada: OBRA_GRUA, varandas: OBRA_GRUA, prazo: [0.086, 0.1, 0.96, 0.88],
+  plataforma: [0.09, 0.16, 0.97, 0.86] };
+/* Imagens inteiras de fundo liso (plantas, casa inteira, implantação): ao baixo mostram-se inteiras e o fundo continua para lá delas; as outras
+   imagens inteiras (plataforma, materiais, fotografia aérea) enchem a janela como as restantes */
+const LISO = new Set(['plantas', 'equipamentos', 'terreno-2-implantacao']);
 const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada: OBRA, varandas: OBRA, prazo: [0.086, 0.1, 0.681, 0.88], cobertura: [0.12, 0.08, 0.82, 1],
   /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. O fecho mostra a mesma imagem */
   capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79],
@@ -287,6 +296,8 @@ const capitulos = guiao.map(c => {
   if (s.grupo < 0) { s.grupo = 0; avisos.push(id + ': sem grupo no índice, fica em "' + GRUPOS[0][0] + '"'); }
   if (foco) s.foco = foco;
   if (ZONA[id]) s.zona = ZONA[id];
+  if (GUARDA[id]) s.guarda = GUARDA[id];
+  if (LISO.has(id)) s.liso = 1;
   if (c.inteira) s.inteira = 1;
   if (c.peca) s.peca = c.peca;
   if (c.peca === 'plantas') { s.folhas = folhas(); if (marcado(PDF)) s.ligacao = { texto: 'Abrir as folhas em PDF', curto: 'PDF', href: marcado(PDF) }; }

@@ -1,7 +1,7 @@
 """Do mapa oficial para a cena: relevo, casas vizinhas, árvores e a implantação. Metros, origem no pino, E e N."""
 import json, math, numpy as np, cv2
 from lugares47 import *
-LUG=(-12.5,7.5,35.0); o=conta(*LUG); b,ub,wb,c,atras=estudo(*LUG); A=ang+LUG[0]
+LUG=(-13.0,7.25,36.0); o=conta(*LUG); b,ub,wb,c,atras=estudo(*LUG); A=ang+LUG[0]
 o['tras'],o['frente']=o['L']['nascente']+o['L']['norte']+o['L']['sul'],o['L']['rua']; print({k:len(v) for k,v in o['L'].items()})
 # relevo: curvas de nível do mapa da Câmara, de 5 em 5 m, por placa fina
 pts=[]
