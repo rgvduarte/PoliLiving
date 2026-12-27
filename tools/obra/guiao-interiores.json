@@ -34,7 +34,7 @@
     {
      "de": 0.0,
      "ate": 0.039,
-     "acao": "Sala em obra: laje à vista em cima, camada de betão no chão, placas de gesso com as juntas barradas."
+     "acao": "Sala em obra: laje à vista em cima, camada de betão no pavimento, placas de gesso com as juntas barradas."
     },
     {
      "de": 0.039,
@@ -57,9 +57,9 @@
      "acao": "Entra o rodapé, depois as tomadas e o aparelho de ar condicionado."
     },
     {
-     "de": 0.74,
+     "de": 0.727,
      "ate": 1.0,
-     "acao": "Os móveis chegam e a sala fica pronta."
+     "acao": "A cozinha, aberta para a sala, e os móveis chegam, e a sala fica pronta."
     }
    ],
    "nota": "Acabamentos de referência. Mobiliário indicativo."
@@ -93,7 +93,7 @@
     {
      "de": 0.0,
      "ate": 0.27,
-     "acao": "O cerâmico branco sobe na parede, em duas fiadas."
+     "acao": "O grés do pavimento sobe na parede da bancada, numa fiada de 60 x 60."
     },
     {
      "de": 0.216,

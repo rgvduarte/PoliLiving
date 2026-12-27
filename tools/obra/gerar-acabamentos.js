@@ -59,7 +59,7 @@ const FOLHAS = [
       ['Outras paredes', 'Tinta branca mate lavável', ['materiais-interior', 1260, 850, 300], 'Primário e antifungos incorporados'],
       ['Base de duche', 'Resina branca, ao nível do pavimento', ['banho', 770, 1130, 400], 'Antiderrapante, classe C3'],
       ['Resguardo do duche', 'Vidro temperado 6 mm, perfis de alumínio', ['banho', 600, 60, 560], 'Porta de correr, acesso frontal, dentro do nicho'],
-      ['Louças', 'Cerâmica branca, lavatório suspenso', ['banho', 1610, 700, 900], 'Sanita compacta, descarga dupla'],
+      ['Louças', 'Cerâmica branca, lavatório suspenso', ['banho', 1610, 640, 900], 'Sanita compacta, descarga dupla'],
       ['Torneiras', 'Cromadas, com limitador de caudal', ['banho', 2110, 800, 440], 'Monocomando no lavatório'],
       ['Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', ['materiais-interior', 775, 482, 300], '8,5 mm, antiderrapante R10']],
     notas: ['Rodapé cortado do próprio pavimento.', 'Espaço livre ao centro para rodar com 1,50 m.'] },
