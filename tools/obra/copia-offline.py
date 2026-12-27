@@ -2,7 +2,7 @@
 # Pára se faltar algum ficheiro que a página pede, ou se houver uma ligação para fora que não esteja prevista. Os ficheiros a mais da pasta media não entram.
 import base64, json, pathlib, re, sys, zipfile
 P = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path(__file__).resolve().parents[2] / 'docs/obra-pombal-7f3k'; R = P.resolve().parent; T = 'PoliLiving-obra/'
-CAPITULOS = 27
+CAPITULOS = 26
 SITE = 'https://poli.living/'
 PLATAFORMA = SITE + 'plataforma.html?perfil=administrador#edificio'
 # O que se pode abrir com internet: as entidades parceiras e a plataforma
@@ -11,7 +11,7 @@ s = (P / 'index.html').read_text(encoding='utf-8')
 D = json.loads(re.search(r'id="dados">(.*?)</script>', s, re.S).group(1)); dados = D['capitulos']; falta = []
 
 # As imagens e os filmes dos capítulos, e as imagens que só aparecem num ponto
-FIM = {'img': '.webp', 'clip': '.mp4', 'imgM': '-m.webp', 'clipM': '-m.mp4', 'imgG': '-g.webp', 'imgMG': '-m-g.webp'}
+FIM = {'img': '.webp', 'clip': '.mp4', 'imgM': '-m.webp', 'clipM': '-m.mp4', 'vida': '-vida.mp4', 'vidaM': '-vida-m.mp4', 'imgG': '-g.webp', 'imgMG': '-m-g.webp'}
 media = sorted({(c['id'] if k.startswith('clip') else c.get('imagemDe', c['id'])) + FIM[k] for c in dados + list(D.get('soltas', {}).values()) for k in FIM if c.get(k)})
 falta += [c['id'] + ': sem imagem' for c in dados if not c.get('img') and not c.get('semImagem')]
 # Os desenhos (plantas, parceiros, prazo) e o PDF das plantas, com o caminho que a página usa, sem a marca de versão
