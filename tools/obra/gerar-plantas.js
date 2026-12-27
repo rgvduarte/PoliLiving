@@ -197,9 +197,12 @@ function desenho(n, so) {
     leve.push(h.volta); vazarLeve.push(h.nicho, h.corete);
     if (so && dentro(h.nicho)) cam.fino += lin([h.corete.x[0], -c.sz * 0.105], [h.corete.x[1], -c.sz * 0.105]);
     if (dentro(h.nicho)) {
-      const xb = c.sx * 7.815;
-      cam.comum += ret(h.nicho);
-      cam.fino += lin([xb, h.nicho.z[0]], [xb, h.nicho.z[1]]);
+      /* O nicho desenha-se em U, aberto para a casa de banho: a base é ao nível do chão, sem soleira. Dentro dele, o resguardo de vidro
+         (cliente, 27 dez 2026): painel fixo do lado da corete e porta de correr do lado da entrada, a sobreporem-se 6 cm, como no filme */
+      const xb = c.sx * 7.815, xo = c.sx * 7.015, zz = h.nicho.z, zc = (h.corete.z[0] + h.corete.z[1]) / 2;
+      cam.comum += lin([xb, zz[0]], [xo, zz[0]]) + lin([xo, zz[0]], [xo, zz[1]]) + lin([xo, zz[1]], [xb, zz[1]]);
+      const [zf, zp] = Math.abs(zz[0] - zc) < Math.abs(zz[1] - zc) ? [zz[0], zz[1]] : [zz[1], zz[0]], d = Math.sign(zp - zf);
+      cam.fino += lin([xb - c.sx * 0.045, zf + d * 0.028], [xb - c.sx * 0.045, zf + d * 0.52]) + lin([xb - c.sx * 0.015, zp - d * 0.027], [xb - c.sx * 0.015, zp - d * 0.54]);
     }
   });
   leve.push(R(-9.6, -5.3, -0.105, 0.105), R(5.3, 9.6, -0.105, 0.105));
