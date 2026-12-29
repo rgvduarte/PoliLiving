@@ -27,7 +27,6 @@
 .pc-ulo{--l:160px}
 .pc-vigobloco{--l:154px;transform:translateY(8%)}
 .pc-baupanel{--l:76px}
-.pc-pombal{--l:136px}
 /* O alvo do toque tem sempre 44 px, sem mexer no desenho */
 a.pc-marca::after{content:"";position:absolute;inset:min(0px,50% - 22px)}
 @media (hover:hover) and (pointer:fine){a.pc-marca:hover{color:var(--muted)}}
