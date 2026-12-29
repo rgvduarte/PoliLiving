@@ -1260,7 +1260,7 @@
    "id": "materiais-exterior",
    "ordem": 16,
    "titulo": "Pouca manutenção, durante muitos anos.",
-   "texto": "Betão pré-fabricado, alumínio natural, vidro duplo e a cor que a Câmara escolher.",
+   "texto": "Betão pré-fabricado, alumínio natural e vidro duplo: nada para pintar nem tratar. Só a cor da fachada, quando a Câmara quiser.",
    "nota": "",
    "alt": "Imagens próximas dos cinco materiais: betão com junta vertical, parede branca, poste e rede de alumínio, caixilho com vidro e pavimento da varanda.",
    "foco": [
@@ -1421,8 +1421,8 @@
   {
    "id": "plataforma",
    "ordem": 18,
-   "titulo": "A Câmara sabe sempre como está o edifício.",
-   "texto": "Avisa cedo e diz o que fazer. Incluída no preço.",
+   "titulo": "O edifício avisa antes de avariar.",
+   "texto": "A plataforma, incluída no preço, acompanha o edifício e organiza a manutenção. Menos visitas, menos avarias, menos custo ao longo dos anos.",
    "nota": "Simulação com dados fictícios.",
    "alt": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio: fotovoltaico a produzir, tarefa na fração 3.2, alerta de humidade na fração 2.1, uma casa sem avisos e o servidor do edifício no átrio.",
    "foco": [
@@ -1444,6 +1444,15 @@
      "material": "Causa provável e passo seguinte",
      "detalhe": "O assistente trabalha no servidor do edifício e diz onde é e o que fazer.",
      "no3d": "ecrã dos alertas",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "plataforma-alertas"
+    },
+    {
+     "rotulo": "Manutenção",
+     "material": "Gerada pela plataforma",
+     "detalhe": "Cada alerta vira uma tarefa com prazo e responsável. As revisões do elevador, do fotovoltaico e da ventilação ficam marcadas. A Câmara não precisa de equipa própria.",
+     "no3d": "ecrã dos alertas: módulo de manutenção da plataforma simulada",
      "p3d": null,
      "sem_marca": true,
      "de": "plataforma-alertas"
@@ -1712,8 +1721,8 @@
    "id": "preco",
    "ordem": 23,
    "titulo": "Chave na mão.",
-   "texto": "Para um terreno com fundações superficiais.",
-   "nota": "Preço de venda chave na mão, para um terreno com fundações superficiais: projeto, obra, acabamentos, equipamentos e plataforma. Com outras fundações, o valor é avaliado caso a caso. Não inclui terreno, arruamentos, ramais de água, esgotos, eletricidade e telecomunicações, taxas nem licenças. Valores sem IVA; acresce IVA à taxa em vigor.",
+   "texto": "Para um lote com infraestruturas à porta e fundações superficiais. Valores sem IVA.",
+   "nota": "* Preço de venda chave na mão: projeto, obra, acabamentos, equipamentos e plataforma. Pressupõe infraestruturas à porta do lote, terreno sensivelmente plano com acesso a camiões e grua, sem demolições, solo com capacidade para fundações superficiais e escavação apenas para essas fundações, com altura máxima de 70 cm. Com outras condições, o valor é avaliado caso a caso. Não inclui terreno, estudos geotécnicos, arruamentos, muros de suporte, ramais de água, esgotos, eletricidade e telecomunicações, taxas nem licenças. Valores de dezembro de 2026, sem IVA; acresce IVA à taxa em vigor.",
    "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
    "foco": [
     0.7,
@@ -1771,8 +1780,8 @@
    "pontos_nome": "O que está incluído",
    "valores": [
     {
-     "valor": "2 509 100 €",
-     "legenda": "por edifício, com dezasseis casas."
+     "valor": "2 509 100 €*",
+     "legenda": "por edifício, com dezasseis casas, sem IVA."
     },
     {
      "valor": "156 819 €",
