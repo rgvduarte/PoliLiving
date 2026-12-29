@@ -112,7 +112,7 @@ function proporcao(nome) {
    Grupos do índice, por esta ordem */
 const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
-  ['Para fechar', ['plataforma', 'equipamentos', 'parceiros', 'prazo', 'bairro']],
+  ['Para fechar', ['plataforma', 'equipamentos', 'parceiros', 'prazo', 'bairro', 'parceria']],
   ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2', 'preco']]]
   /* Só os capítulos do guião contam. Um grupo que fique com um capítulo só (o preço, quando o guião não tem os capítulos do terreno) junta-se
      ao grupo anterior: a apresentação genérica fecha com o preço em "Para fechar" */
