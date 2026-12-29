@@ -362,6 +362,15 @@
      "sem_marca": true
     },
     {
+     "rotulo": "Vermelho",
+     "material": "Tinta acrílica mate, RAL 3020",
+     "detalhe": "Exemplo. A cor escolhe-se com a Câmara.",
+     "no3d": "fachada-vermelho",
+     "p3d": null,
+     "sem_marca": true,
+     "de": "fachada-vermelho"
+    },
+    {
      "rotulo": "Azul",
      "material": "Tinta acrílica mate",
      "detalhe": "Exemplo. A cor escolhe-se com a Câmara.",
