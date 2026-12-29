@@ -2,6 +2,8 @@
 /* Desenha as plantas do edifício a partir da geometria mestre e escreve:
 
      docs/obra-pombal-7f3k/plantas/plantas-dados.js        os desenhos que o visor da página mostra (visor.js)
+   A pasta sai de POLI_PAGINA (por defeito docs/obra-pombal-7f3k). Com POLI_GENERICO=1 (apresentação genérica) o cartucho não tem
+   o local e o PDF não tem a folha de implantação; o resultado para Pombal não muda.
      docs/obra-pombal-7f3k/plantas/PoliLiving-plantas.pdf  as sete folhas em A3 ao baixo (só com --pdf): as quatro plantas e, só no PDF,
                                                            a implantação, o corte transversal e os alçados (folhas-obra.js)
 
@@ -18,6 +20,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cripto = require('crypto');
 const RAIZ = path.join(__dirname, '../..'), DOCS = path.join(RAIZ, 'docs'), SAIDA = path.join(process.env.POLI_PAGINA || path.join(DOCS, 'obra-pombal-7f3k'), 'plantas');
+/* Apresentação genérica (POLI_GENERICO=1): sem o local no cartucho e sem a folha de implantação, que é do terreno de Pombal */
+const GENERICO = process.env.POLI_GENERICO === '1';
 const G = new Function(fs.readFileSync(path.join(DOCS, 'geometria.js'), 'utf8') + ';return POLI_GEO;')();
 const M = JSON.parse(fs.readFileSync(path.join(RAIZ, 'handoff/v2/geometria/geometria-mestre.json'), 'utf8'));
 const D = G.dados, L = D.interior, FP0 = D.piso0.fracaoFrenteDireita;
@@ -376,11 +380,11 @@ const FOLHAS = [
 });
 
 /* ---------- As folhas só do PDF: implantação, corte e alçados ---------- */
-const EXTRAS = require('./folhas-obra.js')({ G, num, ret, pol, lin, cir, R, nota });
+const EXTRAS = require('./folhas-obra.js')({ G, num, ret, pol, lin, cir, R, nota }).filter(f => !GENERICO || f.id !== 'implantacao').map((f, i) => ({ ...f, n: String(FOLHAS.length + i + 1).padStart(2, '0') }));
 
 /* ---------- Dados para o visor ---------- */
 const NOTA = 'Desenho de apresentação. Projeto de execução em curso.';
-const dados = { nota: NOTA, projeto: 'Habitação acessível', local: 'Pombal', data: 'dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
+const dados = { nota: NOTA, projeto: 'Habitação acessível', local: GENERICO ? '' : 'Pombal', data: 'dezembro de 2026', folhas: FOLHAS.map(({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, svg, casas, divisoes, rotulos }) => ({ id, n, separador, titulo, resumo, aviso, escala, caixa, quadro, notas, cotas, casas, divisoes, rotulos, svg })) };
 const ficheiro = '/* Plantas do edifício: gerado por tools/obra/gerar-plantas.js a partir da geometria mestre. Não editar à mão. */\nwindow.POLI_PLANTAS=' + JSON.stringify(dados) + ';\n';
 const ALVO = path.join(SAIDA, 'plantas-dados.js');
 {

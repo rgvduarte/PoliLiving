@@ -150,7 +150,7 @@ ${mapa && `<div class="corpo">${mapa}</div>`}
 <h2>${q.titulo}</h2><table>${q.linhas.map(l => linha(l)).join('')}${q.total ? linha(q.total, 'total') + (q.varanda ? linha(q.varanda) : '') + (q.bruta ? linha(q.bruta) : '') : ''}</table>
 <h2>Legenda</h2><div class="legenda">${legenda}</div>
 <div class="notas">${f.notas.concat('Cotas em metros, a confirmar no projeto de execução.').map(t => `<p>${t}</p>`).join('')}</div>
-<dl class="campos">${campo('Projeto', projeto)}${campo('Local', local)}${campo('Desenho', f.desenho)}${campo('Escala', `1:${f.escala} em A3`)}${campo('Data', data)}</dl>
+<dl class="campos">${campo('Projeto', projeto)}${local ? campo('Local', local) : ''}${campo('Desenho', f.desenho)}${campo('Escala', `1:${f.escala} em A3`)}${campo('Data', data)}</dl>
 <p class="fecho">${nota}</p>
 </aside>
 </section>`;

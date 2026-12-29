@@ -6,11 +6,14 @@
 
      node tools/obra/gerar-equipamentos.js [--ver <pasta>]      precisa do Playwright (NODE_PATH)
 
-   Escreve docs/obra-pombal-7f3k/acabamentos/PoliLiving-equipamentos.pdf. Com --ver deixa também uma imagem por folha. */
+   Escreve docs/obra-pombal-7f3k/acabamentos/PoliLiving-equipamentos.pdf (a pasta da página sai de POLI_PAGINA; com POLI_GENERICO=1 o cartucho
+   não tem o local). Com --ver deixa também uma imagem por folha. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const { CSS, CORPO } = require('./folha-plantas.js');
-const RAIZ = path.resolve(__dirname, '../..'), DOCS = path.join(RAIZ, 'docs'), OBRA = path.join(DOCS, 'obra-pombal-7f3k');
+const RAIZ = path.resolve(__dirname, '../..'), DOCS = path.join(RAIZ, 'docs'), OBRA = process.env.POLI_PAGINA || path.join(DOCS, 'obra-pombal-7f3k');
+/* Apresentação genérica (POLI_GENERICO=1): o cartucho fica sem a linha do local */
+const LOCAL = process.env.POLI_GENERICO === '1' ? '' : 'Pombal';
 const ALVO = path.join(OBRA, 'acabamentos/PoliLiving-equipamentos.pdf');
 const ver = process.argv.includes('--ver') ? process.argv[process.argv.indexOf('--ver') + 1] : '';
 
@@ -104,7 +107,7 @@ const EXTRA = `
 <aside class="cart"><p class="marca"><b>Poli</b><span>Living</span></p><p class="numero"><b>0${k + 1}</b> de 0${FOLHAS.length}</p>
 <h2>Para a gestão</h2><table class="lista">${f.amostras.map(([o, , , m], j) => `<tr><td><i>${j + 1}</i>${o}</td><td>${m}</td></tr>`).join('')}</table>
 <h2>Notas</h2><div class="notas">${f.notas.concat('As máquinas de lavar louça e roupa são da linha Candy, Hisense ou Jocel, a definir. Os outros equipamentos não têm marca nem modelo definidos nesta fase.').map(t => `<p>${t}</p>`).join('')}</div>
-<dl class="campos">${campo('Projeto', 'Habitação acessível')}${campo('Local', 'Pombal')}${campo('Folha', f.desenho)}${campo('Data', 'dezembro de 2026')}</dl>
+<dl class="campos">${campo('Projeto', 'Habitação acessível')}${LOCAL ? campo('Local', LOCAL) : ''}${campo('Folha', f.desenho)}${campo('Data', 'dezembro de 2026')}</dl>
 <p class="fecho">Equipamentos incluídos. ${k === 0 ? 'Mobiliário indicativo.' : 'Imagens de simulação.'}</p></aside></section>`);
   }
   const inteiro = h => h.replace(/(\d) x (\d+)( mm)?/g, (_, a, c, u) => `${a}\u00a0x\u00a0${c}${u ? '\u00a0mm' : ''}`).replace(/(\d) (mm|m|cm)\b/g, '$1\u00a0$2');

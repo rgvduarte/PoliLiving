@@ -4,6 +4,8 @@
 
      node tools/obra/gerar-pagina.js [--verificar] [--final] [--com-valores]
 
+   A pasta da página vem de POLI_PAGINA (por defeito docs/obra-pombal-7f3k) e o guião de POLI_GUIAO (por defeito guiao.json, nesta pasta):
+   a apresentação genérica, em docs/habitacao-acessivel-9q2v, gera-se com os dois apontados para ela e para guiao-generico.json.
    Fontes, nesta pasta: guiao.json e guiao-interiores.json (textos e foco), ancoras.json, ancoras-montagem.json e ancoras-interiores.json
    (posição dos pontos na imagem final, de 0 a 1 a partir do canto superior esquerdo; a chave "<id>-m" é a da versão ao alto). As âncoras podem faltar: o
    ponto fica como pílula por baixo do texto. Onde o material ou o detalhe da âncora difere do guião, vale a âncora, que foi escrita com
@@ -31,7 +33,9 @@ function ler(nome, falta) {
   if (!fs.existsSync(f)) { if (falta === undefined) throw new Error('Falta ' + nome); return falta; }
   return JSON.parse(fs.readFileSync(f, 'utf8'));
 }
-const guiao = ler('guiao.json').capitulos.slice().sort((a, b) => a.ordem - b.ordem);
+const GUIAO = process.env.POLI_GUIAO || path.join(AQUI, 'guiao.json');
+if (!fs.existsSync(GUIAO)) throw new Error('Falta ' + GUIAO);
+const guiao = JSON.parse(fs.readFileSync(GUIAO, 'utf8')).capitulos.slice().sort((a, b) => a.ordem - b.ordem);
 const interiores = Object.fromEntries(ler('guiao-interiores.json', { capitulos: [] }).capitulos.map(c => [c.id, c]));
 const ancoras = Object.assign({}, ler('ancoras.json', {}), ler('ancoras-montagem.json', {}), ler('ancoras-interiores.json', {}));
 /* Nomes que mudaram no guião, para caberem nas pílulas ou para se perceberem: as âncoras continuam a sair das cenas com o nome antigo */
@@ -109,7 +113,11 @@ function proporcao(nome) {
 const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
   ['Para fechar', ['plataforma', 'equipamentos', 'parceiros', 'prazo', 'bairro']],
-  ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2', 'preco']]];
+  ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2', 'preco']]]
+  /* Só os capítulos do guião contam. Um grupo que fique com um capítulo só (o preço, quando o guião não tem os capítulos do terreno) junta-se
+     ao grupo anterior: a apresentação genérica fecha com o preço em "Para fechar" */
+  .map(g => [g[0], g[1].filter(id => guiao.some(c => c.id === id))]).filter(g => g[1].length)
+  .reduce((gs, g) => { if (g[1].length < 2 && gs.length) gs[gs.length - 1][1].push(...g[1]); else gs.push(g); return gs; }, []);
 /* A parte da imagem que tem de ficar à vista ao lado do texto: [x0, y0, x1, y1]. Do terreno às varandas é a mesma, para o edifício crescer
    sempre no mesmo sítio. Os capítulos que não estão aqui enquadram-se pelo foco e pelos pontos. Medir outra vez se a câmara mudar */
 const OBRA = [0.086, 0.1, 0.681, 0.95];
