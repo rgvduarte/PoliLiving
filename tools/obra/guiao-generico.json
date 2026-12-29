@@ -1718,66 +1718,8 @@
    "indice": "Vários blocos."
   },
   {
-   "id": "parceria",
-   "ordem": 23,
-   "titulo": "Duas formas de avançar.",
-   "texto": "A Câmara compra chave na mão, ou entra com o terreno e paga em rendas durante 25 anos.",
-   "nota": "Parceria sujeita a acordo e ao enquadramento legal de cada Município.",
-   "alt": "O bairro ao anoitecer, com os blocos lado a lado: a imagem do capítulo anterior.",
-   "pontos": [
-    {
-     "rotulo": "Compra",
-     "material": "Chave na mão",
-     "detalhe": "A Câmara paga o edifício pronto, pelo valor do capítulo seguinte, e é dona desde o primeiro dia.",
-     "no3d": "modelo de negócio, do cliente, 29 dez 2026",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "bairro"
-    },
-    {
-     "rotulo": "Parceria",
-     "material": "Terreno por rendas, 25 anos",
-     "detalhe": "A Câmara entra com o terreno e assina um contrato de arrendamento de 25 anos. A PoliLiving financia, constrói e fica dona do edifício. O valor do terreno desconta-se nas rendas.",
-     "no3d": "modelo de negócio, do cliente, 29 dez 2026",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "bairro"
-    },
-    {
-     "rotulo": "Para a Câmara",
-     "material": "Sem investimento inicial",
-     "detalhe": "Casas prontas em 6 a 8 meses de obra, com uma renda fixa e conhecida desde o início. A Câmara arrenda, não constrói.",
-     "no3d": "modelo de negócio, do cliente, 29 dez 2026",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "bairro"
-    },
-    {
-     "rotulo": "Condições",
-     "material": "A definir caso a caso",
-     "detalhe": "Renda, valor do terreno e o que acontece no fim dos 25 anos ficam no acordo com cada Câmara.",
-     "no3d": "proteção: nada fica prometido na página",
-     "p3d": null,
-     "sem_marca": true,
-     "de": "bairro"
-    }
-   ],
-   "imagem": "A imagem do bairro ao anoitecer, emprestada do capítulo anterior. Não tem imagem nem filme próprios.",
-   "movimento": [],
-   "duracao_s": 0,
-   "camara": {
-    "posicao": null,
-    "alvo": null,
-    "lente_mm": null,
-    "intencao": "A do bairro."
-   },
-   "imagem_de": "bairro",
-   "nota_fixa": true,
-   "indice": "Compra ou parceria."
-  },
-  {
    "id": "preco",
-   "ordem": 24,
+   "ordem": 23,
    "titulo": "Chave na mão.",
    "texto": "Para um lote com infraestruturas à porta e fundações superficiais. Valores sem IVA.",
    "nota": "* Preço de venda chave na mão, por edifício tipo de dezasseis casas, sem alterações ao projeto, para encomendas de quatro edifícios ou mais: projeto, obra, acabamentos, equipamentos e plataforma. Pressupõe infraestruturas à porta do lote, terreno sensivelmente plano com acesso a camiões e grua, sem demolições, solo com capacidade para fundações superficiais e escavação apenas para essas fundações, com altura máxima de 70 cm. Com outras condições, o valor é avaliado caso a caso. Não inclui terreno, estudos geotécnicos, arruamentos, muros de suporte, ramais de água, esgotos, eletricidade e telecomunicações, taxas nem licenças. Valores de dezembro de 2026, sem IVA; acresce IVA à taxa em vigor.",
