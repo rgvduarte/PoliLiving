@@ -71,26 +71,26 @@
     },
     "poliliving/logotipo-cor.svg": {
      "name": "poliliving/logotipo-cor.svg",
-     "blob": "3ba1760b2024c60100c676a96532274e",
-     "size": 6845,
+     "blob": "f5cb5e4832bd9ca2998de29b43bf8337",
+     "size": 6879,
      "type": "image/svg+xml"
     },
     "poliliving/logotipo-cor-escuro.svg": {
      "name": "poliliving/logotipo-cor-escuro.svg",
-     "blob": "fee0d2313038671de46ade54df2cec37",
-     "size": 6845,
+     "blob": "e3d9494fdb31fe51f30a5898de415af8",
+     "size": 6879,
      "type": "image/svg+xml"
     },
     "poliliving/logotipo-preto.svg": {
      "name": "poliliving/logotipo-preto.svg",
-     "blob": "0ae2d0bd8ceb95c1c07e060e8323aacd",
-     "size": 6845,
+     "blob": "c03f1503bd7fab67446f9f52fdd65f63",
+     "size": 6879,
      "type": "image/svg+xml"
     },
     "poliliving/logotipo-branco.svg": {
      "name": "poliliving/logotipo-branco.svg",
-     "blob": "50687170ea99cb8628adc718846b59da",
-     "size": 6845,
+     "blob": "d4f72f027493417d38b68cde9a4cbed7",
+     "size": 6879,
      "type": "image/svg+xml"
     },
     "poliliving/favicon.svg": {
@@ -137,26 +137,26 @@
     },
     "poliliving/logotipo-cor-2400.png": {
      "name": "poliliving/logotipo-cor-2400.png",
-     "blob": "13b52521ee6b5e79e63b21e10919c110",
-     "size": 60166,
+     "blob": "2946cdfa765f4b99ca3abd87e6ad3f60",
+     "size": 64509,
      "type": "image/png"
     },
     "poliliving/logotipo-cor-escuro-2400.png": {
      "name": "poliliving/logotipo-cor-escuro-2400.png",
-     "blob": "e409557f22f4a4abe6af8dd07bde144d",
-     "size": 52704,
+     "blob": "2c8fd1855a7f82fc88769ad8e377c916",
+     "size": 56505,
      "type": "image/png"
     },
     "poliliving/logotipo-preto-2400.png": {
      "name": "poliliving/logotipo-preto-2400.png",
-     "blob": "18609f2d3616f21769b8e13893fed223",
-     "size": 60109,
+     "blob": "1746b40e5755ab300dc64a98f41d71e2",
+     "size": 64504,
      "type": "image/png"
     },
     "poliliving/logotipo-branco-2400.png": {
      "name": "poliliving/logotipo-branco-2400.png",
-     "blob": "5e4090cd75280171d568774ac05d70b4",
-     "size": 52624,
+     "blob": "79c657b06bb3d77c27b7f3acfb9fae27",
+     "size": 56426,
      "type": "image/png"
     },
     "poliliving/favicon-16.png": {
@@ -269,8 +269,8 @@
  },
  "lastChange": {
   "by": "Gonçalo Duarte",
-  "at": "2026-12-30T15:55:10Z",
+  "at": "2026-12-30T16:07:38Z",
   "via": "Claude Code",
-  "note": "Sistema refeito a partir de handoff/design-system do repositório poli.living, com o logótipo escolhido a 30 dez 2026, a marca de água e os logótipos das entidades parceiras"
+  "note": "Logótipo com folga em cima para o ponto dos i (caixa 549,4 x 96)"
  }
 }
