@@ -63,3 +63,54 @@ GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.webp (1
 GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-inicio.webp (1920, 1080) 193 KB
 12:03:06  larga: primeira imagem do filme: 6 s
 12:03:06  larga: filme: começa
+filme 0/192  2 s
+filme 12/192  20 s
+filme 24/192  39 s
+filme 36/192  58 s
+filme 48/192  75 s
+filme 60/192  93 s
+filme 72/192  112 s
+filme 84/192  131 s
+filme 96/192  151 s
+filme 108/192  171 s
+filme 120/192  190 s
+filme 132/192  209 s
+filme 144/192  228 s
+filme 156/192  247 s
+filme 168/192  264 s
+filme 180/192  280 s
+/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.mp4  crf 14  13711 KB
+/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.mp4  crf 15  8138 KB
+/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.mp4  crf 16  5211 KB
+/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.mp4  crf 17  3948 KB
+12:09:53  larga: filme: 407 s
+12:09:53  alta: traçado 1620x2880, 128 amostras: começa
+00:00.277  cycles           | WARNING CUEW initialization failed: Error opening the library
+bosque arvore-a-longe 7791
+bosque arvore-b-longe 7672
+12:09:56 | INFO: Data are loaded, start creating Blender stuff
+12:09:56 | INFO: Blender create Mesh node Cube.054
+12:09:56 | INFO: glTF import finished in 0.12s
+12:09:56 | INFO: Data are loaded, start creating Blender stuff
+12:09:56 | INFO: Blender create Mesh node potted_plant_01_base_low
+12:09:56 | INFO: Blender create Mesh node Circle.008
+12:09:56 | INFO: Blender create Mesh node Circle.002
+12:09:56 | INFO: Blender create Mesh node Plane.070
+12:09:56 | INFO: glTF import finished in 0.44s
+12:09:56 | INFO: Data are loaded, start creating Blender stuff
+12:09:56 | INFO: Blender create Mesh node Circle
+12:09:56 | INFO: Blender create Mesh node Circle.001
+12:09:56 | INFO: Blender create Mesh node low.008
+12:09:57 | INFO: glTF import finished in 0.25s
+12:09:57 | INFO: Data are loaded, start creating Blender stuff
+12:09:57 | INFO: Blender create Mesh node mesh.001
+12:09:57 | INFO: Blender create Mesh node Plane.002
+12:09:57 | INFO: Blender create Mesh node Circle.001
+12:09:57 | INFO: Blender create Mesh node Circle
+12:09:57 | INFO: Blender create Mesh node Cylinder.027
+12:09:57 | INFO: Blender create Mesh node Cylinder.118
+12:09:57 | INFO: Blender create Mesh node Cylinder.092
+12:09:57 | INFO: Blender create Mesh node Cylinder.051
+12:09:57 | INFO: glTF import finished in 0.26s
+câmara: lente 25.9 mm, deslocamento -0.087 0.235
+cena 3.9 s
