@@ -38,6 +38,7 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.inteira{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .saltar{position:absolute;left:var(--margem);top:-100px;z-index:20;padding:var(--space-3) var(--space-4);background:var(--surface);color:var(--ink);text-decoration:none}
 .saltar:focus{top:var(--space-3)}
@@ -89,9 +90,49 @@ button{font:inherit;color:inherit}
 .bloco .lead{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:1.45;color:var(--steel)}
 .bloco .nota{margin-top:var(--space-4);font-size:var(--fs-s);color:var(--muted)}
 .bloco .botoes{margin-top:var(--space-6)}
-@media (min-width:900px){
-  .bloco{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-16);padding-block:var(--space-24)}
-  .bloco.dir .media{order:2}
+.bloco.claro{color:var(--surface)}
+.bloco.tl{align-items:flex-start}
+.bloco.bl{align-items:flex-end}
+.bloco.mr{justify-content:flex-end}
+.bloco.tr{align-items:flex-start;justify-content:flex-end}
+.bloco.br{align-items:flex-end;justify-content:flex-end}
+.bloco.bairro .texto{max-width:34%}
+.bloco.plataforma .media video,.bloco.plataforma .media img{object-position:left center}
+.bloco.plataforma{padding-top:calc(var(--topo) + var(--space-4))}
+.bloco.plataforma .texto{max-width:48%;--fs-h2:clamp(30px,3.9vw,56px)}
+.bloco.plataforma .lead{max-width:none;font-size:clamp(17px,1.5vw,22px)}
+.bloco.plataforma .nota{position:absolute;right:0;top:calc(100svh - var(--topo) - var(--space-8) - 2em);width:max-content}
+/* Meia página: texto à esquerda sobre o papel, filme a ocupar a metade direita de alto a baixo, até às bordas (sem moldura).
+   Para as imagens sem zona calma para o texto */
+.bloco.meia{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:0;background:var(--concrete-100);color:var(--ink)}
+.bloco.meia .media{position:relative;grid-column:2;height:100%}
+.bloco.meia .texto{grid-column:1;grid-row:1;align-self:center;max-width:none;padding:calc(var(--topo) + var(--space-8)) var(--space-12) var(--space-12) var(--margem)}
+.bloco.meia .repetir{right:var(--space-6)}
+.bloco.cobertura .media video,.bloco.cobertura .media img{object-position:left center}
+.bloco.cobertura .texto{max-width:40%}
+.bloco.plantas{background:#d9d5d2}
+.bloco.plantas .media{left:28%}
+.bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:right center}
+@media (max-width:899px){
+  .bloco{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:var(--topo) 0 var(--space-12);background:var(--surface)}
+  .bloco .media{position:relative;inset:auto;aspect-ratio:4 / 3;max-height:56svh;background:var(--concrete-100)}
+  .bloco.plantas .media{left:auto;background:#d9d5d2;aspect-ratio:4 / 5}
+  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover;object-position:center}
+  .bloco.plataforma .media{aspect-ratio:4 / 5}
+  .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
+  .bloco.meia{display:flex}
+  .bloco.meia .media{height:auto}
+  .bloco.meia .texto{padding:0}
+  /* As posições e larguras por bloco são só do ecrã largo */
+  .bloco.tl,.bloco.bl,.bloco.tr,.bloco.br,.bloco.mr{align-items:stretch;justify-content:flex-start}
+  .bloco.cobertura .texto,.bloco.bairro .texto,.bloco.plataforma .texto{max-width:none}
+  .bloco.plataforma{padding-top:var(--topo)}
+  .bloco.plataforma .nota{position:static;width:auto}
+  .bloco.cobertura .media video,.bloco.cobertura .media img{object-position:center}
+  .bloco .texto{max-width:none;margin:var(--space-8) var(--margem) 0;color:var(--ink)}
+  .bloco .lead{color:var(--steel)}
+  .bloco .nota{opacity:1;color:var(--muted)}
+  .bloco.claro{color:var(--ink)}
 }
 /* Repetir o filme: pílula pequena sobre a imagem, só depois de o filme acabar */
 .repetir{position:absolute;right:var(--space-3);bottom:var(--space-3);display:none;align-items:center;min-height:36px;padding:0 1em;border:0;border-radius:999px;background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
@@ -204,13 +245,13 @@ HTML = f'''<!doctype html>
     </div>
     <p class="nota">Envolvente e mobiliário indicativos.</p>
   </section>
-{bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'lajes', alt='Estrutura em betão com as lajes dos quatro pisos a entrar, grua ao lado.')}
-{bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'dir', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
-{bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
-{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'dir', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
-{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', '', f'<a class="botao" href="plataforma.html?perfil=administrador#edificio">Experimentar a plataforma</a>', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
-{bloco('bairro', 'Repete-se onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'dir', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
-  <section class="como" aria-labelledby="t-como">
+{bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'lajes', 'tl', alt='Estrutura em betão com as lajes dos quatro pisos a entrar, grua ao lado.')}
+{bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'ml plantas', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
+{bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'ml', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
+{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'mr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
+{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', 'tr claro plataforma', '', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
+{bloco('bairro', '<span class="inteira">Repete-se</span> onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'br claro bairro', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
+  <section class="como pagina" aria-labelledby="t-como">
     <h2 id="t-como">Chave na mão.</h2>
     <ul role="list">
       <li><h3>Construção</h3><p>Projeto-tipo, fabrico e montagem.</p></li>
