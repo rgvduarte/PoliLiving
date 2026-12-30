@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habitação acessível. PoliLiving</title>
+<link rel="canonical" href="https://poli.living/">
+<meta name="description" content="Habitação acessível para o seu município. Edifício-tipo pré-fabricado, pronto a habitar, com plataforma de gestão incluída.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://poli.living/">
+<meta property="og:site_name" content="PoliLiving">
+<meta property="og:title" content="PoliLiving. Acessível. Inteligente. Para durar.">
+<meta property="og:description" content="Habitação para o seu município. Pronta a habitar.">
+<meta property="og:image" content="https://poli.living/partilha.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="O edifício de quatro pisos ao anoitecer, com as casas acesas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url(fonts/Aileron-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* Os tokens são os da landing, só no tema claro: numa sala, texto escuro em fundo branco lê-se melhor num projetor fraco e não depende
+   do tema do portátil. Três composições, escolhidas pelo script conforme o ecrã:
+     .baixo  a imagem enche o ecrã; no fim do filme afasta-se para a direita e o texto entra numa coluna à esquerda
+     .raso   a mesma, para um telemóvel deitado
+     .alto   a imagem em cima, o texto e os comandos em baixo, ao alcance do polegar
+   Na capa (.cheia) não há coluna: a imagem ocupa o ecrã todo e o texto fica por cima dela
+   --c, --s e --hw (largura da coluna, faixa de baixo, altura da imagem) vêm do script. --e encolhe a letra se um texto não couber */
+:root{
+  color-scheme:light;
+  --surface:#ffffff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;
+  --ink:#141414;--steel:#4c4b4b;--muted:#6a6866;
+  --orange:#cd500e;--orange-text:#b4460c;
+  --line:rgba(20,20,20,.12);--draft:rgba(20,20,20,.55);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
+  --font-sans:"Aileron","Helvetica Neue",Arial,sans-serif;
+  --passa:cubic-bezier(.4,0,.1,1);      /* a câmara: arranca devagar e pousa */
+  --entra:cubic-bezier(.16,1,.3,1);     /* o que entra: chega depressa e assenta */
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--steel);font-family:var(--font-sans);font-size:17px;line-height:1.42;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ol,ul{list-style:none}
+button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--orange-text);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* O rolo: uma secção por capítulo, com encaixe do próprio navegador. O palco fica preso no topo e nunca desliza: rolar só muda o capítulo.
+   Rola este elemento e não a página, por isso as barras do Safari não aparecem nem desaparecem a meio */
+.rolo{position:fixed;top:0;left:0;right:0;height:100vh;overflow-x:hidden;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:none;scrollbar-width:none;background:var(--surface)}
+.rolo::-webkit-scrollbar{display:none}
+@supports (height:1dvh){.rolo{height:100dvh}}
+.passo{height:var(--h,100vh);scroll-snap-align:start;scroll-snap-stop:always}
+.passos{margin-top:calc(-1 * var(--h,100vh))}
+.palco{position:sticky;z-index:1;top:0;height:var(--h,100vh);overflow:hidden;background:var(--surface);user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
+.palco.quieto,.palco.quieto *{cursor:none!important}
+/* Com o filme a esconder o texto, puxar com o dedo não rola: ao largar mostra-se o texto, como com a seta */
+.palco:is(.a-tocar,.a-mudar),.palco:is(.a-tocar,.a-mudar) *{touch-action:pinch-zoom}
+
+.baixo{
+  --u:min(1vw,1.7778vh);
+  --mar:clamp(20px,3 * var(--u),124px);
+  --fs-t:calc(var(--e,1) * clamp(28px,4.15 * var(--u),170px));
+  --fs-c:max(15px,var(--ec,1) * clamp(17px,1.6 * var(--u),66px));
+  --fs-n:max(13px,var(--ec,1) * clamp(14px,1.25 * var(--u),52px));
+  --fs-p:clamp(15px,1.3 * var(--u),54px);
+  --bot:clamp(44px,3.1 * var(--u),132px);
+  --fs-m:clamp(20px,1.6 * var(--u),66px);
+}
+.raso{
+  --mar:clamp(14px,4.4vh,22px);
+  --fs-t:calc(var(--e,1) * clamp(22px,8.4vh,36px));
+  --fs-c:max(15px,var(--e,1) * clamp(15px,4vh,17px));
+  --fs-n:13px;
+  --fs-p:14px;--bot:44px;
+}
+.alto{
+  --u:min(1vw,.56vh);
+  --mar:clamp(18px,5.2 * var(--u),60px);
+  --fs-t:calc(var(--e,1) * clamp(27px,10.2 * var(--u),84px));
+  --fs-c:max(15px,var(--e,1) * clamp(16px,4.4 * var(--u),34px));
+  --fs-n:max(13px,var(--e,1) * clamp(13px,3.3 * var(--u),26px));
+  --fs-p:clamp(15px,3.6 * var(--u),28px);
+  --bot:clamp(44px,9 * var(--u),76px);
+  --fs-m:clamp(20px,4.6 * var(--u),34px);
+}
+/* Ecrã ao baixo (tablet deitado, computador, televisão) com o texto por baixo da imagem: letra mais pequena do que ao alto, para a faixa do texto
+   ser curta e a imagem ficar com a largura toda e quase toda a altura (pedido do cliente de 27 dez 2026), mas legível numa televisão a 1920 px:
+   frase a 22 px, título a 40 px (a 15:50 de 27 dez estava a 19 e 35 px, pequena de longe) */
+.largo{
+  --u:min(1vw,1.7778vh);
+  --mar:clamp(18px,2.1 * var(--u),52px);
+  --fs-t:calc(var(--e,1) * clamp(24px,2.1 * var(--u),52px));
+  --fs-c:max(15px,var(--ec,1) * clamp(15px,1.16 * var(--u),28px));
+  --fs-n:max(13px,var(--ec,1) * clamp(13px,.92 * var(--u),22px));
+  --fs-p:clamp(14px,.95 * var(--u),22px);
+  --bot:clamp(44px,2.5 * var(--u),56px);
+  --fs-m:clamp(20px,1.3 * var(--u),30px);
+}
+
+/* As cenas. Cada capítulo é uma imagem (.plano) com tamanho fixo, que só se move e aumenta por transform. A cena nova entra por cima da
+   anterior, no mesmo enquadramento: o que se vê é o edifício a mudar, não uma página a passar */
+.cenas,.cena,.marcas{position:absolute;inset:0;overflow:hidden}
+.cena{opacity:0;transition:opacity 600ms ease-in-out}
+.cena.v{opacity:1}
+.cena.corte{transition-duration:250ms;transition-timing-function:linear}
+.cena.lenta{transition-duration:1200ms}      /* da noite da capa para o dia do terreno: o dia nasce, não é um clarão */
+.cena.ja{transition:none}
+.plano{position:absolute;left:0;top:0;transform-origin:0 0;background:center/cover no-repeat;transition:transform 800ms var(--passa),clip-path 800ms var(--passa)}
+.perto .plano,.perto .marca-i{transition-duration:950ms}
+.plano img,.plano video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0}
+.plano img.v,.plano video.v{opacity:1}
+.plano img.macia{transition:opacity 500ms ease-in-out}
+.plano video.sai{opacity:0;transition:opacity 220ms linear}
+.plano video.vida{transition:opacity 600ms linear}
+/* O fundo de estúdio de uma imagem inteira continua para cima e para baixo dela */
+/* Atrás de uma imagem que se mostra inteira, uma tela do tamanho da janela repete a imagem e prolonga as beiras dela até às bordas:
+   a faixa à volta é sempre da própria imagem, mesmo quando uma extensão de modo escuro troca as cores de fundo da página */
+.ambiente{position:absolute;pointer-events:none}
+/* Quando uma extensão de modo escuro troca as cores da página (o painel deixa de ser claro), ao alto a faixa da imagem esbate-se em baixo
+   para o fundo que a extensão escolheu, em vez de acabar numa aresta contra ele. Na página clara não acontece nada */
+.escurecido .cenas.esbate{-webkit-mask-image:linear-gradient(#000 calc(var(--fim) - var(--esb)),transparent var(--fim));mask-image:linear-gradient(#000 calc(var(--fim) - var(--esb)),transparent var(--fim))}
+.margem{position:absolute;left:0;right:0;height:101%;background:center/100% 100% no-repeat}
+.margem.t{bottom:99.9%}
+.margem.b{top:99.9%}
+
+/* A imagem de um ponto entra por cima da do capítulo */
+.sobre{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 500ms ease-in-out}
+.sobre.v{opacity:1}
+
+/* As peças desenhadas (plantas, parceiros, prazo) ocupam a janela da imagem, ou uma faixa por baixo dela */
+.visor{position:absolute;z-index:1;overflow:hidden;background:var(--surface);opacity:0;visibility:hidden;transition:opacity 160ms linear,visibility 0s 160ms}
+/* Sai primeiro e entra depois: dois desenhos nunca ficam misturados */
+.visor.v{opacity:1;visibility:visible;transition:opacity 600ms ease-in-out 160ms,visibility 0s 160ms}
+.visor.faixa{padding:calc(.7 * var(--mar)) var(--mar) calc(.6 * var(--mar)) calc(.7 * var(--mar));font-size:var(--fs-p)}
+.raso .visor.faixa{padding:8px max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) 14px}
+.alto .visor.faixa{padding:calc(.7 * var(--mar)) var(--mar) 0}
+
+/* Marcas na imagem: discretas, só para dizer onde se pode chegar perto. O comando são as pílulas */
+.marcas{z-index:1;pointer-events:none;opacity:0;transition:opacity 200ms linear}
+.com-marcas .marcas{opacity:1;transition:opacity 500ms ease-in-out 350ms}
+.marca-i{position:absolute;left:0;top:0;width:0;height:0;transition:transform 800ms var(--passa)}
+.marca-i::before{content:"";position:absolute;left:-.5em;top:-.5em;width:1em;height:1em;font-size:clamp(9px,.62vmax,24px);background:var(--surface);outline:.17em solid var(--ink);transition:transform 350ms var(--entra)}
+.marca-i.viva::before{transform:scale(1.5)}
+.marca-i.aberta::before{background:var(--orange);outline-color:var(--surface);transform:scale(1.7)}
+.perto .marca-i:not(.aberta),.marca-i.fora{visibility:hidden}
+.marca-i::after{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;pointer-events:auto;cursor:pointer}
+.marcas.seco .marca-i{transition:none}
+/* As legendas escritas sobre a imagem: o nome e o material de cada ponto, junto à sua marca, com um fio até ela. Só com a imagem parada e
+   sem nenhum ponto aberto; num ecrã pequeno ficam as pílulas */
+.legenda{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;max-width:13em;padding:.38em .6em .45em;background:var(--surface);color:var(--ink);font-size:clamp(13px,1.15vmax,28px);line-height:1.22;letter-spacing:-.008em;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity 300ms linear}
+.legenda b{display:block;font-weight:700}
+.legenda span{font-weight:400}
+.legenda i{position:absolute;left:0;top:0;height:0;border-top:1.5px solid var(--ink);transform-origin:0 0;pointer-events:none}
+.legenda[hidden]{display:none}
+.com-marcas:not(.a-tocar,.a-mudar,.perto) .legenda{opacity:1;transition:opacity 400ms linear 500ms}
+.marca-i.aberta .legenda,.marca-i.fora .legenda{display:none}
+@media (hover:hover) and (pointer:fine){.legenda:hover{outline:.12em solid var(--ink)}}
+/* Letras sobre a imagem: dizem o que cada desenho é e acompanham-no quando a câmara se aproxima */
+.letra::before,.letra::after{display:none}
+.letra span{position:absolute;color:var(--ink);font-size:clamp(13px,1.6vmax,64px);font-weight:600;line-height:1;letter-spacing:-.01em;white-space:nowrap;transform:translate(-50%,-50%)}
+.letra.e span{left:0;bottom:0;transform:none}
+.letra.d span{right:0;transform:translateY(-50%)}
+.perto .letra:not(.fora){visibility:visible}
+
+/* O painel: título, uma frase, e as pílulas encostadas ao fundo */
+.painel{position:absolute;z-index:3;top:0;left:0;display:flex;flex-direction:column;background:var(--surface);transition:transform 800ms var(--passa),visibility 0s}
+.painel::after{content:"";position:absolute;top:100%;left:0;right:0;height:100%;background:var(--surface)}
+.folha{display:flex;flex:1;flex-direction:column;min-height:0}
+.a-mudar .folha{opacity:0!important}
+h2{color:var(--ink);font-size:var(--fs-t);font-weight:600;line-height:1.03;letter-spacing:-.032em;text-wrap:balance}
+h2 .linha{display:block;text-wrap:balance}
+.frase{margin-top:calc(.75 * var(--fs-c));font-size:var(--fs-c);line-height:1.42;text-wrap:pretty}
+.inteiro{display:inline-block}
+.justo .desenho :is(.frase b,.inteiro:first-child){display:none}
+.frase sup{font-size:.62em;line-height:0;vertical-align:.5em}
+.frase b{display:block;color:var(--ink);font-weight:600}
+.nota{color:var(--muted);font-size:var(--fs-n);line-height:1.35;text-wrap:pretty}
+.texto .nota{margin-top:calc(.8 * var(--fs-n))}
+.grande h2{font-size:calc(1.28 * var(--fs-t));line-height:.98;letter-spacing:-.036em}
+.alto .grande h2{font-size:calc(1.5 * var(--fs-t))}
+.novo > *{animation:chega 600ms var(--entra) backwards}
+.novo > :nth-child(n+2){animation-delay:70ms}
+@keyframes chega{from{opacity:0;transform:translateY(14px)}}
+
+.pontos{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:auto;padding-top:calc(1.1 * var(--fs-c));font-size:var(--fs-p)}
+.pontos:empty{display:none}
+.pilula{display:inline-flex;flex:none;align-items:center;min-height:max(44px,2.5em);padding:0 1.05em 0 .75em;border-radius:999px;background:var(--concrete-100);color:var(--ink);font-size:var(--fs-p);font-weight:600;line-height:1.1;white-space:nowrap;transition:background-color 200ms linear,color 200ms linear}
+.pilula svg{flex:none;width:1.15em;height:1.15em;margin-right:.45em;transition:transform 350ms var(--entra)}
+.pilula:is([aria-expanded="true"],[aria-pressed="true"]){background:var(--ink);color:var(--surface)}
+.pilula[aria-expanded="true"] svg{transform:rotate(45deg)}
+.pilula:focus-visible{outline-offset:2px}
+/* As folhas das plantas escolhem-se, não se abrem: a mesma pílula, sem o sinal */
+.par{display:flex;flex:none;gap:var(--space-2)}
+.pilula.simples{justify-content:center;min-width:max(44px,2.5em);padding:0 .95em}
+.ligacao{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:var(--fs-p);font-weight:600;line-height:1.1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;white-space:nowrap}
+.baixo:not(.raso) .ligacao{order:-1;flex:1 0 100%;white-space:normal;line-height:1.4}
+.alto .ligacao,.raso .ligacao{min-width:44px;margin-left:auto;justify-content:flex-end}
+.pdfs{flex:1 0 100%;order:-1;margin:0 0 .35em;color:var(--ink);font-size:var(--fs-p);line-height:1.5}
+.pdfs a{display:inline-block;padding:.45em .15em;margin:-.45em -.15em;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;white-space:nowrap}
+.alto .pdfs,.raso .pdfs{order:0;margin:.3em 0 0}
+@media (hover:hover) and (pointer:fine){.pilula:not([aria-expanded="true"],[aria-pressed="true"],[aria-disabled="true"]):hover,.pilula.viva:not([aria-expanded="true"]){background:var(--concrete-300)}.ligacao:hover{color:var(--orange-text)}}
+/* Onde não há altura, as pílulas ficam mais baixas, mas sempre inteiras e todas à vista. O alvo do toque continua com 44 px */
+.curto .pontos{gap:8px 6px}
+.curto .par{gap:6px}
+.curto .pilula{position:relative;min-height:36px;padding:0 .8em 0 .55em;font-size:max(13px,.9 * var(--fs-p))}
+.curto .pilula.simples{min-width:44px;padding:0 .8em}
+.raso .curto .pilula{font-size:clamp(12px,1.8vw,13px)}
+.curto .pilula svg{width:1em;height:1em;margin-right:.35em}
+.curto .pilula::after{content:"";position:absolute;inset:-4px -3px}
+
+/* Valores, se o capítulo os tiver */
+.valores{display:flex;flex-flow:row wrap;gap:calc(.8 * var(--fs-c)) calc(1.6 * var(--fs-c))}
+.valores p:first-child{flex:1 0 100%}
+.valor{display:block;color:var(--ink);font-weight:600;line-height:1;letter-spacing:-.035em;white-space:nowrap;font-size:calc(.72 * var(--fs-t))}
+.valores p:first-child .valor{font-size:min(1.12 * var(--fs-t),calc((var(--c,100vw) - 2 * var(--mar)) / 5.4))}
+.valor + span{display:block;margin-top:.25em;font-size:var(--fs-c);line-height:1.3}
+/* Coluna curta: os três valores a seguir ao do edifício mais pequenos, para os pontos caberem (quatro valores desde 26 dez 2026) */
+.curto .valores{gap:calc(.45 * var(--fs-c)) calc(1.2 * var(--fs-c))}
+.curto .valores p:not(:first-child) .valor{font-size:calc(.58 * var(--fs-t))}
+.curto .valor + span{margin-top:.15em}
+
+.marca{position:absolute;z-index:4;color:var(--ink);font-size:var(--fs-m);line-height:1;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;transition:transform 800ms var(--passa),visibility 0s}
+.marca::after{content:"";position:absolute;left:-12px;right:-12px;top:50%;height:max(48px,2em);transform:translateY(-50%)}      /* alvo de toque */
+.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca b{font-weight:700}
+.marca span{font-weight:400}
+
+/* Onde estou: uma pílula só, sempre no mesmo canto */
+.nav{position:absolute;z-index:5;display:flex;align-items:center;height:var(--bot);border-radius:999px;background:var(--ink);color:var(--surface);transition:opacity 400ms linear}
+.nav button{display:flex;align-items:center;justify-content:center;min-width:44px;height:100%;border-radius:999px}
+.nav button:focus-visible{outline-color:var(--surface);outline-offset:-4px}
+.pag{width:calc(1.12 * var(--bot))}
+.pag svg{display:block;width:38%;max-width:44%;height:auto}
+.pag[aria-disabled="true"]{color:#77736d;cursor:default}
+.abre{position:relative;padding:0 .35em;font-size:clamp(15px,.36 * var(--bot),46px);font-weight:600;white-space:nowrap}
+.baixo:not(.raso) .abre{font-size:clamp(15px,.41 * var(--bot),54px)}
+.abre i{position:absolute;left:.35em;right:.35em;bottom:18%;height:2px;background:#4c4b4b}
+.abre i::after{content:"";position:absolute;inset:0;background:var(--surface);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform 500ms var(--entra)}
+.abre{gap:.38em}
+.lista-i{display:block;width:.85em;height:.85em;flex:none}
+@media (hover:hover) and (pointer:fine){.nav button:not([aria-disabled="true"]):hover{background:#3a3836}}
+
+/* ---------- Ao baixo ---------- */
+.baixo .painel{width:var(--c);height:calc(var(--h) - var(--s,0px));padding:calc(1.15 * var(--mar) + var(--fs-m) + 2.6 * var(--u)) calc(.7 * var(--mar)) calc(var(--bot) + 1.4 * var(--mar)) calc(var(--mar) + env(safe-area-inset-left))}
+.baixo .marca{top:calc(1.05 * var(--mar));left:calc(var(--mar) + env(safe-area-inset-left))}
+.baixo .nav{left:calc(var(--mar) + env(safe-area-inset-left));bottom:max(calc(.8 * var(--mar)),env(safe-area-inset-bottom))}
+.baixo .pag:first-child{margin-left:0}
+.baixo.cheia .painel{transform:translateX(-100%);visibility:hidden;transition:transform 800ms var(--passa),visibility 0s 800ms}
+.baixo.cheia .marca{transform:translateX(calc(-1 * var(--c)));visibility:hidden;transition:transform 800ms var(--passa),visibility 0s 800ms}
+.a-tocar.quieto:not(.cheia) .nav:not(:focus-within){opacity:0}
+/* Em ecrãs quase quadrados a imagem deixa uma faixa por baixo: leva a nota, como a legenda de uma fotografia */
+.tira{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:center;height:var(--s,0px);padding:0 var(--mar) 0 var(--c);background:var(--surface);transition:transform 800ms var(--passa),visibility 0s}
+.cheia .tira{transform:translateY(100%);visibility:hidden;transition:transform 800ms var(--passa),visibility 0s 800ms}
+.com-tira .painel{padding-bottom:10px}
+.baixo:not(.raso) .curto{padding-top:calc(1.05 * var(--mar) + var(--fs-m) + 22px)}
+.com-tira .nav{bottom:calc((var(--s) - var(--bot)) / 2)}
+.raso .painel{padding:var(--mar) var(--mar) calc(var(--bot) + max(10px,env(safe-area-inset-bottom)) + .7 * max(var(--mar) * .7,10px)) calc(var(--mar) + env(safe-area-inset-left))}
+.raso .marca{display:none}
+.raso .nav{bottom:max(10px,env(safe-area-inset-bottom))}
+.raso .pontos{padding-top:var(--space-2)}
+.raso .frase{margin-top:.4em;line-height:1.36}
+.raso .texto .nota{margin-top:.35em}
+
+/* ---------- Ao alto ---------- */
+.alto .painel{width:100%;height:calc(var(--h) - var(--hp,var(--hw)));padding:calc(1.05 * var(--mar)) var(--mar) var(--barra);transform:translateY(var(--hw))}
+.alto{--barra:calc(var(--bot) + 1.5 * var(--mar) * .8 + env(safe-area-inset-bottom))}
+.alto .nav{right:calc(var(--mar) - 2px);bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
+.alto .marca{left:var(--mar);bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom) + (var(--bot) - 1em) / 2)}
+.alto .tira{display:none}
+.alto.cheia .painel{visibility:hidden;transition:transform 800ms var(--passa),visibility 0s 800ms}
+.alto .marca{transition:opacity 300ms linear 500ms,visibility 0s}
+.alto.cheia .marca{opacity:0;visibility:hidden;transition:opacity 200ms linear,visibility 0s 200ms}
+/* Texto escondido pelo botão (pedido do cliente de 27 dez 2026): o painel desce com a janela da imagem a crescer até ao ecrã todo, ficam a imagem,
+   as marcas dos pontos e os comandos. Volta ao mudar de capítulo */
+#ocultar[hidden]{display:none}
+#ocultar .i-mostra,#ocultar[aria-pressed="true"] .i-esconde{display:none}
+#ocultar[aria-pressed="true"] .i-mostra{display:block}
+.sem-texto .painel{visibility:hidden;transition:transform 800ms var(--passa),visibility 0s 800ms}
+.sem-texto .marca{opacity:0;visibility:hidden;transition:opacity 200ms linear,visibility 0s 200ms}
+/* Com o texto escondido saem também as legendas escritas sobre a imagem; as marcas ficam, para se saber onde estão os pontos
+   (pedido do cliente de 27 dez 2026: ver a imagem só com os pontos) */
+.sem-texto .legenda{opacity:0 !important;pointer-events:none;transition:opacity 200ms linear}
+.alto .frase{margin-top:calc(.55 * var(--fs-c))}
+.alto .pontos{padding-top:calc(.9 * var(--fs-c))}
+.alto .frase,.alto .texto .nota,.alto .pontos{transition:opacity 450ms ease-out}
+:is(.alto,.raso) .valores{gap:calc(.6 * var(--fs-c)) calc(1.4 * var(--fs-c))}
+.alto .valor{font-size:calc(.62 * var(--fs-t))}
+.alto .valores p:first-child .valor{font-size:min(1.3 * var(--fs-t),15vw)}
+:is(.alto,.raso) .valores p:not(:first-child) .valor + span{font-size:var(--fs-n)}
+.justo .valores{row-gap:calc(.3 * var(--fs-c))}
+.justo .valores p:first-child .valor{font-size:min(var(--fs-t),15vw)}
+.alto .curto .pontos{padding-top:calc(.7 * var(--fs-c))}
+
+/* ---------- Capa ----------
+   O texto vive no céu, em branco: ao lado do edifício ou, ao alto, por cima dele. --cx é a largura livre e --ef encolhe a letra até caber:
+   vêm do script. O painel entra por cima do texto quando se avança */
+.frente{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:flex-start;color:#fff;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 260ms ease-out,visibility 0s 260ms}
+.cheia:not(.a-tocar) .frente{opacity:1;visibility:visible;transition:none}
+.cheia:not(.a-tocar) .frente > *{animation:chega 900ms var(--entra) 120ms backwards}
+.cheia:not(.a-tocar) .frente > h2{animation-delay:220ms}
+.cheia:not(.a-tocar) .frente > .frase{animation-delay:360ms}
+.cheia:not(.a-tocar) .frente > :is(.botao,.nota){animation-delay:520ms}
+.frente .logo{color:#fff;font-size:var(--fs-m);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.frente .logo::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.logo b{font-weight:700}
+.logo span{font-weight:400}
+.frente :is(h2,.frase){max-width:var(--cx)}
+.frente h2{color:#fff;font-size:calc(var(--ef,1) * var(--fc));line-height:1;letter-spacing:-.036em}
+.frente .frase{color:#fff;font-size:max(15px,var(--ef,1) * var(--fd));line-height:1.36;text-wrap:balance}
+.frente .nota{position:absolute;color:#fff;font-size:max(12px,var(--fs-n))}
+.frente .botao{min-height:var(--bot);margin-top:calc(1.4 * var(--fd));padding:0 1.5em;background:#fff;color:var(--ink);font-size:var(--fs-p);pointer-events:auto}
+.frente .botao:focus-visible{outline-color:#fff}
+.baixo .frente{--fc:clamp(34px,8.6 * var(--u),360px);--fd:clamp(17px,2.4 * var(--u),100px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.baixo .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
+.baixo .frente .nota{right:calc(var(--mar) + env(safe-area-inset-right));bottom:max(calc(.8 * var(--mar) + var(--bot) / 2 - .7em),env(safe-area-inset-bottom))}
+.raso .frente{--fc:clamp(28px,11vh,48px);--fd:clamp(15px,4.3vh,19px);--fs-m:20px;padding-top:var(--mar)}
+.raso .frente h2{margin-top:4.4vh}
+.raso .frente .frase{margin-top:.6em}
+.rente .frente .nota{left:var(--nx);right:auto;bottom:var(--ny);width:12.5em;line-height:1.25;transform:translateY(50%)}
+.raso .frente .nota{transform:translateY(calc(50% + 4px))}
+.alto .frente{--fc:clamp(32px,12.4 * var(--u),104px);--fd:clamp(16px,4.6 * var(--u),36px);padding:max(var(--mar),env(safe-area-inset-top)) var(--mar) 0}
+.alto .frente h2{margin-top:calc(.7 * var(--mar))}
+.alto .frente .frase{margin-top:.6em}
+.alto .frente .botao{position:absolute;left:var(--mar);bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom));margin:0}
+.alto .frente .nota{left:var(--mar);bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom) + var(--bot) + 6px)}
+/* Ao baixo com o texto por baixo (pedido do cliente de 27 dez 2026: a imagem com a largura toda, sem faixas ao lado): uma faixa curta em três
+   colunas, o título, a frase com a nota e as pílulas; a marca no canto de cima da faixa e os comandos no de baixo, à direita. A capa é como
+   no computador: texto ao lado do edifício, botão na coluna */
+.alto.largo{--barra:0px}
+.largo .painel{padding:calc(.55 * var(--mar)) calc(var(--mar) + env(safe-area-inset-right)) calc(.55 * var(--mar)) calc(var(--mar) + env(safe-area-inset-left))}
+.largo .folha{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,12fr) minmax(0,16fr);grid-template-rows:auto auto auto;column-gap:calc(1.2 * var(--mar));align-items:start;align-content:start}
+.largo .texto{display:contents}
+.largo .texto h2{grid-column:1;grid-row:1}
+.largo .valores{grid-column:1;grid-row:1 / 3}
+.largo .frase{grid-column:2;grid-row:1;margin-top:.25em}
+.largo .texto .nota{grid-column:2;grid-row:2;margin-top:calc(.6 * var(--fs-n))}
+.largo .pontos{grid-column:3;grid-row:1 / 4;margin-top:0;padding:calc(.1 * var(--fs-t)) calc(6 * var(--bot)) 0 0;align-content:flex-start;justify-content:flex-start}
+.largo .com-valores .valores{grid-column:1 / 3;grid-row:1}
+.largo .com-valores .frase{grid-column:1 / 3;grid-row:2;margin-top:calc(.7 * var(--fs-c))}
+.largo .com-valores .texto .nota{grid-column:1 / 3;grid-row:3}
+.largo .curto .pontos{padding-top:calc(.1 * var(--fs-t))}
+.largo .grande h2{font-size:calc(1.28 * var(--fs-t))}
+.largo .valores p:first-child .valor{font-size:calc(1.9 * var(--fs-t))}
+.largo .valores p:not(:first-child) .valor{font-size:calc(.85 * var(--fs-t))}
+.largo .nav{right:calc(var(--mar) + env(safe-area-inset-right));bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
+.largo .marca{left:auto;right:calc(var(--mar) + env(safe-area-inset-right));bottom:auto;top:calc(var(--hp,var(--hw)) + .55 * var(--mar));transition:top 800ms var(--passa),opacity 300ms linear 500ms,visibility 0s}
+.largo.cheia .marca{transition:opacity 200ms linear,visibility 0s 200ms}
+.largo .frente{--fc:clamp(34px,8.6 * var(--u),360px);--fd:clamp(17px,2.4 * var(--u),100px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.largo .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
+.largo .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
+.largo .frente .nota{left:calc(var(--mar) + env(safe-area-inset-left));right:auto;bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
+/* janela quase quadrada (W/H entre 1,1 e 1,2): os capítulos ficam ao alto, a capa fica como no computador */
+.capa-lado .frente{--fc:clamp(30px,7vw,260px);--fd:clamp(16px,2vw,80px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.capa-lado .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
+.capa-lado .frente .frase{margin-top:.6em}
+.capa-lado .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
+.capa-lado .frente .nota{left:calc(var(--mar) + env(safe-area-inset-left));right:auto;bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
+.cheia .nav{background:rgba(20,20,20,.55)}
+@media (hover:hover) and (pointer:fine){.frente .botao:hover{background:var(--concrete-100)}}
+
+/* Só para medir textos fora de vista */
+.painel.medida{z-index:-1;height:auto;visibility:hidden;transform:none;transition:none;pointer-events:none}
+.medida *{animation:none!important;transition:none!important}
+
+/* Ecrã apagado: tecla B ou ponto, como nos comandos de apresentação */
+.escuro{position:fixed;z-index:9;inset:0;background:#000;cursor:none}
+
+/* ---------- Índice ---------- */
+.indice{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--surface);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.indice[open]{animation:abre 220ms ease-out}
+@keyframes abre{from{opacity:0}}
+.indice::backdrop{background:var(--surface)}
+.indice{--g:clamp(18px,2.6vw,72px);--fs-i:clamp(15px,min(1.05vw,1.8vh),36px)}
+.indice-topo{position:sticky;z-index:1;top:0;display:flex;align-items:center;gap:var(--space-2);padding:max(clamp(10px,1.4vh,28px),env(safe-area-inset-top)) max(var(--g),env(safe-area-inset-right)) clamp(10px,1.4vh,28px) max(var(--g),env(safe-area-inset-left));background:var(--surface)}
+.indice-topo h2{flex:1;font-size:clamp(26px,min(2.2vw,4vh),72px)}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,2.7em);padding:0 1.3em;border-radius:999px;background:var(--concrete-100);font-size:var(--fs-i);font-weight:600;line-height:1.1;white-space:nowrap}
+.botao.forte{background:var(--ink);color:var(--surface)}
+.grupo{display:grid;grid-template-columns:clamp(130px,12vw,460px) 1fr;column-gap:var(--g);padding:clamp(10px,1.5vh,32px) max(var(--g),env(safe-area-inset-right)) 0 max(var(--g),env(safe-area-inset-left))}
+.grupo:last-child{padding-bottom:var(--g)}
+.grupo h3{padding-top:.5em;border-top:1px solid var(--ink);color:var(--ink);font-size:clamp(18px,min(1.4vw,2.4vh),46px);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+.grupo ol{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vh,28px) clamp(12px,1.2vw,40px);padding-top:.8em;border-top:1px solid var(--line)}
+.grupo a{display:block;color:var(--ink);font-size:var(--fs-i);font-weight:600;line-height:1.25;text-decoration:none}
+.mini{position:relative;display:block;aspect-ratio:16/9;margin-bottom:.45em;overflow:hidden;background:var(--concrete-100) center/cover no-repeat}
+.mini svg{position:absolute;inset:18% 30%;width:40%;height:64%}
+.grupo a[aria-current] .mini{outline:3px solid var(--orange);outline-offset:3px}
+.grupo a small{color:var(--muted);font-size:1em;font-weight:400}
+@media (hover:hover) and (pointer:fine){.grupo a:hover{color:var(--orange-text)}.botao:hover{background:var(--concrete-300)}.botao.forte:hover{background:#3a3836}}
+@media (pointer:coarse){.tecla{display:none}}
+/* Com largura, o índice abre como uma lista por cima do botão, sem tapar a imagem: só texto, dois por linha em cada grupo (pedido do cliente de 26 dez 2026) */
+.indice.lista{inset:auto;left:var(--nx,24px);bottom:var(--ny,80px);width:min(820px,calc(100vw - 2 * var(--mar)));height:auto;max-height:min(74vh,980px);outline:1px solid var(--ink);--fs-i:clamp(15px,min(.95vw,1.7vh),30px)}
+.indice.lista::backdrop{background:transparent}
+.indice.lista #lista{display:block;padding:0}
+.indice.lista .indice-topo{padding:clamp(8px,1vh,18px) var(--g)}
+.indice.lista .indice-topo h2{font-size:clamp(20px,min(1.5vw,2.8vh),44px)}
+.indice.lista .mini{display:none}
+.indice.lista .grupo{grid-template-columns:1fr;padding-top:clamp(8px,1.2vh,22px)}
+.indice.lista .grupo:last-child{padding-bottom:var(--g)}
+.indice.lista .grupo h3{padding-top:0;border-top:0;color:var(--muted);font-size:var(--fs-i);font-weight:600}
+.indice.lista .grupo ol{grid-template-columns:repeat(3,1fr);gap:.3em var(--g);padding-top:.45em}
+.indice.lista .grupo a{display:flex;align-items:baseline;gap:.5em;padding:.22em 0}
+.indice.lista .grupo a[aria-current]{color:var(--orange-text)}
+@media (pointer:coarse){.indice.lista{max-height:min(82vh,1100px)}.indice.lista .grupo a{min-height:44px;align-items:center}}      /* no iPad, alvo de toque */
+.indice.lista .grupo a[aria-current]::before{content:"";flex:none;align-self:center;width:.5em;height:.5em;background:var(--orange)}
+/* Com largura, sete colunas iguais para todos os grupos. Os dois últimos partilham uma linha e o índice cabe todo no ecrã */
+@media (min-width:1101px) and (min-height:561px){
+  #lista{--c7:clamp(12px,1.2vw,40px);display:grid;grid-template-columns:repeat(7,1fr);column-gap:var(--c7);padding:0 max(var(--g),env(safe-area-inset-right)) var(--g) max(var(--g),env(safe-area-inset-left))}
+  .grupo{grid-column:1/-1;display:block;padding:clamp(6px,1.1vh,28px) 0 0}
+  .grupo:last-child{padding-bottom:0}
+  .grupo:nth-child(3){grid-column:span 2}
+  .grupo:nth-child(4){grid-column:span 4}
+  .grupo h3{padding:.4em 0 .5em}
+  .grupo ol{grid-template-columns:repeat(7,1fr);column-gap:var(--c7);padding:0;border:0}
+  .grupo:nth-child(3) ol{grid-template-columns:repeat(2,1fr)}
+  .grupo:nth-child(4) ol{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:1100px),(max-height:560px){.grupo{display:block}.grupo h3{border:0;padding:.5em 0 0}.grupo ol{border:0;padding-top:.5em;grid-template-columns:repeat(4,1fr)}}
+@media (max-width:820px){.grupo ol{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.grupo ol{grid-template-columns:repeat(2,1fr);gap:16px 14px}}
+.aviso{position:absolute;inset:auto var(--space-6) var(--space-6)}
+
+@media (prefers-reduced-motion:reduce){
+  .plano,.marca-i,.marca-i::before,.painel,.marca,.frente,.tira,.pilula svg,.nav,.abre i::after{transition:none!important}
+  .cena,.sobre,.plano img.macia{transition-duration:150ms!important}
+  .novo > *,.cheia:not(.a-tocar) .frente > *,.indice[open]{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="rolo" id="rolo">
+  <div class="palco baixo" id="palco">
+    <h1 class="sr">PoliLiving: habitação acessível para o seu município</h1>
+    <p class="sr" id="voz" aria-live="polite"></p>
+    <div class="cenas" id="cenas"></div>
+    <div class="marcas" id="marcas" aria-hidden="true"></div>
+    <section class="frente" id="frente" aria-labelledby="frente-titulo">
+      <div class="logo"><b>Poli</b><span>Living</span></div>
+      <h2 id="frente-titulo"></h2>
+      <p class="frase"></p>
+      <button class="botao" type="button" id="comecar"></button>
+      <p class="nota"></p>
+    </section>
+    <div class="tira" id="tira"></div>
+    <section class="painel" id="painel" aria-labelledby="titulo">
+      <div class="folha" id="folha">
+        <div class="texto" id="texto">
+          <h2 id="titulo"></h2>
+          <div class="valores" id="valores" hidden></div>
+          <p class="frase" id="frase"></p>
+          <p class="nota" id="nota"></p>
+        </div>
+        <div class="pontos" id="pontos" role="group" aria-label="Ver de perto"></div>
+      </div>
+    </section>
+    <a class="marca" id="inicio" href="#capa" aria-label="PoliLiving, voltar ao início"><b>Poli</b><span>Living</span></a>
+    <nav class="nav" id="nav" aria-label="Capítulos">
+      <button class="pag" type="button" id="ocultar" aria-pressed="false" aria-label="Ocultar o texto (T)" hidden><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="i-esconde" d="M3 4.5h14M3 8.5h14M3 12.5h8M10 17.5l-3-3h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="i-mostra" d="M3 4.5h14M3 8.5h14M3 12.5h8M7 17.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button class="pag" type="button" id="ant" aria-label="Capítulo anterior"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 13 10 6.5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button class="abre" type="button" id="abre" aria-haspopup="dialog"><svg class="lista-i" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="onde"></span><i aria-hidden="true"></i></button>
+      <button class="pag seg" type="button" id="seg" aria-label="Capítulo seguinte"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 7 10 13.5 16.5 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    </nav>
+    <noscript><p class="aviso">Os scripts estão desligados neste navegador. Ligue-os para ver a apresentação.</p></noscript>
+  </div>
+  <div class="passos" id="passos" aria-hidden="true"></div>
+</main>
+<div class="escuro" id="escuro" hidden></div>
+<dialog class="indice" id="indice" aria-labelledby="indice-t">
+  <div class="indice-topo">
+    <h2 id="indice-t">Índice</h2>
+    <button class="botao" type="button" id="cheio" hidden>Ecrã inteiro<span class="tecla">&nbsp;(F)</span></button>
+    <button class="botao forte" type="button" id="fecha">Fechar</button>
+  </div>
+  <div id="lista"></div>
+</dialog>
+
+<!-- Textos e media dos capítulos: gerados, não editar aqui -->
+<script type="application/json" id="dados">{"grupos":["O edifício","Para o município"],"pecas":{"parceiros":["pecas/parceiros.css?v=4f9c5777","pecas/parceiros.js?v=1c25ccf5"]},"soltas":{},"capitulos":[
+{"id":"capa","titulo":"Acessível. Inteligente. Para durar.","indice":"Habitação acessível.","texto":"Habitação para o seu município. Pronta a habitar.","nota":"Envolvente e mobiliário indicativos.","alt":"O edifício de quatro pisos ao anoitecer, visto da rua, com as luzes das casas acesas.","pontos":[],"grupo":0,"foco":[0.6,0.5],"zona":[0.47,0.245,0.935,0.875],"cheia":1,"botao":"Ver","textoAos":1,"zonaM":[0.085,0.415,0.915,0.79],"img":"28f3979c","clip":"92487561","imgM":"a03af770","clipM":"52b9ee17","vida":"ae507aac","vidaM":"b2b4ca88","imgG":"5bbb83ab","imgMG":"29772703","am":0.5625,"mini":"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","miniM":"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","topo":"#0d2340","topoM":"#0b294c"},
+{"id":"lajes","titulo":"Feito em fábrica.","indice":"Feito em fábrica.","texto":"Lajes e paredes pré⁠-⁠fabricadas. Menos tempo em obra, custo controlado.","alt":"Estrutura completa em betão, com as lajes dos quatro pisos e a da cobertura, ainda sem fachada.","pontos":[],"grupo":0,"foco":[0.48,0.55],"zona":[0.086,0.1,0.681,0.95],"guarda":[0.086,0.1,0.96,0.95],"img":"76c2ad4a","clip":"b1817626","imgG":"bac43d42","mini":"UklGRvABAABXRUJQVlA4IOQBAACQCgCdASpAACQAPtFYpE2oJKMjKBVfGQAaCWMAxnOzSoQ5Y2C8qIK1yMXinzqOYu4ruyjPKtwJHYLzRvHnEwFlGPhSjujvPY2PbvH6PEpjaYqsr46HYjPN+A+uEAAA/ug86m9Hgz1jvFy1AUmZq0+Len/XFLNyFnk8CzJS3IAjMHhvTRlVqbIayu+aQHdU4OLJfTdtE94ZxgZ6FIHP7FaNXQMymjQPCl6lA3bah5hxjY4picJ6O5qUDKbBQojAhyftUKnj4728IOkocbSxxdMfyEhkFkb9CrJsZ7zZgUifN5LOjJdOjl9fETLPHJz4n/5Wqcyu2E8rqAfsqRfm6WNkfHSZIeKHy0I6xsbYn6AiRx+9S3QxIDUaKyXMXtFwTtvX0lVWWrO0yU2HHst6kyiidoE5EVyUC7bJsrQvsi0esUrykL5cP0Vr8K36f+warV1frQanKJ/O5KKuVMzI586S7MQoqlVHBTCyn6J4dMl8mrp5NCNNwOvXjoYBX3x3URXM9eNQB67rvyRbv9cgX+uZ2q1ALhKNYEwtTyVGIVB/wbizQkYeO5B35rXPZcnYfRUUa9lz378/B3j3r55fxkFFj3gq1cJJXc4pUnK9FS8Lmcf8/LsbbjH9BVRvW/496m5F0fAA","nota":""},
+{"id":"plantas","titulo":"Quatro casas por piso.","indice":"Quatro casas por piso.","texto":"No piso tipo, dois T1 e dois T2, prontos a habitar.","nota":"Projeto-tipo, adaptado a cada terreno.","alt":"Dois pisos abertos por cima, lado a lado, com quatro casas cada um, coloridas por tipologia.","pontos":[],"grupo":0,"foco":[0.5,0.5],"liso":1,"inteira":1,"zonaM":[0.03,0.055,0.97,0.945],"letras":[["Pisos 1 a 3",0.047,0.098,"e"],["Piso 0",0.533,0.098,"e"],["T1",0.1488,0.33,"c"],["T2",0.304,0.33,"c"],["T1",0.1488,0.587,"c"],["T2",0.304,0.587,"c"],["T1",0.6345,0.33,"c"],["T2",0.786,0.33,"c"],["T1",0.6345,0.587,"c"],["T1",0.837,0.587,"c"]],"letrasM":[["Pisos 1 a 3",0.205,0.095,"d"],["Piso 0",0.205,0.505,"d"],["T1",0.3627,0.17,"c"],["T2",0.563,0.17,"c"],["T1",0.3627,0.328,"c"],["T2",0.563,0.328,"c"],["T1",0.3627,0.585,"c"],["T2",0.563,0.585,"c"],["T1",0.3627,0.755,"c"],["T1",0.62,0.755,"c"]],"img":"54ad4b6d","clip":"3bcb55bc","imgM":"04f5751a","imgG":"f9a71b8c","fundo":"#d8d4d1","am":0.8,"fundoM":"#d8d4d1","mini":"UklGRsABAABXRUJQVlA4ILQBAAAQCgCdASpAACQAPs1Wo0unpKMhsrkpmPAZiWcAzF+p2xkzTcGdjcoGHTaQLPq3tK71Zjd1mqBKdze4EkNRy0ZqC4x2QgrzWYa+F2tdhVs4QQwKpRn+He1bYAD+8cDDR9ZUeEltDmRkBT3vCQCc+rA+U0czNseIs3ZtWwjRIDhetZ8/gm4ng7GcWuqUko4/G8456WFtOrH3q+iU99HGxBB00ZMlwzV6xFMVOEemYv9aRjlqClQI4rBLE6WsjZy//GBXAumsw0cpgq7DnwL6RWca/fPDGZ/3mX6Hx/xbH2mezq1nbIZs+unc9yWcTx+2zXwtiKvL60zgm/GUecB6SGP7KGwsXEfb1/u9bL75lYToDJYIE1mV9CSZwKvXHHqBwiuWkFJ6Wa8XzXzuznj2XRlFiHvj+rRqbZFEfH1KxpnFlaOYLqxyoSxdD46awdpBSY5fgmNPwrS1RNmnC7jeOP8sKduLDzb+laCvn049EbXtYyJ2V1X5W8b7xojiEisVpiHnGLbblw668SDvdX98Fy+U5mmQQI+oldiq6F4IuZlMout42zYtL5mtAxL+3XqfWdvM7EAA"},
+{"id":"sala","titulo":"Uma casa onde apetece viver.","indice":"A casa.","texto":"Luz natural e materiais que se lavam e se repõem depressa.","nota":"Acabamentos de referência. Mobiliário indicativo.","alt":"Sala pronta, com pavimento de grés claro, paredes e teto brancos, mesa, sofá e duas portas de sacada ao fundo.","pontos":[],"grupo":0,"foco":[0.55,0.5],"img":"9de076fd","clip":"3ae9b27f","imgG":"6389835d","mini":"UklGRnoBAABXRUJQVlA4IG4BAACwCQCdASpAACQAPtFcpU+oJKMiKBVccQAaCWcAyYwMd0eKGk3prCIJt6dAIJYt0zNezA85PXdD6VdF7cYCgT8NtRNhzJlqtkDhNiWfkDJSryalvksXoAD+832uJVkhId8gDSeFbVQNq3yZRUjfLVYAwlqqv9htlQVu5eOb1ia3Jb3VRcUmmK2o1fgN+4J/7cL0YN6ixO3ac3sdh3xRdx0JzSQPFWBrHVF28pOctFmSDqBQlHEy2PiUFLg8nc5Wc8yrIyC8+dpDDyMb+vE/7eRpuSV5aME2jG8Y57nTVhfAIk7OALcce8uFhNHVr3MQbR5RGh+W+8YZ7Gfa36V72ZoZse7zoONEtE3onQiYS9Uws9Twf9ShM2fBBYkrZ174narSx//UDLQRUY0ZwNYu1Vqn08FPo14yefCZ2g8FZVmJaA/IlX1ReVxJyO0Ogj59UqjOGv5HqMNPhUYYU9DiBb0e8FOmGm6RGK3CJdccwAA="},
+{"id":"cobertura","titulo":"Eficiente de raiz.","indice":"Eficiente.","texto":"Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.","nota":"Disposição dos painéis indicativa.","alt":"Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.","pontos":[],"grupo":0,"foco":[0.48,0.45],"zona":[0.12,0.08,0.82,1],"img":"5e4b1d34","clip":"9c0fa944","imgG":"1461019d","mini":"UklGRtABAABXRUJQVlA4IMQBAAAwCwCdASpAACQAPs1WokunpSMhsBqsAPAZiWUAznm6toh2ny6jqoccf/Z2kO+o70OWYWdc3Ym+7TEskdNUp+tLZhR4NOQEMNN7kFyAi5/UnxyyqA/heRnfp9UNOWCgAt8fAAD+0Mg2i1seGA7tUy3M0lLUo6otmHL06UgXUt3P1gjpI9HL8Qcc8jP3uZ8ozgeeQrA4AfAsXpWIobza5VqpUjB4D/vtDMwb47dAo+vcnwHH2CddqipLJ0cQoPpqfxoq6K++zE23ja0xVZoXmkI+35RrJpnzzvCSp/45sh9tvI7r3Dp1kvFIi4D/XViYGTYbcJYGD8K+WoC2GXtCOKN572hAcjVEdUZ2T3pGOg2J27K7pQVu0W4kxHM+9WY0+alC3EQPcBP+M08xrVz9bMu2s+huMsvVuA0ooE+7aQNl5WlgnR5VbMIrwcCMEDhFXlQwE3TkWOlc8oDgomFeCKdVCUudGmDl7EjHdjeGlN7OfGss/QjUXUWn3pvjqgHqasoPvuXaVnXjECUbUWwVjjDMO7SAW+i0vN16ug5h22mCL0Ak4hQDjdwBKrMO307Ov9xl+GuHgqznbxMARGAp/khFsegAAA=="},
+{"id":"plataforma","titulo":"Plataforma incluída.","indice":"Plataforma.","texto":"Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.","nota":"Simulação com dados fictícios.","alt":"O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio.","pontos":[],"grupo":1,"foco":[0.5,0.5],"guarda":[0.09,0.16,0.97,0.86],"inteira":1,"ligacoes":[{"texto":"Experimentar a plataforma","curto":"Experimentar a plataforma","href":"plataforma.html?perfil=administrador#edificio","mesma":1}],"ligacoesRotulo":"","img":"d9319f7f","clip":"00e227bc","imgM":"160a5b52","clipM":"9e360102","imgG":"8f638054","fundo":"#222d3e","margens":["iVBORw0KGgoAAAANSUhEUgAAABgAAAABCAIAAABLzPn8AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAKklEQVR4nGPgUHYEIUV7JGQLRFzYELeSHY8iCPEq2QIRv7IdEAmoOgERAGMMCgS8Cm5bAAAAAElFTkSuQmCC","iVBORw0KGgoAAAANSUhEUgAAABgAAAABCAIAAABLzPn8AAAACXBIWXMAAAAAAAAAAQCEeRdzAAAAT0lEQVR4nGNQMPCW1/eS0XGR03WV03OT0XWV13NTMvRSNfRUNvDQ0rfX0LVNtFdtjHeZW+w1Ic22wN8QiFwMdW00VYUlVAVEFOV07HWt/QFHpRBbGoMc8wAAAABJRU5ErkJggg=="],"am":0.5625,"fundoM":"#f1efeb","recorteM":[0,0.02,1,0.98],"mini":"UklGRp4BAABXRUJQVlA4IJIBAABwCQCdASpAACQAPtFYpU4oJKMiKBVeMQAaCU0sqmre0MCEUFNcnSKX1nliyP7ubI3nntHh3sTgLvQEEUtA/tj5dcbOmP0d7uBqUUFUkit54XI3PQAA/vFkf7WDl/5nsmReZG9nqu9qug750fEYAaQht613p90LpwUOcEFExc0t46x9nIWaFr46lG3IRxrIeCER8xQrhajqm7FFCrZgRJjxMvXtgitXIQadIkhq+qNY2MMBUZq+DsITWGv3rz5+CbFdL8vuv8XHcn0yrioNOGNcy++cjZq5ghuA+CZGt3VPEjJLiRyCcdYgsLfclts3vIpBqxNV9/Q+TayGoaiaKH9n1L4cmBbpJe9WcX+xGv5XjdnG5MVNvk7qibi8PRQborSVsFtS/p8ppRT8un1JxbR4noq0qvEMddeN2nsZG1p4BXI76n70US06kD30vhkC7pFSHPYPQ56MIqJD9BUxAfP9LlDzM+p4xx39UqeAVtlxAioJ73aU/PMSQCUedCHVGvHlO9dVL4Hsa2AmRnrNQB6cgAA="},
+{"id":"bairro","titulo":"Repete⁠-⁠se onde for preciso.","indice":"Repete⁠-⁠se.","texto":"Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.","nota":"Implantação indicativa.","alt":"Três fileiras de blocos encostados, ao anoitecer, vistas de cima, com ruas, jardins e as luzes das casas acesas.","pontos":[],"grupo":1,"foco":[0.5,0.55],"zona":[0.12,0.05,0.7,0.92],"img":"e4a3b13b","clip":"6ea84f1d","imgG":"1e538524","mini":"UklGRvQBAABXRUJQVlA4IOgBAACwCwCdASpAACQAPtFep06oJSMiKrv4AQAaCWMAwywuxTDWy2JNfVU+BdpccCvOwSXAbJrA1BkfOt9JQh84nxjyoW9I7stLc8+++zHwBTB3ex6N6Nwnz44dXrm2U6VSamH798JrDCgA/q79n/C0WfdkzCiuV8HIYnWjiTGcz3I7U/ectAty1Da/biF+r2nNM8GfS6iRQNxJ3vEPqblVroCvIkDys0+1u6USVdBYwarUS/qSznMv/1bOqMSXdzZhvaevlJ30hgtG+vwpdUnwzWxNwZtN+zzOkQgSFJXUVk5J8x1Ja6ZlAtjiisooXed3yfsnSCHuCQFnTQQnXdd0gaY/t/mWpTovn1/aQvhQsh7nBPpqX1ItIm1qr26+GAflXHC30vmlNJQFy375D9zeja/9srebSkasIlABCRV1U/UTldwPKJ/XiGpLK6T+615QkcO2Rp5lALAV+/XrjlE7DBMrO3eogTinDh8hVV5XK/GGBgZ7m/6hwSL+4LfOBTYq4S2nRmUA/lVJEqez1HdE1Zw4QiEolQBAam9cKKITZMlb+yscDTsWV+NIn1jX+cjiY7Z1neFsI6kvEnEFnM86pv7LmJM3xHOwnZSi7AAfcDOuk7qf4vMVEMyNrY0Od7YxFcTZFE6MNQcAAA=="},
+{"id":"parceiros","titulo":"Parceiros.","indice":"Parceiros.","alt":"Logótipos das entidades parceiras, cada uma com o seu papel.","pontos":[],"grupo":1,"peca":"parceiros","semImagem":1,"nota":""},
+{"id":"fecho","titulo":"Chave na mão.","indice":"Chave na mão.","texto":"Construção, casa pronta e gestão do edifício, num só contrato com o município.","nota":"Projeto-tipo. Cada caso é avaliado com a Câmara Municipal.","alt":"O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.","pontos":[],"grupo":1,"foco":[0.7,0.55],"zona":[0.47,0.245,0.935,0.875],"ligacoes":[{"texto":"Pedir apresentação","curto":"Pedir apresentação","href":"mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o","mesma":1},{"texto":"Ver a plataforma","curto":"Ver a plataforma","href":"plataforma.html?v=4cef03c5","mesma":1}],"ligacoesRotulo":"","zonaM":[0.085,0.415,0.915,0.79],"imagemDe":"capa","img":"28f3979c","imgM":"a03af770","imgG":"5bbb83ab","imgMG":"29772703","am":0.5625}
+]}</script>
+<script>
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function no(tag, classe, texto){ var e = document.createElement(tag); if(classe) e.className = classe; if(texto) e.textContent = texto; return e; }
+function lim(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+var DADOS = JSON.parse($('dados').textContent), caps = DADOS.capitulos || [], N = caps.length;
+if(!N) return;
+/* Nas plantas, o que se vê de perto são as folhas e as casas de cada uma. Ficam numa só lista, como os pontos dos outros capítulos */
+caps.forEach(function(c){
+  if(!c.folhas) return;
+  c.vistas = [];
+  c.folhas.forEach(function(f){ f.vista = c.vistas.push({rotulo: f.titulo, detalhe: f.detalhe, nota: f.nota}) - 1; f.casas.forEach(function(q){ q.vista = c.vistas.push({rotulo: q.titulo, material: q.material, detalhe: q.detalhe}) - 1; }); });
+});
+function vistas(c){ return c.vistas || c.pontos; }
+/* Uma imagem pelo nome: a de um capítulo, ou uma que só aparece num ponto */
+var porNome = DADOS.soltas || {};
+caps.forEach(function(c){ porNome[c.id] = c; });
+var rolo = $('rolo'), palco = $('palco'), painel = $('painel'), folha = $('folha'), indice = $('indice'), escuro = $('escuro');
+var calmo = matchMedia('(prefers-reduced-motion: reduce)');
+var toque = matchMedia('(pointer: coarse)');
+var LIMITE = 5000;            /* quanto se espera por um clip atrasado; depois disso mostra-se a imagem final. O texto já está à vista, por isso a espera pode ser maior */
+var DURA = 4.5, PRESSA = 1.75; /* segundos que um filme deve durar no ecrã e quanto se pode acelerar para lá chegar */
+var ABERTURA = 8500;          /* o mesmo, ao abrir a apresentação: aí já se vê a primeira imagem do filme e não há nada que não condiga */
+var ESPACO = 1.0578;          /* largura da janela a dividir pela altura para a zona da obra caber: 0,595 da imagem, vezes 16/9 */
+
+var atual = -1, vez = 0;      /* vez muda a cada salto: o que ficou a meio de um salto antigo deixa de contar */
+var cena = null, antes = null, aberto = -1;
+var vigia = 0, espera = 0, limite = 0;
+
+/* ---------- Media ---------- */
+
+/* O nome certo para este ecrã: ao alto a versão -m, em ecrãs grandes a -g, e ao alto num ecrã grande a -m-g. "perto" é a imagem maior, para quando se vê de perto.
+   dono: o capítulo em cuja janela se mostra, se for a imagem de um ponto. Tem a forma da dele; num ecrã baixo, um ecrã da plataforma usa a versão de
+   telemóvel, que tem a letra maior */
+/* Uma janela larga: texto ao lado, ou por baixo com a janela da imagem bem mais larga do que alta (tablet ao alto, janela de computador). Num
+   telemóvel a janela da imagem é quase quadrada e não conta como larga */
+function janelaLarga(j){ return !G.alto || j.w >= 1.25 * j.h; }      /* não confundir com a variável larga de fontes() */
+function fontes(c, dono){
+  /* A versão ao alto serve no telemóvel: texto por baixo e a janela da imagem quase quadrada ou mais alta. Num tablet ao alto ou numa janela de
+     computador com o texto por baixo a janela é larga, e com o texto ao lado também: fica a imagem ao baixo, inteira (pedido do cliente de 27 dez 2026:
+     nada cortado). A capa segue o modo */
+  var k = caps.indexOf(dono || c), j = k >= 0 && G.W ? janela(k, 'texto') : null, estreita = G.alto && (!j || !(j.h > 0) || !janelaLarga(j));
+  var m = !!c.imgM && (c.cheia ? !G.capaLado : estreita || !!dono && G.baixa && !!c.recorteM), larga = (m && c.cheia ? Math.max(G.W, G.H * c.am) : G.W) * (window.devicePixelRatio || 1), im = c.imagemDe || c.id;
+  function url(nome, ext, v){ return v ? 'media/' + nome + ext + '?v=' + v : ''; }
+  var g = m ? url(im, '-m-g.webp', c.imgMG) : url(im, '-g.webp', c.imgG), n = m ? url(im, '-m.webp', c.imgM) : url(im, '.webp', c.img);
+  return {m: m, img: g && (m ? larga > 1300 : larga > 1930) ? g : n, perto: g, clip: m ? url(c.id, '-m.mp4', c.clipM) : url(c.id, '.mp4', c.clip),
+    vida: m ? url(c.id, '-vida-m.mp4', c.vidaM) : url(c.id, '-vida.mp4', c.vida)};
+}
+/* Guardados em memória: o capítulo seguinte começa sem esperar pela rede. Aberta de um ficheiro local não há fetch: fica o endereço */
+var cofre = {};
+function guardar(url){
+  if(!url) return Promise.resolve('');
+  if(!cofre[url]){
+    var corta = window.AbortController ? new AbortController() : null, g = cofre[url] = {pronto: '', corta: corta};
+    g.p = fetch(url, corta ? {signal: corta.signal} : {}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(function(b){ return g.pronto = URL.createObjectURL(b); })
+      .catch(function(){ if(cofre[url] === g) delete cofre[url]; return ''; });
+  }
+  return cofre[url].p;
+}
+/* Numa rede fraca, o capítulo que se pediu passa à frente do que estava a chegar */
+function prioridade(f){
+  fila++; filaDe = -1;
+  function ca(u){ return !u || !!(cofre[u] && cofre[u].pronto); }
+  if(ca(f.img) && ca(f.clip)) return;      /* este já cá está: o que vem a caminho continua */
+  Object.keys(cofre).forEach(function(u){
+    var g = cofre[u];
+    if(!g.pronto && g.corta && u !== f.img && u !== f.clip){ delete cofre[u]; g.corta.abort(); }
+  });
+}
+function melhor(url){ return (cofre[url] && cofre[url].pronto) || url; }
+
+/* Os seguintes primeiro, e as imagens dos pontos do capítulo em que se está. Num computador vem depois tudo o resto, um de cada vez, e no fim as
+   imagens dos outros pontos: a apresentação continua mesmo que a rede da sala caia */
+var fila = 0, filaDe = -1, seguinte = null;
+function precarregar(){
+  if(filaDe === atual) return;
+  filaDe = atual;
+  if(seguinte){ largar(seguinte.video); seguinte = null; }
+  var minha = ++fila, ordem = [], poupa = navigator.connection && navigator.connection.saveData, todos = !toque.matches && !poupa;
+  for(var i = 1; i <= N; i++) ordem.push((atual + i) % N);
+  /* Num tablet vêm três capítulos adiantados e num telemóvel dois: quem passa depressa não espera pelo filme */
+  if(!todos) ordem = ordem.slice(0, poupa ? 1 : Math.min(screen.width, screen.height) >= 700 ? 3 : 2).filter(function(k){ return k > atual; });
+  [1, 2].forEach(function(d){ var c = caps[atual + d]; if(c && c.peca) buscarPeca(c.peca); });
+  var perto = todos && caps[atual].pontos.some(function(p, i){ return !p.de && vistaDe(cena, i); }) ? cena.f.perto : '';
+  function dosPontos(c){ return c.pontos.filter(function(p){ return p.de; }).map(function(p){ return fontes(porNome[p.de], c).img; }); }
+  function seguidas(l){ return l.reduce(function(p, u){ return p.then(function(){ return minha === fila ? guardar(u) : ''; }); }, Promise.resolve()); }
+  (function passo(i){
+    if(minha !== fila) return;
+    if(i >= ordem.length){
+      if(!ordem.length) seguidas(dosPontos(caps[atual])); else if(todos) caps.reduce(function(p, c){ return p.then(function(){ return seguidas(dosPontos(c)); }); }, Promise.resolve());
+      return;
+    }
+    var c = caps[ordem[i]], f = fontes(c);
+    (c.peca ? buscarPeca(c.peca) : Promise.resolve()).then(function(){ return minha === fila ? guardar(f.img) : ''; }).then(function(){ return minha === fila ? guardar(calmo.matches ? '' : f.clip) : ''; }).then(function(){
+      if(minha !== fila) return '';
+      if(i === 0 && ordem[0] === atual + 1 && f.clip && !calmo.matches) seguinte = {url: f.clip, video: novoVideo(f.clip)};
+      return i === 0 ? seguidas([perto].concat(dosPontos(caps[atual]))) : '';
+    }).then(function(){ passo(i + 1); });
+  })(0);
+}
+function novoVideo(url){
+  var v = document.createElement('video');
+  v.muted = v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+  v.src = melhor(url); v.load();
+  return v;
+}
+function largar(v){ v.onended = v.onerror = null; v.pause(); v.remove(); v.removeAttribute('src'); v.load(); }
+
+/* ---------- Textos ---------- */
+
+/* A letra da página não tem o expoente: levanta-se o 2 */
+function expoente(el, t){ t.split('²').forEach(function(p, i){ if(i) el.appendChild(no('sup', '', '2')); el.appendChild(document.createTextNode(p)); }); }
+function valor(el, v){ el.appendChild(no('span', 'valor', v.valor)); el.appendChild(document.createTextNode(' ')); el.appendChild(no('span', '', v.legenda)); }
+/* Preenche um painel (o que se vê ou o de medir) com um capítulo ou, com i, com uma das suas vistas de perto: o nome da peça toma o lugar do
+   título, e o material e o detalhe o lugar da frase. Nunca há dois textos ao mesmo tempo */
+function preencher(d, c, i){
+  var p = vistas(c)[i], vs = !p && c.valores || [];
+  d.painel.classList.toggle('grande', !p && !vs.length && c === caps[N - 1]);
+  d.painel.classList.toggle('com-valores', vs.length > 0);
+  d.painel.classList.toggle('desenho', !!c.vistas);
+  /* Um título com duas frases parte entre elas, e não a meio de uma */
+  var ti = p ? p.rotulo : vs.length ? c.indice : c.titulo, tf = !p && ti.match(/[^.]+\.\s*/g) || [];
+  d.titulo.textContent = tf.length > 1 ? '' : ti;
+  if(tf.length > 1) tf.forEach(function(f, i){ if(i) d.titulo.appendChild(document.createTextNode(' ')); d.titulo.appendChild(no('span', 'linha', f.trim())); });
+  d.titulo.classList.toggle('sr', vs.length > 0);
+  d.valores.hidden = !vs.length; d.valores.textContent = '';
+  vs.forEach(function(v){ var q = no('p'); valor(q, v); d.valores.appendChild(q); });
+  d.frase.textContent = '';
+  if(p){ if(p.material) d.frase.appendChild(no('b', '', p.material)); expoente(d.frase, p.detalhe); }
+  else{
+    /* Nas plantas e no fecho, a linha parte entre frases e não a meio de uma */
+    var t = (vs.length ? c.resto : c.texto) || '';
+    if(c.vistas || vs.length || d.painel.classList.contains('grande')) (t.match(/[^.]+\.\s*/g) || [t]).forEach(function(f){ d.frase.appendChild(no('span', 'inteiro', f.trim())); d.frase.appendChild(document.createTextNode(' ')); });
+    else d.frase.textContent = t;
+  }
+  d.frase.hidden = !d.frase.textContent;
+  d.nota.textContent = p && !c.vistas && !c.notaFixa ? '' : p && p.nota || c.nota; d.nota.hidden = !d.nota.textContent;
+}
+var MAIS = '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function pilulas(el, c){
+  el.textContent = ''; el.forma = forma(); el.setAttribute('aria-label', c.pontosNome || (c.folhas ? 'Folhas' : 'Ver de perto'));
+  if(c.folhas) separadores(el, c);
+  else if(!(G.semPilulas && c.prazo || G.corta[c.id] && c.valores)) c.pontos.forEach(function(p, i){
+    var b = no('button', 'pilula');
+    b.type = 'button'; b.innerHTML = MAIS; b.appendChild(no('span', '', p.pilula || p.rotulo));
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function(e){ abrirPonto(i); if(e.detail) b.blur(); });
+    b.addEventListener('mouseenter', function(){ realcar(i, true); }); b.addEventListener('mouseleave', function(){ realcar(i, false); });
+    el.appendChild(b);
+  });
+  if(c.ligacao && !(G.corta[c.id] === true && c.ligacao.descarregar)) ligar(el, c.ligacao);
+  if(c.ligacoes && G.corta[c.id] !== true) ligarVarias(el, c.ligacoes, c.ligacoesRotulo);
+}
+/* As pílulas dependem do ecrã: refazem-se se ele mudar */
+function forma(){ return G.semPilulas + JSON.stringify(G.corta) + (G.alto && G.W < 700 || G.raso); }
+/* As folhas das plantas */
+function separadores(el, c){
+  c.folhas.forEach(function(f, i){
+    if(i % 2 === 0) el.appendChild(no('span', 'par'));          /* pisos com pisos e casas com casas, quando não cabem numa linha */
+    var b = no('button', 'pilula simples', f.rotulo);
+    b.type = 'button'; b.setAttribute('aria-pressed', i === planta.folha);
+    b.addEventListener('click', function(e){ escolherFolha(i); if(e.detail) b.blur(); });
+    el.lastChild.appendChild(b);
+  });
+}
+/* No fim das pílulas, o que se abre à parte: sempre noutro separador, para a apresentação ficar onde está. Aberta de um ficheiro, uma página do
+   site procura-se no site */
+var SITE = 'https://poli.living/';
+function ligar(el, l){
+  var a = no('a', 'ligacao', l.curto && (G.alto && G.W < 700 || G.raso) ? l.curto : l.texto);
+  a.href = location.protocol === 'file:' && l.href.indexOf('../') === 0 ? new URL(l.href, SITE).href : l.href;
+  if(l.descarregar) a.download = l.href.split('/').pop().split('?')[0];
+  else if(!l.mesma) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.setAttribute('aria-label', l.texto + (l.descarregar || l.mesma ? '' : ', abre noutro separador'));
+  a.addEventListener('click', function(e){ if(e.detail) a.blur(); });
+  el.appendChild(a);
+}
+/* Várias peças para descarregar: uma frase só, com os nomes curtos, para não gastar uma linha por ficheiro */
+function ligarVarias(el, ls, rotulo){
+  var p = no('p', 'pdfs', rotulo != null ? rotulo : 'Descarregar em PDF: ');
+  ls.forEach(function(l, i){
+    var a = no('a', '', l.curto || l.texto);
+    a.href = location.protocol === 'file:' && l.href.indexOf('../') === 0 ? new URL(l.href, SITE).href : l.href;
+    if(l.descarregar) a.download = l.href.split('/').pop().split('?')[0];
+    else if(!l.mesma) { a.target = '_blank'; a.rel = 'noopener'; }      /* mesma: abre na mesma janela (a plataforma, a partir do site público) */
+    a.setAttribute('aria-label', l.texto);
+    a.addEventListener('click', function(e){ if(e.detail) a.blur(); });
+    p.appendChild(a); p.appendChild(document.createTextNode(i < ls.length - 2 ? ', ' : i === ls.length - 2 ? ' e ' : '.'));
+  });
+  el.appendChild(p);
+}
+var D = {painel: painel, titulo: $('titulo'), valores: $('valores'), frase: $('frase'), nota: $('nota'), pontos: $('pontos')}, texto = $('texto');
+var escrito = '';
+function escrever(k, i){
+  var chave = k + ':' + i;
+  palco.classList.remove('a-mudar');
+  if(caps[k].cheia || escrito === chave) return;           /* o texto da capa está sempre escrito; o do painel fica enquanto ele sai */
+  if(parseInt(escrito, 10) !== k){ pilulas(D.pontos, caps[k]); animar(D.pontos); }
+  escrito = chave;
+  preencher(D, caps[k], i);
+  animar(texto); if(G.S) animar($('tira'));
+}
+/* A capa tem lugar próprio: o texto por cima da imagem */
+var capa = caps.filter(function(c){ return c.cheia; })[0], frente = $('frente');
+if(capa){
+  $('frente-titulo').textContent = capa.titulo; $('comecar').textContent = capa.botao;
+  frente.querySelector('.frase').textContent = capa.texto; frente.querySelector('.nota').textContent = capa.nota;
+  $('comecar').addEventListener('click', function(e){ passar(1); if(e.detail) this.blur(); });
+}
+function animar(el){ el.classList.remove('novo'); void el.offsetWidth; el.classList.add('novo'); }
+
+/* ---------- Medidas do ecrã ---------- */
+
+/* G guarda a composição: W e H do ecrã; ao baixo, C (coluna do texto) e S (faixa de baixo); ao alto, hw (altura da imagem) */
+var G = {W: 0, H: 0, alto: false, C: 0, S: 0, hw: 0, need: [], mar: 0, letra: 0, nav: 0, curto: false, semPilulas: false, corta: {}, baixa: false, folga: 0, semTexto: false};
+var medida = null;
+function medir(){
+  /* Ao alto (telemóvel, tablet de pé) e ao baixo (tablet deitado, computador, televisão) o texto fica por baixo da imagem, que ocupa a largura
+     toda (pedido do cliente de 27 dez 2026: a imagem grande, sem faixas esticadas). Só um telemóvel deitado, sem altura, leva o texto ao lado */
+  var W = rolo.clientWidth, H = rolo.clientHeight, retrato = W / H < 1.2, raso = !retrato && H < 480, alto = retrato || !raso, largo = alto && !retrato;
+  if(!W || !H) return;
+  G.W = W; G.H = H; G.alto = alto; G.retrato = retrato; G.largo = largo; G.raso = raso; G.S = 0; G.baixa = !alto && H < 560;
+  palco.classList.toggle('alto', alto); palco.classList.toggle('largo', largo); palco.classList.toggle('baixo', !alto); palco.classList.toggle('raso', raso); palco.classList.toggle('rente', G.baixa);
+  G.capaLado = !retrato || W / H >= .95; palco.classList.toggle('capa-lado', retrato && G.capaLado);      /* numa janela quase quadrada a capa é como no computador: texto ao lado do edifício (pedido do cliente de 30 dez 2026) */
+  palco.classList.toggle('justo', retrato && H < 600);        /* pouca altura: nas plantas fica só a segunda frase, para o desenho crescer */
+  var v = palco.style;
+  document.documentElement.style.setProperty('--h', H + 'px');
+  if(!medida){
+    medida = painel.cloneNode(true);
+    [].forEach.call(medida.querySelectorAll('[id]'), function(e){ medida[e.id] = e; e.removeAttribute('id'); });
+    medida.removeAttribute('id'); medida.removeAttribute('aria-labelledby'); medida.setAttribute('aria-hidden', 'true');
+    medida.className = 'painel medida'; medida.painel = medida;
+  }
+  palco.appendChild(medida);
+  G.mar = parseFloat(getComputedStyle(painel).paddingLeft) || 0; G.letra = parseFloat(getComputedStyle(D.pontos).fontSize) || 15; G.nav = $('nav').offsetHeight;
+  G.folga = raso ? 8 : Math.round((alto ? .5 : .45) * G.mar); G.seguro = raso ? Math.max(6, parseFloat(getComputedStyle($('nav')).bottom) > 10.5 ? parseFloat(getComputedStyle($('nav')).bottom) : 0) : 0;      /* em baixo, o que a barra do telemóvel ocupa */
+  /* e reduz o título, ec o texto corrido, que é o último a encolher */
+  function letra(e, curto, ec){ v.setProperty('--e', e); v.setProperty('--ec', ec || e); medida.classList.toggle('curto', G.curto = curto); }
+  /* A altura de que cada capítulo precisa, com o texto maior dos seus estados */
+  function altura(c){
+    var h = 0;
+    if(c.cheia) return 0;
+    pilulas(medida.pontos, c);
+    for(var i = -1; i < vistas(c).length; i++){
+      preencher(medida, c, i); if(G.S && c.nota) medida.nota.hidden = true;
+      var t = medida.titulo;
+      h = Math.max(h, !t.classList.contains('sr') && t.scrollWidth > t.clientWidth + 1 ? 1e4 : medida.offsetHeight);   /* uma palavra que não cabe na coluna também conta */
+    }
+    return h;
+  }
+  function alturas(){ return G.need = caps.map(altura); }
+  G.semPilulas = false; G.corta = {};
+  /* Onde o texto não cabe com a imagem, o preço fica com os valores e a nota, e as folhas descarregam-se no outro capítulo que as tem */
+  function cortar(limite){
+    var mudou = false;
+    caps.forEach(function(c, k){
+      if(!(c.valores || c.ligacao && c.ligacao.descarregar || c.ligacoes)) return;
+      if(G.need[k] > limite && c.valores && c.pontos.length){ G.corta[c.id] = 'p'; mudou = true; G.need[k] = altura(c); }      /* primeiro só as pílulas */
+      if(G.need[k] > limite){ G.corta[c.id] = mudou = true; G.need[k] = altura(c); }
+    });
+    return mudou;
+  }
+  function maior(so){ return Math.max.apply(0, G.need.filter(function(h, k){ return !so || so(caps[k]); })); }
+  var e;
+  if(!alto){
+    var C = W - ESPACO * H, margem = parseFloat(getComputedStyle(painel).paddingLeft) || 0;
+    if(raso) C = lim(C, .4 * W, .44 * W);
+    else if(H < 580 && W / H > 1.5) C = lim(C, .36 * W, .4 * W);
+    else if(C >= .262 * W) C = Math.min(C, .32 * W);
+    else{
+      /* Quase quadrado: a janela da imagem perde altura para a zona da obra caber inteira, e nasce a faixa de baixo */
+      C = lim(.3 * W, 260, 380);
+      v.setProperty('--s', '0px');
+      G.S = Math.round(Math.max(H - (W - C) / ESPACO, 1.45 * G.nav));
+    }
+    G.C = Math.round(C); G.hw = H;
+    v.setProperty('--c', G.C + 'px'); v.setProperty('--s', G.S + 'px');
+    palco.classList.toggle('com-tira', G.S > 0);
+    var cabe = function(e, curto, ec){ letra(e, curto, ec); alturas(); return maior() <= H - G.S; }, bem = false;
+    if(!raso) for(e = 1; e > .83 && !bem; e -= .04) bem = cabe(e, false, 1);
+    if(!raso) for(e = .96; e > .8 && !bem; e -= .04) bem = cabe(e, false);
+    for(e = 1; e > .7 && !bem; e -= .05) bem = cabe(e, true);
+    if(!bem && cortar(H - G.S)) for(e = 1; e > .7 && !bem; e -= .05) bem = cabe(e, true);
+  }else{
+    palco.classList.remove('com-tira'); G.C = 0;
+    v.setProperty('--c', W + 'px'); v.setProperty('--s', '0px'); v.setProperty('--hw', '0px');
+    var teto = W / ESPACO, serve = function(c){ return !c.inteira && !c.peca && !c.cheia && !c.valores && !G.corta[c.id]; };       /* o preço tem mais texto: só a imagem dele é que cede */
+    var tenta = function(e, curto, minimo){ letra(e, curto); alturas(); G.hw = Math.floor(Math.min(teto, H - maior(serve))); return G.hw >= minimo; };
+    /* Ao baixo a faixa do texto é curta, para a janela da imagem não passar muito de 16 por 9: até 2,2 de proporção a obra ainda cabe inteira na
+       janela; o texto encolhe primeiro e a imagem só depois */
+    var piso = largo ? Math.min(teto, W / 2.2) : Math.min(.5 * H, .92 * teto), piso2 = largo ? Math.min(teto, W / 2.45) : .45 * H;
+    if(!tenta(1, false, piso) && !tenta(1, true, largo ? piso : piso2)) for(e = .95; e > .8; e -= .05) if(tenta(e, true, piso2)) break;
+    if(cortar(largo ? .4 * H : .62 * H)) G.hw = Math.floor(Math.min(teto, H - maior(serve)));
+    /* No telemóvel o diagrama fica por cima do texto e as barras dele já são os botões das fases: as pílulas só entram se couberem com a imagem inteira */
+    caps.forEach(function(c, k){ if(c.prazo && H - G.need[k] - faixaMinima() < W * 9 / 16){ G.semPilulas = true; G.need[k] = altura(c); } });
+  }
+  painel.classList.toggle('curto', G.curto);     /* o mesmo tamanho de pílula em todos os capítulos deste ecrã */
+  medida.remove();
+  if(capa) medirCapa();
+}
+/* O texto da capa não toca no edifício: ao lado dele, ou por cima dele ao alto. A letra encolhe até caber */
+function medirCapa(){
+  var q = enquadrar(novoPlano(capa, caps.indexOf(capa)), 'texto'), m = !G.capaLado && capa.zonaM, z = m || capa.zona, v = palco.style, e, ar = !G.capaLado ? 10 : .02 * G.W;
+  var x = frente.querySelector('.frase'), n = $('nav');
+  /* Ao lado do edifício o título pode passar por cima da parte esquerda dele, até 60 % da janela: letra maior, como o cliente pediu a 30 dez 2026 */
+  var largo = !G.capaLado ? G.W - 2 * parseFloat(getComputedStyle(frente).paddingRight) : Math.max(q.x + z[0] * q.w - ar, .6 * G.W) - parseFloat(getComputedStyle(frente).paddingLeft);
+  var nt = frente.querySelector('.nota'), fundo = !G.capaLado ? q.y + z[1] * q.h - ar : Math.min(n.offsetTop, (G.largo || palco.classList.contains('capa-lado')) && nt && nt.offsetHeight ? nt.offsetTop : 1e9) - ar;
+  v.setProperty('--cx', Math.floor(largo) + 'px');
+  v.setProperty('--nx', n.offsetLeft + n.offsetWidth + 14 + 'px'); v.setProperty('--ny', G.H - n.offsetTop - n.offsetHeight / 2 + 'px');
+  for(e = 1; e > .5; e -= .04){
+    v.setProperty('--ef', e.toFixed(2));
+    var t = $('frente-titulo'), b = !G.capaLado ? x : $('comecar');
+    if(t.scrollWidth <= t.clientWidth + 1 && b.offsetTop + b.offsetHeight <= fundo && t.offsetHeight <= 3.2 * parseFloat(getComputedStyle(t).fontSize)) break;      /* três linhas no máximo */
+  }
+}
+/* A altura da imagem de um capítulo, ao alto. Uma imagem que se mostra inteira usa toda a altura que o texto deixar */
+function alturaDe(k){
+  var c = caps[k];
+  if(c.cheia || G.semTexto && semTextoPossivel(c)) return G.H;      /* com o texto escondido a imagem tem o ecrã todo */
+  if(!G.alto) return G.H - G.S;
+  var livre = Math.floor(G.H - G.need[k]);
+  if(G.largo && !c.peca && !c.prazo && !c.valores) return Math.min(livre, G.hw);      /* ao baixo a mesma janela em todos: a imagem enche-a */
+  if(c.prazo) return Math.min(livre, Math.round(G.W * 9 / 16 + 1.5 * faixaMinima()));
+  if(c.imagemDe && c.zonaM && G.retrato) return Math.min(livre, Math.max(G.hw, Math.ceil((c.zonaM[3] - c.zonaM[1] + .05) * G.W / c.am)));      /* o fecho mostra o edifício inteiro */
+  return c.peca ? livre : Math.min(livre, c.inteira ? Math.max(G.hw, Math.round(G.W / (c.imgM ? c.am : 16 / 9))) : G.hw);
+}
+/* A faixa do diagrama por baixo da imagem: o que sobra a uma imagem de 16 por 9, entre o mínimo em que as barras se leem e se tocam bem (três
+   linhas de 44 px e o eixo) e perto de metade */
+function faixaMinima(){ return Math.round(Math.max(153, 9.2 * G.letra) + (G.raso ? 8 + G.seguro : (G.alto ? .7 : 1.3) * G.mar)); }
+function faixaDe(k, w, h){ var m = Math.min(faixaMinima(), .55 * h); return caps[k].prazo ? Math.round(lim(h - w * 9 / 16, m, Math.max(m, .44 * h))) : 0; }
+
+/* ---------- Enquadramento ---------- */
+
+/* Cada estado é uma janela do ecrã: no filme é o ecrã todo, com o texto à vista é o que ele deixa livre */
+function area(k, modo){
+  if(G.alto || caps[k].cheia) return {x: 0, y: 0, w: G.W, h: alturaDe(k)};
+  return modo === 'filme' || G.semTexto && semTextoPossivel(caps[k]) ? {x: 0, y: 0, w: G.W, h: G.H} : {x: G.C, y: 0, w: G.W - G.C, h: G.H - G.S};
+}
+/* Só se esconde o texto de um capítulo de imagem: na capa, nas peças (prazo, parceiros, folhas) e no preço o painel é o próprio conteúdo */
+function semTextoPossivel(c){ return !(c.cheia || c.peca || c.valores); }
+function verTexto(ver, semDispor){
+  G.semTexto = !ver; palco.classList.toggle('sem-texto', !ver);
+  var b = $('ocultar'); b.setAttribute('aria-pressed', !ver); b.setAttribute('aria-label', (ver ? 'Ocultar' : 'Mostrar') + ' o texto (T)');
+  if(!semDispor && cena){ dispor(); $('voz').textContent = ver ? 'Texto à vista.' : 'Texto escondido. T volta a mostrar.'; }
+}
+function janela(k, modo){ var j = area(k, modo); j.h -= faixaDe(k, j.w, j.h); return j; }
+function coordenadas(s, i){
+  var p = s.c.pontos[i], m = s.f.m;
+  return p && (m ? p.xm : p.x) != null ? [m ? p.xm : p.x, m ? p.ym : p.y] : null;
+}
+/* Onde a câmara para ao escolher um ponto: [x, y, parte da largura]. Um ponto sem sítio na imagem não a move */
+function vistaDe(s, i){
+  var p = i >= 0 && caps[s.k].pontos[i], xy = p && !p.de && coordenadas(s, i);
+  return p && ((s.f.m ? p.vm : p.v) || (xy && xy.concat(.38))) || null;
+}
+/* A parte de um ecrã da plataforma que se mostra: [x0, y0, x1, y1]. Fora do filme, a barra e o título dela ficam de fora: ao lado do texto da página
+   pareciam ser da página */
+function recorte(s, i){
+  var p = i >= 0 && caps[s.k].pontos[i], q = p && !p.de && p.recorte ? p : s.c;
+  return (s.f.m ? q.recorteM : G.baixa && q.recorteB || q.recorte) || null;
+}
+/* Onde fica a imagem: canto e largura, em píxeis do ecrã. Cobre sempre a janela, menos quando o capítulo a mostra inteira ou quando a parte que
+   tem de se ver é mais larga do que a janela: aí as margens são o branco da própria imagem */
+function enquadrar(s, modo, i, outra){
+  var j = outra || janela(s.k, modo), a = s.a, cobre = Math.max(j.w, j.h * a), cx, cy, w = cobre, z = s.f.m ? s.c.zonaM : s.c.zona, dono = caps[s.k], v = i >= 0 ? vistaDe(s, i) : null;
+  if(dono.prazo && z && !s.c.imagemDe) z = dono.zona;       /* as imagens das fases têm a mesma câmara: o edifício fica no mesmo sítio de uma para a outra */
+  /* Ao baixo, enquanto o filme de uma imagem inteira de fundo liso toca, ele enche a janela como o capítulo anterior (o das plantas começa na
+     imagem do corte): sem moldura cinzenta nem emendas; no fim recua, animado, para a imagem inteira sobre a tela (pedido do cliente de 27 dez 2026) */
+  var filmeCheio = !G.retrato && s.c.liso && s.clip && palco.classList.contains('a-tocar');
+  /* A imagem própria de um ponto (os ecrãs da plataforma, a planta dos lugares) mostra-se sempre inteira, com o recorte dela: ao baixo, a faixa
+     de texto por baixo não pode tapar o ecrã */
+  if(s.c.inteira && !v && !filmeCheio && (G.retrato || s.c.liso || modo === 'filme' || s.c !== dono)){
+    /* O filme passa inteiro: o ecrã que se abre nele tem texto até às beiras e nenhuma palavra pode ficar cortada. Parada, a parte que interessa
+       enche a janela, com uma folga à volta se for um recorte, e sem passar muito do tamanho dos píxeis */
+    var r = modo === 'filme' ? null : recorte(s, i), y = modo === 'filme' ? null : r || z, f = r ? 2 * G.folga : 0;
+    w = y ? Math.min((j.w - f) / (y[2] - y[0]), (j.h - f) * a / (y[3] - y[1])) : Math.min(j.w, j.h * a);
+    if(r) w = Math.min(w, Math.max(1.6 * (s.f.m ? 1080 : s.f.perto ? 2880 : 1920) / (window.devicePixelRatio || 1), j.w / .7));
+    y = y || [0, 0, 1, 1];
+    return {x: j.x + j.w / 2 - (y[0] + y[2]) / 2 * w, y: j.y + j.h / 2 - (y[1] + y[3]) / 2 * w / a, w: w, h: w / a, j: j, r: r};
+  }
+  /* Com o texto ao lado ou por baixo, uma imagem mais larga do que a janela mostra-se inteira, e o que sobra em cima e em baixo preenche-o a tela
+     (ambiente): nada se corta, a grua e as pontas do corte ficam à vista (pedido do cliente de 27 dez 2026). Ao aproximar de um ponto volta a encher */
+  var R = j.w / j.h, enche = null;
+  if(!v && !s.c.cheia){
+    if(G.retrato){ if(janelaLarga(j) && a > R * 1.002) w = j.w; }      /* ao alto, numa janela larga: inteira na largura, a tela preenche em cima e em baixo */
+    else if(Math.abs(a - R) > .002 * R){
+      /* Ao baixo (tablet deitado, computador, televisão) a imagem enche sempre a janela e corta-se o que sobra num dos eixos, nunca com
+         faixas ao lado (pedido do cliente de 27 dez 2026). O corte guarda os pontos e, se couber, a guarda do capítulo (a obra com a grua) */
+      var o = guardas(s, z), vert = a < R, fr = vert ? a / R : R / a, eixo = function(b){ return b && (vert ? [b[1], b[3]] : [b[0], b[2]]); };
+      enche = cortePara(fr, eixo(o.p), eixo(o.g));
+    }
+  }
+  if(v){
+    /* A aproximação para antes de os píxeis se verem, mas nunca é tão pequena que não se perceba */
+    var fino = 2.1 * (s.f.m ? 1080 : s.f.perto ? 2880 : 1920) / (window.devicePixelRatio || 1);
+    w = Math.max(cobre, Math.min(j.w / v[2], Math.max(1.35 * cobre, fino)));
+    if(s.f.m && v[2] > .5) w = Math.max(cobre, j.w / v[2]);
+    cx = v[0]; cy = v[1];
+  }else if(z){
+    cx = (z[0] + z[2]) / 2; cy = (z[1] + z[3]) / 2;
+    if(dono.prazo || s.c.imagemDe) cy = Math.min(cy, z[1] - (dono.prazo ? 0 : .02) + .5 * j.h / (w / a));      /* numa janela baixa nunca se corta a cobertura */
+    /* Na capa o edifício encosta à direita, para o texto ter o céu, e ao alto sobe o que os comandos ocupam em baixo */
+    if(s.c.cheia){ cx = z[2] + (G.retrato && G.capaLado ? .012 : .035) - .5 * j.w / w; if(s.f.m) cy = z[3] + (G.nav + 62) / (w / a) - .5 * j.h / (w / a); }
+  }else{
+    cx = s.foco[0]; cy = s.foco[1];
+    /* Sem zona marcada: o foco ao centro e, se couberem, todos os pontos dentro */
+    var xs = (s.c.pontos || []).map(function(p, i){ return (coordenadas(s, i) || s.foco)[0]; });
+    if(xs.length){ var meia = .5 * j.w / w - .04, x0 = Math.max.apply(0, xs) - meia, x1 = Math.min.apply(0, xs) + meia; if(x0 <= x1) cx = lim(cx, x0, x1); }
+  }
+  if(enche != null){ if(a < R) cy = enche; else cx = enche; }      /* ao baixo, o eixo que se corta: os pontos e a guarda à vista; o outro encosta sozinho */
+  var h = w / a;
+  function encosta(centro, lado, de, livre){ return lado <= livre + .5 ? de + (livre - lado) / 2 : lim(de + livre / 2 - centro * lado, de + livre - lado, de); }
+  return {x: encosta(cx, w, j.x, j.w), y: encosta(cy, h, j.y, j.h), w: w, h: h, j: j};
+}
+/* O que tem de ficar à vista quando a imagem se corta: p, os pontos com sítio na imagem, com uma folga para a marca; g, a guarda do capítulo
+   (a obra com a grua e os camiões, as etiquetas da plataforma) ou, sem guarda, a zona. Caixas [x0, y0, x1, y1] em frações da imagem */
+function guardas(s, z){
+  var xs = [], ys = [], f = .035, dono = caps[s.k], g = dono.guarda || s.c.guarda || z;
+  (s.c.pontos || []).forEach(function(p, i){ var c = !p.de && coordenadas(s, i); if(c){ xs.push(c[0] - f, c[0] + f); ys.push(c[1] - f, c[1] + f); } });
+  return {p: xs.length ? [Math.max(0, Math.min.apply(0, xs)), Math.max(0, Math.min.apply(0, ys)), Math.min(1, Math.max.apply(0, xs)), Math.min(1, Math.max.apply(0, ys))] : null, g: g || null};
+}
+/* Num eixo em que só se vê a fração fr da imagem, o centro do que se mostra: os pontos (p, [de, até]) ficam sempre à vista; dentro disso, a
+   guarda (g) inteira se couber, senão centrada; e, com folga, o mais perto do meio da imagem */
+function cortePara(fr, p, g){
+  var lo = 0, hi = 1 - fr;
+  if(p){ lo = Math.max(lo, p[1] - fr); hi = Math.min(hi, p[0]); if(lo > hi) lo = hi = lim((p[0] + p[1]) / 2 - fr / 2, 0, 1 - fr); }
+  if(g){ var glo = Math.max(lo, g[1] - fr), ghi = Math.min(hi, g[0]); if(glo <= ghi){ lo = glo; hi = ghi; } else lo = hi = lim((g[0] + g[1]) / 2 - fr / 2, lo, hi); }
+  return lim(.5 - fr / 2, lo, hi) + fr / 2;
+}
+function por(s, q, seco){
+  var B = s.base, t = 'translate(' + q.x.toFixed(2) + 'px,' + q.y.toFixed(2) + 'px) scale(' + (q.w / B).toFixed(5) + ')';
+  if(seco) s.plano.style.transition = 'none';
+  s.plano.style.transform = t;
+  if(s.amb && q.j){ s.q = q; ambiente(s); }
+  if(q.j){ var cs = $('cenas'); if(G.retrato && s.c.inteira){ cs.style.setProperty('--fim', (q.j.y + q.j.h) + 'px'); cs.style.setProperty('--esb', Math.max(48, Math.round(q.j.h * .22)) + 'px'); cs.classList.add('esbate'); } else cs.classList.remove('esbate'); }
+  if(s.c.recorte){ var r = q.r || [0, 0, 1, 1]; s.plano.style.clipPath = 'inset(' + [r[1], 1 - r[2], 1 - r[3], r[0]].map(function(v){ return (100 * v).toFixed(2) + '%'; }).join(' ') + ')'; }
+  if(seco){ void s.plano.offsetWidth; s.plano.style.transition = ''; }
+}
+/* A tela por trás de uma imagem inteira: a imagem no sítio em que está e, à volta, o fundo do capítulo; uma beira lisa ou de gradação
+   suave (céu, chão, margem de estúdio) estica-se até à borda da janela, como as faixas de cima e de baixo da plataforma; uma beira com
+   textura (a grelha das amostras) não, porque esticada dava riscas. Com recorte, as beiras são as do recorte. Serve para qualquer imagem
+   do mesmo sítio: só se lê a imagem para medir as beiras */
+function bordas(s){
+  var im = s.img, q = s.q, r = (s.c.recorte && q.r) || [0, 0, 1, 1], nw = im.naturalWidth, nh = im.naturalHeight;
+  var sx = r[0] * nw, sy = r[1] * nh, sw = (r[2] - r[0]) * nw, sh = (r[3] - r[1]) * nh, e = Math.max(1, Math.min(6, sw / 4, sh / 4)), N = 32;
+  var oc = document.createElement('canvas');
+  /* lisa: a variação entre amostras vizinhas ao longo da beira é pequena. cor: a média da beira, para a faixa quando ela não se pode esticar */
+  function beira(a, b, c, d, vert){
+    oc.width = vert ? 1 : N; oc.height = vert ? N : 1;
+    var g = oc.getContext('2d'); g.drawImage(im, a, b, c, d, 0, 0, oc.width, oc.height);
+    var px = g.getImageData(0, 0, oc.width, oc.height).data, t = 0, m = [0, 0, 0], lo = [255, 255, 255], hi = [0, 0, 0];
+    for(var i = 0; i < N; i++) for(var c = 0; c < 3; c++){
+      var v = px[4 * i + c]; m[c] += v; lo[c] = Math.min(lo[c], v); hi[c] = Math.max(hi[c], v);
+      if(i < N - 1) t += Math.abs(v - px[4 * i + 4 + c]);
+    }
+    /* lisa: pouca variação entre vizinhas e pouca amplitude ao longo da beira (céu limpo, fundo de estúdio, margem branca); nuvens ou chão não */
+    return {ok: t / (3 * (N - 1)) <= 3 && Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) <= 14, cor: 'rgb(' + m.map(function(v){ return Math.round(v / N); }).join(',') + ')'};
+  }
+  var nada = {ok: false, cor: ''};
+  try{ return {l: beira(sx, sy, e, sh, true), r: beira(sx + sw - e, sy, e, sh, true), t: beira(sx, sy, sw, e, false), b: beira(sx, sy + sh - e, sw, e, false)}; }
+  catch(err){ return {l: nada, r: nada, t: nada, b: nada}; }
+}
+function ambiente(s){
+  var q = s.q, im = s.img, j = q && q.j; if(!j || !im.naturalWidth || s.vazia) return;
+  /* ao baixo a imagem costuma encher a janela; a tela serve às imagens inteiras de fundo liso (plantas, casa inteira, implantação) e a qualquer
+     outra que fique aquém da janela (uma janela muito baixa, um ecrã de ponto): nunca uma faixa na cor da página ao lado da imagem */
+  if(!G.retrato && !(s.c.inteira && s.c.liso) && q.w >= j.w - 1 && q.h >= j.h - 1){ s.amb.hidden = true; return; }
+  s.amb.hidden = false;
+  var k = Math.min(2, window.devicePixelRatio || 1), W = Math.max(1, Math.round(j.w * k)), Hh = Math.max(1, Math.round(j.h * k)), t = s.amb;
+  if(t.width !== W || t.height !== Hh){ t.width = W; t.height = Hh; }
+  t.style.left = j.x + 'px'; t.style.top = j.y + 'px'; t.style.width = j.w + 'px'; t.style.height = j.h + 'px';
+  var g = t.getContext('2d'), r = (s.c.recorte && q.r) || [0, 0, 1, 1], nw = im.naturalWidth, nh = im.naturalHeight;
+  var sx = r[0] * nw, sy = r[1] * nh, sw = (r[2] - r[0]) * nw, sh = (r[3] - r[1]) * nh, e = Math.max(1, Math.min(6, sw / 4, sh / 4));
+  /* a imagem em píxeis inteiros da tela, e as faixas entram 1 px por baixo dela: sem fresta entre a imagem e a tela (notava-se duas linhas) */
+  var x = Math.round((q.x - j.x + r[0] * q.w) * k), y = Math.round((q.y - j.y + r[1] * q.h) * k), w = Math.round((r[2] - r[0]) * q.w * k), h = Math.round((r[3] - r[1]) * q.h * k);
+  var chave = (im.currentSrc || im.src) + '|' + r.join(','); if(s.bordasDe !== chave){ s.bordas = bordas(s); s.bordasDe = chave; }
+  var b = s.bordas, esc = document.documentElement.classList.contains('escurecido') && G.corEscura, fundo = esc || (s.f.m ? s.c.fundoM : s.c.fundo) || '';
+  function d(a, bb, c, f, X, Y, Wd, Hd){ if(Wd > 0 && Hd > 0) g.drawImage(im, a, bb, c, f, X, Y, Wd, Hd); }
+  function cheio(cor, X, Y, Wd, Hd){ if(Wd > 0 && Hd > 0){ g.fillStyle = cor || '#fff'; g.fillRect(X, Y, Wd, Hd); } }
+  /* uma beira lisa estica-se até à borda; uma com textura esticada dava riscas: leva a cor média dela (ou o fundo do capítulo, se o tiver) */
+  function faixa(lado, a, bb, c, f, X, Y, Wd, Hd){ if(lado.ok) d(a, bb, c, f, X, Y, Wd, Hd); else cheio(fundo || lado.cor, X, Y, Wd, Hd); }
+  try{
+    /* com uma extensão de modo escuro, o que não é imagem leva a cor que ela deu ao painel, para não ficar um bloco branco */
+    cheio(fundo || b.t.cor || b.b.cor, 0, 0, W, Hh);
+    faixa(b.l, sx, sy, e, sh, 0, y, x + 1, h); faixa(b.r, sx + sw - e, sy, e, sh, x + w - 1, y, W - x - w + 1, h);                 /* esquerda e direita */
+    faixa(b.t, sx, sy, sw, e, x, 0, w, y + 1); faixa(b.b, sx, sy + sh - e, sw, e, x, y + h - 1, w, Hh - y - h + 1);                 /* cima e baixo */
+    [[b.l, b.t, sx, sy, 0, 0, x + 1, y + 1], [b.r, b.t, sx + sw - e, sy, x + w - 1, 0, W - x - w + 1, y + 1],                           /* cantos */
+     [b.l, b.b, sx, sy + sh - e, 0, y + h - 1, x + 1, Hh - y - h + 1], [b.r, b.b, sx + sw - e, sy + sh - e, x + w - 1, y + h - 1, W - x - w + 1, Hh - y - h + 1]]
+      .forEach(function(c){ if(c[0].ok || c[1].ok) d(c[2], c[3], e, e, c[4], c[5], c[6], c[7]); else cheio(fundo || c[1].cor || c[0].cor, c[4], c[5], c[6], c[7]); });
+    d(sx, sy, sw, sh, x, y, w, h);
+  }catch(err){ t.hidden = true; }
+}
+function tamanho(s){
+  s.base = Math.ceil(Math.max(G.W, G.retrato ? 1.5 * G.W : G.H * s.a));
+  s.plano.style.width = s.base + 'px'; s.plano.style.height = s.base / s.a + 'px';
+}
+function modo(){ return palco.classList.contains('a-tocar') && cena && cena.c.cheia ? 'filme' : 'texto'; }      /* o texto está sempre à vista (pedido do cliente de 27 dez 2026): só a capa passa em ecrã inteiro */
+
+/* Leva a câmara ao sítio do estado atual. Quando o clip começa onde a imagem anterior acabou, as duas andam juntas */
+function dispor(seco){
+  if(!cena) return;
+  var m = modo(), q = enquadrar(cena, m, aberto), junto = antes && Math.abs(antes.a - cena.a) < .01 && (m === 'filme' ? !cena.c.inteira || !G.alto && !antes.c.inteira : !cena.c.inteira && !antes.c.inteira);      /* entre duas imagens inteiras não há câmara comum: a nova entra já no sítio, a encher o ecrã */
+  palco.style.setProperty('--hw', alturaDe(cena.k) + 'px');
+  if(!cena.c.cheia) palco.style.setProperty('--hp', alturaDe(cena.k) + 'px');      /* ao voltar à capa o painel desce inteiro */
+  palco.classList.toggle('perto', aberto >= 0);
+  var salta = seco || !cena.posto && !junto;
+  cena.posto = true; cena.q = q;
+  if(junto) [antes, antes.outra].forEach(function(s){ if(s) por(s, q, seco); });
+  else if(antes && (antes.c.cheia || cena.c.cheia) && !seco) por(antes, enquadrar(antes, m, -1, janela(cena.k, m)));     /* ao alto, a capa recolhe para a janela seguinte e, na volta, a imagem cresce até encher o ecrã */
+  if(cena.outra) por(cena.outra, enquadrar(cena.outra, m, aberto), seco);
+  por(cena, q, salta);
+  marcar(salta);
+  porPeca();
+}
+/* As marcas seguem a imagem: mesma duração e mesma curva, por isso ficam em cima da peça durante todo o caminho */
+function marcar(seco){
+  var el = $('marcas'), s = cena, q = s.q;
+  if(el.de !== s){
+    el.de = s; el.textContent = ''; seco = true;
+    /* As marcas novas nunca aparecem por cima da imagem antiga */
+    el.style.transition = 'none'; el.style.opacity = '0'; void el.offsetWidth; el.style.opacity = el.style.transition = '';
+    s.c.pontos.forEach(function(p, i){
+      var xy = coordenadas(s, i), m = no('div', 'marca-i');
+      if(!xy || p.semMarca || p.de) return;
+      m.i = i; m.xy = xy;
+      m.leg = no('div', 'legenda'); m.leg.appendChild(no('b', '', p.rotulo)); m.leg.appendChild(document.createTextNode(' ')); m.leg.appendChild(no('span', '', p.material));
+      m.fio = no('i'); m.leg.appendChild(m.fio); m.appendChild(m.leg);
+      m.addEventListener('click', function(e){ e.stopPropagation(); abrirPonto(i); });
+      m.addEventListener('mouseenter', function(){ realcar(i, true); }); m.addEventListener('mouseleave', function(){ realcar(i, false); });
+      el.appendChild(m);
+    });
+    /* As letras sobre a imagem: [texto, x, y, lado] */
+    ((s.f.m ? s.c.letrasM : s.c.letras) || []).forEach(function(l){
+      var m = no('div', 'marca-i letra ' + l[3]);
+      m.i = -2; m.xy = [l[1], l[2]]; m.lado = l[3]; m.appendChild(no('span', '', l[0]));
+      el.appendChild(m);
+    });
+  }
+  el.classList.toggle('seco', !!seco);
+  var beira = .02 * Math.min(q.j.w, q.j.h) + 8;
+  [].forEach.call(el.children, function(m){
+    var x = q.x + m.xy[0] * q.w, y = q.y + m.xy[1] * q.h;
+    m.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)';
+    m.classList.toggle('aberta', m.i === aberto);
+    /* Uma marca cortada pela beira não se mostra: fica a pílula. Uma letra conta com a largura toda: nunca fica uma palavra cortada */
+    var t = m.lado && m.firstChild, mx = t ? t.offsetWidth + 4 : 0, my = t ? t.offsetHeight * (m.lado === 'e' ? 1 : .5) + 4 : beira, e = m.lado === 'd' ? mx : m.lado === 'e' ? 4 : t ? mx / 2 : beira, d = m.lado === 'e' ? mx : m.lado === 'd' ? 4 : t ? mx / 2 : beira;
+    m.classList.toggle('fora', m.i !== aberto && (x - q.j.x < e || q.j.x + q.j.w - x < d || Math.min(y - q.j.y, q.j.y + q.j.h - y) < my));
+    m.px = x; m.py = y;
+  });
+  legendar(el, q);
+  if(seco) void el.offsetWidth;
+  el.classList.remove('seco');
+}
+/* Arruma as legendas: cada uma num dos quatro cantos à volta da sua marca, dentro da janela da imagem e sem tapar outra legenda nem outra
+   marca; quando nenhum canto serve, afasta-se na vertical e o fio alonga-se. Sem sítio, fica só a marca (e a pílula) */
+function legendar(el, q){
+  var ms = [].filter.call(el.children, function(m){ return m.leg; }), j = q.j, ocup = [];
+  var mostra = j.w >= 640 && !G.raso;
+  ms.forEach(function(m){ m.leg.hidden = !mostra; });
+  if(!mostra) return;
+  var folga = 6, d = Math.round(Math.max(14, .012 * j.w));
+  ms.forEach(function(m){ if(!m.classList.contains('fora')) ocup.push([m.px - 9, m.py - 9, m.px + 9, m.py + 9]); });
+  [].forEach.call(el.children, function(m){      /* as letras sobre a imagem também ocupam o seu lugar */
+    if(!m.lado || m.classList.contains('fora')) return;
+    var t = m.firstChild, w = t.offsetWidth, h = t.offsetHeight, x0 = m.lado === 'e' ? m.px : m.lado === 'd' ? m.px - w : m.px - w / 2, y0 = m.lado === 'e' ? m.py - h : m.py - h / 2;
+    ocup.push([x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 2]);
+  });
+  function livre(b){
+    if(b[0] < j.x + folga || b[2] > j.x + j.w - folga || b[1] < j.y + folga || b[3] > j.y + j.h - folga) return false;
+    for(var k = 0; k < ocup.length; k++){ var o = ocup[k]; if(b[0] < o[2] + folga && b[2] > o[0] - folga && b[1] < o[3] + folga && b[3] > o[1] - folga) return false; }
+    return true;
+  }
+  ms.slice().sort(function(a, b){ return a.py - b.py || a.px - b.px; }).forEach(function(m){
+    var L = m.leg;
+    if(m.classList.contains('fora') || m.i === aberto){ L.hidden = true; return; }
+    L.hidden = false; L.style.left = L.style.top = '0px';
+    var w = L.offsetWidth, h = L.offsetHeight, x = m.px, y = m.py, achou = null;
+    var cantos = [['ne', x + d, y - d - h], ['nw', x - d - w, y - d - h], ['se', x + d, y + d], ['sw', x - d - w, y + d]];
+    for(var k = 0; k < 8 && !achou; k++) for(var c = 0; c < cantos.length && !achou; c++){
+      var bx = cantos[c][1], by = cantos[c][2] + (cantos[c][0][0] === 'n' ? -1 : 1) * k * .55 * h, b = [bx, by, bx + w, by + h];
+      if(livre(b)) achou = b;
+    }
+    if(!achou){ L.hidden = true; return; }
+    ocup.push(achou);
+    var lx = achou[0] - x, ly = achou[1] - y;
+    L.style.left = lx.toFixed(1) + 'px'; L.style.top = ly.toFixed(1) + 'px';
+    /* O fio sai da marca para o canto da legenda mais perto dela */
+    var cx = lx > 0 ? 0 : w, cy = ly > 0 ? 0 : h, fx = -lx + 0, fy = -ly + 0;     /* do canto até à marca, em coordenadas da legenda */
+    var ex = cx, ey = cy, dx = fx - ex, dy = fy - ey, c2 = Math.sqrt(dx * dx + dy * dy);
+    m.fio.style.left = ex + 'px'; m.fio.style.top = ey + 'px'; m.fio.style.width = c2.toFixed(1) + 'px';
+    m.fio.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)';
+  });
+}
+function realcar(i, sim){
+  var b = D.pontos.querySelectorAll('.pilula')[i];
+  if(b) b.classList.toggle('viva', sim);
+  [].forEach.call($('marcas').children, function(m){ if(m.i === i) m.classList.toggle('viva', sim); });
+}
+
+/* ---------- Capítulos ---------- */
+
+/* Um plano é uma imagem com a sua câmara: a de um capítulo ou a de um ponto. k é o capítulo em cuja janela se mostra */
+function novoPlano(c, k){
+  var f = fontes(c, c === caps[k] ? null : caps[k]);
+  return {k: k, c: c, f: f, a: f.m ? c.am || 4 / 5 : 16 / 9, foco: f.m ? [.5, .5] : c.foco || [.5, .45], vazia: false};
+}
+function carregar(s, alt){
+  s.plano = no('div', 'plano'); s.img = no('img');
+  s.img.alt = alt || ''; s.img.decoding = 'async'; s.img.draggable = false;
+  s.plano.appendChild(s.img);
+  tamanho(s);
+  s.pronta = new Promise(function(ok){
+    s.img.onload = function(){ (s.img.decode ? s.img.decode() : Promise.resolve()).then(ok, ok); };
+    s.img.onerror = function(){ s.vazia = true; s.img.hidden = true; ok(); };
+  });
+  var g = cofre[s.f.img];
+  if(!s.f.img) s.img.onerror();
+  else if(g && !g.pronto) g.p.then(function(u){ s.img.src = u || s.f.img; });
+  else s.img.src = melhor(s.f.img);
+}
+function novaCena(k){
+  var c = caps[k], s = novoPlano(c, k), f = s.f;
+  s.el = no('div', 'cena'); s.clip = false; s.video = null;
+  carregar(s, c.alt);
+  if(!c.cheia && !c.semImagem){
+    s.amb = no('canvas', 'ambiente'); s.amb.setAttribute('aria-hidden', 'true'); s.el.appendChild(s.amb);     /* ver ambiente() */
+    s.img.addEventListener('load', function(){ ambiente(s); });
+  }
+  s.el.appendChild(s.plano);
+  if(c.cheia) s.el.style.background = (f.m ? c.topoM : c.topo) || '#1d2b4a';
+  else if(c.inteira || c.semImagem) s.el.style.background = (f.m ? c.fundoM : c.fundo) || '#fff';
+  var margens = f.m ? c.margensM : c.margens;
+  if(margens) margens.forEach(function(d, i){ var m = no('div', 'margem ' + 'tb'[i]); m.style.backgroundImage = 'url(data:image/png;base64,' + d + ')'; s.plano.appendChild(m); });
+  if(c.semImagem){ s.img.remove(); s.vazia = false; s.pronta = Promise.resolve(); }
+  return s;
+}
+/* O que está no ecrã: a imagem final de um capítulo, o clip dele ou o lugar das plantas */
+function aVista(s){ return s.el.classList.contains('v') && (!!s.c.semImagem || !!s.plano.querySelector('.v')); }
+
+/* o: {clip: toca o filme, denovo: repete o mesmo capítulo, rolou: o rolo já lá está} */
+function ir(k, o){
+  o = o || {}; k = lim(k, 0, N - 1);
+  if(!o.rolou) rolarPara(k);
+  if(k === atual && !o.denovo) return;
+  var minha = ++vez, primeira = atual < 0;
+  clearInterval(vigia); clearTimeout(espera); clearTimeout(limite);
+  aberto = -1;
+  [].forEach.call(D.pontos.querySelectorAll('[aria-expanded]'), function(b){ b.setAttribute('aria-expanded', 'false'); });      /* o mesmo capítulo outra vez: nenhum ponto fica aberto */
+  if(cena && cena.video){ cena.video.onended = cena.video.onerror = null; cena.video.pause(); }
+  if(cena && cena.vida && cena.vida.pause) cena.vida.pause();          /* fica na imagem em que estava, até a seguinte a tapar */
+  /* Por baixo fica só o que se estava a ver. Se a media do capítulo ainda não tinha chegado, é a imagem do anterior */
+  if(cena){
+    var base = aVista(cena) || !antes ? cena : antes;
+    [antes, cena].forEach(function(s){ if(s && s !== base){ if(s.video) largar(s.video); s.el.remove(); } });
+    base.el.classList.add('ja');
+    antes = base;
+  }
+  atual = k; cena = novaCena(k);
+  if(!antes){
+    cena.el.className = 'cena v ja';
+    var mini = cena.f.m ? caps[k].miniM : caps[k].mini;
+    if(mini) cena.plano.style.backgroundImage = 'url(data:image/webp;base64,' + mini + ')';
+  }
+  $('cenas').appendChild(cena.el);
+  /* A imagem nova parte de onde está a anterior. Daqui até dispor() não se mede nada: o painel, a faixa e as imagens arrancam no mesmo fotograma */
+  if(antes){
+    cena.plano.style.transition = 'none'; cena.plano.style.transform = getComputedStyle(antes.plano).transform;
+    void cena.plano.offsetWidth; cena.plano.style.transition = '';
+  }
+  if(!o.clip || !cena.f.clip || calmo.matches) o.clip = false;
+  pecaEntra(o.clip);
+  palco.classList.remove('com-marcas');
+  prioridade(cena.f);
+
+  var c = caps[k];
+  $('onde').textContent = (k + 1) + ' de ' + N;
+  $('abre').style.setProperty('--p', (k + 1) / N);
+  $('abre').setAttribute('aria-label', 'Índice. Capítulo ' + (k + 1) + ' de ' + N);
+  $('ant').setAttribute('aria-disabled', k === 0); $('seg').setAttribute('aria-disabled', k === N - 1);
+  palco.classList.toggle('cheia', !!c.cheia);
+  $('ocultar').hidden = !semTextoPossivel(c);
+  if(G.semTexto) verTexto(true, true);      /* o texto do capítulo novo aparece sempre */
+  var ceu = c.cheia ? (cena.f.m ? c.topoM : c.topo) || '' : '';
+  document.querySelector('meta[name=theme-color]').content = ceu || '#ffffff'; document.body.style.background = ceu;      /* no telemóvel, a barra do navegador continua o céu */
+  $('voz').textContent = 'Capítulo ' + (k + 1) + ' de ' + N + '. ' + c.titulo;
+  planta = {folha: 1, casa: ''};
+  document.title = c.indice + ' PoliLiving';
+  if(!primeira || location.hash) try{ history.replaceState(null, '', '#' + c.id); }catch(e){}
+  if(o.clip) tocar(cena, minha);
+  else{
+    palco.classList.remove('a-tocar');
+    dispor(!antes); escrever(k, -1);
+    mostrar(cena, minha);
+  }
+}
+
+/* Entra só a imagem, com uma passagem simples */
+function mostrar(s, minha){
+  s.pronta.then(function(){
+    if(minha !== vez) return;
+    if(s.vazia) insistir(s, minha);
+    else{
+      s.img.classList.toggle('macia', !antes);
+      s.img.classList.add('v'); s.el.classList.add('v');
+      setTimeout(function(){ if(minha === vez) limpar(); }, 650);
+    }
+    assentar(s);
+  });
+}
+function assentar(s){ s.el.classList.add('final'); palco.classList.toggle('com-marcas', !s.vazia); precarregar(); viver(s); }
+/* A capa continua viva enquanto está no ecrã: um filme em ciclo, que começa e acaba na própria imagem. Sem ele, ou com movimento reduzido, fica a imagem */
+function viver(s){
+  if(!s.f.vida || s.vida || s.vazia || calmo.matches || navigator.connection && navigator.connection.saveData) return;
+  var minha = vez; s.vida = true;
+  guardar(s.f.vida).then(function(){ return new Promise(function(ok){ setTimeout(ok, 400); }); }).then(function(){
+    if(minha !== vez || s !== cena || s.clip) return;
+    var v = s.vida = novoVideo(s.f.vida); v.loop = true; v.className = 'vida';
+    v.addEventListener('timeupdate', function(){ if(v.currentTime > 0) v.classList.add('v'); });
+    s.plano.appendChild(v);
+    var p = v.play(); if(p) p.catch(function(){ if(s.vida === v){ largar(v); s.vida = null; } });
+  });
+}
+document.addEventListener('visibilitychange', function(){ var v = cena && cena.vida; if(v && v.play && !document.hidden && v.paused){ var p = v.play(); if(p) p.catch(function(){}); } });
+/* A imagem não chegou: fica à vista a última que houve e volta-se a pedir. Serve para a do capítulo e para a de um ponto */
+function insistir(s, minha){
+  function conta(){ return minha === vez && (s === cena || s === cena.outra); }
+  if(s.f.img) setTimeout(function(){
+    if(conta()) guardar(s.f.img).then(function(u){
+      if(!conta()) return;
+      if(!u) return insistir(s, minha);
+      s.img.onload = function(){
+        if(!conta()) return;
+        s.vazia = false; s.img.hidden = false; s.img.classList.add('v'); s.el.classList.add('v');
+        if(s !== cena) return;
+        palco.classList.add('com-marcas');
+        setTimeout(function(){ if(minha !== vez) return; if(s.video){ largar(s.video); s.video = null; } limpar(); }, 650);
+      };
+      s.img.src = u;
+    });
+  }, 3000);
+}
+function limpar(){ if(antes){ if(antes.video) largar(antes.video); if(antes.vida && antes.vida.pause) largar(antes.vida); antes.el.remove(); antes = null; } }
+
+/* Se o clip já está em memória, arranca logo. Se vem atrasado, continua à vista a última imagem, já com o texto do capítulo, e o clip toca
+   quando chegar */
+function tocar(s, minha){
+  s.clip = true;
+  var g = cofre[s.f.clip];
+  if((seguinte && seguinte.url === s.f.clip) || (g && g.pronto)) return arrancar(s, minha);
+  function chegou(){ if(minha === vez && s.clip && !s.video) arrancar(s, minha); }
+  if(!antes){
+    /* Ao abrir a apresentação vê-se logo o princípio do filme, em pequeno, e o texto não espera por ele. Se o filme tardar entra a imagem final */
+    palco.classList.add('a-tocar'); dispor(true);
+    espera = setTimeout(function(){ palco.classList.remove('a-tocar'); dispor(); escrever(s.k, -1); }, 1200);
+    limite = setTimeout(function(){
+      s.pronta.then(function(){ if(minha === vez && s.clip && !s.video && !s.vazia) s.img.classList.add('macia', 'v'); });
+      limite = setTimeout(function(){ if(minha === vez && !s.video) terminar(); }, ABERTURA);
+    }, 1500);
+    guardar(s.f.clip).then(chegou);
+    return;
+  }
+  palco.classList.add('a-mudar');                          /* o texto antigo sai já; o novo entra daqui a pouco, com ou sem filme */
+  espera = setTimeout(function(){ palco.classList.remove('a-tocar'); dispor(); escrever(s.k, -1); }, 250);
+  dispor();
+  limite = setTimeout(function(){ if(minha === vez && !s.video) terminar(); }, LIMITE);
+  s.pronta.then(function(){ return minha === vez && s.clip ? guardar(s.f.clip) : ''; }).then(chegou);
+}
+function arrancar(s, minha){
+  clearTimeout(espera); clearTimeout(limite);
+  var v = seguinte && seguinte.url === s.f.clip ? seguinte.video : novoVideo(s.f.clip);
+  if(seguinte && seguinte.video !== v) largar(seguinte.video);
+  seguinte = null; s.video = v;
+  s.plano.appendChild(v);
+  function ritmo(){ if(v.duration > 0 && isFinite(v.duration)) v.defaultPlaybackRate = v.playbackRate = lim(v.duration / DURA, 1, PRESSA); }
+  ritmo(); v.addEventListener('loadedmetadata', ritmo);
+  palco.classList.remove('com-marcas');
+  /* Com o diagrama por baixo, o filme passa na janela da imagem, ao lado do texto. Nos outros capítulos enche o ecrã. Na capa, o texto que já
+     entrou não volta a sair */
+  if(!s.c.prazo && !(s.c.cheia && !antes && !palco.classList.contains('a-tocar'))) palco.classList.add('a-tocar');
+  if(s.c.prazo) palco.classList.remove('a-tocar');
+  dispor(!antes);
+  /* Ao alto o título fica e muda logo; ao baixo o painel sai primeiro e o texto muda fora de vista */
+  if(G.alto || !antes || s.c.prazo || s.c.cheia) escrever(s.k, -1);
+  else espera = setTimeout(function(){ escrever(s.k, -1); }, 820);
+  /* O cursor do diagrama anda com o filme */
+  if(s.c.prazo) (function passo(){ if(cena === s && s.clip && s.video === v){ if(v.duration && peca) peca.obj.cursor(v.currentTime / v.duration); requestAnimationFrame(passo); } })();
+  setTimeout(function(){ if(minha === vez) precarregar(); }, 800);
+
+  /* O vídeo só aparece com o primeiro fotograma pronto: até lá continua a imagem anterior */
+  var visto = false, t = -1, quando = performance.now();
+  function ver(){ if(!visto && minha === vez && s.video === v){ visto = true; s.el.classList.add(antes && antes.c.cheia ? 'lenta' : 'corte'); v.classList.add('v'); s.el.classList.add('v'); if(s.c.cheia) espera = setTimeout(function(){ if(minha === vez) palco.classList.remove('a-tocar'); }, 1000 * s.c.textoAos / v.playbackRate); } }
+  if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(ver);
+  v.addEventListener('timeupdate', function(){ if(v.currentTime > 0) ver(); });
+  v.onended = v.onerror = function(){ if(minha === vez) terminar(v.ended); };
+  var p = v.play();
+  if(p) p.catch(function(){ if(minha === vez && s.video === v) terminar(); });
+  /* Se o clip não arrancar ou encravar, passa-se à imagem */
+  vigia = setInterval(function(){
+    var agora = performance.now();
+    if(v.currentTime !== t){ t = v.currentTime; quando = agora; }
+    else if(agora - quando > 2200) terminar();
+  }, 200);
+}
+
+/* Fim do clip, ou salto para a imagem final: a imagem entra por baixo do vídeo e o vídeo sai por cima dela */
+function terminar(ate){
+  var s = cena, v = s.video, minha = vez;
+  if(!s.clip) return;
+  if(peca && peca.obj.cursor){ if(ate === true && peca.obj.terminar) peca.obj.terminar(); else peca.obj.cursor(null); }
+  clearInterval(vigia); clearTimeout(espera); clearTimeout(limite);
+  s.clip = false;
+  var visto = !!v && v.classList.contains('v');
+  if(v){ v.onended = v.onerror = null; v.pause(); }
+  escrever(s.k, aberto);
+  palco.classList.remove('a-tocar');
+  dispor();
+  s.pronta.then(function(){
+    if(minha !== vez) return;
+    if(s.vazia) insistir(s, minha);                       /* sem imagem fica o último fotograma do clip, ou a imagem anterior */
+    else{
+      s.img.classList.remove('macia'); s.img.classList.add('v');
+      if(visto) v.classList.add('sai'); else s.el.classList.remove('corte', 'lenta');
+      s.el.classList.add('v');
+      setTimeout(function(){ if(v){ largar(v); if(s.video === v) s.video = null; } if(minha === vez) limpar(); }, visto ? 240 : 650);
+    }
+    assentar(s);
+  });
+}
+
+/* Enquanto o filme esconde o texto, avançar acaba o filme e mostra o texto desse capítulo. Só o passo seguinte muda de capítulo */
+function semTexto(){ return !!cena && cena.clip && (palco.classList.contains('a-tocar') || palco.classList.contains('a-mudar')); }
+function passar(d){
+  if(d > 0 && semTexto()) return terminar();
+  /* Com as setas, a roda ou o dedo o capítulo entra sempre com o filme, também a recuar (pedido do cliente de 30 dez 2026); do índice e do endereço entra na imagem */
+  var k = lim(atual + d, 0, N - 1); if(k !== atual) ir(k, {clip: true});
+}
+function repetir(){ if(cena.f.clip && !calmo.matches) ir(atual, {clip: true, denovo: true}); }
+function apagar(){ if(escuro.hidden && cena.clip) terminar(); escuro.hidden = !escuro.hidden; }
+
+/* ---------- Ver de perto ---------- */
+
+function abrirPonto(i){
+  if(!caps[atual].pontos[i]) return;
+  if(cena.clip) terminar();
+  if(aberto === i) return fecharPonto();
+  aberto = i;
+  mudarPonto();
+  var p = caps[atual].pontos[i];
+  $('voz').textContent = p.rotulo + '. ' + p.material + '. ' + p.detalhe;
+}
+function fecharPonto(){ if(aberto < 0) return; aberto = -1; mudarPonto(); }
+function mudarPonto(){
+  escrever(atual, aberto);
+  [].forEach.call(D.pontos.querySelectorAll('.pilula'), function(b, i){ b.setAttribute('aria-expanded', i === aberto); });
+  if(peca && peca.obj.escolher) peca.obj.escolher(aberto);
+  imagemDoPonto();
+  dispor();
+  [cena, cena.outra].forEach(function(s){ if(s && (vistaDe(s, aberto) || recorte(s, aberto))) nitida(s); });
+}
+/* Um ponto pode ter a sua imagem: entra por cima da do capítulo, com a câmara dela, e sai ao fechar. Se dois pontos seguidos têm a mesma, fica */
+function imagemDoPonto(){
+  var s = cena, p = caps[atual].pontos[aberto], de = p && p.de || '', alt = p && p.rotulo + '. ' + p.material;
+  if((s.outra ? s.outra.c.id : '') === de){ if(de) s.outra.img.alt = alt; return; }
+  /* Depois da passagem só fica a imagem que conta, mesmo que se tenham escolhido várias de seguida */
+  function limpa(){ setTimeout(function(){ [].forEach.call(s.el.querySelectorAll('.sobre'), function(e){ if(!s.outra || e !== s.outra.el) e.remove(); }); }, 550); }
+  function sai(){ [].forEach.call(s.el.querySelectorAll('.sobre'), function(e){ if(!s.outra || e !== s.outra.el) e.classList.remove('v'); }); limpa(); }
+  s.outra = null;
+  if(!de) return sai();
+  var o = s.outra = novoPlano(porNome[de], s.k);
+  o.el = no('div', 'sobre'); carregar(o, alt);
+  if(o.c.inteira) o.el.style.background = o.c.recorte && o.c.fundo || '#fff';
+  o.el.appendChild(o.plano); s.el.appendChild(o.el);
+  por(o, enquadrar(o, 'texto', aberto), true);
+  o.pronta.then(function(){
+    if(s.outra !== o) return o.el.remove();
+    if(o.vazia){ sai(); return insistir(o, vez); }
+    o.img.classList.add('v'); void o.el.offsetWidth; o.el.classList.add('v');
+    limpa();
+  });
+}
+/* De perto usa-se a imagem maior, se houver. Entra por cima da outra quando estiver pronta: só se nota que ficou mais nítida */
+function nitida(s){
+  if(!s.f.perto || s.f.perto === s.f.img || s.grande) return;
+  function viva(){ return s === cena || s === cena.outra; }
+  s.grande = no('img'); s.grande.alt = ''; s.grande.setAttribute('aria-hidden', 'true');
+  guardar(s.f.perto).then(function(u){
+    if(!viva()) return;
+    s.grande.src = u || s.f.perto;
+    (s.grande.decode ? s.grande.decode() : Promise.resolve()).then(function(){ if(viva() && !s.vazia){ s.img.after(s.grande); s.grande.classList.add('v'); } }, function(){ s.grande = null; });
+  });
+}
+
+/* ---------- Peças desenhadas ---------- */
+
+/* Um capítulo pode montar um desenho na janela da imagem. Busca-se quando o capítulo está perto, monta-se à entrada e desmonta-se à saída, depois
+   de sair de vista. Cada função recebe o elemento e devolve {destruir()} e o que a peça souber fazer: tecla(e), escolher(i), cursor(t),
+   terminar(), tamanho() */
+var PECAS = {
+  plantas: {nome: 'visorPlantas', rotulo: 'Plantas do edifício', montar: function(f, el, c){
+    var o = f(el, {inicio: c.folhas[planta.folha].id, casa: planta.casa, sair: passar});
+    el.addEventListener('visorplantas', function(e){
+      var i = -1;
+      if(!peca || peca.el !== el) return;
+      c.folhas.forEach(function(g, n){ if(g.id === e.detail.folha) i = n; });
+      if(i >= 0) mudarPlanta(i, e.detail.casa || '');
+    });
+    return o;
+  }},
+  parceiros: {nome: 'folhaParceiros', rotulo: 'Entidades parceiras', montar: function(f, el){ return f(el, {calmo: calmo.matches}); }},
+  /* A faixa por baixo da imagem. Carregar numa barra é o mesmo que carregar na pílula da fase */
+  prazo: {nome: 'diagramaPrazo', rotulo: '', faixa: true, montar: function(f, el, c){ return f(el, {dados: c.prazo, escolher: abrirPonto, calmo: calmo.matches}); }}
+};
+var peca = null, busca = {}, pedidos = {}, planta = {folha: 1, casa: ''};
+function pedir(u){
+  if(!pedidos[u]) pedidos[u] = new Promise(function(ok, falha){
+    var css = /\.css/.test(u), el = no(css ? 'link' : 'script');
+    if(css) el.rel = 'stylesheet';
+    el.onload = ok; el.onerror = function(){ el.remove(); delete pedidos[u]; falha(); };
+    el[css ? 'href' : 'src'] = u; document.head.appendChild(el);
+  });
+  return pedidos[u];
+}
+function buscarPeca(q){
+  if(!busca[q]) busca[q] = (DADOS.pecas[q] || []).reduce(function(p, u){ return p.then(function(){ return pedir(u); }); }, Promise.resolve())
+    .then(function(){ if(atual >= 0 && caps[atual].peca === q) pecaEntra(cena.clip); }, function(){
+      /* Sem rede volta a pedir-se, enquanto se espera pelo desenho ou da próxima vez que se passar perto */
+      delete busca[q];
+      setTimeout(function(){ if(atual >= 0 && caps[atual].peca === q) buscarPeca(q); }, 3000);
+    });
+  return busca[q];
+}
+function porPeca(){
+  if(!peca) return;
+  var j = area(atual, 'texto'), f = faixaDe(atual, j.w, j.h), v = peca.el.style, m = [j.x, f ? j.y + j.h - f : j.y, j.w, f || j.h].join();
+  if(peca.medida === m) return;
+  var nova = !peca.medida;
+  peca.medida = m;
+  v.left = j.x + 'px'; v.top = (f ? j.y + j.h - f : j.y) + 'px'; v.width = j.w + 'px'; v.height = (f || j.h) + 'px';
+  if(!nova && peca.obj && peca.obj.tamanho) peca.obj.tamanho();
+}
+/* filme: o capítulo vai tocar um filme, e o cursor do diagrama começa do princípio */
+function pecaEntra(filme){
+  var c = caps[atual], q = c.peca, P = PECAS[q];
+  if(peca && peca.k !== atual) pecaSai();
+  if(peca && peca.obj.escolher) peca.obj.escolher(aberto);           /* o mesmo capítulo outra vez */
+  if(peca && peca.obj.cursor) peca.obj.cursor(filme ? 0 : null);
+  if(!q || peca) return;
+  if(!window[P.nome]){ buscarPeca(q); return; }
+  var el = no('div', 'visor' + (P.faixa ? ' faixa' : ''));
+  if(P.rotulo){ el.setAttribute('role', 'group'); el.setAttribute('aria-label', P.rotulo); }
+  peca = {k: atual, el: el, obj: null, medida: ''};
+  frente.before(el);
+  porPeca();
+  try{ peca.obj = P.montar(window[P.nome], el, c) || {}; }
+  catch(e){ el.remove(); peca = null; return; }
+  if(filme && peca.obj.cursor) peca.obj.cursor(0);
+  if(aberto >= 0 && peca.obj.escolher) peca.obj.escolher(aberto);
+  void el.offsetWidth; el.classList.add('v');
+}
+function pecaSai(){
+  var p = peca; peca = null;
+  p.el.classList.remove('v'); p.el.setAttribute('aria-hidden', 'true');
+  setTimeout(function(){ if(p.obj.destruir) p.obj.destruir(); p.el.remove(); }, 650);
+}
+
+/* As folhas das plantas: o título, a frase e as pílulas são os da página */
+function escolherFolha(i){
+  var f = caps[atual].folhas[i];
+  if(!f) return;
+  if(peca && peca.obj.ir) peca.obj.ir(f.id);
+  mudarPlanta(i, '', true);
+}
+/* O texto acompanha o desenho. À entrada fica o do capítulo, até se mexer em alguma coisa */
+function mudarPlanta(i, casa, sempre){
+  if(!sempre && i === planta.folha && casa === planta.casa) return;
+  planta = {folha: i, casa: casa};
+  var c = caps[atual], f = c.folhas[i], q = f.casas.filter(function(q){ return q.id === casa; })[0], v = (q || f).vista, d = c.vistas[v];
+  escrever(atual, v);
+  c.folhas.forEach(function(g, n){ D.pontos.querySelectorAll('.pilula')[n].setAttribute('aria-pressed', n === i); });
+  $('voz').textContent = d.rotulo + '. ' + (d.material ? d.material + '. ' : '') + d.detalhe;
+}
+/* ---------- Rolar ---------- */
+
+/* O rolo está sempre no sítio do capítulo. Com o dedo é o navegador que rola e encaixa: aqui só se lê onde vai. Os botões e as teclas mudam o
+   capítulo logo e acertam o rolo a seguir */
+var guia = -1, acerto = 0;
+function rolarPara(k){
+  var y = k * G.H;
+  if(Math.abs(rolo.scrollTop - y) < 1){ guia = -1; return; }
+  /* Primeiro para-se o embalo do dedo, que ainda podia desfazer o salto */
+  guia = k; rolo.style.overflowY = 'hidden'; rolo.scrollTop = y; void rolo.offsetHeight; rolo.style.overflowY = '';
+}
+/* O palco nunca rola por dentro: o foco num botão que ainda está fora de vista empurrava-o */
+palco.addEventListener('scroll', function(){ palco.scrollTop = palco.scrollLeft = 0; });
+function acompanhar(d){
+  /* O texto acompanha o dedo: afasta-se ao puxar e volta ao lugar ao largar */
+  var e = palco.classList.contains('cheia') ? frente : folha, x = e === folha ? frente : folha;
+  if(x.style.transform) x.style.transform = x.style.opacity = '';
+  if(Math.abs(d) < .004 || calmo.matches){ if(e.style.transform) e.style.transform = e.style.opacity = ''; return; }
+  e.style.transform = 'translate3d(0,' + (-.16 * d * G.H).toFixed(1) + 'px,0)';
+  e.style.opacity = lim(1 - 1.7 * Math.abs(d), 0, 1).toFixed(3);
+}
+rolo.addEventListener('scroll', function(){
+  if(!G.H) return;
+  var p = rolo.scrollTop / G.H;
+  if(guia >= 0){
+    if(Math.abs(rolo.scrollTop - guia * G.H) < 2) guia = -1;
+    else{ clearTimeout(acerto); acerto = setTimeout(function(){ if(guia >= 0) rolo.scrollTop = guia * G.H; }, 120); }  /* o embalo do dedo ainda corria */
+    return acompanhar(0);
+  }
+  /* Um pouco além do meio, para não hesitar entre dois */
+  if(Math.abs(p - atual) > .54) ir(Math.round(p), {clip: p > atual, rolou: true});
+  acompanhar(p - atual);
+}, {passive: true});
+
+/* Roda e trackpad: um gesto, um capítulo, logo ao primeiro movimento. O embalo que sobra não conta; um impulso novo conta */
+var roda = {soma: 0, quando: 0, desde: 0, preso: false, menor: 0, ultimo: 0};
+rolo.addEventListener('wheel', function(e){
+  if(e.ctrlKey || e.defaultPrevented) return;
+  if(e.target.closest('#pontos') && Math.abs(e.deltaX) > Math.abs(e.deltaY) && D.pontos.scrollWidth > D.pontos.clientWidth) return;
+  e.preventDefault();
+  var d = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? G.H : 1), a = Math.abs(d), t = performance.now();
+  if(t - roda.quando > 180){ roda.preso = false; roda.soma = 0; }
+  roda.quando = t;
+  if(!a) return;
+  if(roda.preso){
+    var tempo = t - roda.desde, impulso = tempo > 450 && a > 2.2 * roda.menor + 14, rodar = tempo > 750 && a >= 60 && a === roda.ultimo;
+    roda.ultimo = a; roda.menor = Math.min(roda.menor, a);
+    if(!impulso && !rodar) return;
+    roda.soma = 0;
+  }
+  roda.ultimo = a; roda.soma += d;
+  if(Math.abs(roda.soma) < 24) return;
+  roda.preso = true; roda.desde = t; roda.menor = a;
+  guia = -1; passar(roda.soma > 0 ? 1 : -1); roda.soma = 0;
+}, {passive: false});
+
+/* Dedo: para cima e para baixo é o rolo. Para os lados também se passa, mas só depois de largar */
+var dedo = null;
+palco.addEventListener('touchstart', function(e){
+  guia = -1;
+  var z = window.visualViewport, x = e.touches[0].clientX;
+  dedo = e.touches.length > 1 || (z && z.scale > 1.05) || x < 24 || x > G.W - 24 || e.target.closest('.vp-palco[data-solto]') || (e.target.closest('#pontos') && D.pontos.scrollWidth > D.pontos.clientWidth) ? null : {x: x, y: e.touches[0].clientY, filme: semTexto()};
+}, {passive: true});
+palco.addEventListener('touchend', function(e){
+  if(!dedo) return;
+  var t = e.changedTouches[0], dx = t.clientX - dedo.x, dy = t.clientY - dedo.y;
+  var filme = dedo.filme; dedo = null;
+  if(filme && Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) return passar(dy < 0 ? 1 : -1);
+  if(Math.abs(dx) > 56 && Math.abs(dx) > 1.6 * Math.abs(dy) && Math.abs(rolo.scrollTop - atual * G.H) < 24) passar(dx < 0 ? 1 : -1);
+}, {passive: true});
+palco.addEventListener('touchcancel', function(){ dedo = null; }, {passive: true});
+
+/* ---------- Comandos ---------- */
+
+$('seg').addEventListener('click', function(e){ passar(1); if(e.detail) this.blur(); });
+$('ant').addEventListener('click', function(e){ passar(-1); if(e.detail) this.blur(); });
+/* O logótipo volta à capa */
+$('inicio').addEventListener('click', function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ir(0); if(e.detail) this.blur(); });
+
+/* Tocar na imagem salta o filme para o fim, ou volta à imagem inteira */
+palco.addEventListener('click', function(e){
+  if(e.target.closest('.painel,.nav,.visor,.frente,.marca')) return;
+  if(cena.clip) terminar(); else fecharPonto();
+});
+
+addEventListener('keydown', function(e){
+  if(e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  var k = e.key;
+  /* O índice diz "Ecrã inteiro (F)": a tecla tem de funcionar com ele aberto */
+  if(indice.open){ if(/^(f|F|F5)$/.test(k)){ e.preventDefault(); if(!e.repeat){ indice.close(); ecra(); } } return; }
+  /* Com o ecrã apagado, qualquer tecla só o acende */
+  if(!escuro.hidden){ if(!/^(Shift|AltGraph|CapsLock)$/.test(k)){ e.preventDefault(); if(!e.repeat) apagar(); } return; }
+  if((k === ' ' || k === 'Enter') && e.target.closest && e.target.closest('button,a,[role=button]')) return; /* o botão com o foco responde por si */
+  if(peca && typeof peca.obj.tecla === 'function' && peca.obj.tecla(e)){ e.preventDefault(); return; }
+  var f = k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) ? function(){ passar(1); }
+    : k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === ' ' ? function(){ passar(-1); }
+    : k === 'Home' ? function(){ ir(0); }
+    : k === 'End' ? function(){ ir(N - 1); }
+    : k === 'Enter' ? function(){ if(cena.clip) terminar(); }
+    : k === 'f' || k === 'F' || k === 'F5' ? ecra     /* há comandos de apresentação que enviam F5 para começar: não pode recarregar a página */
+    : k === 'r' || k === 'R' ? repetir
+    : k === 't' || k === 'T' ? function(){ if(!$('ocultar').hidden) verTexto(G.semTexto); }
+    : k === 'b' || k === 'B' || k === '.' ? apagar
+    : k === 'Escape' ? function(){ if(aberto >= 0) fecharPonto(); else if(document.fullscreenElement) document.exitFullscreen(); }
+    : /^[1-9]$/.test(k) ? function(){ (caps[atual].folhas ? escolherFolha : abrirPonto)(+k - 1); } : null;
+  if(!f) return;
+  e.preventDefault();
+  if(!e.repeat) f();
+});
+escuro.addEventListener('click', apagar);
+
+/* O rato parado some, para não ficar no meio da imagem projetada. Durante o filme some também a pílula */
+var sossego = 0;
+function mexeu(){ palco.classList.remove('quieto'); clearTimeout(sossego); if(!toque.matches) sossego = setTimeout(function(){ palco.classList.add('quieto'); }, 2200); }
+addEventListener('mousemove', mexeu); mexeu();
+
+/* Em ecrã inteiro o Esc chega à página, onde o navegador deixar: fecha o ponto aberto e só depois sai do ecrã inteiro */
+function encher(){ document.documentElement.requestFullscreen().then(function(){ if(navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(function(){}); }, function(){}); }
+function ecra(){
+  if(!document.fullscreenEnabled) return;
+  if(document.fullscreenElement) document.exitFullscreen(); else encher();
+}
+/* Abrir a plataforma, o PDF ou um parceiro noutro separador tira a apresentação do ecrã inteiro. Ao voltar, a primeira tecla ou o primeiro clique repõe-no */
+var repor = false;
+function voltarAoCheio(e){
+  if(!repor || document.fullscreenElement || document.visibilityState !== 'visible' || e.key === 'Escape') return;
+  repor = false;
+  if(!/^(f|F|F5)$/.test(e.key || '')) encher();
+}
+addEventListener('click', function(e){ if(!(e.target.closest && e.target.closest('a[target]'))) voltarAoCheio(e); else if(document.fullscreenElement) repor = true; });
+addEventListener('keydown', voltarAoCheio);
+/* No iPad e no iPhone não: lá o gesto de voltar atrás é o de sair do ecrã inteiro, e a página já enche quase todo o ecrã */
+if(document.fullscreenEnabled && !(navigator.maxTouchPoints > 1 && /^(Mac|iP)/.test(navigator.platform))) $('cheio').hidden = false;
+$('cheio').addEventListener('click', function(){ ecra(); indice.close(); });
+$('ocultar').addEventListener('click', function(){ verTexto(G.semTexto); });
+
+/* ---------- Índice ---------- */
+
+var PLANTA = '<svg viewBox="0 0 80 72" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path d="M3 3h74v66H3zM36 3v66M3 36h18M52 36h25M21 28h31v16H21z" fill="none" stroke="#141414" stroke-width="2.5"/></svg>';
+/* As peças não têm imagem: no índice ficam um desenho */
+function sinal(c){
+  if(c.folhas) return PLANTA;
+  if(c.prazo) return '<svg viewBox="0 0 80 72" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path fill="#cd500e" d="M' + 80 * c.prazo.entrega[0] / c.prazo.meses + ' 0h' + 80 * (c.prazo.entrega[1] - c.prazo.entrega[0]) / c.prazo.meses + 'v3H' + 80 * c.prazo.entrega[0] / c.prazo.meses + 'z"/><path fill="#141414" d="'
+    + c.prazo.fases.map(function(f, i, l){ var d = 64 / l.length; return 'M' + 80 * f.inicio / c.prazo.meses + ' ' + (9 + i * d) + 'h' + 80 * (f.fim - f.inicio) / c.prazo.meses + 'v' + .55 * d + 'H' + 80 * f.inicio / c.prazo.meses + 'z'; }).join('') + '"/></svg>';
+  return '<svg viewBox="0 0 80 72" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><path fill="#141414" d="M3 8h22v7H3zM44 8h16v7H44zM3 32h26v7H3zM44 32h20v7H44zM3 56h16v7H3zM30 56h18v7H30zM61 56h16v7H61z"/><path fill="none" stroke="#141414" stroke-width="1.6" d="M3 21h33M44 21h33M3 45h33M44 45h33M3 69h74"/></svg>';
+}
+function fazerIndice(){
+  if($('lista').firstChild) return;
+  var miudas = {}; try{ miudas = JSON.parse($('miudas').textContent); }catch(e){}
+  (DADOS.grupos || ['']).forEach(function(nome, g){
+    var s = no('section', 'grupo'), ol = no('ol');
+    s.appendChild(no('h3', '', nome)); s.appendChild(ol);
+    caps.forEach(function(c, i){
+      if((c.grupo || 0) !== g) return;
+      var li = no('li'), a = no('a'), f = no('span', 'mini');
+      var q = miudas[c.id] || !c.peca && miudas[c.imagemDe];
+      if(q) f.style.backgroundImage = 'url(data:image/webp;base64,' + q[1] + ')'; else if(c.peca) f.innerHTML = sinal(c);
+      a.href = '#' + c.id; a.dataset.k = i;
+      a.appendChild(f); a.appendChild(no('small', '', (i + 1) + '\u2002')); a.appendChild(document.createTextNode(c.indice.replace(/\.$/, '')));
+      a.addEventListener('click', function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); indice.close(); ir(i); });
+      li.appendChild(a); ol.appendChild(li);
+    });
+    if(ol.firstChild) $('lista').appendChild(s);
+  });
+}
+$('abre').addEventListener('click', function(){
+  if(cena.clip) terminar();
+  fazerIndice();
+  [].forEach.call($('lista').querySelectorAll('a'), function(a){ if(+a.dataset.k === atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  /* Com largura e a imagem ao lado, abre como lista por cima do botão; ao alto e nos ecrãs pequenos, em ecrã inteiro */
+  var lista = palco.classList.contains('baixo') && matchMedia('(min-width: 820px) and (min-height: 480px)').matches;
+  indice.classList.toggle('lista', lista);
+  if(lista){ var r = $('nav').getBoundingClientRect(); indice.style.setProperty('--nx', r.left + 'px'); indice.style.setProperty('--ny', (innerHeight - r.top + 10) + 'px'); }
+  indice.showModal();
+  var a = $('lista').querySelector('[aria-current]'); a.focus({preventScroll: true}); a.scrollIntoView({block: 'nearest'}); if(atual < 6) indice.scrollTop = 0;
+});
+$('fecha').addEventListener('click', function(){ indice.close(); });
+indice.addEventListener('click', function(e){ if(e.target === indice) indice.close(); });      /* fora da lista fecha */
+/* Depois do índice o foco sai do botão: o espaço volta a avançar */
+indice.addEventListener('close', function(){ setTimeout(function(){ if(document.activeElement === $('abre')) $('abre').blur(); }, 0); });
+
+/* ---------- Arranque ---------- */
+
+caps.forEach(function(){ $('passos').appendChild(no('div', 'passo')); });
+function doEndereco(){ var id = location.hash.slice(1); for(var i = 0; i < N; i++) if(caps[i].id === id) return i; return -1; }
+addEventListener('hashchange', function(){ var k = doEndereco(); if(k >= 0) ir(k); });
+
+/* Mudar de tamanho volta a compor. Se o telemóvel roda e o capítulo tem versão ao alto, troca-se a imagem */
+function recompor(){
+  medir();
+  if(atual < 0) return;
+  guia = -1; rolo.scrollTop = atual * G.H; acompanhar(0);
+  porNota();
+  if(D.pontos.forma !== forma() && !caps[atual].cheia){ pilulas(D.pontos, caps[atual]); [].forEach.call(D.pontos.querySelectorAll('[aria-expanded]'), function(b, i){ b.setAttribute('aria-expanded', i === aberto); }); }
+  if(fontes(caps[atual]).m !== cena.f.m){
+    var i = aberto;                                           /* rodar ou dobrar o telemóvel não fecha o que se estava a ver */
+    if(cena.clip) terminar(); ir(atual, {denovo: true}); if(i >= 0) abrirPonto(i);
+    return;
+  }
+  if(cena.outra && fontes(cena.outra.c, caps[atual]).m !== cena.outra.f.m){ cena.outra = null; imagemDoPonto(); }
+  [antes, cena, cena.outra].forEach(function(s){ if(s && s.plano) tamanho(s); });
+  dispor(true);
+}
+/* A nota fica com o texto ou, se houver faixa, por baixo da imagem */
+function porNota(){ (G.S ? $('tira') : texto).appendChild(D.nota); }
+var pedido = 0;
+addEventListener('resize', function(){ cancelAnimationFrame(pedido); pedido = requestAnimationFrame(function(){ if(rolo.clientWidth !== G.W || rolo.clientHeight !== G.H) recompor(); }); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ recompor(); });
+
+/* Uma extensão de modo escuro troca as cores de fundo da página. Nota-se pela cor calculada do painel, que deixa de ser clara; a classe
+   escurecido só muda o que faria uma aresta feia contra o fundo da extensão (ver .esbate) */
+function vigiarEscuro(){
+  var el = document.querySelector('.painel') || document.body, m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/.exec(getComputedStyle(el).backgroundColor || '');
+  var esc = !!m && (m[4] === undefined || +m[4] > .5) && (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255 < .45;
+  /* ou a página inteira invertida por um filtro, ou por uma camada em diferença */
+  var raiz = document.documentElement, cs = getComputedStyle;
+  if(!esc) esc = /invert/.test(cs(raiz).filter + ' ' + cs(document.body).filter) || /difference|exclusion/.test(cs(raiz, '::before').mixBlendMode + ' ' + cs(raiz, '::after').mixBlendMode + ' ' + cs(document.body, '::before').mixBlendMode);
+  var antes_ = document.documentElement.classList.contains('escurecido');
+  G.corEscura = esc && m ? getComputedStyle(el).backgroundColor : null;
+  document.documentElement.classList.toggle('escurecido', esc);
+  if(antes_ !== esc) [cena, cena && cena.outra, antes].forEach(function(s){ if(s && s.amb && s.q) ambiente(s); });
+}
+[0, 400, 1500, 4000].forEach(function(t){ setTimeout(vigiarEscuro, t); });
+document.addEventListener('visibilitychange', vigiarEscuro);
+medir(); porNota();
+var inicio = doEndereco();
+ir(Math.max(0, inicio), {clip: inicio < 0});
+/* Para os testes */
+window.__obra = {G: G, sonda: function(k){ var c = caps[k]; return {j: janela(k, 'texto'), f: fontes(c), alto: G.alto, retrato: G.retrato, largo: G.largo, need: G.need[k], hw: G.hw, m: cena && cena.f.m, a: cena && cena.a}; }, estado: function(){ return {k: atual, id: caps[atual].id, aTocar: cena.clip, espera: cena.clip && !cena.video, escuro: !escuro.hidden, ponto: aberto, rolo: rolo.scrollTop / G.H, q: cena.q}; }};
+})();
+</script>
+<!-- Imagens do índice: geradas, não editar aqui -->
+<script type="application/json" id="miudas">{
+"capa":["28f3979c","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"],
+"lajes":["76c2ad4a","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"],
+"plantas":["54ad4b6d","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"],
+"sala":["9de076fd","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"],
+"cobertura":["5e4b1d34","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"],
+"plataforma":["d9319f7f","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"],
+"bairro":["e4a3b13b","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"],
+"fecho":["28f3979c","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"]
+}</script>
+</body>
+</html>
