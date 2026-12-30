@@ -1,7 +1,7 @@
 #!/bin/bash
 # Guardas em perfis verticais (30 dez 2026): refaz os capítulos onde a guarda se vê de perto e faz cópia de segurança no GitHub.
 # Retoma onde ficou: cada passo só corre se faltar o resultado. Correr como tarefa seguida pelo harness (morre às 2 h; relançar).
-# Ordem: 1 clip das varandas (v1)  2 capa nova (larga e alta)  3 restantes capítulos (v2)  4 ciclo com vida da capa (larga e alta)
+# Ordem: 1 clip das varandas (v1)  2 capa nova (larga e alta)  3 restantes capítulos (v2)  3b corte da Obra Pombal B  4 ciclo com vida da capa (larga e alta)
 S=/tmp/claude-0/s/453987530263/scratchpad; O=$S/obra; REPO=/home/user/PoliLiving; T=$REPO/tools/obra; K=$O/fim/capa
 export POLI_OBRA=$O PY=$S/bl/bin/python FONTE=$T PYTHONDONTWRITEBYTECODE=1 FIOS=4
 LOG=$O/fila-guardas.log
@@ -12,6 +12,7 @@ guarda() {   # cópia de segurança: media feita até agora para o ramo gd/traba
   local D=$REPO/trabalho/guardas; mkdir -p "$D/media-final" "$D/capa"
   cp -p "$O"/media-final/* "$O"/media-final-v2/* "$D/media-final/" 2>/dev/null
   cp -p "$K"/media/* "$D/capa/" 2>/dev/null
+  mkdir -p "$D/media-final-b"; cp -p "$O"/b/media-final/* "$D/media-final-b/" 2>/dev/null
   cp -p "$O"/render-final.log "$LOG" "$K"/capa-nova.log "$D/" 2>/dev/null
   ( cd "$REPO" && git add -A trabalho tools/obra >/dev/null 2>&1
     if ! git diff --cached --quiet; then
@@ -45,6 +46,13 @@ if ! grep -q "^FEITO.*v2" "$O/render-final.log" 2>/dev/null; then
   if [ -f "$O/render-v2/capitulos.txt" ]; then ARG=(--retomar v2); else ARG=($RESTO); fi
   diz "3 render-final.sh ${ARG[*]}"
   ( bash "$T/render-final.sh" "${ARG[@]}" ) & espera $!; diz "3 saiu com $?"; guarda
+fi
+# 3b. corte da Obra Pombal B (fachada em betão de 20 cm, lã mineral branca), em pasta própria $O/b
+if ! grep -q "^FEITO" "$O/b/render-final.log" 2>/dev/null; then
+  mkdir -p "$O/b"; cp -n "$O/geo.json" "$O/b/" 2>/dev/null
+  if [ -f "$O/b/render/capitulos.txt" ]; then ARG=(--retomar 1); else ARG=(corte); fi
+  diz "3b render-final.sh ${ARG[*]} (variante B)"
+  ( POLI_OBRA=$O/b POLI_VARIANTE=B bash "$T/render-final.sh" "${ARG[@]}" ) & espera $!; diz "3b saiu com $?"; guarda
 fi
 # 4. ciclo com vida da capa, sobre o traçado novo
 vida() {   # <vista> <res> <ficheiro mp4>

@@ -239,7 +239,7 @@ def mat(nome):
             'camada': lambda: m_betao_serrado('camada', (0.400, 0.396, 0.382), (0.385, 0.378, 0.360), 0.40, 0.75, 1.5),
             'projetado': lambda: m_projetado('projetado', (0.430, 0.425, 0.410), (0.400, 0.394, 0.378)),
             'eps': lambda: m_eps('eps'),
-            'la': lambda: B._simples('la', (0.300, 0.250, 0.150), 0.95),
+            'la': lambda: B._simples('la', (0.80, 0.79, 0.74) if VARIANTE == 'B' else (0.300, 0.250, 0.150), 0.95),   # B: lã mineral branca
             'gres': lambda: m_gres('gres'),
             'gesso': lambda: B._simples('gesso', (0.74, 0.73, 0.70), 0.9),
             'branco': lambda: m_tinta('branco', (0.82, 0.815, 0.795)),
@@ -259,6 +259,8 @@ MODULO, FUROS, RAIO = 1.20, (-0.4463, -0.2231, 0.0, 0.2231, 0.4463), 0.0915   # 
 PISO1 = 3.24
 Y_LAJE, Y_CAMADA, Y_GRES = 2.91, 3.16, 3.23
 CORTE = []                   # (objeto, posição, desvio (z, y), início, fim)
+VARIANTE = os.environ.get('POLI_VARIANTE', 'A')   # B (Obra Pombal B): fachada em painel de betão pré-fabricado de 20 cm, lã mineral de 11,5 cm e placa de 1,5 cm
+Z_FACHADA_INT, Z_VARANDA = (7.445, 7.645) if VARIANTE == 'B' else (7.40, 7.60)   # onde acaba a laje da casa e onde começa a da varanda
 
 
 def _move(o, dz=0.0, dy=0.0, a=0.0, b=1.0):
@@ -266,16 +268,16 @@ def _move(o, dz=0.0, dy=0.0, a=0.0, b=1.0):
     return o
 
 
-def _perfil_laje(z1, y0=Y_LAJE):
-    """Contorno e furos de um módulo que acaba em z1 (do lado da fachada)."""
-    zc = z1 - MODULO / 2
-    lado = [(0.598, 0.0), (0.598, 0.022), (0.587, 0.040), (0.587, 0.120), (0.578, 0.138), (0.578, 0.198), (0.590, 0.214), (0.590, 0.238), (0.582, 0.250)]
+def _perfil_laje(z1, y0=Y_LAJE, largura=MODULO):
+    """Contorno e furos de um módulo que acaba em z1 (do lado da fachada). largura: módulo mais curto (a da varanda na variante B)."""
+    zc, e = z1 - largura / 2, (largura - MODULO) / 2
+    lado = [(0.598 + e, 0.0), (0.598 + e, 0.022), (0.587 + e, 0.040), (0.587 + e, 0.120), (0.578 + e, 0.138), (0.578 + e, 0.198), (0.590 + e, 0.214), (0.590 + e, 0.238), (0.582 + e, 0.250)]
     c = [(zc + a, y0 + b) for a, b in lado] + [(zc - a, y0 + b) for a, b in lado[::-1]]
     return c, [circulo(zc + f, y0 + 0.123, RAIO) for f in FUROS], zc
 
 
-def _laje(nome, z1, x0, x1=9.594):
-    c, f, zc = _perfil_laje(z1)
+def _laje(nome, z1, x0, x1=9.594, largura=MODULO):
+    c, f, zc = _perfil_laje(z1, largura=largura)
     o = solido(nome, c, f, 'x', x0, x1, mat('laje'), 0.0025)
     # cordões de aço nas nervuras, à face do corte
     seg = [((x0 - 0.0025, Y_LAJE + 0.034, zc + u), (x0 + 0.05, Y_LAJE + 0.034, zc + u)) for u in (-0.548, -0.3347, -0.1116, 0.1116, 0.3347, 0.548)]
@@ -298,27 +300,27 @@ def cena_corte():
     # empena ao fundo, com a junta real entre painéis (z = 6,20), as saliências de apoio e a pintura
     for i, (z0, z1) in enumerate(((3.80, 6.19), (6.21, 8.80))):
         B.caixa('empena-%d' % i, (9.6, 9.8), (0.6, 7.0), (z0, z1), 'betao', 'pormenor', 0.005)
-        B.caixa('apoio-%d' % i, (9.45, 9.605), (Y_LAJE - 0.15, Y_LAJE), (z0, min(z1, 7.40)), 'betao', 'pormenor', 0.006)
+        B.caixa('apoio-%d' % i, (9.45, 9.605), (Y_LAJE - 0.15, Y_LAJE), (z0, min(z1, Z_FACHADA_INT)), 'betao', 'pormenor', 0.006)
     B.caixa('junta', (9.606, 9.7), (0.6, 7.0), (6.185, 6.215), 'junta', 'pormenor', 0)
-    B.caixa('apoio-varanda', (9.447, 9.605), (Y_LAJE - 0.153, Y_LAJE), (7.60, 8.792), mat('branco'), 'pormenor', 0.006)
+    B.caixa('apoio-varanda', (9.447, 9.605), (Y_LAJE - 0.153, Y_LAJE), (Z_VARANDA, 8.792), mat('branco'), 'pormenor', 0.006)
     B.caixa('pintura-quarto', (9.597, 9.601), (3.245, 7.0), (3.0, 7.33), mat('branco'), 'pormenor', 0)
     B.caixa('pintura-em-baixo', (9.597, 9.601), (0.6, 2.715), (3.0, 7.33), mat('branco'), 'pormenor', 0)
     B.caixa('pintura-varanda', (9.597, 9.601), (3.21, 7.0), (7.60, 8.793), mat('branco'), 'pormenor', 0)
     B.caixa('pintura-varanda-baixo', (9.597, 9.601), (0.6, Y_LAJE), (7.60, 8.793), mat('branco'), 'pormenor', 0)
 
     # lajes: cortadas todas no mesmo plano, para se lerem à mesma cota; só a do canto, à esquerda, fica recuada para se ver o apoio
-    for o in _laje('laje-a', 7.40, X0) + _laje('laje-b', 6.20, X0) + _laje('laje-c', 5.00, XC):
+    for o in _laje('laje-a', Z_FACHADA_INT, X0) + _laje('laje-b', 6.20, X0) + _laje('laje-c', 5.00, XC):
         _move(o, -0.10, 0.07, 0.0, 0.75)
-    for o in _laje('laje-varanda', 8.80, X0):
+    for o in _laje('laje-varanda', 8.80, X0, largura=8.80 - Z_VARANDA):
         _move(o, 0.15, 0.07, 0.0, 0.75)
 
     # camada de betão, com as línguas que enchem as juntas
     x1 = 9.02
     j = [(6.2 + 0.020, Y_CAMADA), (6.2 + 0.020, Y_LAJE + 0.20), (6.2 + 0.011, Y_LAJE + 0.12), (6.2 + 0.011, Y_LAJE + 0.045),
          (6.2 - 0.011, Y_LAJE + 0.045), (6.2 - 0.011, Y_LAJE + 0.12), (6.2 - 0.020, Y_LAJE + 0.20), (6.2 - 0.020, Y_CAMADA)]
-    c = [(7.398, Y_CAMADA + 0.001), (7.398, Y_GRES), (6.07, Y_GRES), (6.07, Y_CAMADA + 0.001)] + j[::-1]
+    c = [(Z_FACHADA_INT - 0.002, Y_CAMADA + 0.001), (Z_FACHADA_INT - 0.002, Y_GRES), (6.07, Y_GRES), (6.07, Y_CAMADA + 0.001)] + j[::-1]
     _move(solido('camada', c, [], 'x', x1, xe, mat('camada'), 0.0025), -0.10, 0.20, 0.0, 0.80)
-    c = [(7.602, Y_CAMADA + 0.001), (8.798, Y_CAMADA + 0.001), (8.798, 3.205), (7.602, 3.205)]
+    c = [(Z_VARANDA + 0.002, Y_CAMADA + 0.001), (8.798, Y_CAMADA + 0.001), (8.798, 3.205), (Z_VARANDA + 0.002, 3.205)]
     _move(solido('camada-varanda', c, [], 'x', x1, xe, mat('camada'), 0.003), 0.15, 0.19, 0.0, 0.80)
     _move(solido('epoxi', ret(7.65, 8.79, 3.2055, 3.210), [], 'x', 9.17, xe, mat('epoxi_perto'), 0.001), 0.15, 0.27, 0.0, 0.85)
 
@@ -329,7 +331,35 @@ def cena_corte():
     _move(B.caixa('gres-junta', (xs[0] + 0.004, xe), (Y_GRES + 0.0005, PISO1 - 0.0012), (6.264, 7.313), 'interior', 'pormenor', 0), -0.10, 0.32, 0.0, 0.85)
     _move(B.caixa('rodape-empena', (9.583, 9.597), (PISO1, PISO1 + 0.10), (6.32, 7.301), mat('rodape'), 'pormenor', 0.003), -0.10, 0.32, 0.0, 0.85)
 
-    # parede de fachada, de fora para dentro: acabamento, betão, malha, isolamento, malha, betão, forra com lã de rocha, placa
+    if VARIANTE == 'B':
+        _fachada_b(xe)
+    else:
+        _fachada_a(xe)
+
+    # teto falso: placa, perfis e varões
+    m = B.Malha()
+    for z in (7.13, 6.63, 6.13, 5.63, 5.13):
+        xa = X0 + 0.06 if z > 5.0 else XC - 0.06
+        m.caixa(xa, xe, 2.7155, 2.7165, z - 0.030, z + 0.030)
+        for a in (-0.030, 0.029):
+            m.caixa(xa, xe, 2.7155, 2.7425, z + a, z + a + 0.001)
+    _move(B._obj('perfis-teto', m.fazer('perfis'), (0, 0, 0), [mat('galvanizado')], 'pormenor'), -0.28, -0.13, 0.0, 0.95)
+    seg = [((xa, 2.72, z), (xa, 2.908, z)) for z, xa in ((7.13, 9.25), (6.63, 9.25), (6.13, 9.38), (5.63, 9.38))]
+    _move(tubos('varoes', seg, 0.002, mat('aco'), 6), -0.28, -0.13, 0.0, 0.95)
+    for i, (z0, z1, xa) in enumerate(((6.12, 7.313, X0 + 0.02), (4.92, 6.118, X0 + 0.02), (3.7, 4.918, XC - 0.10))):
+        _move(B.caixa('teto-%d' % i, (xa, xe), (2.700, 2.715), (z0, z1), mat('gesso'), 'pormenor', 0.0015), -0.28, -0.13, 0.0, 0.95)
+        _move(B.caixa('teto-tinta-%d' % i, (xa, xe), (2.6992, 2.700), (z0, z1), mat('branco'), 'pormenor', 0), -0.28, -0.13, 0.0, 0.95)
+
+    # varanda: pintura por baixo, poste e rede
+    _move(B.caixa('teto-varanda', (9.20, 9.44), (Y_LAJE - 0.003, Y_LAJE - 0.0003), (7.65, 8.74), mat('branco'), 'pormenor', 0), 0.15, 0.07, 0.0, 0.75)
+    _move(B.caixa('poste', (9.5675, 9.6325), (0.6, 7.0), (8.8, 8.865), 'alu', 'pormenor', 0.003), 0.21, 0.0, 0.0, 0.9)
+    for q, y in enumerate((2.91, -0.33)):
+        me = B._rede(1.0, 1.5, 0.03, [0.5]).fazer('rede', 2)
+        _move(B._obj('rede-%d' % q, me, P(9.10, y + 0.75, 8.88), ['rede', 'alu'], 'pormenor'), 0.21, 0.0, 0.0, 0.9)
+
+
+def _fachada_a(xe):
+    """Fachada da apresentação A, de fora para dentro: acabamento, betão, malha, isolamento, malha, betão, forra com lã de rocha, placa."""
     n = 40
     amp, passo = 0.008, 0.075
     onda = []
@@ -373,26 +403,31 @@ def cena_corte():
         _move(B.caixa('pintura-placa-%d' % q, (X0 + 0.0, xe), (3.246, 7.0) if q == 0 else (y0, 2.70), (7.3142, 7.3150), mat('branco'), 'pormenor', 0), -0.26, dy, 0.0, 1.0)
     _move(B.caixa('rodape-fachada', (X0 + 0.12, 9.583), (PISO1 + 0.002, PISO1 + 0.10), (7.300, 7.314), mat('rodape'), 'pormenor', 0.003), -0.26, 0.38, 0.0, 1.0)
 
-    # teto falso: placa, perfis e varões
-    m = B.Malha()
-    for z in (7.13, 6.63, 6.13, 5.63, 5.13):
-        xa = X0 + 0.06 if z > 5.0 else XC - 0.06
-        m.caixa(xa, xe, 2.7155, 2.7165, z - 0.030, z + 0.030)
-        for a in (-0.030, 0.029):
-            m.caixa(xa, xe, 2.7155, 2.7425, z + a, z + a + 0.001)
-    _move(B._obj('perfis-teto', m.fazer('perfis'), (0, 0, 0), [mat('galvanizado')], 'pormenor'), -0.28, -0.13, 0.0, 0.95)
-    seg = [((xa, 2.72, z), (xa, 2.908, z)) for z, xa in ((7.13, 9.25), (6.63, 9.25), (6.13, 9.38), (5.63, 9.38))]
-    _move(tubos('varoes', seg, 0.002, mat('aco'), 6), -0.28, -0.13, 0.0, 0.95)
-    for i, (z0, z1, xa) in enumerate(((6.12, 7.313, X0 + 0.02), (4.92, 6.118, X0 + 0.02), (3.7, 4.918, XC - 0.10))):
-        _move(B.caixa('teto-%d' % i, (xa, xe), (2.700, 2.715), (z0, z1), mat('gesso'), 'pormenor', 0.0015), -0.28, -0.13, 0.0, 0.95)
-        _move(B.caixa('teto-tinta-%d' % i, (xa, xe), (2.6992, 2.700), (z0, z1), mat('branco'), 'pormenor', 0), -0.28, -0.13, 0.0, 0.95)
 
-    # varanda: pintura por baixo, poste e rede
-    _move(B.caixa('teto-varanda', (9.20, 9.44), (Y_LAJE - 0.003, Y_LAJE - 0.0003), (7.65, 8.74), mat('branco'), 'pormenor', 0), 0.15, 0.07, 0.0, 0.75)
-    _move(B.caixa('poste', (9.5675, 9.6325), (0.6, 7.0), (8.8, 8.865), 'alu', 'pormenor', 0.003), 0.21, 0.0, 0.0, 0.9)
-    for q, y in enumerate((2.91, -0.33)):
-        me = B._rede(1.0, 1.5, 0.03, [0.5]).fazer('rede', 2)
-        _move(B._obj('rede-%d' % q, me, P(9.10, y + 0.75, 8.88), ['rede', 'alu'], 'pormenor'), 0.21, 0.0, 0.0, 0.9)
+def _fachada_b(xe):
+    """Fachada da Obra Pombal B: painel de betão pré-fabricado de 20 cm (face exterior no mesmo sítio), junta horizontal ao nível do
+    pavimento da varanda, forra pelo interior com montantes de chapa de 48 mm, lã mineral de 11,5 cm até ao painel e placa de gesso de 1,5 cm."""
+    ZP0, ZP1 = Z_FACHADA_INT, Z_FACHADA_INT + 0.20
+    for q, (y0, y1, dy) in enumerate(((3.222, 7.0, 0.38), (0.6, 3.208, -0.12))):
+        _move(solido('painel-%d' % q, ret(X0, xe, y0, y1), [], 'z', ZP0, ZP1, mat('laje'), 0.002), 0.12, dy, 0.0, 0.95)
+    _move(B.caixa('junta-painel', (X0 + 0.012, xe), (3.208, 3.222), (ZP0 + 0.001, ZP1 - 0.001), 'junta', 'pormenor', 0), 0.12, 0.0, 0.0, 0.95)
+    H = ((3.232, 7.0, 0.38), (0.6, 2.905, -0.12))
+    for q, (y0, y1, dy) in enumerate(H):
+        m = B.Malha()
+        yb = y0 + 0.012 if q == 0 else y1 - 0.0
+        s = 1 if q == 0 else -1
+        m.caixa(X0 + 0.01, xe, *sorted((yb, yb + s * 0.0012)), 7.3305, 7.3775)
+        for z in (7.3305, 7.3763):
+            m.caixa(X0 + 0.01, xe, *sorted((yb, yb + s * 0.046)), z, z + 0.0012)
+        for xm in (X0 + 0.06, X0 + 0.66):
+            m.caixa(xm, xm + 0.0012, y0 + 0.014, y1 - 0.004, 7.3315, 7.3765)
+            for z in (7.3315, 7.3755):
+                m.caixa(xm, xm + 0.048, y0 + 0.014, y1 - 0.004, z, z + 0.001)
+        _move(B._obj('forro-%d' % q, m.fazer('forro'), (0, 0, 0), [mat('galvanizado')], 'pormenor'), -0.17, dy, 0.0, 0.95)
+        _move(B.caixa('la-%d' % q, (X0 + 0.002, xe), (y0 + 0.014, y1 - 0.004), (7.3322, ZP0 - 0.0015), mat('la'), 'pormenor', 0.0012), -0.17, dy, 0.0, 0.95)
+        _move(B.caixa('placa-%d' % q, (X0, xe), (3.246, 7.0) if q == 0 else (y0, y1), (7.315, 7.330), mat('gesso'), 'pormenor', 0.0015), -0.26, dy, 0.0, 1.0)
+        _move(B.caixa('pintura-placa-%d' % q, (X0 + 0.0, xe), (3.246, 7.0) if q == 0 else (y0, 2.70), (7.3142, 7.3150), mat('branco'), 'pormenor', 0), -0.26, dy, 0.0, 1.0)
+    _move(B.caixa('rodape-fachada', (X0 + 0.12, 9.583), (PISO1 + 0.002, PISO1 + 0.10), (7.300, 7.314), mat('rodape'), 'pormenor', 0.003), -0.26, 0.38, 0.0, 1.0)
 
 
 def estado_corte(t):
