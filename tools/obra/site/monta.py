@@ -37,7 +37,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
    nos ecrãs em que todas as secções cabem num ecrã (900 px de largura e 640 px de altura ou mais); nos outros, por proximidade,
    para nenhum conteúdo ficar escondido. Setas, PageUp/PageDown, Espaço, Home e End andam de página em página (JS) */
 @media (min-width:900px) and (min-height:640px){html{scroll-snap-type:y mandatory}}
-@media (max-width:899px),(max-height:639px){html{scroll-snap-type:none}}
+/* Telemóvel e tablet: o dedo passa de página em página (pedido do cliente de 30 dez 2026). Só os ecrãs largos e baixos ficam sem encaixe,
+   porque aí as páginas podem ser mais altas do que o ecrã */
+@media (max-width:899px){html{scroll-snap-type:y mandatory}}
+@media (min-width:900px) and (max-height:639px){html{scroll-snap-type:none}}
 .pagina{scroll-snap-align:start;scroll-snap-stop:always}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Toque: sem zoom por toque duplo (dois toques seguidos na seta ampliavam a página no iPhone); o zoom com dois dedos continua */
