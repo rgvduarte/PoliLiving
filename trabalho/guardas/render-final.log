@@ -27,3 +27,6 @@
 2026-12-30 13:46:23 -> 2026-12-30 13:46:24  v2  webp  materiais-interior  ok  1 s
 2026-12-30 13:46:24 -> 2026-12-30 13:46:25  v2  webp  materiais-interior-m  ok  1 s
 2026-12-30 13:54:02  ARRANQUE  v2  8 capítulos: cobertura corte materiais-exterior sala cozinha quarto banho materiais-interior  -> /tmp/claude-0/s/453987530263/scratchpad/obra/media-final-v2
+2026-12-30 13:54:02 -> 2026-12-30 15:52:43  v2  clip  cobertura  ok  7121 s
+2026-12-30 15:55:10  ARRANQUE  v2  8 capítulos: cobertura corte materiais-exterior sala cozinha quarto banho materiais-interior  -> /tmp/claude-0/s/453987530263/scratchpad/obra/media-final-v2
+2026-12-30 15:55:10 -> 2026-12-30 15:56:38  v2  montagem  cobertura  ok  88 s
