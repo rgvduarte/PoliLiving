@@ -41,7 +41,7 @@ Isto não é decoração. O produto PoliLiving é um edifício que se mede, e a 
 
 ## Tipografia
 
-- Aileron em toda a parte. Títulos grandes (`display`, `title`, `figure`) em peso 300: é o que distingue a PoliLiving da Poliune, que usa 700. O bold fica para `h2` e `label`.
+- Aileron em toda a parte, nos pesos 300, 400, 600 e 700. Nas folhas e nos documentos de conceito os títulos grandes (`display`, `title`, `figure`) vão em peso 300: é o que distingue a PoliLiving da Poliune, que usa 700. No site poli.living e nas apresentações em ecrã os títulos vão em 600 e o texto em 400; o 700 fica para o "Poli" do logótipo e para `h2` e `label`.
 - IBM Plex Mono (`mono`) só para dados: `data` em leituras e quantidades, `ref` no cartucho, cotas e números de folha. Nunca em títulos nem em etiquetas por cima de títulos.
 - Etiquetas em minúsculas de frase. Não usar maiúsculas espaçadas nem eyebrows.
 - Escala do diapositivo 1920 x 1080: `display` 120, `title` 64, `figure` 112, `h2` 32, `lead` 26, `body` 20, `label` 15, `caption` 13. Em A4: `body-doc` 10pt.
@@ -65,10 +65,24 @@ Isto não é decoração. O produto PoliLiving é um edifício que se mede, e a 
 
 ## Logótipo
 
-Ainda não existe logótipo PoliLiving. Até existir, usar o `Wordmark` tipográfico: "Poli" em Aileron 700 e "Living" em Aileron 300, ambos em `ink`, precedidos do bloco laranja de 12px. Não desenhar símbolos novos sem aprovação.
+A marca PoliLiving foi escolhida pelo cliente a 30 de dezembro de 2026: um quadrado cheio em `orange` e, deslocado para cima e para a direita, um quadrado em contorno na cor do texto. O cheio é o edifício, sólido e pré-fabricado; o contorno é a leitura que a plataforma faz dele, transparente. Numa caixa de 100, o cheio ocupa (0, 22) com lado 78 e o contorno (22, 0) com lado 78 e traço 8.
+
+- O logótipo é a marca seguida da palavra `PoliLiving`, junta, "Poli" em Aileron 700 e "Living" em Aileron 400, a mesma altura das maiúsculas. Ficheiros em `assets/Logos/poliliving/` (`logotipo-cor.svg` para fundos claros, `logotipo-cor-escuro.svg` para fundos escuros, `logotipo-preto.svg` e `logotipo-branco.svg` para impressão numa só cor) e o componente `Wordmark`.
+- A marca sozinha (`marca-cor.svg`) serve de favicon, ícone de aplicação e selo em espaços pequenos. O laranja está sempre presente: as versões a preto e a branco são só para impressão numa cor.
+- Nunca o quadrado laranja sozinho (a assinatura antiga), nunca "Poli Living" separado, nunca rodar, inclinar, dar sombra ou gradiente, nunca outra cor além de `orange` com `ink` ou `surface`.
+- Espaço livre à volta: metade do lado da marca. Tamanho mínimo: marca 14 px ou 4 mm; logótipo 90 px ou 24 mm.
+- Nas páginas a marca entra pelo CSS, como fundo do `::before` do elemento `.marca` (ver `tools/marca/aplica-marca.py` no repositório); o HTML continua a ser `<b>Poli</b><span>Living</span>`.
+- Marca de água: todas as imagens e vídeos publicados (site, apresentações, PDF) levam o logótipo completo no canto inferior direito, a 62 % de opacidade, com 2 % do lado menor de altura e 2,5 % de margem; laranja e branco sobre fundos escuros, laranja e tinta sobre fundos claros. Aplica-se na exportação (`tools/marca/marca-agua.py`); os ficheiros mestres ficam sem marca.
+- Endosso "Uma marca Poliune" sempre separado do logótipo PoliLiving, no cartucho ou na contracapa.
+
+## Marca de água e proteção do material
+
+- Renders, plantas, filmes e folhas saem sempre com o logótipo em marca de água (regra acima). Sem marca só os ficheiros mestres, que não se publicam.
+- PDF com secções inteiras por página, sem cortar tabelas; valores sem IVA com a nota em `caption`.
+- Nenhuma ferramenta, assistente ou repositório nomeado nas peças publicadas. Créditos permitidos: "Dados meteorológicos: Open-Meteo" e a secção "Parceiros.".
 
 ## Formatos
 
-- Apresentação: 16:9, tema `Papel`, exportada para PDF.
+- Apresentação: 16:9, tema `Papel`, exportada para PDF. Em ecrã, as apresentações da obra e o site poli.living são páginas inteiras por passo, com o filme do capítulo antes da imagem fixa, setas no ecrã e navegação por teclado.
 - Documento de conceito: A4 paisagem com a mesma folha e cartucho.
 - Ecrã de entrada: 16:9 vertical ou horizontal, tema `Ecrã`, só `figure`, `data` e um desenho do edifício.
