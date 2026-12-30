@@ -28,7 +28,7 @@ body{background:var(--surface);color:var(--steel);font-family:"Aileron";font-siz
 .capa dt{color:var(--muted);font-size:2.7mm}.capa dd{color:var(--ink);font-size:3.2mm;margin-top:.6mm}
 .capa .aviso{margin-top:5mm;color:var(--muted);font-size:2.8mm;line-height:1.4}
 /* corpo */
-h2.cap{margin-top:0;padding-top:2mm;color:var(--ink);font-size:7.2mm;font-weight:600;line-height:1.1;letter-spacing:-.02em;break-after:avoid}
+h2.cap{margin-top:0;padding-top:2mm;break-inside:avoid;color:var(--ink);font-size:7.2mm;font-weight:600;line-height:1.1;letter-spacing:-.02em;break-after:avoid}
 h2.cap small{display:block;margin-bottom:2mm;color:var(--orange);font-size:3mm;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .pag{break-before:page}
 section{break-inside:avoid;margin-top:6mm}

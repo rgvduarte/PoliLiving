@@ -1,0 +1,16 @@
+# Documentos técnicos de um edifício PoliLiving (30 dez 2026)
+
+Gerados a partir de `tools/obra/docs/` (fontes em git). Um só edifício, 16 habitações, classe A+. Sem preços nos documentos: o mapa de quantidades tem as colunas de preço em branco para o concorrente.
+
+| Ficheiro | Conteúdo | Gerar com |
+| --- | --- | --- |
+| `PoliLiving-caderno-de-encargos.pdf` | Cláusulas técnicas gerais e 17 capítulos (materiais, execução, receção), notas legais sobre o procedimento | `node tools/obra/docs/gerar-caderno.js` |
+| `PoliLiving-mapa-de-quantidades.pdf` e `.xlsx` | 17 capítulos, 101 artigos medidos sobre a geometria mestre; Excel com fórmulas de total | `node tools/obra/docs/gerar-mapa.js` e `python3 tools/obra/docs/gerar-mapa-xlsx.py` |
+| `PoliLiving-especialidades.pdf` | Memórias de arquitetura, ventilação, ITED, eletricidade, climatização e fotovoltaico (projeto base) | `node tools/obra/docs/gerar-especialidades.js` |
+| `PoliLiving-pre-certificado-energetico.pdf` | Simulação REH por fração, classe A+ com 21 kWp; não é um certificado do SCE | `node tools/obra/docs/gerar-certificado.js` |
+
+Decisões do cliente incorporadas: tudo elétrico, termoacumulador, split na sala e pré-instalação nos quartos, só fotovoltaico, vidro duplo sem controlo solar, XPS na cobertura, lã de rocha, estores exteriores manuais, tela asfáltica de xisto branco (sem gravilha), guardas em barras verticais, rodapé PVC branco, fachada Baupanel no mapa com a variante B (betão pré-fabricado de 20 cm) em alternativa.
+
+Hipóteses da simulação energética a confirmar no projeto de execução: altitude 80 m (zona I1 V2), frente a sul, 0,6 renovações por hora, Uw 1,6 a 1,8 W/m²°C, produção fotovoltaica de 1 400 kWh/kWp.ano.
+
+Precisa de `NODE_PATH=/home/user/PoliLiving/node_modules:/opt/node-tools/node_modules` (Playwright) e de `openpyxl` para o Excel.
