@@ -38,9 +38,11 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
    nos ecrãs em que todas as secções cabem num ecrã (900 px de largura e 640 px de altura ou mais); nos outros, por proximidade,
    para nenhum conteúdo ficar escondido. Setas, PageUp/PageDown, Espaço, Home e End andam de página em página (JS) */
 @media (min-width:900px) and (min-height:640px){html{scroll-snap-type:y mandatory}}
-@media (max-width:899px),(max-height:639px){html{scroll-snap-type:y proximity}}
+@media (max-width:899px),(max-height:639px){html{scroll-snap-type:none}}
 .pagina{scroll-snap-align:start;scroll-snap-stop:always}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Toque: sem zoom por toque duplo (dois toques seguidos na seta ampliavam a página no iPhone); o zoom com dois dedos continua */
+body,body *{touch-action:manipulation}
 body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-sans);font-weight:400;font-size:var(--fs-p);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 p{margin:0}
@@ -58,12 +60,12 @@ button{font:inherit;color:inherit}
 .botao{background:var(--ink);color:var(--surface);border:1px solid var(--ink)}
 .pilula{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .claro .botao{background:var(--surface);color:var(--ink);border-color:var(--surface)}
-.claro .pilula{color:var(--surface);border-color:rgba(255,255,255,.7)}
+.claro .pilula{color:var(--surface);border-color:transparent;background:var(--vidro-escuro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque)}
 @media (hover:hover) and (pointer:fine){
   .botao:hover{background:#3a3836;border-color:#3a3836}
   .claro .botao:hover{background:var(--concrete-100);border-color:var(--concrete-100)}
   .pilula:hover{background:var(--concrete-100)}
-  .claro .pilula:hover{background:rgba(255,255,255,.14);border-color:var(--surface)}
+  .claro .pilula:hover{background:rgba(20,20,20,.6)}
 }
 
 /* Barra do topo: vidro fixo, logótipo, ligações e o botão */
@@ -185,7 +187,7 @@ button{font:inherit;color:inherit}
 /* Fecho e rodapé */
 .fim{display:flex;flex-direction:column;min-height:100svh}
 /* Fecho: o mesmo ciclo com vida da capa, por trás do título e dos botões (pedido do cliente de 30 dez 2026) */
-.fecho{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:70svh;padding:calc(var(--topo) + var(--space-16)) var(--margem) var(--space-16);text-align:center;color:var(--surface);background:#0f1a2a}
+.fecho{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:60svh;padding:calc(var(--topo) + var(--space-16)) var(--margem) var(--space-16);text-align:center;color:var(--surface);background:#0f1a2a}
 .fecho .fundo{position:absolute;inset:0;overflow:hidden}
 .fecho video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .fecho h2,.fecho .botoes{position:relative;z-index:1}
@@ -390,16 +392,17 @@ HTML = f'''<!doctype html>
   var paginas = [].slice.call(document.querySelectorAll('.pagina'));
   var modo = calmo.matches ? 'auto' : 'smooth';
   function fundoY(){{ return Math.max(0, document.documentElement.scrollHeight - innerHeight); }}
-  function temFundo(){{ return fundoY() - paginas[paginas.length - 1].offsetTop > 40; }}
+  function sobra(){{ return fundoY() - paginas[paginas.length - 1].offsetTop; }}
+  function temFundo(){{ return sobra() > innerHeight * .6; }}
   function total(){{ return paginas.length + (temFundo() ? 1 : 0); }}
   function atual(){{
-    if(temFundo() && scrollY >= fundoY() - 2) return paginas.length;
+    if(scrollY >= fundoY() - 2) return total() - 1;
     var y = scrollY + innerHeight * .35, k = 0; paginas.forEach(function(p, i){{ if(p.offsetTop <= y) k = i; }}); return k;
   }}
   function irPara(k){{
     k = Math.max(0, Math.min(total() - 1, k));
-    if(k === paginas.length) scrollTo({{top: fundoY(), behavior: modo}});
-    else paginas[k].scrollIntoView({{behavior: modo, block: 'start'}});
+    var alvo = k === paginas.length || (k === paginas.length - 1 && sobra() > 0) ? fundoY() : paginas[k].offsetTop;
+    scrollTo({{top: alvo, behavior: modo}});
   }}
   document.addEventListener('keydown', function(e){{
     if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
