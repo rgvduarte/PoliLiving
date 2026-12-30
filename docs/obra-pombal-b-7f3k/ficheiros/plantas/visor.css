@@ -1,0 +1,101 @@
+/* Visor das plantas. As cores, o corpo de letra (--fs-p), as margens (--mar) e os botões (.pilula) são os da página: aqui só está o que é do
+   desenho. Tudo cresce com o corpo de letra; --vp-t é a espessura do traço, calculada por visor.js */
+.vp-visor{
+  --vp-leve:#8e8a84;--vp-t:1;
+  display:flex;width:100%;height:100%;overflow:hidden;background:var(--surface);color:var(--steel);font-size:var(--fs-p);line-height:1.35
+}
+.vp-visor [hidden]{display:none!important}
+.vp-visor sup{font-size:.62em;line-height:0;vertical-align:.5em}
+
+/* O desenho. O dedo na vertical é da página, mesmo com uma casa escolhida; só ao ampliar mais é que passa a mover o desenho */
+.vp-palco{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vp-palco[data-solto]{touch-action:none}
+.vp-visor[data-ampliado] .vp-palco{cursor:grab}
+.vp-palco[data-arrasta],.vp-palco[data-arrasta] *{cursor:grabbing!important}
+.vp-svg{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.vp-svg path{fill:none;stroke:none;vector-effect:non-scaling-stroke}
+.vp-chao{fill:var(--surface)!important}
+.vp-varanda,.vp-comum{fill:var(--concrete-100)!important}
+.vp-exterior{fill:var(--concrete-300)!important;stroke:var(--steel)!important;stroke-width:calc(.7px * var(--vp-t))}
+.vp-estrutura{fill:var(--ink)!important}
+.vp-leve{fill:var(--vp-leve)!important;stroke:var(--ink)!important;stroke-width:calc(.9px * var(--vp-t))}
+.vp-junta{stroke:var(--surface)!important;stroke-width:calc(1px * var(--vp-t))}
+.vp-caixilho,.vp-porta{fill:var(--surface)!important;stroke:var(--ink)!important;stroke-width:calc(.9px * var(--vp-t))}
+.vp-arco,.vp-fino{stroke:var(--steel)!important;stroke-width:calc(.7px * var(--vp-t))}
+.vp-tracejado{stroke:var(--steel)!important;stroke-width:calc(.7px * var(--vp-t));stroke-dasharray:calc(4px * var(--vp-t)) calc(3px * var(--vp-t))}
+.vp-peca{fill:var(--surface)!important;stroke:var(--steel)!important;stroke-width:calc(.7px * var(--vp-t))}
+.vp-vazio,.vp-rotacao{stroke:var(--vp-leve)!important;stroke-width:calc(.7px * var(--vp-t));stroke-dasharray:calc(4px * var(--vp-t)) calc(3px * var(--vp-t))}
+.vp-movel{fill:var(--surface)!important;stroke:var(--vp-leve)!important;stroke-width:calc(.8px * var(--vp-t))}
+.vp-rede{fill:var(--vp-leve)!important}
+.vp-poste,.vp-acesso{fill:var(--ink)!important}
+.vp-entrada{fill:var(--orange)!important}
+/* No piso inteiro o mobiliário não aparece: a planta lê-se de uma vez. Entra quando se escolhe uma casa */
+.vp-mobilia{visibility:hidden}
+.vp-svg [data-tipo] .vp-mobilia,.vp-mobilia.vp-ve{visibility:visible}
+.vp-veu{fill:var(--surface)!important;fill-opacity:0;transition:fill-opacity 500ms ease-in-out}
+.vp-veu.vp-ve{fill-opacity:.72}
+.vp-realce{stroke:var(--orange)!important;stroke-width:calc(2.5px * var(--vp-t))!important}
+.vp-cota{stroke:var(--steel)!important;stroke-width:calc(.8px * var(--vp-t))}
+.vp-letras > g{animation:vp-surge 350ms ease-out}
+@keyframes vp-surge{from{opacity:0}}
+@keyframes vp-some{to{opacity:0}}
+.vp-entra{animation:vp-surge 400ms ease-in-out}
+.vp-sai{animation:vp-some 400ms ease-in-out forwards}
+.vp-letras text{fill:var(--ink);text-anchor:middle;font-family:inherit}
+.vp-letras .vp-l2{fill:var(--steel)}
+.vp-letras .vp-halo{fill:none;stroke:var(--surface);stroke-linejoin:round}
+.vp-letras .vp-halo.vp-cinza{stroke:var(--concrete-100)}
+.vp-mais circle{fill:var(--concrete-100)}
+.vp-mais path{stroke:var(--ink)!important;stroke-width:1.8;vector-effect:none}
+
+/* As casas, e nas folhas T1 e T2 as divisões, são botões por cima do desenho */
+.vp-alvo{position:absolute;left:0;top:0;cursor:zoom-in}
+.vp-alvo:focus-visible{outline:none}
+.vp-alvo[aria-current]{pointer-events:none}
+
+/* Régua e botões nos cantos de baixo, à altura da navegação da página */
+.vp-pe{position:absolute;left:max(12px,.35 * var(--mar));bottom:calc(.8 * var(--mar));display:flex;flex-direction:column;gap:.4em;font-size:.84em;line-height:1.2;pointer-events:none}
+.vp-visor[data-ampliado] .vp-pe{margin:-.5em;padding:.5em;background:var(--surface)}
+.vp-visor:is([data-pilha],[data-justo]) .vp-pe span{width:min-content}
+.vp-visor[data-justo] .vp-regua span{white-space:nowrap}
+/* Sem "Ver tudo" à vista, a nota cabe numa linha entre a régua e os botões; com os botões em pilha fica por baixo da régua, longe da palavra "Entrada" */
+.vp-visor[data-justo]:not([data-ampliado],[data-pilha]) .vp-pe span{width:max-content}
+.vp-visor[data-pilha] .vp-pe{flex-direction:column-reverse}
+.vp-regua{color:var(--ink)}
+.vp-regua i{position:relative;display:block;height:.42em;margin-top:.25em;border:1px solid var(--ink);background:var(--ink)}
+.vp-regua i::after{content:"";position:absolute;inset:0 0 0 50%;background:var(--surface)}
+.vp-zoom{position:absolute;right:calc(var(--mar) + env(safe-area-inset-right));bottom:calc(.8 * var(--mar));display:flex;align-items:flex-end;gap:var(--space-2)}
+.vp-passos{display:flex;gap:var(--space-2)}
+.vp-visor[data-pilha] .vp-passos{flex-direction:column-reverse}
+.vp-passos .vp-bot{justify-content:center;width:max(44px,2.5em);padding:0}
+.vp-passos .vp-bot svg{margin:0}
+.vp-bot[aria-disabled="true"]{color:var(--vp-leve);cursor:default}
+.vp-tudo{visibility:hidden}
+.vp-visor[data-ampliado] .vp-tudo{visibility:visible;background:var(--ink);color:var(--surface)}
+.alto .vp-pe{left:var(--mar)}
+.alto :is(.vp-pe,.vp-zoom){bottom:calc(.4 * var(--mar))}
+
+/* O cartucho, à direita e de cima a baixo, como na folha impressa */
+.vp-cart{position:relative;display:none;flex:none;flex-direction:column;width:15.6em;padding:calc(1.05 * var(--mar)) calc(.55 * var(--mar)) calc(.8 * var(--mar));overflow:hidden;border-left:1px solid var(--line);background:var(--concrete-100)}
+.vp-visor[data-cart] .vp-cart{display:flex}
+.vp-numero{display:flex;align-items:baseline;gap:.5em}
+.vp-numero b{color:var(--ink);font-size:2.8em;font-weight:600;line-height:.8;letter-spacing:-.03em}
+.vp-quadro{width:100%;margin-top:1.6em;border-collapse:collapse;color:var(--ink);font-size:.92em;line-height:1.2}
+.vp-quadro caption{padding-bottom:.45em;border-bottom:1px solid var(--ink);color:var(--steel);text-align:left;text-wrap:balance}
+.vp-quadro td{padding:.42em 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.vp-quadro td:first-child{text-wrap:balance}
+.vp-quadro td:last-child{padding-left:.8em;text-align:right;white-space:nowrap}
+.vp-quadro .vp-soma td{font-weight:700;border-bottom-color:var(--ink)}
+.vp-legenda{display:grid;grid-template-columns:2em 1fr;gap:.55em .8em;margin-top:1.6em;font-size:.86em;line-height:1.2}
+.vp-legenda i{display:block;height:.9em;margin-top:.12em;border:1px solid var(--ink)}
+.vp-campos{display:grid;grid-template-columns:auto 1fr;gap:.2em .7em;margin:auto 0 0;padding-top:1em;font-size:.86em;line-height:1.35}
+.vp-campos dd{margin:0;color:var(--ink)}
+.vp-cart[data-corta~="1"] .vp-legenda,.vp-cart[data-corta~="2"] .vp-numero span,.vp-cart[data-corta~="3"] .vp-campos{display:none}
+.vp-cart[data-corta~="2"] .vp-numero{position:absolute;top:calc(1.05 * var(--mar));right:calc(.55 * var(--mar))}
+.vp-cart[data-corta~="2"] .vp-numero b{font-size:1.6em}
+.vp-cart[data-corta~="2"] .vp-quadro{margin-top:0}
+
+/* Com o cartucho à vista, nenhuma letra abaixo do que se lê a cinco metros (ver corpo() em visor.js) */
+.vp-visor[data-cart] :is(.vp-pe,.vp-quadro,.vp-legenda,.vp-campos){font-size:.97em}
+
+@media (prefers-reduced-motion:reduce){.vp-veu{transition:none}.vp-letras > g{animation:none}}

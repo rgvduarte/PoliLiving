@@ -1,0 +1,58 @@
+/* Folha dos parceiros: seis grupos, cada um com o logótipo pousado numa linha e o papel por baixo dela. O que está em cima da mesma linha tem o
+   mesmo papel: os três da estrutura pré-fabricada partilham uma só. As cores, a letra e a margem (--mar) são as da página.
+   Três medidas calculadas por parceiros.js: --pc-k multiplica as larguras dos logótipos, --pc-f é o corpo de letra e --pc-v o espaço entre filas */
+.pc-folha{
+  --pc-k:1;--pc-f:16px;--pc-v:28px;--pc-mar:var(--mar,24px);--pc-ar:calc(28px * var(--pc-k));
+  display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;overflow:hidden;
+  padding:max(var(--pc-mar),env(safe-area-inset-top)) max(var(--pc-mar),env(safe-area-inset-right)) calc(.9 * var(--pc-mar)) var(--pc-mar);
+  background:var(--concrete-100);color:var(--steel);font-size:var(--pc-f);line-height:1.25
+}
+/* Cada fila da grelha são duas faixas, logótipos e papéis, comuns aos grupos lado a lado: as linhas e os papéis acertam mesmo quando um papel
+   parte em duas linhas e o outro não */
+.pc-lista{display:grid;flex:none;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--pc-ar);margin:0}
+.pc-grupo{display:grid;grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;grid-template-rows:subgrid;align-content:start;min-width:0}
+.pc-grupo:nth-child(n+3){padding-top:var(--pc-v)}
+.pc-grupo:nth-child(n+5){grid-column:1 / -1}
+
+/* A linha é o chão: os logótipos pousam todos nela, à mesma distância */
+.pc-marcas{position:relative;display:flex;align-items:flex-end;padding-bottom:max(7px,13px * var(--pc-k));color:var(--ink)}
+.pc-marcas::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:max(1px,.045em) solid;transform-origin:0 50%;pointer-events:none}
+/* Uma só cor, a do texto. Larguras e acertos de altura da landing (docs/index.html, .logo-* e .ent-*): mudam juntos */
+.pc-marca{position:relative;display:block;flex:none;color:inherit;text-decoration:none;transition:color 150ms linear;-webkit-user-drag:none}
+.pc-marca svg{display:block;width:calc(var(--l) * var(--pc-k));height:auto;overflow:visible}
+.pc-poliune{--l:120px}
+.pc-ecothings{--l:64px}
+.pc-arqinside{--l:101px}
+.pc-buildity{--l:114px;transform:translateY(4%)}
+.pc-ulo{--l:160px}
+.pc-vigobloco{--l:154px;transform:translateY(8%)}
+.pc-baupanel{--l:76px}
+.pc-pombal{--l:136px}
+/* O alvo do toque tem sempre 44 px, sem mexer no desenho */
+a.pc-marca::after{content:"";position:absolute;inset:min(0px,50% - 22px)}
+@media (hover:hover) and (pointer:fine){a.pc-marca:hover{color:var(--muted)}}
+/* Os três da estrutura: um em cada ponta da linha e o do meio no eixo da segunda coluna, por baixo dos outros. Onde isso os obrigava a ficar
+   pequenos (telemóvel ao alto), .pc-justa reparte o ar por igual entre os três */
+.pc-grupo:nth-child(5) .pc-marcas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--pc-ar);align-items:end}
+.pc-grupo:nth-child(5) .pc-marca{grid-row:1;justify-self:start}
+.pc-vigobloco,.pc-baupanel{grid-column:2}
+.pc-grupo:nth-child(5) .pc-baupanel{justify-self:end}
+.pc-justa .pc-grupo:nth-child(5) .pc-marcas{display:flex;justify-content:space-between;align-items:flex-end}
+
+/* A letra deixa um vazio antes da primeira haste: recua-se, para o papel começar onde começa a linha */
+.pc-papel{margin:0 0 0 calc(-1em * var(--lado,.094));padding-top:max(5px,8px * var(--pc-k));text-wrap:balance}
+.pc-grupo:nth-child(2) .pc-papel{--lado:.016}
+.pc-grupo:nth-child(6) .pc-papel{--lado:.046}
+
+/* A entrada: a linha corre, o logótipo e o papel assentam. O último grupo acaba aos 820 ms */
+.pc-entra .pc-marcas::after{animation:pc-corre 420ms var(--entra,ease-out) var(--quando) backwards}
+.pc-entra :is(.pc-marca svg,.pc-papel){animation:pc-assenta 420ms var(--entra,ease-out) var(--quando) backwards}
+.pc-grupo{--quando:0ms}
+.pc-grupo:nth-child(2){--quando:80ms}
+.pc-grupo:nth-child(3){--quando:160ms}
+.pc-grupo:nth-child(4){--quando:240ms}
+.pc-grupo:nth-child(5){--quando:320ms}
+.pc-grupo:nth-child(6){--quando:400ms}
+@keyframes pc-corre{from{transform:scaleX(0)}}
+@keyframes pc-assenta{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.pc-entra :is(.pc-marca svg,.pc-papel),.pc-entra .pc-marcas::after{animation:none}}
