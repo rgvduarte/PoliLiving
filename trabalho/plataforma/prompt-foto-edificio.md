@@ -29,3 +29,12 @@ Igual ao prompt 1, anexando a foto da frente como image 2: "Same building, same 
 ## Feito a 30 dez 2026
 
 Corrido pelo conector Higgsfield (Seedream 5.5, 4K, 2,5 créditos por imagem, 5 no total). A mistura a 50 % entre foto e traçado não mostrou desvio nas arestas, nas duas vistas. As fotos estão em `docs/media/edificio-frente.webp` e `docs/media/edificio-tras.webp`; os traçados 3D que lhes deram origem ficam em `trabalho/plataforma/edificio/`.
+
+## Fotografias do site público (30 dez 2026, noite)
+
+Sete imagens fixas do site (bairro, capa, cobertura, construção, lajes, plantas, sala) passaram pelo mesmo método:
+render Cycles sem marca de água como imagem 1, prompt de geometria trancada por cena, Seedream 5.5 a 4K, 2,5 créditos
+cada. Verificação por sobreposição a 50 %: as seis exteriores e a sala sem fantasmas. A planta virou maqueta de cartão
+(coerente, mas de outro registo em relação ao filme do capítulo) e ficou em espera em trabalho/site/foto/.
+Primeiro fotograma do filme da capa também fotografado (capa-inicio-foto.webp), com a foto da capa como imagem 2,
+para servir de fotograma inicial a um clipe guiado pelo filme 3D (Seedance 2.0: início, fim e vídeo de referência).
