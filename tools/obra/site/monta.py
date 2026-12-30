@@ -327,7 +327,7 @@ HTML = f'''<!doctype html>
     <div class="coluna">
       <h2 class="rotulo">Projeto</h2>
       <p>Habitação de renda acessível para Câmaras Municipais.</p>
-      <p>Conceito em desenvolvimento, dezembro de 2026.</p>
+      <p>2026</p>
     </div>
   </div>
 </footer>
