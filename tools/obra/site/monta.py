@@ -75,7 +75,7 @@ button{font:inherit;color:inherit}
 .topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:var(--space-6);height:var(--topo);padding:0 var(--margem);background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);border-bottom:1px solid var(--line)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.topo{background:rgba(255,255,255,.94)}}
 .marca{display:inline-flex;align-items:center;min-height:44px;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.4em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%220%22 y=%2222%22 width=%2278%22 height=%2278%22 fill=%22%23cd500e%22/%3E%3Cpath fill=%22%23141414%22 fill-rule=%22evenodd%22 d=%22M22 0h78v78H22zM30 8v62h62V8z%22/%3E%3C/svg%3E") no-repeat center/contain}
 .marca b{font-weight:700}
 .marca span{font-weight:400}
 .topo nav{display:none;margin-left:auto}
@@ -248,7 +248,7 @@ HTML = f'''<!doctype html>
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>

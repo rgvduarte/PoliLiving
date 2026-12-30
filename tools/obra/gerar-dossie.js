@@ -42,7 +42,7 @@ body{background:var(--surface);color:var(--steel);font-family:"Aileron";font-siz
 .folha{position:relative;width:297mm;height:210mm;overflow:hidden;break-after:page;break-inside:avoid;background:var(--surface);padding:14mm 14mm 16mm}
 .folha:last-child{break-after:auto}
 .marca{color:var(--ink);font-size:6mm;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.4em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%220%22 y=%2222%22 width=%2278%22 height=%2278%22 fill=%22%23cd500e%22/%3E%3Cpath fill=%22%23141414%22 fill-rule=%22evenodd%22 d=%22M22 0h78v78H22zM30 8v62h62V8z%22/%3E%3C/svg%3E") no-repeat center/contain}
 .marca b{font-weight:700}.marca span{font-weight:400}
 .pe{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:2.6mm;border-top:.2mm solid var(--line);padding-top:2mm}
 .pe .marca{font-size:3.6mm}
