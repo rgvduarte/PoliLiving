@@ -22,3 +22,8 @@
 2026-12-30 13:32:00 -> 2026-12-30 13:32:02  v2  webp  quarto  ok  2 s
 2026-12-30 13:32:02 -> 2026-12-30 13:42:46  v2  imagem  banho  ok  644 s
 2026-12-30 13:42:46 -> 2026-12-30 13:42:47  v2  webp  banho  ok  1 s
+2026-12-30 13:42:47 -> 2026-12-30 13:45:29  v2  imagem  materiais-interior  ok  162 s
+2026-12-30 13:45:29 -> 2026-12-30 13:46:23  v2  imagem  materiais-interior-m  ok  54 s
+2026-12-30 13:46:23 -> 2026-12-30 13:46:24  v2  webp  materiais-interior  ok  1 s
+2026-12-30 13:46:24 -> 2026-12-30 13:46:25  v2  webp  materiais-interior-m  ok  1 s
+2026-12-30 13:54:02  ARRANQUE  v2  8 capítulos: cobertura corte materiais-exterior sala cozinha quarto banho materiais-interior  -> /tmp/claude-0/s/453987530263/scratchpad/obra/media-final-v2
