@@ -364,6 +364,12 @@ h2 .linha{display:block;text-wrap:balance}
 .largo .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
 .largo .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
 .largo .frente .nota{left:calc(var(--mar) + env(safe-area-inset-left));right:auto;bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
+/* janela quase quadrada (W/H entre 1,1 e 1,2): os capítulos ficam ao alto, a capa fica como no computador */
+.capa-lado .frente{--fc:clamp(30px,5.2 * var(--u),200px);--fd:clamp(16px,1.7 * var(--u),60px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.capa-lado .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
+.capa-lado .frente .frase{margin-top:.6em}
+.capa-lado .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
+.capa-lado .frente .nota{left:calc(var(--mar) + env(safe-area-inset-left));right:auto;bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
 .cheia .nav{background:rgba(20,20,20,.55)}
 @media (hover:hover) and (pointer:fine){.frente .botao:hover{background:var(--concrete-100)}}
 
@@ -551,7 +557,7 @@ function fontes(c, dono){
      computador com o texto por baixo a janela é larga, e com o texto ao lado também: fica a imagem ao baixo, inteira (pedido do cliente de 27 dez 2026:
      nada cortado). A capa segue o modo */
   var k = caps.indexOf(dono || c), j = k >= 0 && G.W ? janela(k, 'texto') : null, estreita = G.alto && (!j || !(j.h > 0) || !janelaLarga(j));
-  var m = !!c.imgM && (c.cheia ? G.retrato : estreita || !!dono && G.baixa && !!c.recorteM), larga = (m && c.cheia ? Math.max(G.W, G.H * c.am) : G.W) * (window.devicePixelRatio || 1), im = c.imagemDe || c.id;
+  var m = !!c.imgM && (c.cheia ? !G.capaLado : estreita || !!dono && G.baixa && !!c.recorteM), larga = (m && c.cheia ? Math.max(G.W, G.H * c.am) : G.W) * (window.devicePixelRatio || 1), im = c.imagemDe || c.id;
   function url(nome, ext, v){ return v ? 'media/' + nome + ext + '?v=' + v : ''; }
   var g = m ? url(im, '-m-g.webp', c.imgMG) : url(im, '-g.webp', c.imgG), n = m ? url(im, '-m.webp', c.imgM) : url(im, '.webp', c.img);
   return {m: m, img: g && (m ? larga > 1300 : larga > 1930) ? g : n, perto: g, clip: m ? url(c.id, '-m.mp4', c.clipM) : url(c.id, '.mp4', c.clip),
@@ -734,6 +740,7 @@ function medir(){
   if(!W || !H) return;
   G.W = W; G.H = H; G.alto = alto; G.retrato = retrato; G.largo = largo; G.raso = raso; G.S = 0; G.baixa = !alto && H < 560;
   palco.classList.toggle('alto', alto); palco.classList.toggle('largo', largo); palco.classList.toggle('baixo', !alto); palco.classList.toggle('raso', raso); palco.classList.toggle('rente', G.baixa);
+  G.capaLado = !retrato || W / H >= 1.1; palco.classList.toggle('capa-lado', retrato && G.capaLado);      /* numa janela quase quadrada a capa é como no computador: texto ao lado do edifício (pedido do cliente de 30 dez 2026) */
   palco.classList.toggle('justo', retrato && H < 600);        /* pouca altura: nas plantas fica só a segunda frase, para o desenho crescer */
   var v = palco.style;
   document.documentElement.style.setProperty('--h', H + 'px');
@@ -812,15 +819,15 @@ function medir(){
 }
 /* O texto da capa não toca no edifício: ao lado dele, ou por cima dele ao alto. A letra encolhe até caber */
 function medirCapa(){
-  var q = enquadrar(novoPlano(capa, caps.indexOf(capa)), 'texto'), m = G.retrato && capa.zonaM, z = m || capa.zona, v = palco.style, e, ar = G.retrato ? 10 : .02 * G.W;
+  var q = enquadrar(novoPlano(capa, caps.indexOf(capa)), 'texto'), m = !G.capaLado && capa.zonaM, z = m || capa.zona, v = palco.style, e, ar = !G.capaLado ? 10 : .02 * G.W;
   var x = frente.querySelector('.frase'), n = $('nav');
-  var largo = G.retrato ? G.W - 2 * parseFloat(getComputedStyle(frente).paddingRight) : q.x + z[0] * q.w - ar - parseFloat(getComputedStyle(frente).paddingLeft);
-  var nt = frente.querySelector('.nota'), fundo = G.retrato ? q.y + z[1] * q.h - ar : Math.min(n.offsetTop, G.largo && nt && nt.offsetHeight ? nt.offsetTop : 1e9) - ar;
+  var largo = !G.capaLado ? G.W - 2 * parseFloat(getComputedStyle(frente).paddingRight) : q.x + z[0] * q.w - ar - parseFloat(getComputedStyle(frente).paddingLeft);
+  var nt = frente.querySelector('.nota'), fundo = !G.capaLado ? q.y + z[1] * q.h - ar : Math.min(n.offsetTop, (G.largo || palco.classList.contains('capa-lado')) && nt && nt.offsetHeight ? nt.offsetTop : 1e9) - ar;
   v.setProperty('--cx', Math.floor(largo) + 'px');
   v.setProperty('--nx', n.offsetLeft + n.offsetWidth + 14 + 'px'); v.setProperty('--ny', G.H - n.offsetTop - n.offsetHeight / 2 + 'px');
   for(e = 1; e > .5; e -= .04){
     v.setProperty('--ef', e.toFixed(2));
-    var t = $('frente-titulo'), b = G.retrato ? x : $('comecar');
+    var t = $('frente-titulo'), b = !G.capaLado ? x : $('comecar');
     if(t.scrollWidth <= t.clientWidth + 1 && b.offsetTop + b.offsetHeight <= fundo && t.offsetHeight <= 3.2 * parseFloat(getComputedStyle(t).fontSize)) break;      /* três linhas no máximo */
   }
 }
@@ -911,7 +918,7 @@ function enquadrar(s, modo, i, outra){
     cx = (z[0] + z[2]) / 2; cy = (z[1] + z[3]) / 2;
     if(dono.prazo || s.c.imagemDe) cy = Math.min(cy, z[1] - (dono.prazo ? 0 : .02) + .5 * j.h / (w / a));      /* numa janela baixa nunca se corta a cobertura */
     /* Na capa o edifício encosta à direita, para o texto ter o céu, e ao alto sobe o que os comandos ocupam em baixo */
-    if(s.c.cheia){ cx = z[2] + .035 - .5 * j.w / w; if(s.f.m) cy = z[3] + (G.nav + 62) / (w / a) - .5 * j.h / (w / a); }
+    if(s.c.cheia){ cx = z[2] + (G.retrato && G.capaLado ? .012 : .035) - .5 * j.w / w; if(s.f.m) cy = z[3] + (G.nav + 62) / (w / a) - .5 * j.h / (w / a); }
   }else{
     cx = s.foco[0]; cy = s.foco[1];
     /* Sem zona marcada: o foco ao centro e, se couberem, todos os pontos dentro */
