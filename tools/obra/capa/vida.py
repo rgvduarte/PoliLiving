@@ -86,6 +86,10 @@ ELENCO = {
     'sai2': dict(estilo='08_01', vel=1.65, corpo=('homem', 1.78, 'casaco', 'curto'), cores=(PELE['c'], (0.09, 0.09, 0.10), (0.05, 0.06, 0.08), (0.04, 0.035, 0.03), (0.04, 0.03, 0.02))),
     'chega2': dict(estilo='07_01', vel=1.38, corpo=('mulher', 1.70, 'casaco', 'comprido'), cores=(PELE['b'], (0.06, 0.07, 0.09), (0.36, 0.30, 0.22), (0.05, 0.04, 0.035), (0.025, 0.018, 0.012))),
     'espera': dict(estilo='16_16', vel=1.65, corpo=('mulher', 1.66, 'comprido', 'medio'), cores=(PELE['b'], (0.05, 0.05, 0.06), (0.16, 0.17, 0.19), (0.04, 0.035, 0.03), (0.03, 0.02, 0.014))),
+    'mae': dict(estilo='35_01', vel=1.15, corpo=('mulher', 1.67, 'casaco', 'comprido'), cores=(PELE['a'], (0.06, 0.06, 0.075), (0.30, 0.22, 0.16), (0.04, 0.03, 0.025), (0.05, 0.03, 0.018))),
+    'fala1': dict(estilo='16_15', vel=1.0, corpo=('homem', 1.77, 'casaco', 'curto'), cores=(PELE['b'], (0.08, 0.08, 0.09), (0.14, 0.15, 0.17), (0.04, 0.035, 0.03), (0.03, 0.02, 0.015))),
+    'fala2': dict(estilo='16_16', vel=1.0, corpo=('mulher', 1.65, 'comprido', 'medio'), cores=(PELE['c'], (0.06, 0.055, 0.06), (0.38, 0.26, 0.14), (0.05, 0.04, 0.03), (0.035, 0.022, 0.014))),
+    'varanda3': dict(estilo='02_01', vel=0.9, corpo=('homem', 1.74, 'camisola', 'curto'), cores=(PELE['a'], (0.07, 0.07, 0.08), (0.20, 0.24, 0.30), (0.05, 0.04, 0.03), (0.03, 0.02, 0.015))),
     'varanda2': dict(estilo='16_16', vel=0.9, corpo=('mulher', 1.64, 'camisola', 'medio'), cores=(PELE['a'], (0.07, 0.06, 0.06), (0.30, 0.12, 0.10), (0.05, 0.04, 0.03), (0.04, 0.025, 0.015))),
 }
 VEL = {n: e['vel'] for n, e in ELENCO.items()}
@@ -104,8 +108,12 @@ T_VARANDA = (16.0, 31.5)
 SACADA2 = (4.165, 1)                                     # sala do piso 1, à direita
 T_VARANDA2 = (1.5, 12.5)
 VARANDAS = [('varanda', SACADA, T_VARANDA, -1), ('varanda2', SACADA2, T_VARANDA2, 1)]
+SACADA3 = (4.165, 3)                                     # sala do piso 3, à direita: alguém à varanda o ciclo inteiro, com a porta fechada atrás
+ATRAS = 0.95                                             # a mãe segue o pai e a filha a esta distância, pelo mesmo percurso
+CONVERSA = [('fala1', -6.95, 11.15, 84, 0.0), ('fala2', -6.15, 11.05, -96, 2.1)]   # duas pessoas à conversa no passeio, o ciclo inteiro: quem, x, z, rumo, fase
 DENTRO = [('casa1', 0.7, 1, -5.6, -1.9, 5.7), ('casa2', 14.6, 3, 3.0, -1.0, 5.6), ('casa2', 24.0, 1, 2.6, -1.0, 5.6), ('casa1', 17.2, 0, -2.0, -5.6, 5.7),
-          ('sai2', 21.0, 2, 2.8, -1.0, 5.6), ('chega2', 8.0, 0, 3.0, -0.8, 5.6), ('varanda2', 19.5, 3, -5.6, -2.0, 5.7), ('pai', 26.0, 2, -2.0, -5.6, 5.7)]     # quem, quando, piso, de x, até x, z
+          ('sai2', 21.0, 2, 2.8, -1.0, 5.6), ('chega2', 8.0, 0, 3.0, -0.8, 5.6), ('varanda2', 19.5, 3, -5.6, -2.0, 5.7), ('pai', 26.0, 2, -2.0, -5.6, 5.7),
+          ('casa1', 11.0, 3, 3.0, -1.0, 5.6), ('casa2', 28.5, 1, -2.0, -5.6, 5.7)]     # quem, quando, piso, de x, até x, z
 
 
 def rel(t, t0):
@@ -174,6 +182,30 @@ def na_varanda(t, nome, sacada, janela, lado, C):
         'bracoL': [('x', -46 * k), ('z', 8 * k)], 'bracoR': [('x', -46 * k), ('z', -8 * k)], 'antebracoL': [('x', -34 * k), ('y', -28 * k)], 'antebracoR': [('x', -34 * k), ('y', 28 * k)]}))]
 
 
+def na_varanda_sempre(t, nome, sacada, lado, C):
+    """À varanda o ciclo inteiro, encostado à guarda, com a porta fechada atrás. Periódico em 30 s: o ciclo fecha sem emenda."""
+    x0, f = sacada
+    w = 2 * math.pi / CICLO
+    olha, peso = 20 * math.sin(3 * w * t), 0.5 + 0.5 * math.sin(2 * w * t + 1.0)
+    return [(nome, x0 + 0.22 * lado, f * PP - 0.03, 8.42, 23 * lado, dict(andar=None, extra={
+        'bacia': [('x', 7), ('z', 3 * peso - 1.5)], 'peito': [('x', 8)], 'cabeca': [('x', -6), ('y', olha)], 'coxaL': [('x', -7)], 'coxaR': [('x', -7)],
+        'bracoL': [('x', -46), ('z', 8)], 'bracoR': [('x', -46), ('z', -8)], 'antebracoL': [('x', -34), ('y', -28)], 'antebracoR': [('x', -34), ('y', 28)]}))]
+
+
+def conversa(t, C):
+    """Duas pessoas à conversa no passeio, o ciclo inteiro, de frente uma para a outra. Só gestos periódicos em 30 s."""
+    w = 2 * math.pi / CICLO
+    r = []
+    for n, x, z, g, fase in CONVERSA:
+        s1, s2, s3 = math.sin(3 * w * t + fase), math.sin(5 * w * t + 2 * fase), math.sin(2 * w * t + fase)
+        gesto = max(0.0, s2)                              # de vez em quando a mão sobe
+        r.append((n, x, altura_chao(x, z), z, g + 5 * s3, dict(andar=None, extra={
+            'cabeca': [('x', -3 + 4 * s1), ('y', 7 * s3)], 'peito': [('x', 1.5 * s1)],
+            'bracoR': [('x', -12 - 30 * gesto), ('z', -6)], 'antebracoR': [('x', -30 - 50 * gesto), ('y', 18 * gesto)],
+            'bracoL': [('x', -8), ('z', 4)], 'antebracoL': [('x', -28), ('y', -20)]})))
+    return r
+
+
 def quem(t, C):
     """Pessoas em cena no instante t: (nome, x, y do chão, z, rumo, argumentos da pose), e o ângulo de cada porta."""
     r = []
@@ -185,6 +217,10 @@ def quem(t, C):
         for n, lado, frente, extra in (('pai', -0.25, -0.30 * (1 - junto), {'bracoL': [('z', -3)]}), ('filha', 0.27, 0.32 * (1 - junto), {'bracoR': [('x', -10), ('z', -46)], 'antebracoR': [('z', -30)]})):
             px, pz = x + math.cos(a) * lado * junto + math.sin(a) * frente, z - math.sin(a) * lado * junto + math.cos(a) * frente
             r.append((n, px, altura_chao(px, pz), pz, g, dict(andar=C[n].fase(d), bracos=0.7, extra=extra)))
+    dm = d - ATRAS                                       # a mãe, um passo atrás, pelo mesmo percurso
+    if 0 <= dm <= SAI.total:
+        (x, z), g = SAI(dm)
+        r.append(('mae', x, altura_chao(x, z), z, g, dict(andar=C['mae'].fase(dm), bracos=0.75)))
     d = rel(t, T_CHEGA) * VEL['chega']
     if 0 <= d <= CHEGA.total:
         (x, z), g = CHEGA(d)
@@ -197,6 +233,8 @@ def quem(t, C):
     r += espera(t, C)
     for n, sacada, janela, lado in VARANDAS:
         r += na_varanda(t, n, sacada, janela, lado, C)
+    r += na_varanda_sempre(t, 'varanda3', SACADA3, 1, C)
+    r += conversa(t, C)
     for n, q, f, xa, xb, z in DENTRO:
         d = rel(t, q) * VEL[n]
         if 0 <= d <= abs(xb - xa):
