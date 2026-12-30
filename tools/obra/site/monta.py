@@ -21,8 +21,8 @@ CSS = r"""
   --ease:cubic-bezier(.2,.7,.2,1);
   /* Escala de site, não de apresentação: título da capa até 84 px, títulos de secção até 48 px, corpo 17 a 19 px */
   --fs-display:clamp(46px,7.4vw,136px);
-  --fs-h2:clamp(30px,3.3vw,48px);
-  --fs-lead:clamp(17px,1.35vw,21px);
+  --fs-h2:clamp(34px,4.6vw,74px);
+  --fs-lead:clamp(18px,1.75vw,28px);
   --fs-lead-capa:clamp(19px,1.7vw,27px);
   --fs-p:clamp(16px,1.2vw,19px);
   --fs-s:15px;
@@ -96,25 +96,44 @@ button{font:inherit;color:inherit}
 .bloco{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--topo) + var(--space-8)) var(--margem) var(--space-12);background:var(--concrete-100)}
 .bloco .media{position:absolute;inset:0;margin:0;overflow:hidden;background:inherit}
 .bloco .media video,.bloco .media img{width:100%;height:100%;object-fit:cover}
-.bloco .texto{position:relative;z-index:1;max-width:min(34%,40ch);opacity:0;transform:translateY(12px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.bloco .texto{position:relative;z-index:1;max-width:46%;opacity:0;transform:translateY(12px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
 .bloco.visto .texto,.bloco .texto:focus-within{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.bloco .texto{opacity:1;transform:none;transition:none}}
 .bloco h2{font-size:var(--fs-h2);line-height:1.05}
-.bloco .lead{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:1.45}
-.bloco .nota{margin-top:var(--space-4);font-size:var(--fs-s);opacity:.8}
+.bloco .lead{margin-top:var(--space-5,20px);font-size:var(--fs-lead);line-height:1.4;max-width:30ch}
+.bloco .nota{margin-top:var(--space-4);font-size:var(--fs-p);opacity:.8}
 .bloco .botoes{margin-top:var(--space-6)}
 .bloco.claro{color:var(--surface)}
 .bloco.tl{align-items:flex-start}
 .bloco.bl{align-items:flex-end}
 .bloco.mr{justify-content:flex-end}
+.bloco.tr{align-items:flex-start;justify-content:flex-end}
+.bloco.plataforma .media video,.bloco.plataforma .media img{object-position:left center}
+.bloco.plataforma{padding-top:calc(var(--topo) + var(--space-4))}
+.bloco.plataforma .texto{max-width:48%;--fs-h2:clamp(30px,3.9vw,56px)}
+.bloco.plataforma .lead{max-width:none;font-size:clamp(17px,1.5vw,22px)}
+.bloco.plataforma .nota{position:absolute;right:0;top:calc(100svh - var(--topo) - var(--space-8) - 2em);width:max-content}
+/* Meia página: texto à esquerda sobre o papel, filme a ocupar a metade direita de alto a baixo, até às bordas (sem moldura).
+   Para as imagens sem zona calma para o texto */
+.bloco.meia{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);padding:0;background:var(--concrete-100);color:var(--ink)}
+.bloco.meia .media{position:relative;grid-column:2;height:100%}
+.bloco.meia .texto{grid-column:1;grid-row:1;align-self:center;max-width:none;padding:calc(var(--topo) + var(--space-8)) var(--space-12) var(--space-12) var(--margem)}
+.bloco.meia .repetir{right:var(--space-6)}
+.bloco.cobertura .media video,.bloco.cobertura .media img{object-position:left center}
+.bloco.cobertura .texto{max-width:40%}
 .bloco.plantas{background:#d9d5d2}
 .bloco.plantas .media{left:28%}
 .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:right center}
 @media (max-width:899px){
   .bloco{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:var(--topo) 0 var(--space-12);background:var(--surface)}
   .bloco .media{position:relative;inset:auto;aspect-ratio:4 / 3;max-height:56svh;background:var(--concrete-100)}
-  .bloco.plantas .media{left:auto;background:#d9d5d2}
-  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:center}
+  .bloco.plantas .media{left:auto;background:#d9d5d2;aspect-ratio:4 / 5}
+  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover;object-position:center}
+  .bloco.plataforma .media{aspect-ratio:4 / 5}
+  .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
+  .bloco.meia{display:flex}
+  .bloco.meia .media{height:auto}
+  .bloco.meia .texto{padding:0}
   .bloco .texto{max-width:none;margin:var(--space-8) var(--margem) 0;color:var(--ink)}
   .bloco .lead{color:var(--steel)}
   .bloco .nota{opacity:1;color:var(--muted)}
@@ -129,8 +148,8 @@ button{font:inherit;color:inherit}
 .como h2{font-size:var(--fs-h2);line-height:1.05;text-align:center}
 .como ul{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);margin:var(--space-8) 0 0;padding:0;list-style:none}
 .como li{padding:var(--space-6) 0 0;border-top:1px solid var(--line-strong)}
-.como h3{font-size:20px;line-height:1.3}
-.como p{margin-top:var(--space-2);font-size:var(--fs-s);line-height:1.5;color:var(--steel);max-width:30ch}
+.como h3{font-size:clamp(20px,1.6vw,26px);line-height:1.3}
+.como p{margin-top:var(--space-2);font-size:var(--fs-p);line-height:1.5;color:var(--steel);max-width:30ch}
 @media (min-width:900px){.como ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}.como h2{text-align:start}}
 
 /* Parceiros: copiado da landing (ver monta.py) */
@@ -156,7 +175,8 @@ button{font:inherit;color:inherit}
 """
 
 def bloco(id, titulo, lead, nota, media, classe='', botoes='', alt=''):
-    v = f'<video muted playsinline preload="metadata" poster="media/{media}-inicio.webp" data-still="media/{media}.webp" aria-label="{alt}"><source src="media/{media}.mp4" type="video/mp4"></video><button class="repetir" type="button">Repetir</button>'
+    alto = f' data-alto="media/{media}-m.mp4" data-alto-poster="media/{media}-m.webp"' if media in ('plantas', 'plataforma') else ''
+    v = f'<video muted playsinline preload="metadata" poster="media/{media}-inicio.webp" data-largo="media/{media}.mp4" data-largo-poster="media/{media}-inicio.webp"{alto} data-still="media/{media}.webp" aria-label="{alt}"><source src="media/{media}.mp4" type="video/mp4"></video><button class="repetir" type="button">Repetir</button>'
     return f'''
   <section class="bloco pagina {classe}" id="{id}" aria-labelledby="t-{id}">
     <figure class="media">{v}</figure>
@@ -235,9 +255,9 @@ HTML = f'''<!doctype html>
 {bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'lajes', 'tl', alt='Estrutura em betão com as lajes dos quatro pisos a entrar, grua ao lado.')}
 {bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'ml plantas', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
 {bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'ml', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
-{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'bl claro', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
-{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', 'mr claro', f'<a class="botao" href="plataforma.html?perfil=administrador#edificio">Experimentar a plataforma</a>', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
-{bloco('bairro', 'Repete-se onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'bl claro', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
+{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'tr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
+{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', 'tr claro plataforma', '', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
+{bloco('bairro', 'Repete-se onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'tl', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
   <section class="como pagina" aria-labelledby="t-como">
     <h2 id="t-como">Chave na mão.</h2>
     <ul role="list">
@@ -296,6 +316,15 @@ HTML = f'''<!doctype html>
     escolher(); alto.addEventListener('change', escolher);
     if(calmo.matches){{ capa.removeAttribute('autoplay'); capa.pause(); }}
   }}
+  /* Plantas e plataforma: no telemóvel ao alto, a versão ao alto do filme */
+  var alto2 = matchMedia('(max-width: 899px) and (orientation: portrait)');
+  function escolherBlocos(){{
+    [].forEach.call(document.querySelectorAll('.bloco video[data-alto]'), function(v){{
+      var src = alto2.matches ? v.dataset.alto : v.dataset.largo, fonte = v.querySelector('source');
+      if(fonte.getAttribute('src') !== src){{ v.poster = alto2.matches ? v.dataset.altoPoster : v.dataset.largoPoster; fonte.setAttribute('src', src); v.load(); v.parentNode.classList.remove('acabou'); }}
+    }});
+  }}
+  escolherBlocos(); alto2.addEventListener('change', escolherBlocos);
   /* Filmes das secções: arrancam quando entram no ecrã, param quando saem, ficam na última imagem no fim; com menos movimento, só a imagem */
   var videos = [].slice.call(document.querySelectorAll('.bloco video'));
   videos.forEach(function(v){{
