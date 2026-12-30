@@ -72,6 +72,7 @@ button{font:inherit;color:inherit}
 
 /* Capa: o ciclo com vida em ecrã inteiro e o texto num cartão de vidro escuro, em baixo à esquerda */
 .capa{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--surface);background:#0f1a2a}
+@media (min-width:900px) and (min-height:640px){.capa,.bloco,.como,.quem{height:100svh;min-height:0}.como,.quem{display:flex;flex-direction:column;justify-content:center}.quem{overflow:hidden}}
 .capa .fundo{position:absolute;inset:0;overflow:hidden}
 .capa video,.capa img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .capa .texto{position:relative;z-index:1;max-width:min(60%,calc(100% - 2 * var(--margem)));margin:calc(var(--topo) + var(--space-12)) var(--margem) var(--space-16)}
@@ -166,10 +167,15 @@ button{font:inherit;color:inherit}
 .quem{border-top:1px solid var(--line)}
 
 /* Fecho e rodapé */
-.fecho{padding:var(--space-32) var(--margem);text-align:center;border-top:1px solid var(--line)}
+.fim{display:flex;flex-direction:column;min-height:100svh}
+/* Fecho: o mesmo ciclo com vida da capa, por trás do título e dos botões (pedido do cliente de 30 dez 2026) */
+.fecho{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:70svh;padding:calc(var(--topo) + var(--space-16)) var(--margem) var(--space-16);text-align:center;color:var(--surface);background:#0f1a2a}
+.fecho .fundo{position:absolute;inset:0;overflow:hidden}
+.fecho video{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.fecho h2,.fecho .botoes{position:relative;z-index:1}
 .fecho h2{font-size:var(--fs-h2);line-height:1.05}
 .fecho .botoes{justify-content:center}
-.rodape{padding:var(--space-16) var(--margem) max(var(--space-8),env(safe-area-inset-bottom));background:var(--concrete-100);color:var(--steel);font-size:15px;line-height:1.5;border-top:1px solid var(--line)}
+.rodape{scroll-snap-align:end;padding:var(--space-16) var(--margem) max(var(--space-8),env(safe-area-inset-bottom));background:var(--concrete-100);color:var(--steel);font-size:15px;line-height:1.5;border-top:1px solid var(--line)}
 .rodape-grelha{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
 .rodape .coluna{display:flex;flex-direction:column;align-items:flex-start}
 .rodape .marca{font-size:28px}
@@ -273,8 +279,13 @@ HTML = f'''<!doctype html>
       <li><h3>Gestão</h3><p>Energia solar partilhada, sensores e plataforma.</p></li>
     </ul>
   </section>
-{QUEM.replace('<section class="quem"', '<section class="quem" id="parceiros"')}
-  <section class="fecho" aria-labelledby="t-fecho">
+{QUEM.replace('<section class="quem"', '<section class="quem pagina" id="parceiros"')}
+</main>
+<div class="fim pagina">
+  <section class="fecho claro" aria-labelledby="t-fecho">
+    <div class="fundo" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="metadata" poster="media/capa.webp" data-alto="media/capa-vida-m.mp4" data-alto-poster="media/capa-m.webp"><source src="media/capa-vida.mp4" type="video/mp4"></video>
+    </div>
     <h2 id="t-fecho">Um edifício-tipo para o seu município.</h2>
     <div class="botoes">
       <a class="botao" href="{MAIL}">Pedir apresentação</a>
@@ -314,9 +325,8 @@ HTML = f'''<!doctype html>
   'use strict';
   var calmo = matchMedia('(prefers-reduced-motion: reduce)');
   /* Capa: no telemóvel ao alto, o ciclo ao alto */
-  var capa = document.querySelector('.capa video');
-  if(capa){{
-    var alto = matchMedia('(max-width: 760px) and (orientation: portrait)');
+  var alto = matchMedia('(max-width: 760px) and (orientation: portrait)');
+  [].forEach.call(document.querySelectorAll('.capa video, .fecho video'), function(capa){{
     function escolher(){{
       var src = alto.matches ? capa.dataset.alto : 'media/capa-vida.mp4', fonte = capa.querySelector('source');
       capa.poster = alto.matches ? capa.dataset.altoPoster : 'media/capa.webp';
@@ -324,7 +334,7 @@ HTML = f'''<!doctype html>
     }}
     escolher(); alto.addEventListener('change', escolher);
     if(calmo.matches){{ capa.removeAttribute('autoplay'); capa.pause(); }}
-  }}
+  }});
   /* Plantas e plataforma: no telemóvel ao alto, a versão ao alto do filme */
   var alto2 = matchMedia('(max-width: 699px) and (orientation: portrait)');
   function escolherBlocos(){{
@@ -358,9 +368,22 @@ HTML = f'''<!doctype html>
     videos.forEach(function(v){{ vendo.observe(v); }});
   }}
   /* Teclado: setas, PageUp/PageDown, Espaço, Home e End andam de página em página */
+  /* Quando a última página (fecho e rodapé) é mais alta que o ecrã, o fundo do documento conta como mais uma paragem, para as
+     setas chegarem aos contactos */
   var paginas = [].slice.call(document.querySelectorAll('.pagina'));
-  function atual(){{ var y = scrollY + innerHeight * .35, k = 0; paginas.forEach(function(p, i){{ if(p.offsetTop <= y) k = i; }}); return k; }}
-  function irPara(k){{ k = Math.max(0, Math.min(paginas.length - 1, k)); paginas[k].scrollIntoView({{behavior: calmo.matches ? 'auto' : 'smooth', block: 'start'}}); }}
+  var modo = calmo.matches ? 'auto' : 'smooth';
+  function fundoY(){{ return Math.max(0, document.documentElement.scrollHeight - innerHeight); }}
+  function temFundo(){{ return fundoY() - paginas[paginas.length - 1].offsetTop > 40; }}
+  function total(){{ return paginas.length + (temFundo() ? 1 : 0); }}
+  function atual(){{
+    if(temFundo() && scrollY >= fundoY() - 2) return paginas.length;
+    var y = scrollY + innerHeight * .35, k = 0; paginas.forEach(function(p, i){{ if(p.offsetTop <= y) k = i; }}); return k;
+  }}
+  function irPara(k){{
+    k = Math.max(0, Math.min(total() - 1, k));
+    if(k === paginas.length) scrollTo({{top: fundoY(), behavior: modo}});
+    else paginas[k].scrollIntoView({{behavior: modo, block: 'start'}});
+  }}
   document.addEventListener('keydown', function(e){{
     if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target; if(t && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName) && e.key === ' ') return;
@@ -368,7 +391,7 @@ HTML = f'''<!doctype html>
     if(k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) irPara(atual() + 1);
     else if(k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) irPara(atual() - 1);
     else if(k === 'Home') irPara(0);
-    else if(k === 'End') irPara(paginas.length - 1);
+    else if(k === 'End') irPara(total() - 1);
     else return;
     e.preventDefault();
   }});
@@ -376,7 +399,7 @@ HTML = f'''<!doctype html>
   if(sCima && sBaixo){{
     sCima.addEventListener('click', function(){{ irPara(atual() - 1); }});
     sBaixo.addEventListener('click', function(){{ irPara(atual() + 1); }});
-    var marcar = function(){{ var k = atual(); sCima.hidden = k === 0; sBaixo.hidden = k === paginas.length - 1; }};
+    var marcar = function(){{ var k = atual(); sCima.hidden = k === 0; sBaixo.hidden = k >= total() - 1; }};
     addEventListener('scroll', marcar, {{passive: true}}); marcar();
   }}
   /* Texto de cada bloco entra quando o bloco está à vista */
