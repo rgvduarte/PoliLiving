@@ -114,3 +114,54 @@ bosque arvore-b-longe 7672
 12:09:57 | INFO: glTF import finished in 0.26s
 câmara: lente 25.9 mm, deslocamento -0.087 0.235
 cena 3.9 s
+04:30.922  render           | Saved: '/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/tracado/alta.bruto.exr'
+traçado 267.2 s
+04:44.266  render           | Saved: '/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/tracado/alta.fundo.exr'
+  casa-e0-sala     média 0.00016  máximo 0.33
+  casa-e0-quarto   média 0.00007  máximo 0.14
+  casa-d0-sala     média 0.00012  máximo 0.88
+  casa-d0-quarto   média 0.00011  máximo 0.23
+  casa-e1-sala     média 0.00021  máximo 3.94
+  casa-e1-quarto   média 0.00007  máximo 0.12
+  casa-d1-sala     média 0.00023  máximo 1.00
+  casa-d1-quarto2  média 0.00009  máximo 0.42
+  casa-d1-quarto   média 0.00008  máximo 0.24
+  casa-e2-sala     média 0.00013  máximo 0.51
+  casa-e2-quarto   média 0.00006  máximo 0.14
+  casa-d2-sala     média 0.00022  máximo 4.29
+  casa-d2-quarto2  média 0.00009  máximo 0.57
+  casa-d2-quarto   média 0.00008  máximo 0.52
+  casa-e3-sala     média 0.00014  máximo 4.49
+  casa-e3-quarto   média 0.00005  máximo 0.14
+  casa-d3-sala     média 0.00020  máximo 1.29
+  casa-d3-quarto2  média 0.00008  máximo 0.60
+  casa-d3-quarto   média 0.00006  máximo 0.24
+  atrio            média 0.00030  máximo 0.62
+  tras             média 0.00000  máximo 0.03
+  ceu              média 0.00452  máximo 0.10
+limpo, total 485.9 s
+12:17:59  alta: traçado 1620x2880, 128 amostras: 486 s
+12:17:59  alta: imagens: começa
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-m-g.webp (1620, 2880) 442 KB
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-m.webp (1080, 1920) 235 KB
+12:18:07  alta: imagens: 8 s
+12:18:07  alta: primeira imagem do filme: começa
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-m-inicio.webp (1080, 1920) 186 KB
+12:18:13  alta: primeira imagem do filme: 6 s
+12:18:13  alta: filme: começa
+filme 0/192  2 s
+filme 12/192  19 s
+filme 24/192  36 s
+filme 36/192  53 s
+filme 48/192  70 s
+filme 60/192  87 s
+filme 72/192  105 s
+filme 84/192  122 s
+filme 96/192  139 s
+filme 108/192  156 s
+filme 120/192  174 s
+filme 132/192  191 s
+filme 144/192  209 s
+filme 156/192  226 s
+filme 168/192  243 s
+filme 180/192  259 s
