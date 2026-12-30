@@ -1,1 +1,276 @@
-{"v":3,"layout":"files","createdOnFiles":{"v":1,"at":"2026-11-30T09:10:43Z"},"title":"PoliLiving","namespace":"PoliLiving","libraries":[],"sections":{},"groups":["Logos"],"assetGroups":{"Logos":{"name":"Logos","tile":"l","order":["poliune-solid-works.png","poliune-solid-works-white.png"],"files":{"poliune-solid-works.png":{"name":"poliune-solid-works.png","blob":"1db953cee92f78de283222e1c276b51e","size":52678,"type":"image/png"},"poliune-solid-works-white.png":{"name":"poliune-solid-works-white.png","blob":"16055c8511824b6e119d38a6f445bce2","size":46589,"type":"image/png"}}}},"blobs":{},"docs":{"readme":"project/README.md","sections":[]},"lastChange":{"by":"Gonçalo Duarte","at":"2026-11-30T09:10:43Z","via":"Claude Code","note":"Sistema inicial derivado do Poliune: folha de desenho, Aileron 300, dados em Plex Mono"}}
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T15:55:10Z"
+ },
+ "title": "PoliLiving",
+ "namespace": "PoliLiving",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Parceiros"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "poliliving/logotipo-cor.svg",
+    "poliliving/logotipo-cor-escuro.svg",
+    "poliliving/logotipo-preto.svg",
+    "poliliving/logotipo-branco.svg",
+    "poliliving/marca-cor.svg",
+    "poliliving/marca-cor-escuro.svg",
+    "poliliving/marca-preto.svg",
+    "poliliving/marca-branco.svg",
+    "poliliving/favicon.svg",
+    "poliliving/icone-app.svg",
+    "poliliving/logotipo-cor-2400.png",
+    "poliliving/logotipo-cor-escuro-2400.png",
+    "poliliving/logotipo-preto-2400.png",
+    "poliliving/logotipo-branco-2400.png",
+    "poliliving/marca-cor-1024.png",
+    "poliliving/marca-cor-escuro-1024.png",
+    "poliliving/marca-preto-1024.png",
+    "poliliving/marca-branco-1024.png",
+    "poliliving/marca-cor-256.png",
+    "poliliving/icone-app-1024.png",
+    "poliliving/icone-app-512.png",
+    "poliliving/icone-app-180.png",
+    "poliliving/favicon-48.png",
+    "poliliving/favicon-32.png",
+    "poliliving/favicon-16.png"
+   ],
+   "files": {
+    "poliliving/marca-cor.svg": {
+     "name": "poliliving/marca-cor.svg",
+     "blob": "8aeb374c1be98ef7f9e5a1f99cb801f8",
+     "size": 239,
+     "type": "image/svg+xml"
+    },
+    "poliliving/marca-cor-escuro.svg": {
+     "name": "poliliving/marca-cor-escuro.svg",
+     "blob": "69a60c1abc1d481af047e02456ece233",
+     "size": 239,
+     "type": "image/svg+xml"
+    },
+    "poliliving/marca-preto.svg": {
+     "name": "poliliving/marca-preto.svg",
+     "blob": "a9b03216508699bc44b6c1c8378f02a2",
+     "size": 239,
+     "type": "image/svg+xml"
+    },
+    "poliliving/marca-branco.svg": {
+     "name": "poliliving/marca-branco.svg",
+     "blob": "bdb4d5da2a1f014ab31e64c6484ba71c",
+     "size": 239,
+     "type": "image/svg+xml"
+    },
+    "poliliving/logotipo-cor.svg": {
+     "name": "poliliving/logotipo-cor.svg",
+     "blob": "3ba1760b2024c60100c676a96532274e",
+     "size": 6845,
+     "type": "image/svg+xml"
+    },
+    "poliliving/logotipo-cor-escuro.svg": {
+     "name": "poliliving/logotipo-cor-escuro.svg",
+     "blob": "fee0d2313038671de46ade54df2cec37",
+     "size": 6845,
+     "type": "image/svg+xml"
+    },
+    "poliliving/logotipo-preto.svg": {
+     "name": "poliliving/logotipo-preto.svg",
+     "blob": "0ae2d0bd8ceb95c1c07e060e8323aacd",
+     "size": 6845,
+     "type": "image/svg+xml"
+    },
+    "poliliving/logotipo-branco.svg": {
+     "name": "poliliving/logotipo-branco.svg",
+     "blob": "50687170ea99cb8628adc718846b59da",
+     "size": 6845,
+     "type": "image/svg+xml"
+    },
+    "poliliving/favicon.svg": {
+     "name": "poliliving/favicon.svg",
+     "blob": "35490f9125b4072a990b9e2e68ecc575",
+     "size": 284,
+     "type": "image/svg+xml"
+    },
+    "poliliving/icone-app.svg": {
+     "name": "poliliving/icone-app.svg",
+     "blob": "6706a8b39d1b668a95b6b65c89fd0e6e",
+     "size": 338,
+     "type": "image/svg+xml"
+    },
+    "poliliving/marca-cor-1024.png": {
+     "name": "poliliving/marca-cor-1024.png",
+     "blob": "b8462878442b20cb484ee6a691d6b7b7",
+     "size": 25023,
+     "type": "image/png"
+    },
+    "poliliving/marca-cor-256.png": {
+     "name": "poliliving/marca-cor-256.png",
+     "blob": "19bdc9da2f36dcfcc18aabf3a2cd6fb7",
+     "size": 2648,
+     "type": "image/png"
+    },
+    "poliliving/marca-cor-escuro-1024.png": {
+     "name": "poliliving/marca-cor-escuro-1024.png",
+     "blob": "cd6545eb0045dcf03b64daaeccf02628",
+     "size": 25004,
+     "type": "image/png"
+    },
+    "poliliving/marca-preto-1024.png": {
+     "name": "poliliving/marca-preto-1024.png",
+     "blob": "5219ad46d0e4efd01c5380d7caadfadc",
+     "size": 24932,
+     "type": "image/png"
+    },
+    "poliliving/marca-branco-1024.png": {
+     "name": "poliliving/marca-branco-1024.png",
+     "blob": "70846de470ef96d7ce3cd67dd1379bdf",
+     "size": 24869,
+     "type": "image/png"
+    },
+    "poliliving/logotipo-cor-2400.png": {
+     "name": "poliliving/logotipo-cor-2400.png",
+     "blob": "13b52521ee6b5e79e63b21e10919c110",
+     "size": 60166,
+     "type": "image/png"
+    },
+    "poliliving/logotipo-cor-escuro-2400.png": {
+     "name": "poliliving/logotipo-cor-escuro-2400.png",
+     "blob": "e409557f22f4a4abe6af8dd07bde144d",
+     "size": 52704,
+     "type": "image/png"
+    },
+    "poliliving/logotipo-preto-2400.png": {
+     "name": "poliliving/logotipo-preto-2400.png",
+     "blob": "18609f2d3616f21769b8e13893fed223",
+     "size": 60109,
+     "type": "image/png"
+    },
+    "poliliving/logotipo-branco-2400.png": {
+     "name": "poliliving/logotipo-branco-2400.png",
+     "blob": "5e4090cd75280171d568774ac05d70b4",
+     "size": 52624,
+     "type": "image/png"
+    },
+    "poliliving/favicon-16.png": {
+     "name": "poliliving/favicon-16.png",
+     "blob": "d8172ad0b5972731d62e3f2f38528568",
+     "size": 309,
+     "type": "image/png"
+    },
+    "poliliving/favicon-32.png": {
+     "name": "poliliving/favicon-32.png",
+     "blob": "0a7285c64d006bf308f13d775b06e8db",
+     "size": 403,
+     "type": "image/png"
+    },
+    "poliliving/favicon-48.png": {
+     "name": "poliliving/favicon-48.png",
+     "blob": "94cf1e6df5016a0f60652837684f521f",
+     "size": 521,
+     "type": "image/png"
+    },
+    "poliliving/icone-app-180.png": {
+     "name": "poliliving/icone-app-180.png",
+     "blob": "e89d7f27134238abbf96b7350b4a23e8",
+     "size": 1448,
+     "type": "image/png"
+    },
+    "poliliving/icone-app-512.png": {
+     "name": "poliliving/icone-app-512.png",
+     "blob": "2e390a08f29d6371e1a132e64ac2aa6f",
+     "size": 6146,
+     "type": "image/png"
+    },
+    "poliliving/icone-app-1024.png": {
+     "name": "poliliving/icone-app-1024.png",
+     "blob": "48c9726afe59845499e903ac35665bdf",
+     "size": 19753,
+     "type": "image/png"
+    }
+   }
+  },
+  "Parceiros": {
+   "name": "Parceiros",
+   "tile": "m",
+   "order": [
+    "poliune.svg",
+    "ecothings.svg",
+    "arqinside.svg",
+    "buildity.svg",
+    "ulo.svg",
+    "vigobloco.svg",
+    "baupanel.svg",
+    "pombal.svg"
+   ],
+   "files": {
+    "poliune.svg": {
+     "name": "poliune.svg",
+     "blob": "90c8e0dc79215f35e51dafa27a5e870c",
+     "size": 7930,
+     "type": "image/svg+xml"
+    },
+    "ecothings.svg": {
+     "name": "ecothings.svg",
+     "blob": "7e26045b77157333e5ee3fbaf3192d0a",
+     "size": 11265,
+     "type": "image/svg+xml"
+    },
+    "arqinside.svg": {
+     "name": "arqinside.svg",
+     "blob": "c437290cdf60f2133b720978cca6b09a",
+     "size": 9704,
+     "type": "image/svg+xml"
+    },
+    "buildity.svg": {
+     "name": "buildity.svg",
+     "blob": "1e179d4930ca15c2305c7d3e5bcf13bc",
+     "size": 1872,
+     "type": "image/svg+xml"
+    },
+    "ulo.svg": {
+     "name": "ulo.svg",
+     "blob": "ae4d2dce011a5f61a660bf050153076f",
+     "size": 10586,
+     "type": "image/svg+xml"
+    },
+    "vigobloco.svg": {
+     "name": "vigobloco.svg",
+     "blob": "98f2fa0e0ac3e6a0ce52e5b5f3b19c6d",
+     "size": 7193,
+     "type": "image/svg+xml"
+    },
+    "baupanel.svg": {
+     "name": "baupanel.svg",
+     "blob": "104a5fdf5f9f309200717f4cb969ca2b",
+     "size": 8866,
+     "type": "image/svg+xml"
+    },
+    "pombal.svg": {
+     "name": "pombal.svg",
+     "blob": "5b52af865885705b4ef3faf5b8c74a74",
+     "size": 1777,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Gonçalo Duarte",
+  "at": "2026-12-30T15:55:10Z",
+  "via": "Claude Code",
+  "note": "Sistema refeito a partir de handoff/design-system do repositório poli.living, com o logótipo escolhido a 30 dez 2026, a marca de água e os logótipos das entidades parceiras"
+ }
+}
