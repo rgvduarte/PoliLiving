@@ -16,7 +16,7 @@ RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 LOGOS = os.path.join(RAIZ, 'handoff', 'design-system', 'assets', 'Logos', 'poliliving')
 BRANCO = os.path.join(LOGOS, 'logotipo-cor-escuro-2400.png')   # laranja e branco, para fundos escuros
 TINTA = os.path.join(LOGOS, 'logotipo-cor-2400.png')            # laranja e tinta, para fundos claros
-OPACIDADE, ALTURA, MARGEM = .62, .02, .025
+OPACIDADE, ALTURA, MARGEM = .62, .022, .025
 IMG, VID = ('.webp', '.png', '.jpg', '.jpeg'), ('.mp4', '.webm', '.mov')
 
 
@@ -32,7 +32,7 @@ def medidas(w, h):
 def escuro(img, w, h):
     """O canto onde a marca vai ficar é escuro? Mede a luminância média do retângulo da marca."""
     alt, mar = medidas(w, h)
-    larg = round(alt * 6.25)                                   # proporção do logótipo: 549 x 88
+    larg = round(alt * 5.72)                                   # proporção do logótipo: 549 x 96
     caixa = (max(0, w - mar - larg), max(0, h - mar - alt), w - mar, h - mar)
     return ImageStat.Stat(img.convert('L').crop(caixa)).mean[0] < 150
 
