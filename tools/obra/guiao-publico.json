@@ -1,7 +1,7 @@
 {
  "versao": 1,
  "data": "2026-12-30",
- "nota": "Site público em poli.living (decisão do cliente de 30 dez 2026): a história da landing antiga, macro e sem valores, com as imagens finais da apresentação. Sem filmes de construção, sem pontos de pormenor, sem preços, sem PDFs. A apresentação completa fica em habitacao-acessivel-9q2v, para reuniões.",
+ "nota": "Site público em poli.living (decisão do cliente de 30 dez 2026): a história da landing antiga, macro e sem valores, com as imagens finais da apresentação. Com os filmes dos capítulos (pedido do cliente de 30 dez 2026), sem pontos de pormenor, sem preços, sem PDFs. A apresentação completa fica em habitacao-acessivel-9q2v, para reuniões.",
  "referencial": "metros; x ao longo das fachadas com varandas, y para cima, z positivo para a frente da entrada; em 3D usar (x, -z, y).",
  "leitura": "titulo, texto, nota, alt e indice são para a página. imagem e camara são só para a produção. imagem_de: o capítulo mostra a imagem final de outro. As imagens vêm das pastas media das apresentações; aqui só se copiam.",
  "grupos": [
@@ -79,7 +79,7 @@
     0.55
    ],
    "pontos": [],
-   "imagem": "A imagem final do capítulo das lajes da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo das lajes da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
@@ -112,7 +112,7 @@
    ],
    "inteira": true,
    "pontos": [],
-   "imagem": "A imagem final do capítulo das plantas da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo das plantas da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
@@ -140,7 +140,7 @@
    "nota": "Acabamentos de referência. Mobiliário indicativo.",
    "alt": "Sala pronta, com pavimento de grés claro, paredes e teto brancos, mesa, sofá e duas portas de sacada ao fundo.",
    "pontos": [],
-   "imagem": "A imagem final do capítulo da sala da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo da sala da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
@@ -172,7 +172,7 @@
     0.45
    ],
    "pontos": [],
-   "imagem": "A imagem final do capítulo da cobertura da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo da cobertura da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
@@ -205,7 +205,7 @@
    ],
    "inteira": true,
    "pontos": [],
-   "imagem": "A imagem final do capítulo da plataforma da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo da plataforma da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
@@ -238,7 +238,7 @@
     0.55
    ],
    "pontos": [],
-   "imagem": "A imagem final do capítulo do bairro da apresentação.",
+   "imagem": "O filme e a imagem final do capítulo do bairro da apresentação.",
    "movimento": [],
    "duracao_s": 0,
    "camara": {
