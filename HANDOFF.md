@@ -378,6 +378,8 @@ Outras verificações desta ronda: nenhum erro de página em todas as capturas; 
 
 ## Publicação
 
+- Desde 30 de dezembro de 2026, `poli.living/` abre a apresentação genérica (`docs/habitacao-acessivel-9q2v/`), por decisão do cliente: `docs/index.html` é só um reencaminhamento imediato para `/habitacao-acessivel-9q2v/`. A landing com o 3D passou, sem alterações, para `docs/landing.html` (mesma pasta, caminhos relativos iguais); a plataforma volta para ela por `landing.html`. O GitHub Pages serve com `max-age=600`, sem cache própria para limpar: dez minutos depois do push toda a gente vê a raiz nova.
+
 O GitHub Pages serve a pasta `docs/` do ramo escolhido nas definições (Settings, Pages, pasta /docs). Cada push nesse ramo publica. Endereço: https://poli.living. A v3 está no ramo `gd/site-v3-realista` e não está publicada: o Pages só muda de ramo por decisão do cliente. No DNS do domínio só ficam os quatro A e os quatro AAAA do GitHub e o CNAME www; os A 15.197.148.33 e 3.33.130.190 (estacionamento do registador) impedem o certificado HTTPS.
 
 ## Questões em aberto
