@@ -1780,9 +1780,8 @@ def cozinha(geo):
     resto_da_casa()
     caixa('teto', (-1.4, 9.6), (TETO, TETO + .0125), (1.4, Z_INT), 'tinta', 0)
     pavimento((-1.4, 3.50), (1.40, Z_INT), .5, Z_INT)                   # sala e cozinha num só espaço (decisão do cliente de 27 dez 2026)
-    # rodapé cortado do pavimento, na cozinha; branco na sala
-    for a, b, n in (((.2, Z_INT), (.7, Z_INT), (0, -1)),):
-        rodape('rodape-gres', a, b, n, 'gres', .10, .009)
+    # rodapé branco de PVC em toda a casa, cozinha incluída (pedido do cliente de 30 dez 2026)
+    rodape('rodape', (.2, Z_INT), (.7, Z_INT), (0, -1))
     rodape('rodape', (1.6, Z_INT), (3.5, Z_INT), (0, -1))
     rodape('rodape', (3.5, 2.5), (3.5, Z_INT), (-1, 0))
     X0, XF, H = -1.4, -.80, .888                    # parede, frente dos móveis, face de cima dos módulos
@@ -2174,11 +2173,15 @@ def banho(geo):
             entra(o, 1 + j * 1.3 + (i % 4) * .35, 4, (0, 0, .12 * face[2]) if face[0] == 'z' else (.12 * face[2], 0, 0))
     pf = [caixa('perfil-remate', (nx[1] - .0025, nx[1] + .0012), (0, 2.103), z, 'aluminio', .0004) for z in ((nz[0] - .001, nz[0] + .0105), (nz[1] - .0105, nz[1] + .001))]
     entra(pf, 10, 4, (0, 0, 0))
-    # nas outras paredes, só o rodapé de 10 cm cortado do pavimento
+    # nas outras paredes, rodapé branco de PVC de 10 cm, como em toda a casa (pedido do cliente de 30 dez 2026)
     for face, u, ou in ((('z', ZN, 1), (XO, XE), XO), (('x', XE, -1), (ZN, ZS), ZN), (('x', XO, 1), (ZN, nz[0]), ZN), (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN)):
-        for o, i, j in azulejo(face, u, (0, .10), ou, 0, alt=.10, mat='gres', mj='junta'):
-            if u != (2.375, ZS):
-                entra(o, 17.5, 4, (0, .08, 0))
+        if face[0] == 'z':
+            a, b, n = (u[0], face[1]), (u[1], face[1]), (0, face[2])
+        else:
+            a, b, n = (face[1], u[0]), (face[1], u[1]), (face[2], 0)
+        o = rodape('rodape', a, b, n)
+        if u != (2.375, ZS):
+            entra(o, 17.5, 4, (0, .08, 0))
     # pavimento; no nicho, base de duche em resina branca, com o topo ao nível do grés
     ch = pavimento((XO, XE), (ZN, ZS), XO, ZN + 2.4)
     pavimento((7.7, XO), (1.525, 2.375), XO, ZN + 2.4)
@@ -2333,7 +2336,7 @@ def materiais_interior(geo):
     alvo(m, 'Pavimento', 'Grés porcelânico mate 60 x 60, cinza claro', 'Toda a casa.', (cx[0] - .06, .0085, cz[0] - .02))
     alvo(m, 'Duche e cozinha', 'Cerâmico branco mate 30 x 60', 'Junta fina.', (cx[1] - .06, .009, cz[1] - .03))
     alvo(m, 'Bancada', 'Compacto cor cimento, 12 mm', 'Cozinha.', (cx[2] - .07, .012, cz[2] - .02))
-    alvo(m, 'Portas, móveis e rodapé', 'Branco liso', 'Rodapé branco na sala, nos quartos e no corredor.', (cx[3] - .06, .033, cz[3] + .045))
+    alvo(m, 'Portas, móveis e rodapé', 'Branco liso', 'Rodapé branco de PVC em toda a casa, cozinha e casa de banho incluídas.', (cx[3] - .06, .033, cz[3] + .045))
     alvo(m, 'Paredes e tetos', 'Tinta branca mate lavável', 'Todas as divisões.', (cx[4], .013, cz[4]))
     alvo(m, 'Torneiras', 'Cromado', 'Lavatório e duche.', (cx[5] - .055, .05, cz[5] + .03))
 
@@ -2425,8 +2428,11 @@ def casa_inteira(geo):
         caixa('perfil-remate', (nx[1] - .0025, nx[1] + .0012), (0, c), z, 'aluminio', .0004)
     for face, u, ou in ((('z', ZN, 1), (XO, XE), XO), (('x', XE, -1), (ZN, ZS), ZN), (('z', ZS, -1), (XO, XE), XO), (('x', XO, 1), (ZN, nz[0]), ZN),
                         (('x', XO, 1), (nz[1], 1.525), ZN), (('x', XO, 1), (2.375, ZS), ZN)):
-        azulejo(face, u, (0, .10), ou, 0, alt=.10, mat='gres', mj='junta')
-    # rodapés: branco na sala, no hall, no corredor e nos quartos; cortado do grés na cozinha
+        if face[0] == 'z':
+            rodape('rodape', (u[0], face[1]), (u[1], face[1]), (0, face[2]))
+        else:
+            rodape('rodape', (face[1], u[0]), (face[1], u[1]), (face[2], 0))
+    # rodapés: branco de PVC em toda a casa, cozinha e casa de banho incluídas (pedido do cliente de 30 dez 2026)
     for a, b, n in (((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)),
                     ((-1.195, 3.03), (-.5, 3.03), (0, -1)), ((-.225, 1.4), (5.425, 1.4), (0, 1)), ((6.275, 1.4), (7.7, 1.4), (0, 1)),
                     ((7.7, 1.4), (7.7, 1.525), (-1, 0)), ((7.7, 2.375), (7.7, 2.5), (-1, 0)), ((7.7, 2.5), (7.575, 2.5), (0, -1)),
@@ -2437,7 +2443,7 @@ def casa_inteira(geo):
         rodape('rodape', a, b, n)
     for a, b, n in (((.2, Z_INT), (.7, Z_INT), (0, -1)), ((-1.4, Z_INT), (-.7, Z_INT), (0, -1)),
                     ((-1.4, 6.715), (-1.4, Z_INT), (1, 0)), ((-1.4, 3.13), (-1.4, 3.715), (1, 0)), ((-1.4, 3.13), (-.5, 3.13), (0, 1))):
-        rodape('rodape-gres', a, b, n, 'gres', .10, .009)
+        rodape('rodape', a, b, n)
     # portas interiores abertas, para as divisões se lerem; a da entrada abre contra o armário
     porta_em((-.225, 1.2), '+z', .90, .20, c, math.radians(85))
     porta_em((4.575, 2.5), '+z', .85, .10, c, math.radians(92))

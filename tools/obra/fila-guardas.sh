@@ -6,7 +6,7 @@ S=/tmp/claude-0/s/453987530263/scratchpad; O=$S/obra; REPO=/home/user/PoliLiving
 export POLI_OBRA=$O PY=$S/bl/bin/python FONTE=$T PYTHONDONTWRITEBYTECODE=1 FIOS=4
 LOG=$O/fila-guardas.log
 diz() { echo "$(date -u '+%Y-%m-%d %H:%M:%S')  $*" | tee -a "$LOG"; }
-RESTO="cobertura corte materiais-exterior sala cozinha quarto"
+RESTO="cobertura corte materiais-exterior sala cozinha quarto banho materiais-interior"
 
 guarda() {   # cópia de segurança: media feita até agora para o ramo gd/trabalho-obra
   local D=$REPO/trabalho/guardas; mkdir -p "$D/media-final" "$D/capa"
@@ -26,6 +26,7 @@ espera() { local p=$1; while kill -0 $p 2>/dev/null; do sleep 600; guarda; done;
 
 diz "ARRANQUE fila-guardas (pid $$)"
 cd "$O"
+while pgrep -f "render-final.sh" >/dev/null; do sleep 60; done     # um render de cada vez: espera por um que já esteja a correr
 # 1. clip das varandas (a imagem já está): versão v1 só com varandas
 if [ ! -s "$O/media-final/varandas.mp4" ]; then
   diz "1 render-final.sh --retomar v1 (varandas)"
