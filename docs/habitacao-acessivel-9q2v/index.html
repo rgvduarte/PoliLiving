@@ -325,7 +325,7 @@ h2 .linha{display:block;text-wrap:balance}
 .frente .nota{position:absolute;color:#fff;font-size:max(12px,var(--fs-n))}
 .frente .botao{min-height:var(--bot);margin-top:calc(1.4 * var(--fd));padding:0 1.5em;background:#fff;color:var(--ink);font-size:var(--fs-p);pointer-events:auto}
 .frente .botao:focus-visible{outline-color:#fff}
-.baixo .frente{--fc:clamp(34px,6.6 * var(--u),280px);--fd:clamp(17px,1.9 * var(--u),80px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.baixo .frente{--fc:clamp(34px,8.6 * var(--u),360px);--fd:clamp(17px,2.4 * var(--u),100px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
 .baixo .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
 .baixo .frente .nota{right:calc(var(--mar) + env(safe-area-inset-right));bottom:max(calc(.8 * var(--mar) + var(--bot) / 2 - .7em),env(safe-area-inset-bottom))}
 .raso .frente{--fc:clamp(28px,11vh,48px);--fd:clamp(15px,4.3vh,19px);--fs-m:20px;padding-top:var(--mar)}
@@ -360,12 +360,12 @@ h2 .linha{display:block;text-wrap:balance}
 .largo .nav{right:calc(var(--mar) + env(safe-area-inset-right));bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
 .largo .marca{left:auto;right:calc(var(--mar) + env(safe-area-inset-right));bottom:auto;top:calc(var(--hp,var(--hw)) + .55 * var(--mar));transition:top 800ms var(--passa),opacity 300ms linear 500ms,visibility 0s}
 .largo.cheia .marca{transition:opacity 200ms linear,visibility 0s 200ms}
-.largo .frente{--fc:clamp(34px,6.6 * var(--u),280px);--fd:clamp(17px,1.9 * var(--u),80px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.largo .frente{--fc:clamp(34px,8.6 * var(--u),360px);--fd:clamp(17px,2.4 * var(--u),100px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
 .largo .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
 .largo .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
 .largo .frente .nota{left:calc(var(--mar) + env(safe-area-inset-left));right:auto;bottom:calc(.55 * var(--mar) + env(safe-area-inset-bottom))}
 /* janela quase quadrada (W/H entre 1,1 e 1,2): os capítulos ficam ao alto, a capa fica como no computador */
-.capa-lado .frente{--fc:clamp(30px,5.2 * var(--u),200px);--fd:clamp(16px,1.7 * var(--u),60px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
+.capa-lado .frente{--fc:clamp(30px,7vw,260px);--fd:clamp(16px,2vw,80px);padding:calc(1.05 * var(--mar)) var(--mar) 0 calc(var(--mar) + env(safe-area-inset-left))}
 .capa-lado .frente h2{margin-top:calc(.1 * var(--mar) + 2.6 * var(--u))}
 .capa-lado .frente .frase{margin-top:.6em}
 .capa-lado .frente .botao{position:static;margin:calc(1.4 * var(--fd)) 0 0}
@@ -740,7 +740,7 @@ function medir(){
   if(!W || !H) return;
   G.W = W; G.H = H; G.alto = alto; G.retrato = retrato; G.largo = largo; G.raso = raso; G.S = 0; G.baixa = !alto && H < 560;
   palco.classList.toggle('alto', alto); palco.classList.toggle('largo', largo); palco.classList.toggle('baixo', !alto); palco.classList.toggle('raso', raso); palco.classList.toggle('rente', G.baixa);
-  G.capaLado = !retrato || W / H >= 1.1; palco.classList.toggle('capa-lado', retrato && G.capaLado);      /* numa janela quase quadrada a capa é como no computador: texto ao lado do edifício (pedido do cliente de 30 dez 2026) */
+  G.capaLado = !retrato || W / H >= .95; palco.classList.toggle('capa-lado', retrato && G.capaLado);      /* numa janela quase quadrada a capa é como no computador: texto ao lado do edifício (pedido do cliente de 30 dez 2026) */
   palco.classList.toggle('justo', retrato && H < 600);        /* pouca altura: nas plantas fica só a segunda frase, para o desenho crescer */
   var v = palco.style;
   document.documentElement.style.setProperty('--h', H + 'px');
@@ -821,7 +821,8 @@ function medir(){
 function medirCapa(){
   var q = enquadrar(novoPlano(capa, caps.indexOf(capa)), 'texto'), m = !G.capaLado && capa.zonaM, z = m || capa.zona, v = palco.style, e, ar = !G.capaLado ? 10 : .02 * G.W;
   var x = frente.querySelector('.frase'), n = $('nav');
-  var largo = !G.capaLado ? G.W - 2 * parseFloat(getComputedStyle(frente).paddingRight) : q.x + z[0] * q.w - ar - parseFloat(getComputedStyle(frente).paddingLeft);
+  /* Ao lado do edifício o título pode passar por cima da parte esquerda dele, até 60 % da janela: letra maior, como o cliente pediu a 30 dez 2026 */
+  var largo = !G.capaLado ? G.W - 2 * parseFloat(getComputedStyle(frente).paddingRight) : Math.max(q.x + z[0] * q.w - ar, .6 * G.W) - parseFloat(getComputedStyle(frente).paddingLeft);
   var nt = frente.querySelector('.nota'), fundo = !G.capaLado ? q.y + z[1] * q.h - ar : Math.min(n.offsetTop, (G.largo || palco.classList.contains('capa-lado')) && nt && nt.offsetHeight ? nt.offsetTop : 1e9) - ar;
   v.setProperty('--cx', Math.floor(largo) + 'px');
   v.setProperty('--nx', n.offsetLeft + n.offsetWidth + 14 + 'px'); v.setProperty('--ny', G.H - n.offsetTop - n.offsetHeight / 2 + 'px');

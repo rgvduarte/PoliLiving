@@ -35,7 +35,7 @@ function ler(nome, falta) {
 }
 const GUIAO = process.env.POLI_GUIAO || path.join(AQUI, 'guiao.json');
 if (!fs.existsSync(GUIAO)) throw new Error('Falta ' + GUIAO);
-const guiao = JSON.parse(fs.readFileSync(GUIAO, 'utf8')).capitulos.slice().sort((a, b) => a.ordem - b.ordem);
+const guiaoTodo = JSON.parse(fs.readFileSync(GUIAO, 'utf8')), guiao = guiaoTodo.capitulos.slice().sort((a, b) => a.ordem - b.ordem);
 const interiores = Object.fromEntries(ler('guiao-interiores.json', { capitulos: [] }).capitulos.map(c => [c.id, c]));
 const ancoras = Object.assign({}, ler('ancoras.json', {}), ler('ancoras-montagem.json', {}), ler('ancoras-interiores.json', {}));
 /* Nomes que mudaram no guião, para caberem nas pílulas ou para se perceberem: as âncoras continuam a sair das cenas com o nome antigo */
@@ -110,10 +110,11 @@ function proporcao(nome) {
 
 /* ---------- Composição ----------
    Grupos do índice, por esta ordem */
-const GRUPOS = [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
+/* Um guião pode trazer os seus próprios grupos ("grupos": [[título, [ids]], ...]): o site público tem poucos capítulos e dois grupos só */
+const GRUPOS = (guiaoTodo.grupos || [['A obra', ['capa', 'terreno', 'nucleo', 'paredes', 'lajes', 'fachada', 'varandas', 'cobertura', 'corte']],
   ['As casas', ['plantas', 'folhas', 'sala', 'cozinha', 'quarto', 'banho']], ['Os materiais', ['materiais-exterior', 'materiais-interior']],
   ['Para fechar', ['plataforma', 'equipamentos', 'parceiros', 'prazo', 'bairro', 'parceria']],
-  ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2', 'preco']]]
+  ['Rua Quinta dos Pereiras', ['terreno-2-sitio', 'terreno-2-implantacao', 'terreno-2', 'preco']]])
   /* Só os capítulos do guião contam. Um grupo que fique com um capítulo só (o preço, quando o guião não tem os capítulos do terreno) junta-se
      ao grupo anterior: a apresentação genérica fecha com o preço em "Para fechar" */
   .map(g => [g[0], g[1].filter(id => guiao.some(c => c.id === id))]).filter(g => g[1].length)
@@ -132,7 +133,7 @@ const GUARDA = { terreno: OBRA_GRUA, nucleo: OBRA_GRUA, paredes: OBRA_GRUA, laje
 const LISO = new Set(['plantas', 'equipamentos', 'terreno-2-implantacao']);
 const ZONA = { terreno: OBRA, nucleo: OBRA, paredes: OBRA, lajes: OBRA, fachada: OBRA, varandas: OBRA, prazo: [0.086, 0.1, 0.681, 0.88], cobertura: [0.12, 0.08, 0.82, 1],
   /* Na capa é o edifício: o texto fica no céu, à esquerda dele ou, ao alto, por cima. O fecho mostra a mesma imagem */
-  capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79],
+  capa: [0.47, 0.245, 0.935, 0.875], 'capa-m': [0.085, 0.415, 0.915, 0.79], preco: [0.47, 0.245, 0.935, 0.875], 'preco-m': [0.085, 0.415, 0.915, 0.79], fecho: [0.47, 0.245, 0.935, 0.875], 'fecho-m': [0.085, 0.415, 0.915, 0.79],
   /* O bairro: a fileira da frente e as de trás, com o horizonte. O terreno 2: os dois blocos, o limite e a cidade ao fundo */
   bairro: [0.12, 0.05, 0.7, 0.92], 'terreno-2': [0.35, 0.03, 0.87, 0.99], 'terreno-2-sitio': [0.2, 0.02, 0.8, 0.98], 'terreno-2-implantacao': [0.205, 0, 0.81, 1],
   /* Ao alto, os dois pisos ocupam a altura toda da janela */
@@ -178,8 +179,9 @@ for (const c of guiao) if (c.peca) {
   pecas[c.peca] = PECAS[c.peca].map(marcado);
   PECAS[c.peca].forEach((f, i) => { if (!pecas[c.peca][i] && c.peca !== 'plantas') porAcabar.push(c.id + ': falta ' + f); });
 }
-let plantasMal = PECAS.plantas.concat(PDF).filter(f => !marcado(f)).map(f => 'falta ' + f).join(', ');
-if (!plantasMal) try { execFileSync(process.execPath, [path.join(AQUI, 'gerar-plantas.js'), '--verificar'], { stdio: 'pipe' }); } catch (e) { plantasMal = String(e.stderr || e.message).trim().split('\n').pop(); }
+/* As folhas das plantas só contam quando o guião tem a peça (o site público não a tem) */
+let plantasMal = !guiao.some(c => c.peca === 'plantas') ? '' : PECAS.plantas.concat(PDF).filter(f => !marcado(f)).map(f => 'falta ' + f).join(', ');
+if (!plantasMal && guiao.some(c => c.peca === 'plantas')) try { execFileSync(process.execPath, [path.join(AQUI, 'gerar-plantas.js'), '--verificar'], { stdio: 'pipe' }); } catch (e) { plantasMal = String(e.stderr || e.message).trim().split('\n').pop(); }
 if (plantasMal) porAcabar.push('plantas: ' + plantasMal);
 /* As folhas e as casas de cada uma, com o texto que a página mostra quando se escolhem */
 function folhas() {
@@ -280,7 +282,8 @@ const capitulos = guiao.map(c => {
   const fases = c.peca === 'prazo' ? prazo(c) : null;
   if (fases) c.pontos = fases.pontos;
   /* o prazo empresta a imagem das varandas mas os pontos são só as fases: os pontos da âncora emprestada não entram (27 dez 2026: as teclas 8 e 9 abriam "Postes" e "Rede" no prazo) */
-  const nomes = c.pontos.map(p => p.rotulo).concat(fases ? [] : larga.map(p => p.rotulo).filter(r => !c.pontos.some(p => p.rotulo === r)));
+  /* sem_pontos: o capítulo não mostra nenhum ponto de perto, nem os da âncora (o site público é só a história, sem pormenor) */
+  const nomes = c.sem_pontos ? [] : c.pontos.map(p => p.rotulo).concat(fases ? [] : larga.map(p => p.rotulo).filter(r => !c.pontos.some(p => p.rotulo === r)));
   const vista = Object.assign({}, VISTA[id]), vistaM = Object.assign({}, VISTA[id + '-m']);
   const pontos = nomes.map(r => {
     const g = c.pontos.find(p => p.rotulo === r) || {}, a = acha(larga, r), m = acha(alta, r);
@@ -312,15 +315,17 @@ const capitulos = guiao.map(c => {
   if (c.peca === 'plantas') { s.folhas = folhas(); if (marcado(PDF)) s.ligacao = { texto: 'Abrir as folhas em PDF', curto: 'PDF', href: marcado(PDF) }; }
   if (fases) s.prazo = fases.dados;
   if (c.ligacao) {
-    const l = c.ligacao, dentro = !/^(\.\.\/|https:)/.test(l.href), href = dentro ? marcado(l.href) : l.href;
+    const l = c.ligacao, dentro = !/^(\.\.\/|https:|mailto:)/.test(l.href) && !/[?#]/.test(l.href), href = dentro ? marcado(l.href) : l.href;
     if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacao = { texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined };
   }
   if (c.ligacoes) {                                   /* várias peças para descarregar no mesmo capítulo */
     s.ligacoes = [];
     for (const l of c.ligacoes) {
-      const dentro = !/^(\.\.\/|https:)/.test(l.href), href = dentro ? marcado(l.href) : l.href;
-      if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacoes.push({ texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined });
+      const dentro = !/^(\.\.\/|https:|mailto:)/.test(l.href) && !/[?#]/.test(l.href), href = dentro ? marcado(l.href) : l.href;
+      if (!href) porAcabar.push(id + ': falta ' + l.href); else s.ligacoes.push({ texto: t(l.texto), curto: l.curto, href, descarregar: l.descarregar ? 1 : undefined, mesma: l.mesma ? 1 : undefined });
     }
+    /* ligacoes_rotulo: o começo da frase das ligações ("" para só os nomes); sem ele a página diz "Descarregar em PDF: " */
+    if (c.ligacoes_rotulo != null) s.ligacoesRotulo = t(c.ligacoes_rotulo);
     if (!s.ligacoes.length) delete s.ligacoes;
   }
   if (c.pontos_nome) s.pontosNome = t(c.pontos_nome);
@@ -363,7 +368,7 @@ const capitulos = guiao.map(c => {
   if (c.duracao_s && !s.clip) porAcabar.push(id + ': falta media/' + id + '.mp4 (o capítulo entra só com a imagem)');
   if (s.imgM && c.duracao_s && !s.clipM) avisos.push(id + ': há imagem ao alto sem clip ao alto');
   if (s.imgM) for (const p of pontos) if (p.xm == null && !p.semMarca) porAcabar.push(id + '-m, ' + p.rotulo + ': imagem ao alto sem âncora');
-  for (const k of Object.keys(s)) if (s[k] === '') delete s[k];
+  for (const k of Object.keys(s)) if (s[k] === '' && k !== 'ligacoesRotulo') delete s[k];      /* o rótulo vazio das ligações é de propósito */
   if (!s.nota) s.nota = '';
   return s;
 });

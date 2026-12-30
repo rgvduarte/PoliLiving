@@ -1,0 +1,315 @@
+{
+ "versao": 1,
+ "data": "2026-12-30",
+ "nota": "Site público em poli.living (decisão do cliente de 30 dez 2026): a história da landing antiga, macro e sem valores, com as imagens finais da apresentação. Sem filmes de construção, sem pontos de pormenor, sem preços, sem PDFs. A apresentação completa fica em habitacao-acessivel-9q2v, para reuniões.",
+ "referencial": "metros; x ao longo das fachadas com varandas, y para cima, z positivo para a frente da entrada; em 3D usar (x, -z, y).",
+ "leitura": "titulo, texto, nota, alt e indice são para a página. imagem e camara são só para a produção. imagem_de: o capítulo mostra a imagem final de outro. As imagens vêm das pastas media das apresentações; aqui só se copiam.",
+ "grupos": [
+  [
+   "O edifício",
+   [
+    "capa",
+    "lajes",
+    "plantas",
+    "sala",
+    "cobertura"
+   ]
+  ],
+  [
+   "Para o município",
+   [
+    "plataforma",
+    "bairro",
+    "parceiros",
+    "fecho"
+   ]
+  ]
+ ],
+ "capitulos": [
+  {
+   "id": "capa",
+   "ordem": 1,
+   "titulo": "Acessível. Inteligente. Para durar.",
+   "texto": "Habitação para o seu município. Pronta a habitar.",
+   "nota": "Envolvente e mobiliário indicativos.",
+   "alt": "O edifício de quatro pisos ao anoitecer, visto da rua, com as luzes das casas acesas.",
+   "foco": [
+    0.6,
+    0.5
+   ],
+   "pontos": [],
+   "imagem": "A capa da apresentação: o edifício ao anoitecer, à direita, céu limpo à esquerda para o título.",
+   "movimento": [
+    {
+     "de": 0,
+     "ate": 1,
+     "acao": "As casas acendem-se uma a uma."
+    }
+   ],
+   "duracao_s": 6,
+   "camara": {
+    "posicao": [
+     19,
+     1.45,
+     38
+    ],
+    "alvo": [
+     0.5,
+     6.2,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "A mesma da apresentação."
+   },
+   "cheia": true,
+   "botao": "Ver",
+   "texto_s": 1.0,
+   "indice": "Início.",
+   "sem_pontos": true
+  },
+  {
+   "id": "lajes",
+   "ordem": 2,
+   "titulo": "Feito em fábrica.",
+   "texto": "Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.",
+   "nota": "",
+   "alt": "Estrutura completa em betão, com as lajes dos quatro pisos e a da cobertura, ainda sem fachada.",
+   "foco": [
+    0.48,
+    0.55
+   ],
+   "pontos": [],
+   "imagem": "A imagem final do capítulo das lajes da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     21,
+     12,
+     29
+    ],
+    "alvo": [
+     0,
+     5.5,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "A mesma da apresentação."
+   },
+   "indice": "Feito em fábrica.",
+   "sem_pontos": true
+  },
+  {
+   "id": "plantas",
+   "ordem": 3,
+   "titulo": "Quatro casas por piso.",
+   "texto": "No piso tipo, dois T1 e dois T2, prontos a habitar.",
+   "nota": "Projeto-tipo, adaptado a cada terreno.",
+   "alt": "Dois pisos abertos por cima, lado a lado, com quatro casas cada um, coloridas por tipologia.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [],
+   "imagem": "A imagem final do capítulo das plantas da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     0,
+     34,
+     14
+    ],
+    "alvo": [
+     0,
+     0,
+     0
+    ],
+    "lente_mm": 38,
+    "intencao": "A mesma da apresentação."
+   },
+   "indice": "Quatro casas por piso.",
+   "sem_pontos": true
+  },
+  {
+   "id": "sala",
+   "ordem": 4,
+   "titulo": "Uma casa onde apetece viver.",
+   "texto": "Luz natural e materiais que se lavam e se repõem depressa.",
+   "nota": "Acabamentos de referência. Mobiliário indicativo.",
+   "alt": "Sala pronta, com pavimento de grés claro, paredes e teto brancos, mesa, sofá e duas portas de sacada ao fundo.",
+   "pontos": [],
+   "imagem": "A imagem final do capítulo da sala da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     3.2,
+     4.75,
+     1.7
+    ],
+    "alvo": [
+     1.5,
+     4.3,
+     7.3
+    ],
+    "lente_mm": 22,
+    "intencao": "A mesma da apresentação."
+   },
+   "indice": "A casa.",
+   "sem_pontos": true
+  },
+  {
+   "id": "cobertura",
+   "ordem": 5,
+   "titulo": "Eficiente de raiz.",
+   "texto": "Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.",
+   "nota": "Disposição dos painéis indicativa.",
+   "alt": "Cobertura vista de cima: duas águas suaves, caleiras à frente e atrás, rede de alumínio nos bordos e painéis solares.",
+   "foco": [
+    0.48,
+    0.45
+   ],
+   "pontos": [],
+   "imagem": "A imagem final do capítulo da cobertura da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     17,
+     24,
+     24
+    ],
+    "alvo": [
+     0,
+     12.5,
+     0
+    ],
+    "lente_mm": 35,
+    "intencao": "A mesma da apresentação."
+   },
+   "indice": "Eficiente.",
+   "sem_pontos": true
+  },
+  {
+   "id": "plataforma",
+   "ordem": 6,
+   "titulo": "Plataforma incluída.",
+   "texto": "Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.",
+   "nota": "Simulação com dados fictícios.",
+   "alt": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio.",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "inteira": true,
+   "pontos": [],
+   "imagem": "A imagem final do capítulo da plataforma da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 32,
+    "intencao": "A mesma da apresentação."
+   },
+   "ligacoes": [
+    {
+     "texto": "Experimentar a plataforma",
+     "curto": "Experimentar a plataforma",
+     "href": "plataforma.html?perfil=administrador#edificio",
+     "mesma": true
+    }
+   ],
+   "indice": "Plataforma.",
+   "sem_pontos": true,
+   "ligacoes_rotulo": ""
+  },
+  {
+   "id": "bairro",
+   "ordem": 7,
+   "titulo": "Repete-se onde for preciso.",
+   "texto": "Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.",
+   "nota": "Implantação indicativa.",
+   "alt": "Três fileiras de blocos encostados, ao anoitecer, vistas de cima, com ruas, jardins e as luzes das casas acesas.",
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "pontos": [],
+   "imagem": "A imagem final do capítulo do bairro da apresentação.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": null,
+    "alvo": null,
+    "lente_mm": 32,
+    "intencao": "A mesma da apresentação."
+   },
+   "indice": "Repete-se.",
+   "sem_pontos": true
+  },
+  {
+   "id": "parceiros",
+   "ordem": 8,
+   "titulo": "Parceiros.",
+   "texto": "",
+   "nota": "",
+   "alt": "Logótipos das entidades parceiras, cada uma com o seu papel.",
+   "pontos": [],
+   "duracao_s": 0,
+   "peca": "parceiros",
+   "indice": "Parceiros.",
+   "sem_pontos": true
+  },
+  {
+   "id": "fecho",
+   "ordem": 9,
+   "titulo": "Chave na mão.",
+   "texto": "Construção, casa pronta e gestão do edifício, num só contrato com o município.",
+   "nota": "Projeto-tipo. Cada caso é avaliado com a Câmara Municipal.",
+   "alt": "O edifício pronto ao anoitecer, visto da rua, com as luzes das casas acesas.",
+   "foco": [
+    0.7,
+    0.55
+   ],
+   "pontos": [],
+   "imagem": "A imagem da capa: o site acaba onde começou.",
+   "movimento": [],
+   "duracao_s": 0,
+   "camara": {
+    "posicao": [
+     19,
+     1.45,
+     38
+    ],
+    "alvo": [
+     0.5,
+     6.2,
+     0
+    ],
+    "lente_mm": 32,
+    "intencao": "A da capa."
+   },
+   "imagem_de": "capa",
+   "ligacoes": [
+    {
+     "texto": "Pedir apresentação",
+     "curto": "Pedir apresentação",
+     "href": "mailto:info@poliune.pt?subject=PoliLiving%3A%20pedido%20de%20apresenta%C3%A7%C3%A3o",
+     "mesma": true
+    },
+    {
+     "texto": "Ver a plataforma",
+     "curto": "Ver a plataforma",
+     "href": "plataforma.html",
+     "mesma": true
+    }
+   ],
+   "indice": "Chave na mão.",
+   "sem_pontos": true,
+   "ligacoes_rotulo": ""
+  }
+ ]
+}
