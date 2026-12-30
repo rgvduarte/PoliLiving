@@ -22,7 +22,7 @@ h1{color:var(--ink);font-size:12mm;font-weight:600;line-height:1;letter-spacing:
 .corpo{position:absolute;left:0;top:0;width:${CORPO}mm;height:297mm}
 .cart{position:absolute;right:0;top:0;width:${CART}mm;height:297mm;display:flex;flex-direction:column;padding:14mm 10mm 12mm;border-left:.2mm solid var(--line);background:var(--concrete-100)}
 .marca{color:var(--ink);font-size:7.2mm;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.marca::before{content:"";display:inline-block;width:.38em;height:.38em;margin-right:.35em;vertical-align:.155em;background:var(--orange)}
+.marca::before{content:"";display:inline-block;width:.66em;height:.66em;margin-right:.4em;vertical-align:baseline;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%220%22 y=%2222%22 width=%2278%22 height=%2278%22 fill=%22%23cd500e%22/%3E%3Cpath fill=%22%23141414%22 fill-rule=%22evenodd%22 d=%22M22 0h78v78H22zM30 8v62h62V8z%22/%3E%3C/svg%3E") no-repeat center/contain}
 .marca b{font-weight:700}
 .marca span{font-weight:400}
 .numero{display:flex;align-items:baseline;gap:2mm;margin-top:10mm;color:var(--muted);font-size:3.2mm}
