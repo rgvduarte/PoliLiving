@@ -39,7 +39,7 @@ pos = (TGT[0] + DIST * math.cos(EL) * math.sin(AZ), TGT[1] + DIST * math.sin(EL)
 o = B.camara(B.P(*pos), B.P(*TGT), a.lente or 35)
 if a.lente: o.data.type = 'PERSP'; o.data.lens = a.lente
 else: o.data.type = 'ORTHO'; o.data.ortho_scale = a.escala
-o.data.sensor_fit = 'HORIZONTAL'; o.data.shift_x = o.data.shift_y = 0; o.data.dof.use_dof = False
+o.data.sensor_fit = 'HORIZONTAL'; o.data.dof.use_dof = False  # o shift_y que B.camara põe nas câmaras baixas fica: verticais direitas
 s.camera = o
 s.render.film_transparent = True
 s.view_settings.view_transform = s.view_settings.view_transform  # fica o do perfil
