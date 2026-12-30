@@ -138,6 +138,13 @@ button{font:inherit;color:inherit}
 .repetir{position:absolute;right:var(--space-3);bottom:var(--space-3);display:none;align-items:center;min-height:36px;padding:0 1em;border:0;border-radius:999px;background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .media.acabou .repetir{display:inline-flex}
 
+/* Setas no ecrã (pedido do cliente de 30 dez 2026, para o telemóvel): duas pílulas de vidro fixas em baixo à direita, andam de página
+   em página. Só em ecrãs estreitos ou de toque; a de cima some na capa e a de baixo na última página */
+.setas{position:fixed;right:max(var(--space-4),env(safe-area-inset-right));bottom:max(var(--space-4),env(safe-area-inset-bottom));z-index:9;display:none;flex-direction:column;gap:var(--space-2)}
+@media (max-width:899px),(pointer:coarse){.setas{display:flex}}
+.setas button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);color:var(--ink);cursor:pointer;transition:opacity 200ms var(--ease),visibility 200ms}
+.setas button svg{display:block;width:18px;height:18px}
+.setas button[hidden]{display:inline-flex;opacity:0;visibility:hidden;pointer-events:none}
 /* Chave na mão: três passos */
 .como{padding:var(--space-16) var(--margem);background:var(--concrete-100);border-top:1px solid var(--line)}
 .como h2{font-size:var(--fs-h2);line-height:1.05;text-align:center}
@@ -290,6 +297,11 @@ HTML = f'''<!doctype html>
     </div>
   </div>
 </footer>
+</div>
+<div class="setas" aria-label="Páginas">
+  <button type="button" id="seta-cima" aria-label="Página anterior" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 11.5 9 5.5l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button type="button" id="seta-baixo" aria-label="Página seguinte"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div>
 <script>
 (function(){{
   'use strict';
@@ -317,16 +329,45 @@ HTML = f'''<!doctype html>
     v.addEventListener('ended', function(){{ fig.classList.add('acabou'); }});
     if(rep) rep.addEventListener('click', function(){{ fig.classList.remove('acabou'); v.currentTime = 0; v.play().catch(function(){{}}); }});
   }});
+  /* Sempre que uma página entra no ecrã (seta, teclado, roda ou dedo), o filme dela recomeça do princípio e acaba na última
+     imagem; ao sair, para. Com menos movimento, só a imagem */
   if(!calmo.matches && 'IntersectionObserver' in window){{
     var vendo = new IntersectionObserver(function(es){{
       es.forEach(function(e){{
-        var v = e.target;
-        if(e.isIntersecting){{ if(!v.ended) v.play().catch(function(){{}}); }}
+        var v = e.target, fig = v.parentNode;
+        if(e.isIntersecting){{ fig.classList.remove('acabou'); try{{ v.currentTime = 0; }}catch(x){{}} v.play().catch(function(){{}}); }}
         else if(!v.paused) v.pause();
       }});
-    }}, {{threshold: .5}});
+    }}, {{threshold: .6}});
     videos.forEach(function(v){{ vendo.observe(v); }});
   }}
+  /* Teclado: setas, PageUp/PageDown, Espaço, Home e End andam de página em página */
+  var paginas = [].slice.call(document.querySelectorAll('.pagina'));
+  function atual(){{ var y = scrollY + innerHeight * .35, k = 0; paginas.forEach(function(p, i){{ if(p.offsetTop <= y) k = i; }}); return k; }}
+  function irPara(k){{ k = Math.max(0, Math.min(paginas.length - 1, k)); paginas[k].scrollIntoView({{behavior: calmo.matches ? 'auto' : 'smooth', block: 'start'}}); }}
+  document.addEventListener('keydown', function(e){{
+    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target; if(t && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName) && e.key === ' ') return;
+    var k = e.key;
+    if(k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) irPara(atual() + 1);
+    else if(k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) irPara(atual() - 1);
+    else if(k === 'Home') irPara(0);
+    else if(k === 'End') irPara(paginas.length - 1);
+    else return;
+    e.preventDefault();
+  }});
+  var sCima = document.getElementById('seta-cima'), sBaixo = document.getElementById('seta-baixo');
+  if(sCima && sBaixo){{
+    sCima.addEventListener('click', function(){{ irPara(atual() - 1); }});
+    sBaixo.addEventListener('click', function(){{ irPara(atual() + 1); }});
+    var marcar = function(){{ var k = atual(); sCima.hidden = k === 0; sBaixo.hidden = k === paginas.length - 1; }};
+    addEventListener('scroll', marcar, {{passive: true}}); marcar();
+  }}
+  /* Texto de cada bloco entra quando o bloco está à vista */
+  if('IntersectionObserver' in window){{
+    var entra = new IntersectionObserver(function(es){{ es.forEach(function(e){{ if(e.isIntersecting) e.target.classList.add('visto'); }}); }}, {{threshold: .35}});
+    [].forEach.call(document.querySelectorAll('.bloco'), function(b){{ entra.observe(b); }});
+  }} else [].forEach.call(document.querySelectorAll('.bloco'), function(b){{ b.classList.add('visto'); }});
   /* Ligação da barra marcada conforme a secção à vista */
   var ligas = [].slice.call(document.querySelectorAll('.topo nav a'));
   if('IntersectionObserver' in window){{
