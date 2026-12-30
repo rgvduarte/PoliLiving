@@ -41,17 +41,23 @@
 --surface:#ffffff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;--concrete-600:#8e8a84;
 --ink:#141414;--steel:#4c4b4b;--muted:#6a6866;--draft:rgba(20,20,20,.55);
 --orange:#cd500e;--orange-text:#b4460c;--turquoise:#2b816c;--sky:#0b7a99;--danger:#b42318;
---line:rgba(20,20,20,.12);--line-strong:#141414;--page:#efece6;--card:#ffffff;--bg:radial-gradient(1100px 560px at 88% -8%,rgba(205,80,14,.16),transparent 62%),radial-gradient(900px 520px at -8% 104%,rgba(43,129,108,.10),transparent 60%),linear-gradient(170deg,#f6f4f0,#efece6);--glass:rgba(255,255,255,.58);--glass-2:rgba(255,255,255,.78);--glass-b:rgba(255,255,255,.8);--dark:#1b1a19;--dark-ink:#efede9;--dark-mute:#b9b5ae;--sh:0 1px 2px rgba(20,20,20,.04),0 24px 48px -28px rgba(20,20,20,.28);
+--line:rgba(20,20,20,.1);--line-strong:#141414;--page:#e9e7e3;--card:#ffffff;
+--glass:#ffffff;--glass-2:#f3f1ee;--glass-3:#e9e6e1;--glass-b:rgba(20,20,20,.06);--dark:#1b1a19;--dark-ink:#f4f2ef;--dark-mute:#b9b5ae;
+--sh:0 1px 2px rgba(20,20,20,.03),0 20px 40px -28px rgba(20,20,20,.18);
+--bg:linear-gradient(180deg,#ece9e4,#e5e2dd);
 --sans:"Aileron",Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--side:240px}
-@media (prefers-color-scheme:dark){:root{--bg:radial-gradient(1100px 560px at 88% -8%,rgba(232,99,31,.14),transparent 62%),radial-gradient(900px 520px at -8% 104%,rgba(63,165,138,.08),transparent 60%),linear-gradient(170deg,#1a1918,#121211);
---surface:#121211;--concrete-100:#1c1b1a;--concrete-300:#3a3836;--concrete-600:#77736d;
---ink:#f2f1ee;--steel:#c9c7c5;--muted:#a3a1a0;--draft:rgba(242,241,238,.5);
---orange:#e8631f;--orange-text:#f07a3a;--turquoise:#3fa58a;--sky:#33aacc;--danger:#f0675c;
---line:rgba(242,241,238,.14);--line-strong:#f2f1ee;--page:#121211;--card:#1b1a19;--concrete-100:#272523;--concrete-300:#403e3b;--glass:rgba(44,42,40,.55);--glass-2:rgba(52,50,47,.75);--glass-b:rgba(255,255,255,.09);--dark:#0d0d0c;--sh:0 1px 2px rgba(0,0,0,.3),0 24px 48px -28px rgba(0,0,0,.7)}}
+@media (prefers-color-scheme:dark){:root{
+--surface:#121211;--concrete-100:#262523;--concrete-300:#403e3b;--concrete-600:#8a867f;
+--ink:#f4f2ef;--steel:#cfccc8;--muted:#a8a49e;--draft:rgba(242,241,238,.5);
+--orange:#e8631f;--orange-text:#f28a4a;--turquoise:#3fa58a;--sky:#33aacc;--danger:#f0675c;
+--line:rgba(255,255,255,.1);--line-strong:#f4f2ef;--page:#141312;--card:#1d1c1a;
+--glass:#1d1c1a;--glass-2:rgba(255,255,255,.07);--glass-3:rgba(255,255,255,.12);--glass-b:rgba(255,255,255,.09);--dark:#0d0d0c;
+--sh:0 1px 2px rgba(0,0,0,.35),0 30px 60px -30px rgba(0,0,0,.8);
+--bg:linear-gradient(180deg,#1a1918,#121211)}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;overflow-anchor:none;scroll-padding-top:24px;scroll-padding-bottom:16px;view-transition-name:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);background-attachment:fixed;color:var(--steel);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--steel);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
 ::selection{background:var(--concrete-300);color:var(--ink)}
 button,input,select,textarea{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums;touch-action:manipulation}
 h1,h2,h3{margin:0;color:var(--ink);font-weight:600;text-wrap:balance}
@@ -78,9 +84,9 @@ a:hover{text-decoration-thickness:2px}
 
 /* botões e controlos */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
-.btn{background:var(--glass-2);border-color:var(--glass-b);box-shadow:0 1px 2px rgba(20,20,20,.05)}
-.btn:hover{background:var(--card);text-decoration:none}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 8px 18px -8px rgba(205,80,14,.7)}
+.btn{background:var(--glass-2);border-color:var(--glass-b);box-shadow:none}
+.btn:hover{background:var(--glass-3);text-decoration:none}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 8px 20px -8px rgba(232,99,31,.8)}
 .btn.primary:hover{background:var(--orange-text);border-color:var(--orange-text)}
 .btn:disabled,.btn[aria-disabled=true]{background:transparent;border-color:var(--line);color:var(--muted);cursor:not-allowed}
 .btn[aria-busy=true]{cursor:progress}
@@ -94,7 +100,7 @@ a:hover{text-decoration-thickness:2px}
 @media (max-width:359px){.seg button{padding:0 8px}}
 .seg button:hover{background:var(--concrete-100)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
-.seg button:hover{background:var(--card)}
+.seg button:hover{background:var(--glass-3)}
 .fld{margin:0 0 24px}
 .fq{max-width:360px}
 .fq input{min-height:40px}
@@ -130,9 +136,9 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .tabs{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);box-shadow:0 1px 2px rgba(20,20,20,.05);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
-.tabs a:hover{background:var(--card)}
+.tabs a:hover{background:var(--glass-3)}
 .tabs a svg{width:18px;height:18px;flex:none}
-.tabs a[aria-current=page]{background:var(--orange);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(205,80,14,.7)}
+.tabs a[aria-current=page]{background:var(--orange);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(232,99,31,.8)}
 .tabs .cnt{min-width:20px;height:20px;font-size:12px;border-radius:999px;background:var(--orange);color:#fff}
 .tabs a[aria-current=page] .cnt{background:rgba(255,255,255,.25)}
 .qs{position:relative;flex:0 1 220px;min-width:140px;margin-left:auto}
@@ -169,10 +175,8 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .pick{margin:16px 0 0;color:var(--ink);min-height:48px;max-width:72ch}
 
 /* painéis: cada bloco de conteúdo num cartão branco sobre a página cinzenta */
-.pane{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-b);border-radius:20px;box-shadow:var(--sh);padding:20px 22px;min-width:0}
-.pane.dark{background:var(--dark);color:var(--dark-mute);border-color:rgba(255,255,255,.06)}
-.pane.dark .ph{color:var(--dark-mute)}
-.pane.dark h2,.pane.dark strong,.pane.dark b{color:var(--dark-ink)}
+.pane{background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;box-shadow:var(--sh);padding:20px 22px;min-width:0}
+.pane.dark{background:var(--glass)}
 .pane>h2{font-size:18px}
 .ph{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 .ph .cnt{background:var(--orange);color:#fff;border-radius:999px;min-width:20px;height:20px;font-size:12px;letter-spacing:0}
@@ -183,11 +187,76 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .pane .how{margin-top:24px}
 /* KPIs: quatro números no topo de uma vista; os que têm destino são ligações */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
-.kpi{display:block;min-width:0;min-height:96px;padding:16px 18px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--glass-b);box-shadow:var(--sh);color:var(--steel);text-decoration:none;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
-a.kpi:hover{background:var(--glass-2);text-decoration:none;transform:translateY(-1px)}
+.kpi{display:block;min-width:0;min-height:96px;padding:16px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--sh);color:var(--steel);text-decoration:none;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
+a.kpi:hover{background:var(--glass-3);text-decoration:none;transform:translateY(-1px)}
+/* Mostradores: anel com o número grande dentro, como num painel de casa */
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gauges.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+@media (max-width:899px){.gauges.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gauge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 10px 14px;border-radius:16px;background:var(--glass-2);border:1px solid var(--glass-b);color:var(--steel);text-decoration:none;transition:background-color 150ms var(--ease)}
+a.gauge:hover{background:var(--glass-3);text-decoration:none}
+.gauge small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gauge .ring{position:relative;width:104px;height:104px}
+.gauge .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.gauge .ring .tr{stroke:var(--glass-3)}
+.gauge .ring .pr{stroke:var(--orange);transition:stroke-dashoffset 600ms var(--ease)}
+.gauge.ok .ring .pr{stroke:var(--turquoise)}
+.gauge .ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.gauge .ring b i{font-style:normal;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.gauge span{font-size:13px;line-height:1.3;color:var(--muted);text-wrap:balance}
+.gauge .ring b .rd{display:none}
+/* Barras da potência solar ao longo do dia: 24 barras arredondadas, a hora atual em laranja com o valor */
+.bars{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:120px;margin-top:28px;padding-top:26px;position:relative}
+.bars i{display:block;min-height:4px;border-radius:999px;background:var(--concrete-300);position:relative}
+.bars i.now{background:var(--orange)}
+.bars i.now::after{content:attr(data-v);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font:600 12px/1 var(--sans);color:#fff;background:var(--orange);padding:6px 8px;border-radius:8px}
+.bars i.now::before{content:"";position:absolute;left:50%;bottom:calc(100% + 2px);width:0;height:0;border:4px solid transparent;border-top-color:var(--orange);transform:translateX(-50%)}
+.barsx{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)}
+.hi{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+/* Edifício: imagem traçada (frente ou trás, pela fração escolhida) com as frações por cima: polígono da escolhida, marcas dos alertas */
+.hero-ed{position:relative;margin:12px 0 0}
+.hero-ed img{display:block;width:100%;height:auto}
+.hero-ed svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-ed .hit{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
+.hero-ed .hit:hover{fill:rgba(205,80,14,.12)}
+.hero-ed .sel{fill:rgba(205,80,14,.22);stroke:var(--orange);stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke}
+.hero-ed .mk{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 13px/1 var(--sans);box-shadow:0 6px 18px -6px rgba(20,20,20,.35);cursor:pointer;white-space:nowrap}
+.hero-ed .mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:10px;background:#fff;transform:translateX(-50%)}
+.hero-ed .mk i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-size:11px}
+.hero-ed .mk.tarefa i{background:var(--ink)}
+.hero-ed .mk[aria-pressed=true]{outline:2px solid var(--orange);outline-offset:1px}
+.hero-ed .mk:hover{transform:translate(-50%,-100%) translateY(-1px)}
+.hero-ed .mk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lados{display:flex;gap:6px;margin:12px 0 0}
+.lados button{min-height:32px;padding:0 12px;border:1px solid var(--glass-b);border-radius:999px;background:var(--glass-2);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer}
+.lados button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+/* Casa de bonecas do inquilino: o render da casa vista de cima, com as divisões marcadas */
+.doll{position:relative;margin:0;background:#fff;border-radius:18px;overflow:hidden}
+.doll img{display:block;width:100%;height:auto}
+.doll .mk{position:absolute;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 8px 24px -8px rgba(20,20,20,.4);white-space:nowrap;text-decoration:none}
+.doll .mk small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.doll .mk b{font-size:16px;line-height:1.1}
+.doll .mk.al{outline:2px solid var(--orange);outline-offset:0}
+.doll .mk.al small{color:var(--orange-text)}
+/* Cartões das divisões sobre o render de cada uma */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 24px}
+.room{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:150px;padding:14px 16px;border-radius:18px;background-size:cover;background-position:center;border:1px solid var(--glass-b);box-shadow:var(--sh);color:#fff;overflow:hidden;isolation:isolate}
+.room::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.05) 30%,rgba(10,10,10,.78))}
+.room .rn{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.room b{font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.room .rh{font-size:13px;color:rgba(255,255,255,.85)}
+.room.al{outline:2px solid var(--orange);outline-offset:-2px}
+.room.al .rh{color:#ffb088}
+/* Faixa com render e números grandes */
+.banner{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 40px;min-height:220px;padding:22px 24px;background:var(--img) center/cover no-repeat;overflow:hidden;isolation:isolate;color:#fff}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,10,10,.78),rgba(10,10,10,.25) 70%,rgba(10,10,10,.1))}
+.banner .ph{width:100%;color:rgba(255,255,255,.8)}
+.banner dl{margin:0}.banner dt{font-size:13px;color:rgba(255,255,255,.8)}.banner dd{margin:2px 0 0;font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.banner dd .rd{color:rgba(255,255,255,.7)}
 /* KPIs dentro do cartão escuro: dois por linha, sem vidro */
 .pane.dark .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
-.pane.dark .kpi{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);box-shadow:none;color:var(--dark-mute);min-height:84px;padding:12px 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pane.dark .kpi{background:var(--glass-2);border-color:var(--glass-b);box-shadow:none;color:var(--dark-mute);min-height:84px;padding:12px 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pane.dark .kpi b,.pane.dark .kpi small{color:var(--dark-ink)}
 .pane.dark .kpi.al b{color:#ff8a4d}
 .pane.dark .kpi b{font-size:24px}
@@ -204,6 +273,9 @@ a.kpi:focus-visible{outline-offset:-3px}
 .all{list-style:none;margin:0;padding:0}
 .all li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
 .all li .mk{grid-column:1/-1;font-size:13px}
+.all li.com-img{grid-template-columns:84px minmax(0,1fr) auto}
+.all li.com-img .th{grid-row:1/3;width:84px;height:60px;object-fit:cover;border-radius:10px;align-self:start}
+.all li.com-img .mk{grid-column:2/-1}
 .all li:first-child{border-top:0;padding-top:0}
 .all .tx b{display:block;font-weight:600;color:var(--ink)}
 .all .tx span{display:block;font-size:14px;color:var(--steel);margin-top:2px;max-width:48ch}
@@ -278,7 +350,7 @@ a.kpi:focus-visible{outline-offset:-3px}
 .est-r>.pane+.pane{margin-top:20px}
 .est-c .hero{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
 .est-c .hero>div{min-width:0}
-.est .v3{margin:8px -22px 0}
+.est .v3{margin:8px -22px 0;background:none}
 .est .three{aspect-ratio:16/10}
 .est .btn.rot{right:16px;bottom:12px}
 .est .v3c{margin:8px 0 0}
@@ -289,8 +361,8 @@ a.kpi:focus-visible{outline-offset:-3px}
 .fmap .p{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
 .fmap .p:first-child{margin-top:0}
 .fr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--glass-b);border-radius:12px;background:var(--glass-2);color:var(--ink);font-size:13px;line-height:1.3;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease),transform 150ms var(--ease)}
-.fr:hover,.fr.hov{background:var(--card);transform:translateX(2px)}
-.fr[aria-selected=true]{background:var(--card);outline:2px solid var(--ink);outline-offset:-1px}
+.fr:hover,.fr.hov{background:var(--glass-3);transform:translateX(2px)}
+.fr[aria-selected=true]{background:var(--glass-3);outline:2px solid var(--orange);outline-offset:-1px}
 .fr:focus-visible{outline:2px solid var(--orange-text);outline-offset:-2px}
 .fr .id{font-size:15px;font-weight:600}
 .fr .id i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
@@ -298,10 +370,10 @@ a.kpi:focus-visible{outline-offset:-3px}
 .fr .fg>span{min-width:0;overflow-wrap:anywhere}
 .fr .tri{width:12px;height:12px}
 .fr .dot{width:7px;height:7px}
-.fr.alerta{box-shadow:inset 3px 0 0 var(--danger)}
+.fr.alerta{box-shadow:inset 3px 0 0 var(--orange)}
 .fr.alerta .tri{color:var(--danger)}
 .fr.alerta .fg{color:var(--ink);font-weight:600}
-.fr.tarefa{box-shadow:inset 3px 0 0 var(--ink)}
+.fr.tarefa{box-shadow:inset 3px 0 0 var(--concrete-600)}
 .fr.vaga{border-style:dashed;color:var(--muted);background:transparent}
 /* estado da leitura: hora ao lado do valor; uma leitura em atraso mantém o último valor bom, a cinzento */
 .rd{display:inline-block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
@@ -312,6 +384,7 @@ a.kpi:focus-visible{outline-offset:-3px}
 .hero .figs{margin-top:4px}
 .figs>div{border-top:2px solid var(--line-strong);padding-top:8px;min-width:0}
 .figs>div.al{border-top-color:var(--orange)}
+.figs>div{border-top-color:var(--line)}
 .figs dt{font-size:14px;color:var(--muted)}
 .figs dd{margin:4px 0 0;font-size:22px;font-weight:600;line-height:1.2;color:var(--ink)}
 .sel-act{margin-top:16px;min-height:0}
@@ -435,7 +508,7 @@ a.kpi:focus-visible{outline-offset:-3px}
 .plan .pl-malha{fill:var(--concrete-600)}
 .plan .pl-poste{fill:var(--ink)}
 .plan .pl-humido{fill:var(--danger);fill-opacity:.1;stroke:var(--danger)}
-@media (prefers-color-scheme:dark){.plan .pl-humido{fill-opacity:.3}}
+.plan .pl-humido{fill-opacity:.3}
 .plan .pl-etiqueta{fill:var(--surface)}
 
 /* folha A4 e ecrã */
@@ -451,8 +524,10 @@ a.kpi:focus-visible{outline-offset:-3px}
 .okmsg{margin:16px 0 0;font-weight:600;color:var(--ink);min-height:24px}
 
 /* entrada */
-#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:transparent}
-.card{width:min(680px,100%);padding:48px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--glass-b);border-radius:24px;box-shadow:var(--sh);color:var(--steel)}
+#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(14,13,12,.2),rgba(14,13,12,.6))}
+#login .fundo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#login .fundo{display:none}}
+.card{width:min(680px,100%);padding:48px;background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;box-shadow:var(--sh);color:var(--steel)}
 .card .logo{font-size:30px;padding:12px 0;margin:-12px 0}
 .card h1{margin:48px 0 12px;font-size:32px}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 24px}
@@ -469,6 +544,7 @@ a.kpi:focus-visible{outline-offset:-3px}
 ::view-transition-old(*),::view-transition-new(*){animation-duration:200ms}
 
 @media (max-width:1279px){.est{grid-template-columns:272px minmax(0,1fr)}.est-r{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.est-r>.pane+.pane{margin-top:0}}
+@media (max-width:767px){.gauges{gap:8px}.gauge .ring{width:92px;height:92px}.gauge .ring b{font-size:21px}.bars{height:96px}}
 @media (max-width:1099px){
 html{scroll-padding-top:80px}
 main{padding:24px 16px 96px}
@@ -590,6 +666,7 @@ h1{font-size:28px}
 <pattern id="hz-mu" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="var(--surface)"/><rect width="1.2" height="6" fill="var(--muted)"/></pattern>
 </defs></svg>
 <div id="login" role="dialog" aria-modal="true" aria-labelledby="lt" aria-describedby="ld">
+  <video class="fundo" autoplay muted loop playsinline preload="metadata" poster="media/capa.webp" aria-hidden="true" tabindex="-1"><source src="media/capa-vida.mp4" type="video/mp4"></video>
   <div class="card">
     <a class="logo" href="landing.html" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></a>
     <p class="tagline">Acessível. Inteligente. Para durar.</p>
@@ -695,6 +772,10 @@ const stamp = (u, kind) => { const s = readState(u, kind); return `<span class="
 
 /* Edifício e frações (valores ilustrativos) */
 const ROOMS = ['Sala', 'Quarto', 'Quarto 2', 'Banho', 'Cozinha'];
+/* Renders reais do projeto (os mesmos da apresentação), por divisão e por zona do edifício */
+const RENDER = {Sala: 'habitacao-acessivel-9q2v/media/sala.webp', Cozinha: 'habitacao-acessivel-9q2v/media/cozinha.webp', Quarto: 'habitacao-acessivel-9q2v/media/quarto.webp', 'Quarto 2': 'habitacao-acessivel-9q2v/media/quarto.webp', Banho: 'habitacao-acessivel-9q2v/media/banho.webp', Cobertura: 'media/cobertura.webp', Casa: 'habitacao-acessivel-9q2v/media/casa-inteira.webp'};
+/* Onde fica cada divisão na casa de bonecas (frações da imagem) */
+const DOLL = {Sala: [.39, .50], Cozinha: [.17, .50], Quarto: [.79, .52], 'Quarto 2': [.61, .40], Banho: [.76, .13]};
 const AREA = {T1: 66, T2: 87};
 const units = [];
 for (let f = 0; f <= 3; f++) for (let q = 0; q < 4; q++) {
@@ -724,10 +805,10 @@ U('0.2').occupied = false; U('0.2').since = '';
 U('1.3').read = {energy: 13 * 60 + 30};
 const envelope = {sensors: 23, online: 23};
 let alerts = [
-  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
+  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', img: 'Quarto', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
   {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Filtro da VMC a 12${NB}% da vida útil`, task: 'Trocar o filtro nos próximos 12 dias.', since: '29 nov 2026', done: false, read: u => ['Filtro da VMC', pct(u.vmc)]},
-  {id: 3, pr: 'Média', unit: null, where: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal depois da chuva', task: 'Rever na próxima visita se voltar a acontecer.', since: '30 nov 2026', done: false},
-  {id: 4, pr: 'Alta', unit: '1.4', where: 'Fração 1.4', what: 'Fuga de água no banho, detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', since: '12 nov 2026', done: true, doneAt: '12 nov 2026, 16:40'}
+  {id: 3, pr: 'Média', unit: null, where: 'Cobertura', img: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal depois da chuva', task: 'Rever na próxima visita se voltar a acontecer.', since: '30 nov 2026', done: false},
+  {id: 4, pr: 'Alta', unit: '1.4', where: 'Fração 1.4', img: 'Banho', what: 'Fuga de água no banho, detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', since: '12 nov 2026', done: true, doneAt: '12 nov 2026, 16:40'}
 ];
 const alertRead = new Set();
 let comms = [
@@ -1634,6 +1715,25 @@ const avgOf = (u, k) => u.rooms.reduce((s, r) => s + r[k], 0) / u.rooms.length;
    O sol é o da hora simulada (sunAt). O modelo é construído uma vez e roda devagar (uma volta em 45 s); escolher uma fração ou mudar a hora
    só muda as cores e a luz, no lugar. */
 const V3 = {r: null};
+/* HERO-INICIO */ const HERO = {"frente":{"res":[600,500],"f":{"0.3":{"poly":[[[0.2553,0.8086],[0.5022,0.9568],[0.5022,0.8608],[0.2553,0.7126]],[[0.6783,0.8565],[0.5067,0.9595],[0.5067,0.8635],[0.6783,0.7605]]],"ancora":[0.3788,0.7933]},"0.4":{"poly":[[[0.0712,0.6982],[0.2508,0.8059],[0.2508,0.7099],[0.0712,0.6022]]],"ancora":[0.161,0.6626]},"1.3":{"poly":[[[0.2553,0.7017],[0.5022,0.8499],[0.5022,0.7539],[0.2553,0.6057]],[[0.6783,0.7496],[0.5067,0.8526],[0.5067,0.7566],[0.6783,0.6536]]],"ancora":[0.3788,0.6864]},"1.4":{"poly":[[[0.0712,0.5913],[0.2508,0.699],[0.2508,0.603],[0.0712,0.4953]]],"ancora":[0.161,0.5558]},"2.3":{"poly":[[[0.2553,0.5948],[0.5022,0.743],[0.5022,0.647],[0.2553,0.4988]],[[0.6783,0.6427],[0.5067,0.7457],[0.5067,0.6497],[0.6783,0.5467]]],"ancora":[0.3788,0.5795]},"2.4":{"poly":[[[0.0712,0.4844],[0.2508,0.5921],[0.2508,0.4961],[0.0712,0.3884]]],"ancora":[0.161,0.4489]},"3.3":{"poly":[[[0.2553,0.4879],[0.5022,0.6361],[0.5022,0.5401],[0.2553,0.3919]],[[0.6783,0.5358],[0.5067,0.6388],[0.5067,0.5428],[0.6783,0.4398]]],"ancora":[0.3788,0.4726]},"3.4":{"poly":[[[0.0712,0.3775],[0.2508,0.4852],[0.2508,0.3892],[0.0712,0.2815]]],"ancora":[0.161,0.342]}}},"tras":{"res":[600,500],"f":{"0.1":{"poly":[[[0.3181,0.8463],[0.0712,0.6982],[0.0712,0.6022],[0.3181,0.7503]]],"ancora":[0.1947,0.6828]},"0.2":{"poly":[[[0.5022,0.9568],[0.3226,0.849],[0.3226,0.753],[0.5022,0.8608]],[[0.5067,0.9595],[0.6783,0.8565],[0.6783,0.7605],[0.5067,0.8635]]],"ancora":[0.4124,0.8135]},"1.1":{"poly":[[[0.3181,0.7394],[0.0712,0.5913],[0.0712,0.4953],[0.3181,0.6434]]],"ancora":[0.1947,0.576]},"1.2":{"poly":[[[0.5022,0.8499],[0.3226,0.7421],[0.3226,0.6461],[0.5022,0.7539]],[[0.5067,0.8526],[0.6783,0.7496],[0.6783,0.6536],[0.5067,0.7566]]],"ancora":[0.4124,0.7066]},"2.1":{"poly":[[[0.3181,0.6325],[0.0712,0.4844],[0.0712,0.3884],[0.3181,0.5365]]],"ancora":[0.1947,0.4691]},"2.2":{"poly":[[[0.5022,0.743],[0.3226,0.6352],[0.3226,0.5392],[0.5022,0.647]],[[0.5067,0.7457],[0.6783,0.6427],[0.6783,0.5467],[0.5067,0.6497]]],"ancora":[0.4124,0.5997]},"3.1":{"poly":[[[0.3181,0.5257],[0.0712,0.3775],[0.0712,0.2815],[0.3181,0.4296]]],"ancora":[0.1947,0.3622]},"3.2":{"poly":[[[0.5022,0.6361],[0.3226,0.5283],[0.3226,0.4323],[0.5022,0.5401]],[[0.5067,0.6388],[0.6783,0.5358],[0.6783,0.4398],[0.5067,0.5428]]],"ancora":[0.4124,0.4928]}}}}; /* HERO-FIM */
+const ladoDe = u => (typeof u === 'string' ? U(u) : u).q < 2 ? 'tras' : 'frente';
+/* Imagem fixa do edifício: a vista que mostra a fração escolhida (ou a escolhida à mão), o polígono dela e as marcas dos alertas e tarefas */
+function heroEdificio(interativo) {
+  const lado = state.lado || ladoDe(state.unit || '2.1'), H = HERO[lado];
+  if (!H) return `<p class="fallback">Imagem do edifício indisponível.</p>`;
+  const [W, Hh] = H.res, sel = state.unit, P = pl => pl.map(p => `${(p[0] * W).toFixed(1)},${(p[1] * Hh).toFixed(1)}`).join(' ');
+  const open = openAlerts(), pend = maint.filter(m => m.st === 'Pendente' && m.unit);
+  const marcas = Object.keys(H.f).map(id => {
+    const a = open.find(x => x.unit === id), t = !a && pend.find(x => x.unit === id); if (!a && !t) return '';
+    const [x, y] = H.f[id].ancora, txt = a ? `${esc(a.what)}, fração ${id}` : `${esc(t.what)}, fração ${id}`;
+    return `<button type="button" class="mk${a ? '' : ' tarefa'}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%" data-unit="${id}" aria-pressed="${sel === id}" aria-label="${txt}"><i aria-hidden="true">${a ? '▲' : '●'}</i>${id}</button>`;
+  }).join('');
+  const polys = Object.keys(H.f).map(id => H.f[id].poly.map(pl => `<polygon class="hit" points="${P(pl)}" data-unit="${id}"><title>Fração ${id}</title></polygon>`).join('')).join('');
+  const selp = sel && H.f[sel] ? H.f[sel].poly.map(pl => `<polygon class="sel" points="${P(pl)}"/>`).join('') : '';
+  return `<div class="hero-ed"><img src="media/edificio-${lado}.webp" width="${W}" height="${Hh}" alt="Edifício visto de ${lado === 'frente' ? 'frente, com a entrada' : 'trás'}, com ${open.length} ${plural(open.length, 'alerta marcado', 'alertas marcados')}">
+    <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">${interativo ? polys : ''}${selp}</svg>${interativo ? marcas : ''}</div>
+    ${interativo ? `<div class="lados" role="group" aria-label="Lado do edifício"><button type="button" data-lado="frente" aria-pressed="${lado === 'frente'}">Frente</button><button type="button" data-lado="tras" aria-pressed="${lado === 'tras'}">Trás</button></div>` : ''}`;
+}
 let rotOn = true;
 /* O fotovoltaico não está no projeto: a disposição é indicativa e a legenda fica junto ao modelo */
 const PVTXT = 'Painéis solares em disposição indicativa.';
@@ -2030,27 +2130,55 @@ function flatList() {
   return s;
 }
 /* KPIs do estado do edifício: alertas, tarefas, solar e médias das casas; cada um abre a vista onde se trata */
+/* Saudação pela hora simulada */
+const saud = () => hour < 6 || hour >= 20 ? 'Boa noite' : hour < 13 ? 'Bom dia' : 'Boa tarde';
+/* Anel de mostrador: fração 0..1, número grande, unidade pequena */
+function ring(frac, big, unit) {
+  const r = 46, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac || 0));
+  return `<span class="ring" aria-hidden="true"><svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="${r}"/><circle class="pr" cx="52" cy="52" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}"/></svg><b>${big}${unit ? `<i>${unit}</i>` : ''}</b></span>`;
+}
+/* Potência solar hora a hora, do dia simulado */
+function dayBars() {
+  const h = []; for (let k = 0; k < 24; k++) { let a = 0; for (let q = 0; q < 4; q++) a += CURVE[k * 4 + q].p; h.push(a / 4); }
+  const top = Math.max(...h, 1), now = Math.floor(hour);
+  return `<div class="bars" role="img" aria-label="Potência solar ao longo do dia, máximo ${kw(top)} e ${kw(h[now])} às ${hhmm(hour)}">${h.map((v, k) => `<i style="height:${Math.max(3, v / top * 100).toFixed(0)}%"${k === now ? ` class="now" data-v="${kw(v)}"` : ''}></i>`).join('')}</div><div class="barsx" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>`;
+}
 function estKpis() {
   const open = openAlerts(), hi = open.filter(a => a.pr === 'Alta').length, pend = maint.filter(m => m.st === 'Pendente'), occ = units.filter(u => u.occupied);
   const t = occ.reduce((a, u) => a + avgOf(u, 't'), 0) / occ.length, h = occ.reduce((a, u) => a + avgOf(u, 'h'), 0) / occ.length, used = DT.inside / DT.P * 100;
-  return `<a class="kpi${hi ? ' al' : ''}" href="#alertas"><small>Alertas abertos</small><b>${open.length}</b><span>${open.length ? `${hi} de prioridade alta` : 'nenhum por tratar'}</span></a>
-    <a class="kpi" href="#manutencao"><small>Tarefas pendentes</small><b>${pend.length}</b><span>${pend.length ? esc(pend[0].short.toLowerCase()) + (pend[0].note ? `, ${esc(pend[0].note)}` : '') : 'plano em dia'}</span></a>
-    <a class="kpi" href="#energia"><small>Solar hoje</small><b>${kwh(DT.P)}${stamp(null, 'energy')}</b><span>${pct(used)} usada no edifício</span></a>
-    <div class="kpi"><small>Média das casas</small><b>${un(t, 1, '°C')}</b><span>${pct(h)} de humidade, ${occ.length} casas ocupadas</span></div>`;
+  return `<a class="gauge" href="#energia"><small>Solar hoje</small>${ring(used / 100, fmt(DT.P, 0), 'kWh')}<span>${pct(used)} usada no edifício</span></a>
+    <div class="gauge ok"><small>Média das casas</small>${ring((t - 14) / 14, fmt(t, 1), '°C')}<span>${pct(h)} de humidade, ${occ.length} casas ocupadas</span></div>
+    <a class="gauge${hi ? '' : ' ok'}" href="#alertas"><small>Alertas abertos</small>${ring(open.length / 8, open.length)}<span>${open.length ? `${hi} de prioridade alta` : 'nenhum por tratar'}</span></a>
+    <a class="gauge${pend.length ? '' : ' ok'}" href="#manutencao"><small>Tarefas pendentes</small>${ring(pend.length / 6, pend.length)}<span>${pend.length ? esc(pend[0].short.toLowerCase()) + (pend[0].note ? `, ${esc(pend[0].note)}` : '') : 'plano em dia'}</span></a>`;
 }
 /* Alertas abertos, no lugar: Ver escolhe a fração no modelo e na grelha; Resolver marca o alerta como resolvido */
 function estAlerts() {
   const open = openAlerts();
   if (!open.length) return '<p class="ph">Alertas abertos</p><p>Nenhum alerta aberto.</p>';
-  return `<p class="ph">Alertas abertos</p><ul class="all">${open.map(a => `<li>${mark(a.pr)}<div class="tx"><b>${esc(a.what)}</b><span>${esc(a.where)}. ${esc(a.task)}</span></div><div class="ac">${a.unit ? `<button type="button" class="tbtn" data-unit="${a.unit}" aria-pressed="${state.unit === a.unit}">Ver</button>` : ''}<button type="button" class="tbtn" data-done="${a.id}">Resolver</button></div></li>`).join('')}</ul><p class="mt16"><a href="#alertas">Todos os alertas</a></p>`;
+  return `<p class="ph">Alertas abertos</p><ul class="all">${open.map(a => `<li${a.img ? ' class="com-img"' : ''}>${a.img ? `<img class="th" src="${RENDER[a.img]}" alt="" loading="lazy" width="96" height="64">` : ''}${mark(a.pr)}<div class="tx"><b>${esc(a.what)}</b><span>${esc(a.where)}. ${esc(a.task)}</span></div><div class="ac">${a.unit ? `<button type="button" class="tbtn" data-unit="${a.unit}" aria-pressed="${state.unit === a.unit}">Ver</button>` : ''}<button type="button" class="tbtn" data-done="${a.id}">Resolver</button></div></li>`).join('')}</ul><p class="mt16"><a href="#alertas">Todos os alertas</a></p>`;
 }
 /* KPIs da casa do inquilino: só dados da própria fração e do edifício em agregado */
 function casaKpis() {
   const me = U(ME), i = units.indexOf(me), wet = me.rooms.find(r => r.h > 75), n = unreadCount(), all = tenantNotices().length, a1 = alerts.find(a => a.id === 1 && !a.done);
+  if (state.gauges) return `<div class="gauge${wet ? '' : ' ok'}"><small>${wet ? `Humidade no ${esc(wet.r.toLowerCase())}` : 'Humidade da casa'}</small>${ring((wet ? wet.h : avgOf(me, 'h')) / 100, fmt(wet ? wet.h : avgOf(me, 'h'), 0), '%')}<span>${wet ? 'alta; visita técnica marcada' : 'dentro do normal'}</span></div>
+    <a class="gauge ok" href="#t-energia"><small>Sol hoje</small>${ring(sunShare(i) / 100, fmt(DT.units[i].solar, 1), 'kWh')}<span>${pct(sunShare(i))} do seu consumo</span></a>
+    <a class="gauge${n ? '' : ' ok'}" href="#avisos"><small>Avisos por ler</small>${ring(all ? n / all : 0, n)}<span>${all} ${plural(all, 'aviso', 'avisos')} para a sua casa</span></a>
+    <div class="gauge ok"><small>Próxima visita</small>${ring(a1 ? .3 : 0, a1 ? '9' : '', a1 ? 'dez' : 'sem data')}<span>${a1 ? `${VISITA}, das 9h às 10h` : 'nenhuma visita marcada'}</span></div>`;
   return `<div class="kpi${wet ? ' al' : ''}"><small>${wet ? `Humidade no ${esc(wet.r.toLowerCase())}` : 'Humidade da casa'}</small><b>${pct(wet ? wet.h : avgOf(me, 'h'))}${stamp(me, 'sensor')}</b><span>${wet ? 'alta; visita técnica marcada' : 'dentro do normal'}</span></div>
     <a class="kpi" href="#t-energia"><small>Sol hoje</small><b>${kwh(DT.units[i].solar)}${stamp(me, 'energy')}</b><span>${pct(sunShare(i))} do seu consumo</span></a>
     <a class="kpi" href="#avisos"><small>Avisos por ler</small><b>${n}</b><span>${all} ${plural(all, 'aviso', 'avisos')} para a sua casa</span></a>
     <div class="kpi"><small>Próxima visita</small><b>${a1 ? '9 dez' : 'Sem data'}</b><span>${a1 ? `${VISITA}, das 9h às 10h` : 'nenhuma visita marcada'}</span></div>`;
+}
+/* Divisões da casa do inquilino: o render de cada divisão com as leituras do momento */
+/* Casa de bonecas: o render da casa com as leituras de cada divisão no lugar dela */
+function dollHTML() {
+  const me = U(ME);
+  return `<div class="doll"><img src="${RENDER.Casa}" width="1920" height="1080" alt="A casa vista de cima, com as paredes cortadas: sala com cozinha, dois quartos, casa de banho e varanda">
+    ${me.rooms.filter(r => DOLL[r.r]).map(r => `<span class="mk${r.h > 75 ? ' al' : ''}" style="left:${DOLL[r.r][0] * 100}%;top:${DOLL[r.r][1] * 100}%"><small>${esc(r.r)}</small><b>${fmt(r.t, 1)} °C</b><small>${fmt(r.h, 0)} %${r.h > 75 ? ', alta' : ''}</small></span>`).join('')}</div>`;
+}
+function roomTiles() {
+  const me = U(ME);
+  return me.rooms.map(r => `<div class="room${r.h > 75 ? ' al' : ''}" role="listitem" style="background-image:url('${RENDER[r.r]}')"><span class="rn">${esc(r.r)}</span><b>${fmt(r.t, 1)} °C</b><span class="rh">${fmt(r.h, 0)} % HR${r.h > 75 ? ', alta' : ''}${r.co2 ? ` · CO₂ ${fmt(r.co2, 0)}` : ''}</span></div>`).join('');
 }
 function roomsTable(u) {
   return table([['Divisão'], ['Temperatura (°C)', 1], ['Humidade (%)', 1], ['CO₂ (ppm)', 1]], u.rooms.map(r => [esc(r.r), fmt(r.t, 1), r.h > 75 ? `${fmt(r.h)}, alta` : fmt(r.h), r.co2 ? (r.co2 > 1200 ? `${fmt(r.co2)}, alto` : fmt(r.co2)) : '']), `Leituras do interior da fração ${u.id}`);
@@ -2321,26 +2449,26 @@ const VIEWS = {
           ${part('flist', flatList, 'div', 'class="fmap" role="listbox" aria-label="Frações, do piso 3 ao piso 0"')}</section>
         <div class="est-c">
           <section class="pane" aria-labelledby="h-sel">${part('sel', selDetail, 'div')}
-            <div class="v3"><div class="three" id="three"></div>${rotBtn()}</div>
+            ${part('hero', () => heroEdificio(true), 'div')}
             <p class="cap v3c">${PVTXT}</p>
             ${part('sel-more', selMore, 'div')}</section>
         </div>
         <div class="est-r">
-          <section class="pane dark" aria-label="Hoje"><p class="ph">Hoje</p>${part('kpis', estKpis, 'div', 'class="kpis"')}</section>
+          <section class="pane" aria-label="Hoje"><p class="ph">Hoje, ${hhmm(hour)}</p>${part('kpis', estKpis, 'div', 'class="gauges"')}${part('bars', () => `<p class="ph" style="margin:22px 0 0">Potência solar</p>${dayBars()}`, 'div')}</section>
           ${part('est-al', estAlerts, 'section', 'class="pane" aria-label="Alertas abertos"')}
         </div>
       </div>
       <p class="vh" role="status" id="sel-say"></p>
       ${mais(estMais())}`;
-    },
-    mount() { mount3D(); }
+    }
   },
   energia: {
     title: 'Partilha solar',
     status: energiaStatus,
     dl: ['partilha', 'Transferir CSV'],
     body() {
-      return `<div class="pane">${rulerHTML()}</div>
+      return `<section class="pane banner" style="--img:url('${RENDER.Cobertura}')" aria-label="Cobertura fotovoltaica, hoje"><p class="ph">Cobertura fotovoltaica, hoje</p>${part('en-ban', () => `<dl><dt>Produção até agora</dt><dd>${kwh(DT.P)}${stamp(null, 'energy')}</dd></dl><dl><dt>Agora, às ${hhmm(hour)}</dt><dd>${kw(pv(hour))}</dd></dl><dl><dt>Usada no edifício</dt><dd>${pct(DT.inside / DT.P * 100)}</dd></dl>`, 'div', 'style="display:contents"')}</section>
+      <div class="pane sp">${rulerHTML()}</div>
       <section class="pane sp" aria-labelledby="h-tb"><h2 id="h-tb">Frações</h2>${part('en-table', energiaTable)}</section>
       ${mais(`<section class="pane" aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
       <section class="pane sp" aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens</h2><p class="legend">${LEG_CHAIN}</p><div id="chain" class="chain"></div>${part('en-pick', enPick, 'p', 'class="pick" aria-live="polite"')}</section>
@@ -2348,7 +2476,7 @@ const VIEWS = {
       <p class="cap">O administrador vê o consumo de cada fração a cada 15 minutos, necessário para a partilha; o detalhe do interior só abre com um alerta ou pedido de manutenção e um motivo escrito.</p>`)}`;
     },
     mount() { mountRuler(); paint($('#chain'), w => chainSVG(w, share(hour), state.unit)); },
-    hour: ['status', 'en-casc', 'chain', 'en-pick', 'en-table']
+    hour: ['status', 'en-ban', 'en-casc', 'chain', 'en-pick', 'en-table']
   },
   fundo: {
     title: 'Fundo do edifício',
@@ -2454,13 +2582,15 @@ const VIEWS = {
     },
     body() {
       const i = units.indexOf(U(ME));
-      return `${part('kpis', casaKpis, 'div', 'class="kpis"')}<div class="g">
-        <section class="pane c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div><p class="cap">Leituras das ${readState(U(ME), 'sensor').txt}.<span id="mob-ind" hidden> ${MOBTXT}</span></p></section>
+      state.gauges = true;
+      return `${part('kpis', casaKpis, 'div', 'class="gauges four"')}<div class="g">
+        <section class="pane c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">A casa vista de cima, fração ${ME}</h2>${part('doll', dollHTML, 'div')}<p class="cap">Leituras das ${readState(U(ME), 'sensor').txt}. Mobiliário indicativo.</p></section>
         <div class="pane c912">
           <p class="big">Hoje o sol deu <strong>${kwh(DT.units[i].solar)}</strong> à sua casa. ${stamp(U(ME), 'energy')}</p>
           ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
       </div>
+      ${part('rooms', roomTiles, 'div', 'class="rooms mt24" role="list" aria-label="Divisões da casa"')}
       ${mais(`<section class="pane" aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2><p class="txt">${RULE}</p>${part('acc-log', accLog, 'div', 'class="mt24"')}<p class="cap">Os dados nunca servem para saber se está em casa nem os seus hábitos. Não há sensores de movimento.</p><button type="button" class="tbtn" data-dl="copia-casa">Transferir cópia dos seus dados</button></section>
       <section class="pane sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje no concelho</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
@@ -2488,12 +2618,11 @@ const VIEWS = {
     status() { return `Hoje a cobertura produz <strong>${kwh(DT.P)}</strong> e <strong>${pct(DT.inside / DT.P * 100)}</strong> fica no edifício.`; },
     body() {
       return `<div class="g">
-        <section class="pane c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações. ${PVTXT}</p></section>
+        <section class="pane c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2>${part('hero', () => heroEdificio(false), 'div')}<p class="cap">O modelo não mostra dados de outras frações. ${PVTXT}</p></section>
         <section class="pane c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', `<span><span class="ok">Normal</span> ${stamp(null, 'sensor')}</span>`], ['Elevador', `<span>Em funcionamento ${stamp(null, 'sensor')}</span>`], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
           <p class="cap">Valores sem IVA. ${IVA}</p></section>
       </div>`;
     },
-    mount() { mount3D(); }
   },
   avisos: {
     title: 'Avisos',
@@ -2539,6 +2668,7 @@ function restoreFocus(k, els) {
   if (el) el.focus({preventScroll: true});
 }
 function render(nav, backY) {
+  const greet = v => (v === 'edificio' || v === 'casa') ? `<p class="hi">${saud()}, ${role === 'admin' ? 'administrador' : 'inquilino da ' + ME}</p>` : '';
   if (!role) return;
   const v = view(), V = VIEWS[v], y = window.scrollY, fk = nav ? null : focusKey(), main = $('#main');
   curRoute = v;
@@ -2547,7 +2677,7 @@ function render(nav, backY) {
   if (nav) main.style.minHeight = '';
   Object.keys(PARTS).forEach(k => { delete PARTS[k]; delete PH[k]; });
   const dl = V.dl ? `<button type="button" class="tbtn" data-dl="${V.dl[0]}">${V.dl[1]}</button>` : '';
-  main.innerHTML = `<p class="sim">${SIMLINE}</p><header class="vhead"><div class="vtop"><h1 tabindex="-1">${V.title}</h1>${dl}</div>${part('status', V.status, 'p', 'class="lede"')}${V.action ? part('vact', V.action, 'div', 'class="vact"') : ''}</header>${V.body()}`;
+  main.innerHTML = `<p class="sim">${SIMLINE}</p><header class="vhead">${greet(v)}<div class="vtop"><h1 tabindex="-1">${V.title}</h1>${dl}</div>${part('status', V.status, 'p', 'class="lede"')}${V.action ? part('vact', V.action, 'div', 'class="vact"') : ''}</header>${V.body()}`;
   document.title = `${V.title}, PoliLiving`;
   if (V.mount) V.mount();
   if (nav) {
@@ -2567,9 +2697,9 @@ function markSel(id) {
 /* Escolher uma fração atualiza só o detalhe, a linha escolhida e as cores do modelo; a câmara continua a rodar */
 function selectUnit(id, fromList) {
   if (!U(id) || role !== 'admin') return;
-  state.unit = id; state.showRooms = null; state.consult = null; state.fout = null;
+  state.unit = id; state.showRooms = null; state.consult = null; state.fout = null; state.lado = null;
   markSel(id);
-  refresh(['sel', 'sel-more', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'sel-more', 'hero', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'), u = U(id); if (say && !fromList) say.textContent = `Fração ${id}, ${u.tipo}, ${unitState(u)}`;
   if (live3D()) V3.update();
 }
@@ -2578,7 +2708,7 @@ function clearUnit() {
   if (role !== 'admin' || !state.unit) return;
   state.unit = null; state.showRooms = null; state.consult = null; state.fout = null;
   markSel(null);
-  refresh(['sel', 'sel-more', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'sel-more', 'hero', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'); if (say) say.textContent = 'Edifício';
   if (live3D()) V3.update();
 }
@@ -2662,7 +2792,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (q('#rot')) { rotOn = !rotOn; syncRot(); if (V3.r) V3.start(); return; }
-  const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.dataset.unit, !!un2.closest('#flist')); return; }
+  const ld = q('[data-lado]'); if (ld) { state.lado = ld.dataset.lado; refresh(['hero'], true); return; }
+  const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.getAttribute('data-unit'), !!un2.closest('#flist')); return; }
   const dn = q('[data-done]'); if (dn) {
     const a = alerts.find(x => x.id === +dn.dataset.done); if (!a) return;
     const box = dn.closest('#al-list, #sel, #est-al'), idx = box && box.id !== 'sel' ? [...box.querySelectorAll('[data-done]')].indexOf(dn) : -1, bid = box ? box.id : '';
@@ -2672,7 +2803,7 @@ document.addEventListener('click', e => {
     /* Sem alerta nem pedido em aberto, o detalhe do interior dessa fração volta a fechar */
     ['showRooms', 'consult'].forEach(k => { if (state[k] && !(basis(U(state[k])) || {}).open) state[k] = null; });
     /* O foco fica onde estava: no alerta seguinte da lista ou na ação nova do detalhe */
-    refresh(['status', 'vact', 'kpis', 'flist', 'sel', 'sel-more', 'est-al', 'al-seg', 'al-list', 'fr-table'], true, () => {
+    refresh(['status', 'vact', 'kpis', 'flist', 'sel', 'sel-more', 'hero', 'est-al', 'al-seg', 'al-list', 'fr-table'], true, () => {
       if (!box) return;
       let f = null;
       if (idx >= 0) { const bs = document.querySelectorAll(`#${bid} [data-done]`); f = bs[Math.min(idx, bs.length - 1)] || $(`#${bid} a`) || $(`#${bid}`); }
