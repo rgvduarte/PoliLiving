@@ -74,10 +74,15 @@ button{font:inherit;color:inherit}
 .capa{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--surface);background:#0f1a2a}
 .capa .fundo{position:absolute;inset:0;overflow:hidden}
 .capa video,.capa img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.capa .texto{position:relative;z-index:1;max-width:min(640px,calc(100% - 2 * var(--margem)));margin:calc(var(--topo) + var(--space-12)) var(--margem) var(--space-12);padding:var(--space-8);background:var(--vidro-escuro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.capa .texto{background:rgba(20,20,20,.72)}}
-.capa h1{font-size:var(--fs-display);line-height:1;letter-spacing:-.035em}
-.capa .lead{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:1.4;max-width:34ch}
+.capa .texto{position:relative;z-index:1;max-width:min(60%,calc(100% - 2 * var(--margem)));margin:calc(var(--topo) + var(--space-12)) var(--margem) var(--space-16)}
+.capa h1{font-size:var(--fs-display);line-height:.98;letter-spacing:-.035em}
+.capa .lead{margin-top:var(--space-6);font-size:var(--fs-lead-capa);line-height:1.35;max-width:30ch}
+@media (max-width:899px){.capa .texto{max-width:calc(100% - 2 * var(--margem));margin-bottom:var(--space-12)}}
+@media (max-width:699px) and (orientation:portrait){
+  .bloco.plantas .media,.bloco.plataforma .media{aspect-ratio:4 / 5}
+  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover}
+  .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
+}
 .botoes{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .capa .nota{position:absolute;right:var(--margem);bottom:var(--space-4);z-index:1;font-size:13px;color:rgba(255,255,255,.78)}
 
@@ -114,22 +119,24 @@ button{font:inherit;color:inherit}
 .bloco.plantas .media{left:28%}
 .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:right center}
 @media (max-width:899px){
-  .bloco{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:var(--topo) 0 var(--space-12);background:var(--surface)}
-  .bloco .media{position:relative;inset:auto;aspect-ratio:4 / 3;max-height:56svh;background:var(--concrete-100)}
-  .bloco.plantas .media{left:auto;background:#d9d5d2;aspect-ratio:4 / 5}
-  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover;object-position:center}
-  .bloco.plataforma .media{aspect-ratio:4 / 5}
-  .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
+  .bloco{flex-direction:column;align-items:stretch;justify-content:center;padding:var(--topo) 0 var(--space-12);background:var(--surface)} /* centrado na altura: no iPad ao alto sobra ecrã */
+  /* A caixa do filme vai de borda a borda, com a proporção do filme, nunca limitada pela altura (no iPad ao alto a limitação
+     encolhia a caixa e deixava-a encostada à esquerda). Até 699 px, as plantas e a plataforma usam o filme ao alto (4:5) */
+  .bloco .media{position:relative;inset:auto;width:100%;aspect-ratio:16 / 9;max-height:none;background:var(--concrete-100)}
+  .bloco.plantas .media{left:auto;background:#d9d5d2}
+  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:center}
+  .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center}
+  .como{display:flex;flex-direction:column;justify-content:center}
   .bloco.meia{display:flex}
   .bloco.meia .media{height:auto}
   .bloco.meia .texto{padding:0}
   /* As posições e larguras por bloco são só do ecrã largo */
-  .bloco.tl,.bloco.bl,.bloco.tr,.bloco.br,.bloco.mr{align-items:stretch;justify-content:flex-start}
+  .bloco.tl,.bloco.bl,.bloco.tr,.bloco.br,.bloco.mr{align-items:stretch;justify-content:center}
   .bloco.cobertura .texto,.bloco.bairro .texto,.bloco.plataforma .texto{max-width:none}
   .bloco.plataforma{padding-top:var(--topo)}
   .bloco.plataforma .nota{position:static;width:auto}
   .bloco.cobertura .media video,.bloco.cobertura .media img{object-position:center}
-  .bloco .texto{max-width:none;margin:var(--space-8) var(--margem) 0;color:var(--ink)}
+  .bloco .texto{max-width:none;margin:var(--space-8) var(--margem) 0;color:var(--ink);--fs-h2:clamp(32px,5.5vw,56px);--fs-lead:clamp(18px,2.3vw,24px)} /* no iPad ao alto o tipo cresce com a largura */
   .bloco .lead{color:var(--steel)}
   .bloco .nota{opacity:1;color:var(--muted)}
   .bloco.claro{color:var(--ink)}
@@ -318,6 +325,15 @@ HTML = f'''<!doctype html>
     escolher(); alto.addEventListener('change', escolher);
     if(calmo.matches){{ capa.removeAttribute('autoplay'); capa.pause(); }}
   }}
+  /* Plantas e plataforma: no telemóvel ao alto, a versão ao alto do filme */
+  var alto2 = matchMedia('(max-width: 699px) and (orientation: portrait)');
+  function escolherBlocos(){{
+    [].forEach.call(document.querySelectorAll('.bloco video[data-alto]'), function(v){{
+      var src = alto2.matches ? v.dataset.alto : v.dataset.largo, fonte = v.querySelector('source');
+      if(fonte.getAttribute('src') !== src){{ v.poster = alto2.matches ? v.dataset.altoPoster : v.dataset.largoPoster; fonte.setAttribute('src', src); v.load(); v.parentNode.classList.remove('acabou'); }}
+    }});
+  }}
+  escolherBlocos(); alto2.addEventListener('change', escolherBlocos);
   /* Filmes das secções: arrancam quando entram no ecrã, param quando saem, ficam na última imagem no fim; com menos movimento, só a imagem */
   var videos = [].slice.call(document.querySelectorAll('.bloco video'));
   videos.forEach(function(v){{
