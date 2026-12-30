@@ -1,0 +1,65 @@
+11:53:08  larga: traçado 2880x1620, 192 amostras: começa
+00:00.380  cycles           | WARNING CUEW initialization failed: Error opening the library
+bosque arvore-a-longe 11756
+bosque arvore-b-longe 11592
+11:53:12 | INFO: Data are loaded, start creating Blender stuff
+11:53:12 | INFO: Blender create Mesh node Cube.054
+11:53:13 | INFO: glTF import finished in 0.14s
+11:53:14 | INFO: Data are loaded, start creating Blender stuff
+11:53:14 | INFO: Blender create Mesh node potted_plant_01_base_low
+11:53:14 | INFO: Blender create Mesh node Circle.008
+11:53:14 | INFO: Blender create Mesh node Circle.002
+11:53:14 | INFO: Blender create Mesh node Plane.070
+11:53:14 | INFO: glTF import finished in 0.51s
+11:53:14 | INFO: Data are loaded, start creating Blender stuff
+11:53:14 | INFO: Blender create Mesh node Circle
+11:53:14 | INFO: Blender create Mesh node Circle.001
+11:53:15 | INFO: Blender create Mesh node low.008
+11:53:15 | INFO: glTF import finished in 0.31s
+11:53:16 | INFO: Data are loaded, start creating Blender stuff
+11:53:16 | INFO: Blender create Mesh node mesh.001
+11:53:16 | INFO: Blender create Mesh node Plane.002
+11:53:16 | INFO: Blender create Mesh node Circle.001
+11:53:16 | INFO: Blender create Mesh node Circle
+11:53:16 | INFO: Blender create Mesh node Cylinder.027
+11:53:16 | INFO: Blender create Mesh node Cylinder.118
+11:53:16 | INFO: Blender create Mesh node Cylinder.092
+11:53:16 | INFO: Blender create Mesh node Cylinder.051
+11:53:16 | INFO: glTF import finished in 0.38s
+câmara: lente 25.9 mm, deslocamento -0.296 0.160
+cena 8.5 s
+05:49.662  render           | Saved: '/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/tracado/larga.bruto.exr'
+traçado 341.5 s
+06:03.679  render           | Saved: '/tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/tracado/larga.fundo.exr'
+  casa-e0-sala     média 0.00013  máximo 0.31
+  casa-e0-quarto   média 0.00006  máximo 0.18
+  casa-d0-sala     média 0.00010  máximo 0.85
+  casa-d0-quarto   média 0.00008  máximo 0.25
+  casa-e1-sala     média 0.00016  máximo 3.86
+  casa-e1-quarto   média 0.00005  máximo 0.15
+  casa-d1-sala     média 0.00015  máximo 0.97
+  casa-d1-quarto2  média 0.00007  máximo 0.30
+  casa-d1-quarto   média 0.00006  máximo 0.23
+  casa-e2-sala     média 0.00010  máximo 1.27
+  casa-e2-quarto   média 0.00004  máximo 0.15
+  casa-d2-sala     média 0.00018  máximo 4.61
+  casa-d2-quarto2  média 0.00006  máximo 0.36
+  casa-d2-quarto   média 0.00006  máximo 0.40
+  casa-e3-sala     média 0.00011  máximo 3.85
+  casa-e3-quarto   média 0.00004  máximo 0.15
+  casa-d3-sala     média 0.00016  máximo 1.46
+  casa-d3-quarto2  média 0.00006  máximo 0.41
+  casa-d3-quarto   média 0.00005  máximo 0.28
+  atrio            média 0.00024  máximo 0.59
+  tras             média 0.00000  máximo 0.02
+  ceu              média 0.00479  máximo 0.10
+limpo, total 582.0 s
+12:02:51  larga: traçado 2880x1620, 192 amostras: 583 s
+12:02:51  larga: imagens: começa
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-g.webp (2880, 1620) 400 KB
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa.webp (1920, 1080) 228 KB
+12:03:00  larga: imagens: 9 s
+12:03:00  larga: primeira imagem do filme: começa
+GRAVADO /tmp/claude-0/s/453987530263/scratchpad/obra/fim/capa/media/capa-inicio.webp (1920, 1080) 193 KB
+12:03:06  larga: primeira imagem do filme: 6 s
+12:03:06  larga: filme: começa
