@@ -38,3 +38,6 @@
 2026-12-30 18:40:01 -> 2026-12-30 19:34:27  v2  clip  cozinha  ok  3266 s
 2026-12-30 19:34:27 -> 2026-12-30 19:34:36  v2  montagem  cozinha  ok  9 s
 2026-12-30 19:56:22  ARRANQUE  v2  8 capítulos: cobertura corte materiais-exterior sala cozinha quarto banho materiais-interior  -> /tmp/claude-0/s/453987530263/scratchpad/obra/media-final-v2
+2026-12-30 19:56:22 -> 2026-12-30 20:33:30  v2  clip  banho  ok  2228 s
+2026-12-30 20:33:30 -> 2026-12-30 20:33:38  v2  montagem  banho  ok  8 s
+2026-12-30 20:33:38  FEITO  v2  8 de 8 capítulos em /tmp/claude-0/s/453987530263/scratchpad/obra/media-final-v2 (26 ficheiros)
