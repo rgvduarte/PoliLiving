@@ -25,3 +25,7 @@ Igual ao prompt 1, anexando a foto da frente como image 2: "Same building, same 
 1. Guardar como `docs/media/edificio-frente.webp` e `docs/media/edificio-tras.webp`, no mesmo tamanho do traçado (2400 x 1350), sem recortar.
 2. Conferir, por cima do traçado, que as arestas do edifício não andaram mais de uns 10 px. Se andaram, repetir a foto com o prompt mais curto e a mesma semente.
 3. As projeções em `docs/plataforma.html` (bloco HERO) ficam as do traçado: não é preciso mexer.
+
+## Feito a 30 dez 2026
+
+Corrido pelo conector Higgsfield (Seedream 5.5, 4K, 2,5 créditos por imagem, 5 no total). A mistura a 50 % entre foto e traçado não mostrou desvio nas arestas, nas duas vistas. As fotos estão em `docs/media/edificio-frente.webp` e `docs/media/edificio-tras.webp`; os traçados 3D que lhes deram origem ficam em `trabalho/plataforma/edificio/`.
