@@ -1296,7 +1296,7 @@ def poe_camara(c):
 
 def prepara(perfil, fios, res=None, amostras=None):
     p = PERFIS[perfil]
-    if perfil != 'imagem-final':
+    if perfil != 'imagem-final' and B.GUARDA == 'malha':    # o véu imita a quadrícula de 5 cm; os perfis verticais traçam-se a sério
         B._rede = _rede_veu
         B._RECEITAS['rede'] = _veu
     s = B.preparar('clip' if perfil != 'imagem-final' else 'final', threads=fios)

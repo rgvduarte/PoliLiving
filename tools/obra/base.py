@@ -469,7 +469,32 @@ def _parede(lx, ly, lz, vaos):
     return m.fazer('parede', normais=True)
 
 
-def _rede(comp, alt, esp, montantes):
+GUARDA = os.environ.get('POLI_GUARDA', 'barras')       # 'barras': perfis verticais (decisão do cliente de 30 dez 2026); 'malha': a rede anterior
+BARRA, BARRA_VAO = 0.03, 0.11                           # perfil 30 x 30 mm; vão livre máximo entre perfis (guarda que uma criança não trepa nem atravessa)
+
+
+def _barras(comp, alt, esp, montantes):
+    """Painel de guarda em x (centrado): travessas em cima e em baixo, montantes à frente dos postes e perfis verticais de alumínio,
+    30 x 30 mm, com vão livre até 11 cm. Sem elementos horizontais entre as travessas: não dá pé para trepar."""
+    m, a, h, q = Malha(), comp / 2, alt / 2, 0.025
+    m.caixa(-a, a, h - q, h, -esp / 2, esp / 2, 0.002, 1)
+    m.caixa(-a, a, -h, -h + q, -esp / 2, esp / 2, 0.002, 1)
+    for u in montantes:
+        for lado in (-1, 1):
+            c = u + lado * 0.0135
+            if -a + 0.01 < c < a - 0.01:
+                m.caixa(c - 0.0115, c + 0.0115, -h + q, h - q, -esp / 2, esp / 2, 0.002, 1)
+    n = max(1, math.ceil((comp - BARRA) / (BARRA_VAO + BARRA)))
+    r = BARRA / 2
+    for k in range(1, n):
+        u = -a + k * comp / n
+        if any(abs(u - v) < 0.04 for v in montantes):
+            continue
+        m.caixa(u - r, u + r, -h + q, h - q, -esp / 2, esp / 2, 0.002, 1)
+    return m
+
+
+def _rede_malha(comp, alt, esp, montantes):
     """Painel de rede em x (centrado): travessas em cima e em baixo, montantes à frente dos postes, quadrícula de barra chata."""
     m, a, h, q = Malha(), comp / 2, alt / 2, 0.025
     m.caixa(-a, a, h - q, h, -esp / 2, esp / 2, 0.002, 1)
@@ -489,6 +514,9 @@ def _rede(comp, alt, esp, montantes):
         y = -h + (k + 0.5) * alt / n
         m.caixa(-a + 0.002, a - 0.002, y - r, y + r, -f + 0.0005, f - 0.0005, 0.0008)
     return m
+
+
+_rede = _barras if GUARDA == 'barras' else _rede_malha
 
 
 def _vao(larg, alt, porta=False):

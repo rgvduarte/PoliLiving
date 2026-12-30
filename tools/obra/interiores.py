@@ -1046,7 +1046,8 @@ def casca_cortada(geo, corte=CORTE):
 
 
 def rede(x, y0, h, z0, z1):
-    """Módulos de rede de 1,00 m com aro: quadrícula de 5 cm em barra de 5 x 15 mm, igual à da cena exterior (base.py)."""
+    """Módulos de guarda de 1,00 m com aro, iguais aos da cena exterior (base.py): perfis verticais de 30 x 30 mm com vão livre de
+    9,5 cm (decisão do cliente de 30 dez 2026, em vez da quadrícula de 5 cm); com POLI_GUARDA=malha, a rede anterior."""
     k = 'rede-modulo'
     if k not in _malhas:
         bm = bmesh.new()
@@ -1055,11 +1056,15 @@ def rede(x, y0, h, z0, z1):
             r = bmesh.ops.create_cube(bm, size=1)['verts']
             bmesh.ops.scale(bm, vec=(b - a, d - c, f - e), verts=r)
             bmesh.ops.translate(bm, vec=((a + b) / 2, (c + d) / 2, (e + f) / 2), verts=r)
-        e = .0025
-        for i in range(1, 20):
-            barra(i * .05 - e, i * .05 + e, -.0075, .0075, .01, h - .01)
-        for i in range(1, int(round(h / .05))):
-            barra(.01, .99, -.0075, .0075, i * .05 - e, i * .05 + e)
+        if os.environ.get('POLI_GUARDA', 'barras') == 'malha':
+            e = .0025
+            for i in range(1, 20):
+                barra(i * .05 - e, i * .05 + e, -.0075, .0075, .01, h - .01)
+            for i in range(1, int(round(h / .05))):
+                barra(.01, .99, -.0075, .0075, i * .05 - e, i * .05 + e)
+        else:
+            for i in range(1, 8):
+                barra(i * .125 - .015, i * .125 + .015, -.015, .015, .02, h - .02)
         for a in ((.0, .02, -.015, .015, 0, h), (.98, 1.0, -.015, .015, 0, h), (0, 1, -.015, .015, 0, .02), (0, 1, -.015, .015, h - .02, h)):
             barra(*a)
         me = bpy.data.meshes.new(k)
