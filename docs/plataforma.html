@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" data-glass-appearance="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,6 +30,7 @@
 <link rel="preload" href="fonts/Aileron-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Aileron-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/liquid-glass/liquid-glass.css">
 <style>
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Aileron";src:url(fonts/Aileron-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -131,11 +132,12 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .nav a[aria-current=page] .cnt{background:var(--ink)}
 .side-foot{margin-top:auto;padding:32px 12px 0}
 .side-foot .sim{margin:0 0 8px}
-.top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;min-height:64px;padding:10px 20px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--glass-b);box-shadow:0 10px 30px -20px rgba(20,20,20,.25);view-transition-name:pl-top}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;min-height:64px;padding:10px 20px;background:none;isolation:isolate;border-bottom:1px solid var(--glass-b);box-shadow:0 10px 30px -20px rgba(20,20,20,.25);view-transition-name:pl-top}
 .top .logo{font-size:20px;padding:8px 0;margin-right:8px}
-.tabs{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs-wrap{position:relative;flex:1 1 auto;min-width:0;border-radius:999px;padding:4px}
+.tabs{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:0}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);box-shadow:0 1px 2px rgba(20,20,20,.05);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.tabs a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:transparent;border:1px solid transparent;box-shadow:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
 .tabs a:hover{background:var(--glass-3)}
 .tabs a svg{width:18px;height:18px;flex:none}
 .tabs a[aria-current=page]{background:var(--orange);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(232,99,31,.8)}
@@ -144,12 +146,13 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 .qs{position:relative;flex:0 1 220px;min-width:140px;margin-left:auto}
 /* Até 1700 px só o separador atual mostra o nome; os outros ficam só com o ícone, com o nome no título e para leitores de ecrã */
 @media (max-width:1699px){.tabs a:not([aria-current=page]){padding:0 11px}.tabs a:not([aria-current=page])>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tabs a:not([aria-current=page]) .cnt{position:absolute;top:-4px;right:-4px}.tabs a{position:relative}}
-.qs input{min-height:40px;padding:0 14px 0 36px;border-radius:999px;border:1px solid var(--glass-b);background:var(--glass-2);font-size:14px}
+.qs{border-radius:999px}
+.qs input{min-height:40px;padding:0 14px 0 36px;border-radius:999px;border:1px solid transparent;background:transparent;font-size:14px}
 .qs svg{position:absolute;left:12px;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--muted);pointer-events:none}
-.who-pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-b);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.who-pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;background:none;border:0;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
 .who-pill .tbtn{min-height:28px;padding:0 10px;margin:0;border-radius:999px;background:var(--ink);color:var(--surface);font-size:12px;text-decoration:none}
 .who-pill .tbtn:hover{background:var(--steel)}
-.bnav,.more{display:none}
+.bnav-wrap,.more{display:none}
 main{display:block;padding:28px 24px 128px;max-width:1480px;width:100%;margin:0 auto}
 .sim{font-size:14px;line-height:1.45;color:var(--muted)}
 main>.sim{display:none;margin:0 0 24px;max-width:60ch}
@@ -215,26 +218,30 @@ a.gauge:hover{background:var(--glass-3);text-decoration:none}
 .barsx{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)}
 .hi{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 /* Edifício: imagem traçada (frente ou trás, pela fração escolhida) com as frações por cima: polígono da escolhida, marcas dos alertas */
-.hero-ed{position:relative;margin:12px 0 0}
-.hero-ed img{display:block;width:100%;height:auto}
+.hero-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.hero-head .ph{margin:0}
+.hero-ed{position:relative;display:flex;justify-content:center;margin:8px 0 20px}
+.hero-ed .quadro{position:relative;display:inline-block;max-width:100%}
+.hero-ed img{display:block;width:auto;max-width:100%;height:auto;max-height:min(46vh,420px)}
 .hero-ed svg{position:absolute;inset:0;width:100%;height:100%}
+.est-c .pane{display:flex;flex-direction:column}
+.est-c .pane>#hero{order:0}.est-c .pane>#sel{order:1}.est-c .pane>.v3c{order:3}.est-c .pane>#sel-more{order:2}
 .hero-ed .hit{fill:transparent;stroke:none;cursor:pointer;pointer-events:all}
 .hero-ed .hit:hover{fill:rgba(205,80,14,.12)}
 .hero-ed .sel{fill:rgba(205,80,14,.22);stroke:var(--orange);stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke}
-.hero-ed .mk{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 13px/1 var(--sans);box-shadow:0 6px 18px -6px rgba(20,20,20,.35);cursor:pointer;white-space:nowrap}
-.hero-ed .mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:10px;background:#fff;transform:translateX(-50%)}
+.hero-ed .mk{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 7px;border:0;border-radius:999px;font:600 13px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.hero-ed .mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:10px;background:rgba(255,255,255,.9);transform:translateX(-50%)}
 .hero-ed .mk i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-size:11px}
 .hero-ed .mk.tarefa i{background:var(--ink)}
 .hero-ed .mk[aria-pressed=true]{outline:2px solid var(--orange);outline-offset:1px}
-.hero-ed .mk:hover{transform:translate(-50%,-100%) translateY(-1px)}
 .hero-ed .mk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.lados{display:flex;gap:6px;margin:12px 0 0}
-.lados button{min-height:32px;padding:0 12px;border:1px solid var(--glass-b);border-radius:999px;background:var(--glass-2);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer}
+.lados{display:inline-flex;gap:4px;margin:0;padding:4px;border-radius:999px}
+.lados button{min-height:32px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:600 13px/1 var(--sans);cursor:pointer}
 .lados button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 /* Casa de bonecas do inquilino: o render da casa vista de cima, com as divisões marcadas */
 .doll{position:relative;margin:0;background:#fff;border-radius:18px;overflow:hidden}
 .doll img{display:block;width:100%;height:auto}
-.doll .mk{position:absolute;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 8px 24px -8px rgba(20,20,20,.4);white-space:nowrap;text-decoration:none}
+.doll .mk{position:absolute;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:16px;white-space:nowrap;text-decoration:none}
 .doll .mk small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .doll .mk b{font-size:16px;line-height:1.1}
 .doll .mk.al{outline:2px solid var(--orange);outline-offset:0}
@@ -572,15 +579,16 @@ main>.sim{display:block}
 @media (max-width:767px){
 .top .tbtn.only-sm{display:inline-flex;margin:0}
 .top{padding:8px 12px;min-height:56px}
-.tabs,.who-pill{display:none}
+.tabs-wrap,.who-pill{display:none}
 .top .logo{margin-right:auto}
 html{scroll-padding-top:72px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
-.bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-top:1px solid var(--glass-b);padding-bottom:env(safe-area-inset-bottom,0px)}
-.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
+.bnav-wrap{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;border-radius:999px;padding:4px}
+.bnav{view-transition-name:pl-bnav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:6px 4px;border-radius:999px;border:0;background:none;color:var(--ink);font:600 13px/1.1 var(--sans);text-decoration:none;cursor:pointer;text-align:center}
 .bnav a:focus-visible,.bnav button:focus-visible{outline-offset:-2px}
 .bnav svg{width:20px;height:20px;flex:none}
 .bnav [aria-current=page],.bnav .on,.bnav [aria-expanded=true]{color:var(--orange-text)}
-.more{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:31;padding:8px 16px 16px;background:var(--glass-2);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-top:1px solid var(--glass-b);border-radius:20px 20px 0 0;overscroll-behavior:contain}
+.more{position:fixed;left:0;right:0;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:31;padding:8px 16px 16px;background:var(--glass-2);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-top:1px solid var(--glass-b);border-radius:20px 20px 0 0;overscroll-behavior:contain}
 .more.open{display:block}
 .more a,.more button{display:flex;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:400 16px var(--sans);text-decoration:none;text-align:left;cursor:pointer;padding:0}
 .more [aria-current=page]{font-weight:600}
@@ -707,11 +715,11 @@ h1{font-size:28px}
 </script>
 
 <div class="shell" id="shell" inert>
-  <header class="top">
+  <header class="top"><div class="lg-progressive-blur" data-direction="top" style="height:100%;z-index:-1" aria-hidden="true"></div>
     <a class="logo" href="landing.html" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></a>
-    <nav class="tabs" id="tabs" aria-label="Secções"></nav>
-    <form class="qs" id="qs" role="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="qsi" type="search" autocomplete="off" list="qsl" placeholder="Procurar" aria-label="Procurar fração ou secção"><datalist id="qsl"></datalist></form>
-    <span class="who-pill"><span id="who-top"></span><button type="button" class="tbtn" data-switch>Mudar de perfil</button></span>
+    <div class="glass tabs-wrap"><nav class="tabs" id="tabs" aria-label="Secções"></nav></div>
+    <form class="qs glass" id="qs" role="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><input id="qsi" type="search" autocomplete="off" list="qsl" placeholder="Procurar" aria-label="Procurar fração ou secção"><datalist id="qsl"></datalist></form>
+    <span class="who-pill glass"><span id="who-top"></span><button type="button" class="tbtn" data-switch>Mudar de perfil</button></span>
     <button type="button" class="tbtn only-sm" data-switch>Mudar de perfil</button>
   </header>
   <aside class="side" id="side">
@@ -721,12 +729,13 @@ h1{font-size:28px}
     <div class="side-foot"><p class="sim" id="side-sim"></p><button type="button" class="tbtn" data-switch>Mudar de perfil</button></div>
   </aside>
   <main id="main" tabindex="-1"></main>
-  <nav class="bnav" id="bnav" aria-label="Secções principais"></nav>
+  <div class="glass bnav-wrap"><nav class="bnav" id="bnav" aria-label="Secções principais"></nav></div>
   <div class="more" id="more"></div>
 </div>
 
 <script src="geometria.js"></script>
 <script src="materiais.js"></script>
+<script src="vendor/liquid-glass/liquid-glass.js" defer></script>
 <script>
 {
 'use strict';
@@ -1715,7 +1724,7 @@ const avgOf = (u, k) => u.rooms.reduce((s, r) => s + r[k], 0) / u.rooms.length;
    O sol é o da hora simulada (sunAt). O modelo é construído uma vez e roda devagar (uma volta em 45 s); escolher uma fração ou mudar a hora
    só muda as cores e a luz, no lugar. */
 const V3 = {r: null};
-/* HERO-INICIO */ const HERO = {"frente":{"res":[600,500],"f":{"0.3":{"poly":[[[0.2553,0.8086],[0.5022,0.9568],[0.5022,0.8608],[0.2553,0.7126]],[[0.6783,0.8565],[0.5067,0.9595],[0.5067,0.8635],[0.6783,0.7605]]],"ancora":[0.3788,0.7933]},"0.4":{"poly":[[[0.0712,0.6982],[0.2508,0.8059],[0.2508,0.7099],[0.0712,0.6022]]],"ancora":[0.161,0.6626]},"1.3":{"poly":[[[0.2553,0.7017],[0.5022,0.8499],[0.5022,0.7539],[0.2553,0.6057]],[[0.6783,0.7496],[0.5067,0.8526],[0.5067,0.7566],[0.6783,0.6536]]],"ancora":[0.3788,0.6864]},"1.4":{"poly":[[[0.0712,0.5913],[0.2508,0.699],[0.2508,0.603],[0.0712,0.4953]]],"ancora":[0.161,0.5558]},"2.3":{"poly":[[[0.2553,0.5948],[0.5022,0.743],[0.5022,0.647],[0.2553,0.4988]],[[0.6783,0.6427],[0.5067,0.7457],[0.5067,0.6497],[0.6783,0.5467]]],"ancora":[0.3788,0.5795]},"2.4":{"poly":[[[0.0712,0.4844],[0.2508,0.5921],[0.2508,0.4961],[0.0712,0.3884]]],"ancora":[0.161,0.4489]},"3.3":{"poly":[[[0.2553,0.4879],[0.5022,0.6361],[0.5022,0.5401],[0.2553,0.3919]],[[0.6783,0.5358],[0.5067,0.6388],[0.5067,0.5428],[0.6783,0.4398]]],"ancora":[0.3788,0.4726]},"3.4":{"poly":[[[0.0712,0.3775],[0.2508,0.4852],[0.2508,0.3892],[0.0712,0.2815]]],"ancora":[0.161,0.342]}}},"tras":{"res":[600,500],"f":{"0.1":{"poly":[[[0.3181,0.8463],[0.0712,0.6982],[0.0712,0.6022],[0.3181,0.7503]]],"ancora":[0.1947,0.6828]},"0.2":{"poly":[[[0.5022,0.9568],[0.3226,0.849],[0.3226,0.753],[0.5022,0.8608]],[[0.5067,0.9595],[0.6783,0.8565],[0.6783,0.7605],[0.5067,0.8635]]],"ancora":[0.4124,0.8135]},"1.1":{"poly":[[[0.3181,0.7394],[0.0712,0.5913],[0.0712,0.4953],[0.3181,0.6434]]],"ancora":[0.1947,0.576]},"1.2":{"poly":[[[0.5022,0.8499],[0.3226,0.7421],[0.3226,0.6461],[0.5022,0.7539]],[[0.5067,0.8526],[0.6783,0.7496],[0.6783,0.6536],[0.5067,0.7566]]],"ancora":[0.4124,0.7066]},"2.1":{"poly":[[[0.3181,0.6325],[0.0712,0.4844],[0.0712,0.3884],[0.3181,0.5365]]],"ancora":[0.1947,0.4691]},"2.2":{"poly":[[[0.5022,0.743],[0.3226,0.6352],[0.3226,0.5392],[0.5022,0.647]],[[0.5067,0.7457],[0.6783,0.6427],[0.6783,0.5467],[0.5067,0.6497]]],"ancora":[0.4124,0.5997]},"3.1":{"poly":[[[0.3181,0.5257],[0.0712,0.3775],[0.0712,0.2815],[0.3181,0.4296]]],"ancora":[0.1947,0.3622]},"3.2":{"poly":[[[0.5022,0.6361],[0.3226,0.5283],[0.3226,0.4323],[0.5022,0.5401]],[[0.5067,0.6388],[0.6783,0.5358],[0.6783,0.4398],[0.5067,0.5428]]],"ancora":[0.4124,0.4928]}}}}; /* HERO-FIM */
+/* HERO-INICIO */ const HERO = {"frente":{"res":[1608,1479],"f":{"0.3":{"poly":[[[0.2645,0.7854],[0.5169,0.9226],[0.5169,0.8337],[0.2645,0.6965]],[[0.6969,0.8298],[0.5215,0.9251],[0.5215,0.8362],[0.6969,0.7409]]],"ancora":[0.3907,0.7713]},"0.4":{"poly":[[[0.0764,0.6832],[0.2599,0.783],[0.2599,0.694],[0.0764,0.5943]]],"ancora":[0.1681,0.6503]},"1.3":{"poly":[[[0.2645,0.6865],[0.5169,0.8237],[0.5169,0.7348],[0.2645,0.5976]],[[0.6969,0.7308],[0.5215,0.8262],[0.5215,0.7372],[0.6969,0.6419]]],"ancora":[0.3907,0.6723]},"1.4":{"poly":[[[0.0764,0.5842],[0.2599,0.684],[0.2599,0.5951],[0.0764,0.4953]]],"ancora":[0.1681,0.5513]},"2.3":{"poly":[[[0.2645,0.5875],[0.5169,0.7247],[0.5169,0.6358],[0.2645,0.4986]],[[0.6969,0.6318],[0.5215,0.7272],[0.5215,0.6383],[0.6969,0.5429]]],"ancora":[0.3907,0.5733]},"2.4":{"poly":[[[0.0764,0.4852],[0.2599,0.585],[0.2599,0.4961],[0.0764,0.3963]]],"ancora":[0.1681,0.4523]},"3.3":{"poly":[[[0.2645,0.4885],[0.5169,0.6257],[0.5169,0.5368],[0.2645,0.3996]],[[0.6969,0.5328],[0.5215,0.6282],[0.5215,0.5393],[0.6969,0.4439]]],"ancora":[0.3907,0.4743]},"3.4":{"poly":[[[0.0764,0.3862],[0.2599,0.486],[0.2599,0.3971],[0.0764,0.2973]]],"ancora":[0.1681,0.3533]}}},"tras":{"res":[1608,1479],"f":{"0.1":{"poly":[[[0.3287,0.8204],[0.0764,0.6832],[0.0764,0.5943],[0.3287,0.7315]]],"ancora":[0.2025,0.669]},"0.2":{"poly":[[[0.5169,0.9226],[0.3333,0.8229],[0.3333,0.734],[0.5169,0.8337]],[[0.5215,0.9251],[0.6969,0.8298],[0.6969,0.7409],[0.5215,0.8362]]],"ancora":[0.4251,0.79]},"1.1":{"poly":[[[0.3287,0.7214],[0.0764,0.5842],[0.0764,0.4953],[0.3287,0.6325]]],"ancora":[0.2025,0.57]},"1.2":{"poly":[[[0.5169,0.8237],[0.3333,0.7239],[0.3333,0.635],[0.5169,0.7348]],[[0.5215,0.8261],[0.6969,0.7308],[0.6969,0.6419],[0.5215,0.7372]]],"ancora":[0.4251,0.691]},"2.1":{"poly":[[[0.3287,0.6224],[0.0764,0.4852],[0.0764,0.3963],[0.3287,0.5335]]],"ancora":[0.2025,0.471]},"2.2":{"poly":[[[0.5169,0.7247],[0.3333,0.6249],[0.3333,0.536],[0.5169,0.6358]],[[0.5215,0.7272],[0.6969,0.6318],[0.6969,0.5429],[0.5215,0.6383]]],"ancora":[0.4251,0.592]},"3.1":{"poly":[[[0.3287,0.5234],[0.0764,0.3862],[0.0764,0.2973],[0.3287,0.4345]]],"ancora":[0.2025,0.372]},"3.2":{"poly":[[[0.5169,0.6257],[0.3333,0.5259],[0.3333,0.437],[0.5169,0.5368]],[[0.5215,0.6282],[0.6969,0.5328],[0.6969,0.4439],[0.5215,0.5393]]],"ancora":[0.4251,0.493]}}}}; /* HERO-FIM */
 const ladoDe = u => (typeof u === 'string' ? U(u) : u).q < 2 ? 'tras' : 'frente';
 /* Imagem fixa do edifício: a vista que mostra a fração escolhida (ou a escolhida à mão), o polígono dela e as marcas dos alertas e tarefas */
 function heroEdificio(interativo) {
@@ -1726,13 +1735,13 @@ function heroEdificio(interativo) {
   const marcas = Object.keys(H.f).map(id => {
     const a = open.find(x => x.unit === id), t = !a && pend.find(x => x.unit === id); if (!a && !t) return '';
     const [x, y] = H.f[id].ancora, txt = a ? `${esc(a.what)}, fração ${id}` : `${esc(t.what)}, fração ${id}`;
-    return `<button type="button" class="mk${a ? '' : ' tarefa'}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%" data-unit="${id}" aria-pressed="${sel === id}" aria-label="${txt}"><i aria-hidden="true">${a ? '▲' : '●'}</i>${id}</button>`;
+    return `<button type="button" class="glass mk${a ? '' : ' tarefa'}" data-glass-interactive style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%" data-unit="${id}" aria-pressed="${sel === id}" aria-label="${txt}"><i aria-hidden="true">${a ? '▲' : '●'}</i>${id}</button>`;
   }).join('');
   const polys = Object.keys(H.f).map(id => H.f[id].poly.map(pl => `<polygon class="hit" points="${P(pl)}" data-unit="${id}"><title>Fração ${id}</title></polygon>`).join('')).join('');
   const selp = sel && H.f[sel] ? H.f[sel].poly.map(pl => `<polygon class="sel" points="${P(pl)}"/>`).join('') : '';
-  return `<div class="hero-ed"><img src="media/edificio-${lado}.webp" width="${W}" height="${Hh}" alt="Edifício visto de ${lado === 'frente' ? 'frente, com a entrada' : 'trás'}, com ${open.length} ${plural(open.length, 'alerta marcado', 'alertas marcados')}">
-    <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">${interativo ? polys : ''}${selp}</svg>${interativo ? marcas : ''}</div>
-    ${interativo ? `<div class="lados" role="group" aria-label="Lado do edifício"><button type="button" data-lado="frente" aria-pressed="${lado === 'frente'}">Frente</button><button type="button" data-lado="tras" aria-pressed="${lado === 'tras'}">Trás</button></div>` : ''}`;
+  const cab = interativo ? `<div class="hero-head"><p class="ph">Edifício, ${lado === 'frente' ? 'frente' : 'trás'}</p><div class="lados glass" role="group" aria-label="Lado do edifício"><button type="button" data-lado="frente" aria-pressed="${lado === 'frente'}">Frente</button><button type="button" data-lado="tras" aria-pressed="${lado === 'tras'}">Trás</button></div></div>` : '';
+  return `${cab}<div class="hero-ed"><div class="quadro"><img src="media/edificio-${lado}.webp" width="${W}" height="${Hh}" alt="Edifício visto de ${lado === 'frente' ? 'frente, com a entrada' : 'trás'}, com ${open.length} ${plural(open.length, 'alerta marcado', 'alertas marcados')}">
+    <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true">${interativo ? polys : ''}${selp}</svg>${interativo ? marcas : ''}</div></div>`;
 }
 let rotOn = true;
 /* O fotovoltaico não está no projeto: a disposição é indicativa e a legenda fica junto ao modelo */
@@ -2174,7 +2183,7 @@ function casaKpis() {
 function dollHTML() {
   const me = U(ME);
   return `<div class="doll"><img src="${RENDER.Casa}" width="1920" height="1080" alt="A casa vista de cima, com as paredes cortadas: sala com cozinha, dois quartos, casa de banho e varanda">
-    ${me.rooms.filter(r => DOLL[r.r]).map(r => `<span class="mk${r.h > 75 ? ' al' : ''}" style="left:${DOLL[r.r][0] * 100}%;top:${DOLL[r.r][1] * 100}%"><small>${esc(r.r)}</small><b>${fmt(r.t, 1)} °C</b><small>${fmt(r.h, 0)} %${r.h > 75 ? ', alta' : ''}</small></span>`).join('')}</div>`;
+    ${me.rooms.filter(r => DOLL[r.r]).map(r => `<span class="glass mk${r.h > 75 ? ' al' : ''}" style="left:${DOLL[r.r][0] * 100}%;top:${DOLL[r.r][1] * 100}%"><small>${esc(r.r)}</small><b>${fmt(r.t, 1)} °C</b><small>${fmt(r.h, 0)} %${r.h > 75 ? ', alta' : ''}</small></span>`).join('')}</div>`;
 }
 function roomTiles() {
   const me = U(ME);
