@@ -204,6 +204,7 @@ button{font:inherit;color:inherit}
 .rodape .origem{margin-top:var(--space-2)}
 .rodape .rotulo{margin:0 0 var(--space-2);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .rodape a{color:var(--ink)}
+.rodape .legal{margin-top:var(--space-2);font-size:14px}
 .acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);margin-top:var(--space-4)}
 @media (min-width:900px){.rodape-grelha{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-16)}}
 @media (max-width:899px){.como,.quem{padding-top:calc(var(--topo) + var(--space-8));padding-bottom:var(--space-12)}}
@@ -329,6 +330,7 @@ HTML = f'''<!doctype html>
       <h2 class="rotulo">Contactos</h2>
       <address>Poliune Solid Works, Lda.<br>Rua Luís Vaz de Camões 2, 2560-684 Torres Vedras</address>
       <a href="https://www.poliune.pt">www.poliune.pt</a>
+      <a class="legal" href="legal.html">Informação legal e privacidade</a>
     </div>
     <div class="coluna">
       <h2 class="rotulo">Projeto</h2>
