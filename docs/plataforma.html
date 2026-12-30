@@ -41,21 +41,21 @@
 --surface:#ffffff;--concrete-100:#f1efeb;--concrete-300:#d8d5cf;--concrete-600:#8e8a84;
 --ink:#141414;--steel:#4c4b4b;--muted:#6a6866;--draft:rgba(20,20,20,.55);
 --orange:#cd500e;--orange-text:#b4460c;--turquoise:#2b816c;--sky:#0b7a99;--danger:#b42318;
---line:rgba(20,20,20,.12);--line-strong:#141414;
+--line:rgba(20,20,20,.12);--line-strong:#141414;--page:#f4f2ee;--card:#ffffff;
 --sans:"Aileron",Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1);--side:240px}
 @media (prefers-color-scheme:dark){:root{
 --surface:#121211;--concrete-100:#1c1b1a;--concrete-300:#3a3836;--concrete-600:#77736d;
 --ink:#f2f1ee;--steel:#c9c7c5;--muted:#a3a1a0;--draft:rgba(242,241,238,.5);
 --orange:#e8631f;--orange-text:#f07a3a;--turquoise:#3fa58a;--sky:#33aacc;--danger:#f0675c;
---line:rgba(242,241,238,.14);--line-strong:#f2f1ee}}
+--line:rgba(242,241,238,.14);--line-strong:#f2f1ee;--page:#121211;--card:#1b1a19;--concrete-100:#272523;--concrete-300:#403e3b}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;overflow-anchor:none;scroll-padding-top:24px;scroll-padding-bottom:16px;view-transition-name:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--surface);color:var(--steel);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
+body{margin:0;background:var(--page);color:var(--steel);font:400 16px/1.5 var(--sans);font-variant-numeric:tabular-nums lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;caret-color:var(--ink)}
 ::selection{background:var(--concrete-300);color:var(--ink)}
 button,input,select,textarea{font-family:var(--sans);font-variant-numeric:tabular-nums lining-nums;touch-action:manipulation}
 h1,h2,h3{margin:0;color:var(--ink);font-weight:600;text-wrap:balance}
-h1{font-size:36px;line-height:1.12;letter-spacing:-.012em}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.012em}
 :root:not([data-teclado]) h1:focus{outline:none}
 h2{font-size:20px;line-height:1.3;margin:0 0 16px}
 h3{font-size:16px;line-height:1.35}
@@ -93,6 +93,9 @@ a:hover{text-decoration-thickness:2px}
 .seg button:hover{background:var(--concrete-100)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .fld{margin:0 0 24px}
+.fq{max-width:360px}
+.fq input{min-height:40px}
+.fq .cap{margin-top:6px}
 .fld label{display:block;font-weight:600;color:var(--ink);margin:0 0 8px}
 input[type=text],select,textarea{display:block;width:100%;min-height:44px;padding:0 12px;background-color:var(--surface);color:var(--ink);border:1px solid var(--muted);border-radius:0;font:400 16px/1.4 var(--sans)}
 input[type=text]:hover,select:hover,textarea:hover{border-color:var(--ink)}
@@ -103,28 +106,29 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--danger)}
 
 /* estrutura */
 .shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh;min-height:100svh}
-.side{height:100vh;height:100svh;overflow-y:auto;overscroll-behavior:contain;background:var(--concrete-100);padding:32px 16px 24px;display:flex;flex-direction:column}
+.side{height:100vh;height:100svh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-right:1px solid var(--line);padding:32px 16px 24px;display:flex;flex-direction:column}
 .side>.logo{margin:-12px 12px;padding:12px 0}
 .whoami{font-size:15px;color:var(--steel);margin:24px 12px 0;line-height:1.4}
 .whoami strong{display:block}
 .nav{margin-top:16px}
-.nav .gh{font-size:14px;font-weight:600;color:var(--muted);margin:24px 12px 4px}
+.nav .gh{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 12px 4px}
 .nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:400;transition:background-color 150ms var(--ease)}
 .nav a:hover{background:var(--line)}
 .nav a{position:relative}
-.nav a[aria-current=page]{background:var(--surface);font-weight:600}
-.nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--ink)}
-.cnt{font-size:14px;font-weight:600;color:var(--ink);min-width:24px;text-align:right}
+.nav a[aria-current=page]{background:var(--page);font-weight:600}
+.nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--orange)}
+.cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;font-size:13px;font-weight:600;line-height:1;color:var(--surface);background:var(--orange)}
+.nav a[aria-current=page] .cnt{background:var(--ink)}
 .side-foot{margin-top:auto;padding:32px 12px 0}
 .side-foot .sim{margin:0 0 8px}
 .top{display:none}
 .bnav,.more{display:none}
-main{display:block;padding:48px 48px 128px;max-width:1280px;width:100%}
+main{display:block;padding:36px 40px 128px;max-width:1360px;width:100%}
 .sim{font-size:14px;line-height:1.45;color:var(--muted)}
 main>.sim{display:none;margin:0 0 24px;max-width:60ch}
-.vhead{margin:0 0 48px}
+.vhead{margin:0 0 28px}
 .vtop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
-.lede{font-size:20px;line-height:1.45;margin:12px 0 0;max-width:64ch;color:var(--steel);text-wrap:pretty}
+.lede{font-size:18px;line-height:1.45;margin:8px 0 0;max-width:64ch;color:var(--steel);text-wrap:pretty}
 .nw{white-space:nowrap}
 .vact{margin-top:24px}
 .vact:empty{display:none}
@@ -142,6 +146,34 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .lbl{font-weight:600;color:var(--ink)}
 .big{font-size:20px;line-height:1.45;color:var(--steel);max-width:32ch;text-wrap:pretty}
 .pick{margin:16px 0 0;color:var(--ink);min-height:48px;max-width:72ch}
+
+/* painéis: cada bloco de conteúdo num cartão branco sobre a página cinzenta */
+.pane{background:var(--card);border:1px solid var(--line);padding:20px 22px;min-width:0}
+.pane>h2{font-size:18px}
+.ph{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.pane .tw{margin-left:0}
+.pane .tbl th{background:transparent}
+.g>.pane+.pane{margin-top:0}
+.stack>.pane+.pane{margin-top:24px}
+.pane .how{margin-top:24px}
+/* KPIs: quatro números no topo de uma vista; os que têm destino são ligações */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 24px}
+.kpi{display:block;min-width:0;min-height:96px;padding:16px 18px;background:var(--card);color:var(--steel);text-decoration:none;transition:background-color 150ms var(--ease)}
+a.kpi:hover{background:var(--concrete-100);text-decoration:none}
+a.kpi:focus-visible{outline-offset:-3px}
+.kpi small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;margin-top:6px;font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
+.kpi b .rd{display:inline;font-size:13px;margin-left:4px}
+.kpi.al b{color:var(--orange-text)}
+.kpi>span{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:var(--steel)}
+/* Alertas abertos no estado do edifício */
+.all{list-style:none;margin:0;padding:0}
+.all li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.all li:first-child{border-top:0;padding-top:0}
+.all .tx b{display:block;font-weight:600;color:var(--ink)}
+.all .tx span{display:block;font-size:14px;color:var(--steel);margin-top:2px;max-width:48ch}
+.all .ac{display:flex;gap:16px;white-space:nowrap}
+.all .ac .tbtn{margin:0;min-height:24px;font-size:14px}
 
 /* mais */
 .how{margin-top:64px;border-top:1px solid var(--line)}
@@ -167,7 +199,6 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 /* tabelas */
 .tw{overflow-x:auto;scrollbar-color:var(--concrete-300) transparent}
 @media (min-width:640px){.tw{margin-left:-8px}}
-.flist{margin-inline:-8px}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;color:var(--ink)}
 .tbl th{font-size:14px;font-weight:600;color:var(--muted);text-align:left;vertical-align:bottom;padding:12px 16px 12px 0;background:var(--concrete-100);border-bottom:1px solid var(--line-strong)}
 .tbl td{height:48px;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -207,35 +238,40 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .ladder .st{font-size:14px;color:var(--muted)}
 
 /* lista de frações por piso */
-.est{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:48px;align-items:start}
-.est-r{position:sticky;top:24px}
-.est .three{aspect-ratio:16/10}
-.est .v3c{margin:8px 0 24px}
-.flhead{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;gap:12px;padding:12px 8px 12px 8px;background:var(--concrete-100);border-bottom:1px solid var(--line-strong);font-size:14px;font-weight:600;color:var(--muted)}
-.flhead span:last-child{text-align:right}
-.fr .fl{display:block;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
-.flh{font-size:14px;font-weight:600;color:var(--muted);margin:0;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
-.fr{display:grid;grid-template-columns:48px 32px minmax(0,1fr) auto;align-items:center;gap:12px;position:relative;min-height:44px;padding:0 8px;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
-.fr:hover{background:var(--concrete-100)}
-.fr[aria-selected=true]{background:var(--concrete-100)}
-.fr[aria-selected=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;background:var(--orange)}
-.fr:focus-visible{outline-offset:-2px}
-.fr .id{font-weight:600}
-.fr .ty{color:var(--steel)}
-.fr .st{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:8px;font-weight:600}
-.fr .st .dot{justify-self:center}
-.fr .fg{text-align:right;white-space:nowrap}
+.est{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.est-r>.pane+.pane{margin-top:24px}
+.est .v3{background:linear-gradient(var(--card),var(--concrete-100));margin:0 -22px}
+.est .three{aspect-ratio:16/11}
+.est .btn.rot{right:16px;bottom:12px}
+.est .v3c{margin:12px 0 0}
+/* Grelha das frações: uma linha por piso, do 3 ao 0, quatro casas por linha; a mesma caixa de escolha que o modelo */
+.fmap{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin-top:16px}
+.fmap .p{font-size:12px;font-weight:600;color:var(--muted);align-self:center}
+.fr{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;line-height:1.3;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color 150ms var(--ease)}
+.fr:hover,.fr.hov{background:var(--concrete-100)}
+.fr[aria-selected=true]{background:var(--concrete-100);outline:2px solid var(--ink);outline-offset:-1px}
+.fr:focus-visible{outline:2px solid var(--orange-text);outline-offset:-2px}
+.fr .id{font-size:15px;font-weight:600}
+.fr .id i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.fr .fg{display:flex;align-items:center;gap:6px;min-width:0;color:var(--steel)}
+.fr .fg>span{min-width:0;overflow-wrap:anywhere}
+.fr .tri{width:12px;height:12px}
+.fr .dot{width:7px;height:7px}
+.fr.alerta{border-color:var(--danger);box-shadow:inset 3px 0 0 var(--danger)}
 .fr.alerta .tri{color:var(--danger)}
-.fr.hov{background:var(--concrete-100)}
+.fr.alerta .fg{color:var(--ink);font-weight:600}
+.fr.tarefa{border-color:var(--concrete-600);box-shadow:inset 3px 0 0 var(--ink)}
+.fr.vaga{border-style:dashed;color:var(--muted)}
 /* estado da leitura: hora ao lado do valor; uma leitura em atraso mantém o último valor bom, a cinzento */
 .rd{display:inline-block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
 .figs dd.stale,.fr .fg.stale{color:var(--muted)}
-#sel{min-height:236px}
-.facts{font-size:18px;color:var(--ink);margin:8px 0 0}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0}
-.figs>div{border-top:1px solid var(--line-strong);padding-top:8px}
+#sel{min-height:200px}
+.facts{font-size:16px;color:var(--steel);margin:4px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.figs>div{border-top:2px solid var(--line-strong);padding-top:8px;min-width:0}
+.figs>div.al{border-top-color:var(--orange)}
 .figs dt{font-size:14px;color:var(--muted)}
-.figs dd{margin:4px 0 0;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink)}
+.figs dd{margin:4px 0 0;font-size:22px;font-weight:600;line-height:1.2;color:var(--ink)}
 .sel-act{margin-top:24px;min-height:44px}
 .sel-act .btns{margin-top:0}
 /* Leituras do interior no detalhe: médias e porquê fechado, pedido do motivo, tabela aberta */
@@ -373,7 +409,7 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 .okmsg{margin:16px 0 0;font-weight:600;color:var(--ink);min-height:24px}
 
 /* entrada */
-#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:var(--concrete-100)}
+#login{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;overscroll-behavior:contain;background:var(--page)}
 .card{width:min(680px,100%);padding:48px;background:var(--surface);color:var(--steel)}
 .card .logo{font-size:30px;padding:12px 0;margin:-12px 0}
 .card h1{margin:48px 0 12px;font-size:32px}
@@ -396,24 +432,19 @@ main>.sim{display:none;margin:0 0 24px;max-width:60ch}
 html{scroll-padding-top:80px}
 .top{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:30;height:64px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--line);view-transition-name:pl-top}
 .top .logo{padding:12px 0;font-size:20px;margin-right:auto}
-.est-r{top:88px}
 .side{display:none;position:fixed;top:64px;left:0;right:0;z-index:29;height:auto;max-height:calc(100vh - 64px);max-height:calc(100svh - 64px);padding:8px 12px 24px;border-bottom:1px solid var(--line-strong)}
 .side.open{display:block}
 .side>.logo,.side>.whoami,.side-foot{display:none}
 .side.open .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-main{padding:32px 24px 96px}
+main{padding:24px 24px 96px}
 main>.sim{display:block}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:899px){
 .g>*{grid-column:1/-1!important}
 .g>*+*{margin-top:48px}
-.est{display:flex;flex-direction:column}
-.est-r{display:contents}
-.est{align-items:stretch}
-.est .v3{order:-1;margin:0 0 16px}
-.est .v3c{order:-1;margin:-8px 0 16px}
-.est .three{aspect-ratio:auto;height:min(36vh,320px)}
-.est #sel{order:2;margin-top:32px}
+.est{grid-template-columns:minmax(0,1fr)}
+.est .three{aspect-ratio:auto;height:min(40vh,360px)}
 }
 @media (max-width:899px) and (orientation:landscape) and (max-height:500px){
 .est .three{height:min(66vh,320px)}
@@ -433,8 +464,18 @@ html{scroll-padding-top:72px;scroll-padding-bottom:calc(80px + env(safe-area-ins
 .more.open{display:block}
 .more a,.more button{display:flex;align-items:center;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:400 16px var(--sans);text-decoration:none;text-align:left;cursor:pointer;padding:0}
 .more [aria-current=page]{font-weight:600}
-main{padding:24px 16px calc(112px + env(safe-area-inset-bottom,0px))}
+main{padding:16px 12px calc(112px + env(safe-area-inset-bottom,0px))}
 h1{font-size:28px}
+.pane{padding:16px 14px}
+.est .v3{margin:0 -14px}
+.kpi{min-height:84px;padding:12px 14px}
+.kpi b{font-size:24px}
+.fmap{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:4px}
+.fr{padding:6px 7px;font-size:12px;min-height:48px}
+.fr .id{font-size:14px}
+.fr .id i{display:none}
+.all li{grid-template-columns:minmax(0,1fr)}
+.all .ac{justify-content:flex-start}
 .vhead{margin-bottom:48px}
 .lede{font-size:18px}
 .sp{margin-top:48px}
@@ -446,8 +487,7 @@ h1{font-size:28px}
 .three{aspect-ratio:1/1}
 .dated li{grid-template-columns:minmax(0,1fr)}
 .ctrls{grid-template-columns:minmax(0,1fr)}
-.est .v3{margin:0 0 16px}
-.btn.rot{position:static;display:flex;width:max-content;margin:8px 0 0 auto}
+.btn.rot{position:static;display:flex;width:max-content;margin:8px 14px 0 auto}
 .figs dd{font-size:20px}
 .rl{padding:0 8px;font-size:13px}
 .steps{margin-left:0}
@@ -1923,31 +1963,53 @@ function unitFig(u) {
   if (a && a.read) return a.read(u);
   return ['Solar hoje', kwh(DT.units[units.indexOf(u)].solar)];
 }
-const FIGW = {'Humidade no quarto': 'humidade', 'Filtro da VMC': 'filtro'};
+const FIGW = {'Humidade no quarto': 'HR', 'Filtro da VMC': 'filtro'};
 function flatList() {
   let s = '', first = !U(state.unit);
   for (let f = 3; f >= 0; f--) {
-    const row = u => {
+    s += `<span class="p" aria-hidden="true">Piso ${f}</span>` + units.filter(u => u.f === f).map(u => {
       const st = unitState(u), fg = unitFig(u), on = u.id === state.unit, tab = on || first ? 0 : -1; first = false;
-      /* Leitura em atraso: o valor fica, a cinzento, com a nota "em atraso" no lugar do rótulo; a hora da última leitura vai no aria-label */
+      /* Leitura em atraso: o valor fica, a cinzento, com a nota "em atraso"; a hora da última leitura vai no aria-label */
       const rs = fg ? readState(u, FIGW[fg[0]] ? 'sensor' : 'energy') : null, late = !!(rs && rs.stale);
-      const fl = fg && FIGW[fg[0]] ? FIGW[fg[0]] : late ? 'em atraso' : '';
-      return `<div class="fr${st === 'Alerta' ? ' alerta' : ''}" role="option" data-unit="${u.id}" aria-selected="${on}" tabindex="${tab}" aria-label="Fração ${u.id}, ${u.tipo}, ${st}${fg ? `, ${fg[0].toLowerCase()} ${fg[1]}` : ''}${late ? `, leitura das ${hhmm(rs.at / 60)} em atraso` : ''}"><span class="id">${u.id}</span><span class="ty">${u.tipo}</span><span class="st">${stMark(st)}${st}</span><span class="fg${late ? ' stale' : ''}">${fl ? `<span class="fl">${fl}</span> ` : ''}${fg ? fg[1] : ''}</span></div>`;
-    };
-    s += `<div role="group" aria-label="Piso ${f}"><p class="flh" aria-hidden="true">Piso ${f}</p>${units.filter(u => u.f === f).map(row).join('')}</div>`;
+      const fl = fg && FIGW[fg[0]] ? `${fg[1]} ${FIGW[fg[0]]}` : late ? 'em atraso' : fg ? fg[1] : 'vaga';
+      return `<div class="fr ${st.toLowerCase()}" role="option" data-unit="${u.id}" aria-selected="${on}" tabindex="${tab}" aria-label="Fração ${u.id}, ${u.tipo}, ${st}${fg ? `, ${fg[0].toLowerCase()} ${fg[1]}` : ''}${late ? `, leitura das ${hhmm(rs.at / 60)} em atraso` : ''}"><span class="id">${u.id}<i>${u.tipo}</i></span><span class="fg${late ? ' stale' : ''}">${stMark(st)}<span>${fl}</span></span></div>`;
+    }).join('');
   }
-  return `<div class="flhead" aria-hidden="true"><span>Fração</span><span>Tipo</span><span>Estado</span><span>Solar hoje</span></div>${s}`;
+  return s;
+}
+/* KPIs do estado do edifício: alertas, tarefas, solar e médias das casas; cada um abre a vista onde se trata */
+function estKpis() {
+  const open = openAlerts(), hi = open.filter(a => a.pr === 'Alta').length, pend = maint.filter(m => m.st === 'Pendente'), occ = units.filter(u => u.occupied);
+  const t = occ.reduce((a, u) => a + avgOf(u, 't'), 0) / occ.length, h = occ.reduce((a, u) => a + avgOf(u, 'h'), 0) / occ.length, used = DT.inside / DT.P * 100;
+  return `<a class="kpi${hi ? ' al' : ''}" href="#alertas"><small>Alertas abertos</small><b>${open.length}</b><span>${open.length ? `${hi} de prioridade alta` : 'nenhum por tratar'}</span></a>
+    <a class="kpi" href="#manutencao"><small>Tarefas pendentes</small><b>${pend.length}</b><span>${pend.length ? esc(pend[0].short.toLowerCase()) + (pend[0].note ? `, ${esc(pend[0].note)}` : '') : 'plano em dia'}</span></a>
+    <a class="kpi" href="#energia"><small>Solar hoje</small><b>${kwh(DT.P)}${stamp(null, 'energy')}</b><span>${pct(used)} usada no edifício</span></a>
+    <div class="kpi"><small>Média das casas</small><b>${un(t, 1, '°C')}</b><span>${pct(h)} de humidade, ${occ.length} casas ocupadas</span></div>`;
+}
+/* Alertas abertos, no lugar: Ver escolhe a fração no modelo e na grelha; Resolver marca o alerta como resolvido */
+function estAlerts() {
+  const open = openAlerts();
+  if (!open.length) return '<p class="ph">Alertas abertos</p><p>Nenhum alerta aberto.</p>';
+  return `<p class="ph">Alertas abertos</p><ul class="all">${open.map(a => `<li>${mark(a.pr)}<div class="tx"><b>${esc(a.what)}</b><span>${esc(a.where)}. ${esc(a.task)}</span></div><div class="ac">${a.unit ? `<button type="button" class="tbtn" data-unit="${a.unit}" aria-pressed="${state.unit === a.unit}">Ver</button>` : ''}<button type="button" class="tbtn" data-done="${a.id}">Resolver</button></div></li>`).join('')}</ul><p class="mt16"><a href="#alertas">Todos os alertas</a></p>`;
+}
+/* KPIs da casa do inquilino: só dados da própria fração e do edifício em agregado */
+function casaKpis() {
+  const me = U(ME), i = units.indexOf(me), wet = me.rooms.find(r => r.h > 75), n = unreadCount(), all = tenantNotices().length, a1 = alerts.find(a => a.id === 1 && !a.done);
+  return `<div class="kpi${wet ? ' al' : ''}"><small>${wet ? `Humidade no ${esc(wet.r.toLowerCase())}` : 'Humidade da casa'}</small><b>${pct(wet ? wet.h : avgOf(me, 'h'))}${stamp(me, 'sensor')}</b><span>${wet ? 'alta; visita técnica marcada' : 'dentro do normal'}</span></div>
+    <a class="kpi" href="#t-energia"><small>Sol hoje</small><b>${kwh(DT.units[i].solar)}${stamp(me, 'energy')}</b><span>${pct(sunShare(i))} do seu consumo</span></a>
+    <a class="kpi" href="#avisos"><small>Avisos por ler</small><b>${n}</b><span>${all} ${plural(all, 'aviso', 'avisos')} para a sua casa</span></a>
+    <div class="kpi"><small>Próxima visita</small><b>${a1 ? '9 dez' : 'Sem data'}</b><span>${a1 ? `${VISITA}, das 9h às 10h` : 'nenhuma visita marcada'}</span></div>`;
 }
 function roomsTable(u) {
   return table([['Divisão'], ['Temperatura (°C)', 1], ['Humidade (%)', 1], ['CO₂ (ppm)', 1]], u.rooms.map(r => [esc(r.r), fmt(r.t, 1), r.h > 75 ? `${fmt(r.h)}, alta` : fmt(r.h), r.co2 ? (r.co2 > 1200 ? `${fmt(r.co2)}, alto` : fmt(r.co2)) : '']), `Leituras do interior da fração ${u.id}`);
 }
 /* Detalhe da fração escolhida: uma linha, até 3 números com a hora da leitura e uma ação. Sem escolha, o resumo do edifício no mesmo lugar. */
-const figsHTML = (u, figs) => `<dl class="figs">${figs.slice(0, 3).map(([k, v, kind]) => { const s = kind ? readState(u, kind) : null; return `<div><dt>${k}</dt><dd${s && s.stale ? ' class="stale"' : ''}>${v}${s ? ` <span class="rd">${s.txt}</span>` : ''}</dd></div>`; }).join('')}</dl>`;
+const figsHTML = (u, figs, al) => `<dl class="figs">${figs.slice(0, 3).map(([k, v, kind], i) => { const s = kind ? readState(u, kind) : null; return `<div${al && !i ? ' class="al"' : ''}><dt>${k}</dt><dd${s && s.stale ? ' class="stale"' : ''}>${v}${s ? ` <span class="rd">${s.txt}</span>` : ''}</dd></div>`; }).join('')}</dl>`;
 function selDetail() {
   const u = U(state.unit);
   if (!u) {
     const occ = units.filter(x => x.occupied).length;
-    return `<h2 id="h-sel">Edifício</h2><p class="facts">${units.length} frações, ${occ} ocupadas</p>${figsHTML(null, [['Solar hoje', kwh(DT.P), 'energy'], ['Rede hoje', kwh(DT.load - DT.inside + DT.aqs), 'energy'], ['Sensores ativos', `${envelope.online} de ${envelope.sensors}`, 'sensor']])}<div class="sel-act"></div>`;
+    return `<p class="ph">Edifício</p><h2 id="h-sel">Todas as frações</h2><p class="facts">${units.length} frações, ${occ} ocupadas. Escolha uma casa na grelha ou no modelo.</p>${figsHTML(null, [['Solar hoje', kwh(DT.P), 'energy'], ['Rede hoje', kwh(DT.load - DT.inside + DT.aqs), 'energy'], ['Sensores ativos', `${envelope.online} de ${envelope.sensors}`, 'sensor']])}<div class="sel-act"></div>`;
   }
   const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id), st = unitState(u), t = DT.units[i], figs = [];
   if (a && a.read) figs.push(a.read(u).concat('sensor'));
@@ -1959,7 +2021,7 @@ function selDetail() {
   const act = live && state.consult === u.id ? cqForm(u, b)
     : live && state.showRooms === u.id ? `<div class="btns">${done}<button type="button" class="btn" data-see="${u.id}" aria-controls="leit" aria-expanded="true">Fechar leituras</button></div>`
     : live ? `<div class="btns">${done}<button type="button" class="btn" data-cq="${u.id}">Consultar leituras</button></div>` : done;
-  return `<h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}</p>${figsHTML(u, figs)}<div class="sel-act">${act}</div>${leitHTML(u, b)}${dxHTML(u)}`;
+  return `<p class="ph">Fração selecionada</p><h2 id="h-sel">Fração ${u.id}</h2><p class="facts">${u.tipo}, ${un(u.area, 0, 'm²')}, ${st.toLowerCase()}${a ? ` desde ${esc(a.since)}` : ''}</p>${figsHTML(u, figs, !!(a && a.read))}<div class="sel-act">${act}</div>${leitHTML(u, b)}${dxHTML(u)}`;
 }
 /* Pedido do motivo, no lugar das ações: o campo começa vazio; a proposta tirada do alerta ou do pedido fica à vista e só entra no campo
    se o administrador a escolher, para que cada motivo seja escrito ou aceite por ele */
@@ -2137,7 +2199,8 @@ function frTable() {
   /* Detalhe do interior: pode abrir, com motivo escrito, só com alerta ou pedido de manutenção na fração e até ao fim do prazo; fechado no resto.
      As médias veem-se sempre no detalhe da fração */
   const acc = u => { if (!u.occupied) return ''; const b = basis(u); return b && b.open ? `Com motivo até ${b.until.replace(/ \d{4}$/, '')}` : 'Fechado'; };
-  const all = units.map(u => { const on = u.id === state.unit; return {cls: on ? 'sel' : '', row: u.id, cells: [`<button type="button" class="rowbtn" data-unit="${u.id}" aria-expanded="${on}">${u.id}</button>`, u.tipo, u.occupied ? 'Ocupada' : 'Vaga', acc(u)]}; });
+  const q = (state.fq || '').trim().toLowerCase(), hit = u => !q || `${u.id} ${u.tipo} ${u.occupied ? 'ocupada' : 'vaga'} ${unitState(u)} piso ${u.f}`.toLowerCase().includes(q);
+  const all = units.filter(hit).map(u => { const on = u.id === state.unit; return {cls: on ? 'sel' : '', row: u.id, cells: [`<button type="button" class="rowbtn" data-unit="${u.id}" aria-expanded="${on}">${u.id}</button>`, u.tipo, u.occupied ? 'Ocupada' : 'Vaga', acc(u)]}; });
   const rows = [];
   cut(all, 'fr-table', x => x.row === state.unit).forEach(r => {
     rows.push(r);
@@ -2145,6 +2208,7 @@ function frTable() {
     rows.push({full: frDetail(U(r.row)), cls: 'det'});
     if (state.fout && state.fout.id === r.row) rows.push({full: `${sheet(state.fout.lines, 'pt', 'fout-h')}<button type="button" class="tbtn" data-close-out>Fechar relatório</button>`});
   });
+  if (!all.length) return `<p>Nenhuma fração corresponde a «${esc(q)}».</p>`;
   return table([['Fração'], ['Tipo'], ['Ocupação'], ['Detalhe do interior']], rows, 'Frações do edifício') + moreRows('fr-table', all.length);
 }
 const agLog = () => table([['Hora'], ['Tarefa'], ['Estado']], runs.map(r => [r.t, esc(r.what), r.st]), 'Registo de execuções');
@@ -2195,12 +2259,14 @@ const VIEWS = {
       return `Todas as frações sem alertas; ${sens}.`;
     },
     body() {
-      return `<div class="est">
-        <section class="est-l" aria-labelledby="h-fl"><h2 id="h-fl" class="vh">Frações</h2>${part('flist', flatList, 'div', 'class="flist" role="listbox" aria-label="Frações, do piso 3 ao piso 0"')}</section>
-        <div class="est-r">
+      return `${part('kpis', estKpis, 'div', 'class="kpis"')}<div class="est">
+        <section class="pane est-l" aria-labelledby="h-fl"><h2 id="h-fl" class="ph">Edifício</h2>
           <div class="v3"><div class="three" id="three"></div>${rotBtn()}</div>
           <p class="cap v3c">${PVTXT}</p>
-          ${part('sel', selDetail, 'section', 'aria-labelledby="h-sel"')}
+          ${part('flist', flatList, 'div', 'class="fmap" role="listbox" aria-label="Frações, do piso 3 ao piso 0"')}</section>
+        <div class="est-r">
+          ${part('sel', selDetail, 'section', 'class="pane" aria-labelledby="h-sel"')}
+          ${part('est-al', estAlerts, 'section', 'class="pane" aria-label="Alertas abertos"')}
         </div>
       </div>
       <p class="vh" role="status" id="sel-say"></p>
@@ -2213,10 +2279,10 @@ const VIEWS = {
     status: energiaStatus,
     dl: ['partilha', 'Transferir CSV'],
     body() {
-      return `${rulerHTML()}
-      <section class="sp" aria-labelledby="h-tb"><h2 id="h-tb">Frações</h2>${part('en-table', energiaTable)}</section>
-      ${mais(`<section aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
-      <section class="sp" aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens</h2><p class="legend">${LEG_CHAIN}</p><div id="chain" class="chain"></div>${part('en-pick', enPick, 'p', 'class="pick" aria-live="polite"')}</section>
+      return `<div class="pane">${rulerHTML()}</div>
+      <section class="pane sp" aria-labelledby="h-tb"><h2 id="h-tb">Frações</h2>${part('en-table', energiaTable)}</section>
+      ${mais(`<section class="pane" aria-labelledby="h-cc"><h2 id="h-cc">Para onde vai a produção</h2>${part('en-casc', () => cascade(share(hour)))}</section>
+      <section class="pane sp" aria-labelledby="h-ch"><h2 id="h-ch">Cadeia de permilagens</h2><p class="legend">${LEG_CHAIN}</p><div id="chain" class="chain"></div>${part('en-pick', enPick, 'p', 'class="pick" aria-live="polite"')}</section>
       <p class="txt sp">A produção segue uma cascata: primeiro a quota de cada fração, pela permilagem; a quota que uma fração não usa passa às outras; depois as partes comuns, a água quente antecipada e, por fim, a venda à rede.</p>
       <p class="cap">O administrador vê o consumo de cada fração a cada 15 minutos, necessário para a partilha; o detalhe do interior só abre com um alerta ou pedido de manutenção e um motivo escrito.</p>`)}`;
     },
@@ -2229,12 +2295,12 @@ const VIEWS = {
     dl: ['extrato', 'Transferir CSV'],
     body() {
       return `<div class="g">
-        <section class="c15" aria-labelledby="h-sal"><h2 id="h-sal">Saldo</h2>${part('fd-saldo', fdSaldo)}</section>
-        <section class="c612" aria-labelledby="h-mov"><h2 id="h-mov">Movimentos</h2>${part('fd-mov', fdMov)}</section>
+        <section class="pane c15" aria-labelledby="h-sal"><h2 id="h-sal">Saldo</h2>${part('fd-saldo', fdSaldo)}</section>
+        <section class="pane c612" aria-labelledby="h-mov"><h2 id="h-mov">Movimentos</h2>${part('fd-mov', fdMov)}</section>
       </div>
       <p class="cap sp">Valores sem IVA. ${IVA}</p>
-      ${mais(`<section aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16 txt"')}</section>
-      <section class="sp" aria-labelledby="h-ob"><h2 id="h-ob">Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v)]), 'Obras previstas com o fundo')}<p class="cap">Estimativas ilustrativas, a orçamentar.</p></section>`)}`;
+      ${mais(`<section class="pane" aria-labelledby="h-mp"><h2 id="h-mp">Modelo de preço</h2>${scnSeg()}${part('fd-scn', fdScn, 'div', 'class="mt16 txt"')}</section>
+      <section class="pane sp" aria-labelledby="h-ob"><h2 id="h-ob">Obras previstas</h2>${table([['Ano'], ['Obra'], ['Estimativa (€)', 1]], works.map(([y, w, v]) => [y, esc(w), fmt(v)]), 'Obras previstas com o fundo')}<p class="cap">Estimativas ilustrativas, a orçamentar.</p></section>`)}`;
     }
   },
   alertas: {
@@ -2245,7 +2311,7 @@ const VIEWS = {
     },
     action: () => btnP('Enviar resumo ao técnico', 'id="alert-send"' + (openAlerts().length ? '' : ' disabled')),
     body() {
-      return `${part('al-seg', alSeg)}${part('al-list', alList, 'div', 'class="mt24" tabindex="-1"')}${part('al-out', () => outLines(state.alertOut), 'div', 'aria-live="polite"')}`;
+      return `${part('al-seg', alSeg)}${part('al-list', alList, 'div', 'class="pane mt24" tabindex="-1"')}${part('al-out', () => outLines(state.alertOut), 'div', 'aria-live="polite"')}`;
     }
   },
   manutencao: {
@@ -2256,8 +2322,8 @@ const VIEWS = {
     },
     dl: ['plano', 'Transferir CSV'],
     body() {
-      return `<section aria-labelledby="h-tf"><h2 id="h-tf" class="vh">Tarefas</h2>${part('mt-table', mtTable)}</section>
-      ${mais(`<section aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><p class="legend">${LEG_GANTT}</p><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual, com as datas da tabela de tarefas."></div></section>`)}`;
+      return `<section class="pane" aria-labelledby="h-tf"><h2 id="h-tf" class="vh">Tarefas</h2>${part('mt-table', mtTable)}</section>
+      ${mais(`<section class="pane" aria-labelledby="h-gt"><h2 id="h-gt">Plano até novembro de 2027</h2><p class="legend">${LEG_GANTT}</p><div class="gantt" id="gantt" tabindex="0" role="img" aria-label="Diagrama de Gantt do plano anual, com as datas da tabela de tarefas."></div></section>`)}`;
     },
     mount() { paint($('#gantt'), ganttSVG); }
   },
@@ -2267,7 +2333,7 @@ const VIEWS = {
     body() {
       const d = state.draft, opt = (v, t) => `<option value="${v}"${d.to === v ? ' selected' : ''}>${t}</option>`;
       return `<div class="g">
-        <form id="cf" class="c16" novalidate aria-labelledby="h-cf"><h2 id="h-cf">Nova comunicação</h2>
+        <form id="cf" class="pane c16" novalidate aria-labelledby="h-cf"><h2 id="h-cf">Nova comunicação</h2>
           <div class="fld"><label for="cto">Para</label><select id="cto" name="para">${opt('todos', 'Todas as frações')}${[0, 1, 2, 3].map(f => opt(`piso ${f}`, `Piso ${f}`)).join('')}${units.filter(u => u.occupied).map(u => opt(u.id, `Fração ${u.id}`)).join('')}</select></div>
           <div class="fld"><label for="ctp">Modelo</label><select id="ctp" name="modelo">${['Livre', 'Manutenção programada', 'Corte de água', 'Reunião de condóminos'].map(t => `<option${d.tpl === t ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
           <div class="fld"><label for="ctt">Título</label><input id="ctt" name="titulo" type="text" autocomplete="off" value="${esc(d.title)}" aria-describedby="ctt-e"><p class="err" id="ctt-e" role="alert" hidden></p></div>
@@ -2275,9 +2341,9 @@ const VIEWS = {
           <button type="submit" class="btn primary">Enviar comunicação</button>
           ${part('cm-ok', () => state.commMsg, 'p', 'class="okmsg" role="status"')}
         </form>
-        <section class="c712" aria-labelledby="h-pv"><h2 id="h-pv">No ecrã da casa</h2><div class="screen" id="cprev">${preview()}</div></section>
+        <section class="pane c712" aria-labelledby="h-pv"><h2 id="h-pv">No ecrã da casa</h2><div class="screen" id="cprev">${preview()}</div></section>
       </div>
-      <section class="sp" aria-labelledby="h-env"><h2 id="h-env">Enviadas</h2>${part('cm-sent', cmSent)}</section>`;
+      <section class="pane sp" aria-labelledby="h-env"><h2 id="h-env">Enviadas</h2>${part('cm-sent', cmSent)}</section>`;
     }
   },
   fracoes: {
@@ -2288,7 +2354,7 @@ const VIEWS = {
     },
     dl: ['fracoes', 'Transferir CSV'],
     body() {
-      return `${part('fr-table', frTable)}<p class="cap">Nomes, contactos e contratos dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>`;
+      return `<div class="pane"><div class="fld fq"><label for="fq">Procurar</label><input id="fq" type="text" autocomplete="off" placeholder="2.1, T2, vaga, alerta, piso 3" value="${esc(state.fq || '')}" aria-describedby="fq-h"><p class="cap" id="fq-h">Filtra por número, tipo, ocupação, estado ou piso.</p></div>${part('fr-table', frTable)}</div><p class="cap">Nomes, contactos e contratos dos inquilinos ficam no sistema de contratos, não nesta plataforma.</p>`;
     }
   },
   agente: {
@@ -2298,8 +2364,8 @@ const VIEWS = {
     body() {
       const rung = (cls, t, st) => `<li class="${cls}"><span class="bx" aria-hidden="true"></span><span>${t}</span><span class="st">${st}</span></li>`;
       return `<div class="g">
-        <section class="c16" aria-labelledby="h-nt"><h2 id="h-nt">Registo da noite</h2>${part('ag-log', agLog)}${part('ag-out', () => outLines(state.aout), 'div', 'aria-live="polite"')}</section>
-        <section class="c712" aria-labelledby="h-pm"><h2 id="h-pm">Permissões</h2><ol class="ladder">
+        <section class="pane c16" aria-labelledby="h-nt"><h2 id="h-nt">Registo da noite</h2>${part('ag-log', agLog)}${part('ag-out', () => outLines(state.aout), 'div', 'aria-live="polite"')}</section>
+        <section class="pane c712" aria-labelledby="h-pm"><h2 id="h-pm">Permissões</h2><ol class="ladder">
           ${rung('on', 'Leitura de sensores e histórico do edifício', 'Ativa')}${rung('on', 'Relatórios, comunicações e ecrãs', 'Ativa')}${rung('on', 'Criação de ordens de trabalho', 'Ativa')}${rung('lk', 'Leituras do interior das casas', 'Só com alerta ou pedido')}${rung('lk', 'Atuação em equipamentos e válvulas', 'Bloqueada')}
         </ol></section>
       </div>
@@ -2327,15 +2393,15 @@ const VIEWS = {
     },
     body() {
       const i = units.indexOf(U(ME));
-      return `<div class="g">
-        <section class="c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div><p class="cap">Leituras das ${readState(U(ME), 'sensor').txt}.<span id="mob-ind" hidden> ${MOBTXT}</span></p></section>
-        <div class="c912">
+      return `${part('kpis', casaKpis, 'div', 'class="kpis"')}<div class="g">
+        <section class="pane c18" aria-labelledby="h-pl"><h2 id="h-pl" class="vh">Planta da fração ${ME}</h2><div class="plan" id="plan"></div><p class="cap">Leituras das ${readState(U(ME), 'sensor').txt}.<span id="mob-ind" hidden> ${MOBTXT}</span></p></section>
+        <div class="pane c912">
           <p class="big">Hoje o sol deu <strong>${kwh(DT.units[i].solar)}</strong> à sua casa. ${stamp(U(ME), 'energy')}</p>
           ${part('cs-line', csLine, 'p', 'class="mt24"')}
         </div>
       </div>
-      ${mais(`<section aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2><p class="txt">${RULE}</p>${part('acc-log', accLog, 'div', 'class="mt24"')}<p class="cap">Os dados nunca servem para saber se está em casa nem os seus hábitos. Não há sensores de movimento.</p><button type="button" class="tbtn" data-dl="copia-casa">Transferir cópia dos seus dados</button></section>
-      <section class="sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje no concelho</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
+      ${mais(`<section class="pane" aria-labelledby="h-cs"><h2 id="h-cs">Acessos às leituras</h2><p class="txt">${RULE}</p>${part('acc-log', accLog, 'div', 'class="mt24"')}<p class="cap">Os dados nunca servem para saber se está em casa nem os seus hábitos. Não há sensores de movimento.</p><button type="button" class="tbtn" data-dl="copia-casa">Transferir cópia dos seus dados</button></section>
+      <section class="pane sp" aria-labelledby="h-hj"><h2 id="h-hj">Hoje no concelho</h2>${part('wx-today', hoje, 'div', 'class="txt"')}</section>`, 'acessos')}`;
     },
     mount() { mountPlan(); }
   },
@@ -2347,11 +2413,11 @@ const VIEWS = {
       const i = units.indexOf(U(ME)), mine = sunShare(i), avg = avgSun(), m = month(i);
       const rows = [['Energia solar', fmt(m.sun), scenario === 'B' ? fmt(m.cSun) : 'Sem custo'], ['Energia da rede', fmt(m.grid), fmt(m.cGrid)], ['Água quente com sobra solar', fmt(m.aqs), ''], {cls: 'total', cells: ['Poupança face à rede', '', `<span class="ok">${fmt(m.save)}</span>`]}];
       return `<div class="g">
-        <section class="c15" aria-labelledby="h-sol"><h2 id="h-sol">Sol hoje</h2><p class="hero">${kwh(DT.units[i].solar)} ${stamp(U(ME), 'energy')}</p>${bullet(mine, Math.min(100, avg), `média ${pct(avg)}`, `${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}`, 'sun')}</section>
-        <section class="c612" aria-labelledby="h-ex"><h2 id="h-ex">Extrato de novembro</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de novembro')}
+        <section class="pane c15" aria-labelledby="h-sol"><h2 id="h-sol">Sol hoje</h2><p class="hero">${kwh(DT.units[i].solar)} ${stamp(U(ME), 'energy')}</p>${bullet(mine, Math.min(100, avg), `média ${pct(avg)}`, `${pct(mine)} do consumo vem do sol; média do edifício ${pct(avg)}`, 'sun')}</section>
+        <section class="pane c612" aria-labelledby="h-ex"><h2 id="h-ex">Extrato de novembro</h2>${table([['Item'], ['Energia (kWh)', 1], ['Valor (€)', 1]], rows, 'Extrato de energia de novembro')}
           <p class="cap">${scenario === 'B' ? `Tarifa solar: ${eur(PRICE.solar, 2)} por kWh. ` : ''}Valores sem IVA. ${IVA}</p></section>
       </div>
-      ${mais(`${rulerHTML()}<section class="sp" aria-labelledby="h-ow"><h2 id="h-ow">A sua parte</h2><p class="legend">${LEG_CHAIN}</p><div id="chain-own" class="chain"></div>${part('te-line', teLine, 'p', 'class="pick" aria-live="polite"')}</section>`)}`;
+      ${mais(`${rulerHTML()}<section class="pane sp" aria-labelledby="h-ow"><h2 id="h-ow">A sua parte</h2><p class="legend">${LEG_CHAIN}</p><div id="chain-own" class="chain"></div>${part('te-line', teLine, 'p', 'class="pick" aria-live="polite"')}</section>`)}`;
     },
     mount() { mountRuler(); paint($('#chain-own'), w => ownChainSVG(w, share(hour))); },
     hour: ['te-line', 'chain-own']
@@ -2361,8 +2427,8 @@ const VIEWS = {
     status() { return `Hoje a cobertura produz <strong>${kwh(DT.P)}</strong> e <strong>${pct(DT.inside / DT.P * 100)}</strong> fica no edifício.`; },
     body() {
       return `<div class="g">
-        <section class="c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações. ${PVTXT}</p></section>
-        <section class="c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', `<span><span class="ok">Normal</span> ${stamp(null, 'sensor')}</span>`], ['Elevador', `<span>Em funcionamento ${stamp(null, 'sensor')}</span>`], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
+        <section class="pane c17" aria-labelledby="h-md"><h2 id="h-md" class="vh">Modelo do edifício</h2><div class="v3"><div class="three" id="three"></div>${rotBtn()}</div><p class="cap">O modelo não mostra dados de outras frações. ${PVTXT}</p></section>
+        <section class="pane c812" aria-labelledby="h-eg"><h2 id="h-eg">Estado geral</h2>${table([['Parte do edifício'], ['Estado']], [['Cobertura e fachadas', `<span><span class="ok">Normal</span> ${stamp(null, 'sensor')}</span>`], ['Elevador', `<span>Em funcionamento ${stamp(null, 'sensor')}</span>`], ['Painéis solares', 'Limpeza a 3 de dezembro, das 9h às 12h'], ['Fundo do edifício', `Saldo de ${eur(fundBalance())}; último uso: limpeza de caleiras, ${eur(85)}`]], 'Estado geral do edifício')}
           <p class="cap">Valores sem IVA. ${IVA}</p></section>
       </div>`;
     },
@@ -2372,7 +2438,7 @@ const VIEWS = {
     title: 'Avisos',
     status() { const items = tenantNotices(), unread = items.filter(x => !x.read).length; return `<strong>${items.length}</strong> ${plural(items.length, 'aviso', 'avisos')} para a sua casa, <strong>${unread}</strong> por ler.`; },
     action: () => btnP('Marcar como lidos', 'id="read-all"' + (unreadCount() ? '' : ' disabled')),
-    body() { return part('av-list', avList); }
+    body() { return `<div class="pane">${part('av-list', avList)}</div>`; }
   },
   't-relatorio': {
     title: 'Relatório',
@@ -2440,7 +2506,7 @@ function selectUnit(id, fromList) {
   if (!U(id) || role !== 'admin') return;
   state.unit = id; state.showRooms = null; state.consult = null; state.fout = null;
   markSel(id);
-  refresh(['sel', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'), u = U(id); if (say && !fromList) say.textContent = `Fração ${id}, ${u.tipo}, ${unitState(u)}`;
   if (live3D()) V3.update();
 }
@@ -2449,7 +2515,7 @@ function clearUnit() {
   if (role !== 'admin' || !state.unit) return;
   state.unit = null; state.showRooms = null; state.consult = null; state.fout = null;
   markSel(null);
-  refresh(['sel', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
+  refresh(['sel', 'est-al', 'chain', 'en-pick', 'en-table', 'fr-table'], true);
   const say = $('#sel-say'); if (say) say.textContent = 'Edifício';
   if (live3D()) V3.update();
 }
@@ -2500,6 +2566,7 @@ function validate() {
   return ok;
 }
 
+document.addEventListener('input', e => { if (e.target.id === 'fq') { state.fq = e.target.value; refresh(['fr-table']); } });
 /* Eventos: cada ação atualiza só o que mudou, sem mexer na posição da página. O perfil tocado antes deste ponto ficou guardado pelo
    script do ecrã de entrada; daqui em diante trata-o este ouvinte */
 { const lg = $('#login'); if (lg && lg._cedo) { lg.removeEventListener('click', lg._cedo); lg._cedo = null; } }
@@ -2525,17 +2592,17 @@ document.addEventListener('click', e => {
   const un2 = q('[data-unit]'); if (un2) { selectUnit(un2.dataset.unit, !!un2.closest('#flist')); return; }
   const dn = q('[data-done]'); if (dn) {
     const a = alerts.find(x => x.id === +dn.dataset.done); if (!a) return;
-    const box = dn.closest('#al-list, #sel'), idx = box && box.id === 'al-list' ? [...box.querySelectorAll('[data-done]')].indexOf(dn) : -1;
+    const box = dn.closest('#al-list, #sel, #est-al'), idx = box && box.id !== 'sel' ? [...box.querySelectorAll('[data-done]')].indexOf(dn) : -1, bid = box ? box.id : '';
     a.done = true; a.doneAt = simNow();
     if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; }
     if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Filtros da VMC'); if (m) { m.st = 'Em dia'; m.note = 'filtro da fração 3.2 trocado'; } }
     /* Sem alerta nem pedido em aberto, o detalhe do interior dessa fração volta a fechar */
     ['showRooms', 'consult'].forEach(k => { if (state[k] && !(basis(U(state[k])) || {}).open) state[k] = null; });
     /* O foco fica onde estava: no alerta seguinte da lista ou na ação nova do detalhe */
-    refresh(['status', 'vact', 'flist', 'sel', 'al-seg', 'al-list', 'fr-table'], true, () => {
+    refresh(['status', 'vact', 'kpis', 'flist', 'sel', 'est-al', 'al-seg', 'al-list', 'fr-table'], true, () => {
       if (!box) return;
       let f = null;
-      if (idx >= 0) { const bs = document.querySelectorAll('#al-list [data-done]'); f = bs[Math.min(idx, bs.length - 1)] || $('#al-list'); }
+      if (idx >= 0) { const bs = document.querySelectorAll(`#${bid} [data-done]`); f = bs[Math.min(idx, bs.length - 1)] || $(`#${bid} a`) || $(`#${bid}`); }
       else f = $('#sel button') || $('#flist [aria-selected=true]');
       if (f) f.focus({preventScroll: true});
     });
@@ -2654,11 +2721,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && e.target.id === 'cq-m') { cancelConsult(); return; }
   if (e.key === 'Escape' && role === 'admin' && state.unit && ['edificio', 'energia', 'fracoes'].includes(view()) && !(e.target.matches && e.target.matches('input,textarea,select'))) { clearUnit(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[role=button]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); return; }
-  /* Lista de frações: setas para cima e para baixo mudam a escolha; Enter e Espaço escolhem */
+  /* Grelha de frações: setas para os lados mudam de casa, para cima e para baixo mudam de piso; Enter e Espaço escolhem */
   const opt = e.target.closest && e.target.closest('#flist [role=option]');
   if (opt && !e.altKey && !e.ctrlKey && !e.metaKey) {
     const list = [...document.querySelectorAll('#flist [role=option]')], i = list.indexOf(opt);
-    const j = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: list.length - 1}[e.key];
+    const j = {ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 4, ArrowUp: i - 4, Home: 0, End: list.length - 1}[e.key];
     if (j != null) { e.preventDefault(); const n = list[Math.max(0, Math.min(list.length - 1, j))]; if (n !== opt) { selectUnit(n.dataset.unit, true); n.focus({preventScroll: true}); keepVisible(n); } return; }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectUnit(opt.dataset.unit, true); }
   }
