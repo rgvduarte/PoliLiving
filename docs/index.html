@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='3' width='10' height='10' fill='%23cd500e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Aileron-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,6 +51,9 @@
   /* Vidro: branco translúcido com desfoque por trás; sem sombra nem gradiente, raio 0 */
   --vidro:rgba(255,255,255,.62);--vidro-escuro:rgba(20,20,20,.38);--desfoque:saturate(1.5) blur(20px);
 }
+/* Só há tema claro. Declara-se "light dark" para as extensões de modo escuro do Safari (que escurecem os sites sem modo escuro)
+   deixarem a página como está; as cores são todas explícitas, por isso nada muda com o esquema do sistema */
+:root{color-scheme:light dark}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 /* Scroll por páginas inteiras (pedido do cliente de 30 dez 2026): cada secção ocupa o ecrã e o scroll encaixa nela. Obrigatório só
@@ -151,7 +154,7 @@ button{font:inherit;color:inherit}
 .bloco.meia .repetir{right:var(--space-6)}
 .bloco.cobertura .media video,.bloco.cobertura .media img{object-position:left center}
 .bloco.cobertura .texto{max-width:40%}
-.bloco.plantas{background:#d9d5d2}
+.bloco.plantas{background:#d9d5d2;color:var(--ink)} /* a cor do fundo do filme das plantas, medida nos cantos da imagem */
 .bloco.plantas .media{left:28%}
 .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:right center}
 @media (max-width:899px){
