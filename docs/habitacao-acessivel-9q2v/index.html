@@ -1350,7 +1350,8 @@ function terminar(ate){
 function semTexto(){ return !!cena && cena.clip && (palco.classList.contains('a-tocar') || palco.classList.contains('a-mudar')); }
 function passar(d){
   if(d > 0 && semTexto()) return terminar();
-  var k = lim(atual + d, 0, N - 1); if(k !== atual) ir(k, {clip: d > 0});
+  /* Com as setas, a roda ou o dedo o capítulo entra sempre com o filme, também a recuar (pedido do cliente de 30 dez 2026); do índice e do endereço entra na imagem */
+  var k = lim(atual + d, 0, N - 1); if(k !== atual) ir(k, {clip: true});
 }
 function repetir(){ if(cena.f.clip && !calmo.matches) ir(atual, {clip: true, denovo: true}); }
 function apagar(){ if(escuro.hidden && cena.clip) terminar(); escuro.hidden = !escuro.hidden; }
