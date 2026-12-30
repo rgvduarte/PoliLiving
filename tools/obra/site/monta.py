@@ -45,6 +45,7 @@ a{color:inherit}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.inteira{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .saltar{position:absolute;left:var(--margem);top:-100px;z-index:20;padding:var(--space-3) var(--space-4);background:var(--surface);color:var(--ink);text-decoration:none}
 .saltar:focus{top:var(--space-3)}
@@ -108,6 +109,8 @@ button{font:inherit;color:inherit}
 .bloco.bl{align-items:flex-end}
 .bloco.mr{justify-content:flex-end}
 .bloco.tr{align-items:flex-start;justify-content:flex-end}
+.bloco.br{align-items:flex-end;justify-content:flex-end}
+.bloco.bairro .texto{max-width:34%}
 .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:left center}
 .bloco.plataforma{padding-top:calc(var(--topo) + var(--space-4))}
 .bloco.plataforma .texto{max-width:48%;--fs-h2:clamp(30px,3.9vw,56px)}
@@ -134,6 +137,12 @@ button{font:inherit;color:inherit}
   .bloco.meia{display:flex}
   .bloco.meia .media{height:auto}
   .bloco.meia .texto{padding:0}
+  /* As posições e larguras por bloco são só do ecrã largo */
+  .bloco.tl,.bloco.bl,.bloco.tr,.bloco.br,.bloco.mr{align-items:stretch;justify-content:flex-start}
+  .bloco.cobertura .texto,.bloco.bairro .texto,.bloco.plataforma .texto{max-width:none}
+  .bloco.plataforma{padding-top:var(--topo)}
+  .bloco.plataforma .nota{position:static;width:auto}
+  .bloco.cobertura .media video,.bloco.cobertura .media img{object-position:center}
   .bloco .texto{max-width:none;margin:var(--space-8) var(--margem) 0;color:var(--ink)}
   .bloco .lead{color:var(--steel)}
   .bloco .nota{opacity:1;color:var(--muted)}
@@ -255,9 +264,9 @@ HTML = f'''<!doctype html>
 {bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'lajes', 'tl', alt='Estrutura em betão com as lajes dos quatro pisos a entrar, grua ao lado.')}
 {bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'ml plantas', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
 {bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'ml', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
-{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'tr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
+{bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'mr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
 {bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', 'tr claro plataforma', '', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
-{bloco('bairro', 'Repete-se onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'tl', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
+{bloco('bairro', '<span class="inteira">Repete-se</span> onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'br claro bairro', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
   <section class="como pagina" aria-labelledby="t-como">
     <h2 id="t-como">Chave na mão.</h2>
     <ul role="list">
