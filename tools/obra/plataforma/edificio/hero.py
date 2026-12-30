@@ -11,6 +11,7 @@ a = argparse.ArgumentParser()
 a.add_argument('--vista', default='frente'); a.add_argument('--saida', required=True)
 a.add_argument('--res', default='2000x1250'); a.add_argument('--amostras', type=int, default=48); a.add_argument('--fios', type=int, default=2)
 a.add_argument('--el', type=float, default=30.0, help='elevação da câmara, graus')
+a.add_argument('--az', type=float, default=135.0, help='azimute da vista de frente, graus; a de trás usa az - 180')
 a.add_argument('--lente', type=float, default=0.0, help='distância focal em mm; 0 = ortográfica')
 a.add_argument('--dist', type=float, default=140.0); a.add_argument('--escala', type=float, default=46.0, help='ortho_scale')
 a = a.parse_args()
@@ -32,7 +33,7 @@ bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, -0.37))
 ch = bpy.context.active_object; ch.name = 'sombra'; ch.is_shadow_catcher = True
 # câmara ortográfica, como a da plataforma: azimute 135 (frente) ou -45 (trás), elevação 30
 g = B.geometria(); D, N = g['dados'], g['niveis']
-AZ = math.radians(135 if a.vista == 'frente' else -45); EL = math.radians(a.el); DIST = a.dist
+AZ = math.radians(a.az if a.vista == 'frente' else a.az - 180); EL = math.radians(a.el); DIST = a.dist
 TGT = (0, (N['terreno'] + N['topo']) / 2, 0)
 pos = (TGT[0] + DIST * math.cos(EL) * math.sin(AZ), TGT[1] + DIST * math.sin(EL), TGT[2] - DIST * math.cos(EL) * math.cos(AZ))
 o = B.camara(B.P(*pos), B.P(*TGT), a.lente or 35)
