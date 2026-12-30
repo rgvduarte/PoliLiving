@@ -60,8 +60,10 @@ def logotipo(cheio, contorno, cor_texto):
     p2, a2 = texto('Aileron-400.woff2', 'Living', T, x + a1, base)
     largura = x + a1 + a2 - 0.01 * T
     desc = 0.22 * T                # descendente do g
-    corpo = m + f'<path fill="{cor_texto}" d="{p1}"/><path fill="{cor_texto}" d="{p2}"/>'
-    return svg(round(largura, 1), round(lado + desc, 1), corpo), round(largura, 1)
+    topo = 8                       # o ponto dos i sobe 7,5 acima da altura das maiúsculas: a caixa começa acima da marca
+    corpo = (f'<g transform="translate(0 {topo})">' + m +
+             f'<path fill="{cor_texto}" d="{p1}"/><path fill="{cor_texto}" d="{p2}"/></g>')
+    return svg(round(largura, 1), round(topo + lado + desc, 1), corpo), round(largura, 1)
 
 
 def main():
