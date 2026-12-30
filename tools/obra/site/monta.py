@@ -284,7 +284,7 @@ HTML = f'''<!doctype html>
     </div>
     <p class="nota">Envolvente e mobiliário indicativos.</p>
   </section>
-{bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'lajes', 'tl', alt='Estrutura em betão com as lajes dos quatro pisos a entrar, grua ao lado.')}
+{bloco('fabrica', 'Feito em fábrica.', 'Lajes e paredes pré-fabricadas. Menos tempo em obra, custo controlado.', '', 'construcao', 'tl', alt='A obra do princípio ao fim: terreno, núcleo, paredes pré-fabricadas, lajes, fachada e guardas das varandas, com a grua ao lado.')}
 {bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'ml plantas', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
 {bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'ml', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
 {bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'mr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
