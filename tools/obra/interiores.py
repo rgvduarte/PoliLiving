@@ -1624,13 +1624,13 @@ def sala(geo):
           torno('balde-tinta', [(.121, 0), (.121, .001), (.0001, .001)], 'tinta', (.80, .150, 4.35), 48)]
     some(bd, 39)
     # 4. rodapé branco, 10 cm x 14 mm
-    for k, (a, b, n) in enumerate((((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.7, Z_INT), (.4, Z_INT), (0, -1)))):
+    for k, (a, b, n) in enumerate((((3.5, Z_INT), (3.5, 2.5), (-1, 0)), ((3.486, Z_INT), (1.6, Z_INT), (0, -1)), ((.7, Z_INT), (.2, Z_INT), (0, -1)))):      # o pilar entre as duas portas, inteiro: a divisória da cozinha saiu
         r = rodape('rodape', a, b, n)
         if n == (0, 1):
             r = r
         cresce(r, 53, 6, 0 if n[0] == 0 else 1)
     # 5. aparelhos e ar condicionado
-    eq = tomada(2.05, .30, Z_INT, '-z', 2) + tomada(3.0, .30, Z_INT, '-z', 1) + tomada(3.5, 1.10, 2.75, '-x', 1, True) + tomada(.5, .30, 5.9, '+x', 1)
+    eq = tomada(2.05, .30, Z_INT, '-z', 2) + tomada(3.0, .30, Z_INT, '-z', 1) + tomada(3.5, 1.10, 2.75, '-x', 1, True) + tomada(3.5, .30, 5.9, '-x', 1)      # a tomada da antiga divisória passou para a parede da sala (30 dez 2026)
     entra(eq, 54.5, 3, (0, 0, -.04))
     ac = split((2.02, 2.86), 2.22, Z_INT)
     entra(ac, 55.5, 5, (0, 0, -.22))
@@ -1655,7 +1655,7 @@ def sala(geo):
     alvo('sala', 'Teto', 'Placa de gesso laminado, branco mate', '2,70 m de altura livre.', (2.10, 2.70, 6.3))
     alvo('sala', 'Paredes', 'Tinta branca mate lavável', 'A mesma cor em todas as divisões.', (3.5, 1.75, 5.7))
     alvo('sala', 'Pavimento', 'Grés porcelânico 60 x 60, cinza claro', 'Contínuo em toda a casa.', (1.12, 0, 5.05))
-    alvo('sala', 'Rodapé', 'PVC branco, 10 cm', 'Resiste à humidade.', (.515, .05, 5.55))
+    alvo('sala', 'Rodapé', 'PVC branco, 10 cm', 'Resiste à humidade.', (.45, .05, Z_INT - .03))      # no pilar entre as portas de sacada
     alvo('sala', 'Porta de sacada', 'Alumínio e vidro duplo', 'Dá para a varanda.', (1.15, 1.75, 7.6))
 
 
