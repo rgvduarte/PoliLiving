@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const MM = 72 / 25.4, A4 = [210 * MM, 297 * MM];
-  const INK = '0.078 0.078 0.078', MUTED = '0.416 0.408 0.400';
+  const INK = '0.078 0.078 0.078', MUTED = '0.416 0.408 0.400', STEEL = '0.298 0.294 0.294', LARANJA = '0.804 0.314 0.055', TURQUESA = '0.169 0.506 0.424', TRILHO = '0.914 0.902 0.882', LINHA = '0.906';
   const LANG = {pt: 'pt-PT', en: 'en', fr: 'fr', uk: 'uk'};
   const enc = new TextEncoder();
   const cache = {};
@@ -84,9 +84,23 @@
   const hex = gs => '<' + gs.map(g => g.toString(16).padStart(4, '0')).join('') + '>';
   const n3 = v => (Math.round(v * 1000) / 1000).toString();
 
-  function texto(x, y, linha, fontes, tam, cor, ids) {
+  function texto(x, y, linha, fontes, tam, cor, ids, esp = 0) {
     const {runs} = forma(linha, fontes);
-    return `BT ${cor} rg 1 0 0 1 ${n3(x)} ${n3(y)} Tm ` + runs.map(r => `/F${ids.get(r.f)} ${tam} Tf ${hex(r.g)} Tj`).join(' ') + ' ET\n';
+    return `BT ${cor} rg ${n3(esp)} Tc 1 0 0 1 ${n3(x)} ${n3(y)} Tm ` + runs.map(r => `/F${ids.get(r.f)} ${tam} Tf ${hex(r.g)} Tj`).join(' ') + ' ET\n';
+  }
+  const largura = (t, fontes, tam, esp = 0) => forma(t, fontes).w * tam + esp * Math.max(0, [...t].length - 1);
+
+  /* Arco de circunferência em curvas de Bézier, do topo e no sentido dos ponteiros do relógio, como o anel da plataforma */
+  function arco(cx, cy, r, frac) {
+    const f = Math.max(0.002, Math.min(1, frac)), total = f * 2 * Math.PI, n = Math.ceil(total / (Math.PI / 2)), d = total / n;
+    let a = Math.PI / 2, out = `${n3(cx + r * Math.cos(a))} ${n3(cy + r * Math.sin(a))} m`;
+    const k = 4 / 3 * Math.tan(d / 4);
+    for (let i = 0; i < n; i++) {
+      const b = a - d, x0 = Math.cos(a), y0 = Math.sin(a), x3 = Math.cos(b), y3 = Math.sin(b);
+      out += ` ${n3(cx + r * (x0 + k * y0))} ${n3(cy + r * (y0 - k * x0))} ${n3(cx + r * (x3 - k * y3))} ${n3(cy + r * (y3 + k * x3))} ${n3(cx + r * x3)} ${n3(cy + r * y3)} c`;
+      a = b;
+    }
+    return out;
   }
 
   async function deflate(u8) {
@@ -149,44 +163,88 @@
     return doc.add(`<< /Type /Font /Subtype /Type0 /BaseFont /${nome} /Encoding /Identity-H /DescendantFonts [${cid} 0 R] /ToUnicode ${tuo} 0 R >>`);
   }
 
-  /* Relatório em folha A4: {titulo, paragrafos, cabecalho, rodape, lang} */
+  /* Relatório em folha A4, com os blocos da plataforma: {titulo, subtitulo, cabecalho, lang, blocos}
+     blocos: {tipo:'aneis', itens:[{rotulo, grande, unidade, frac, ok, sub}]} | {tipo:'seccao', rotulo} | {tipo:'empilhada', partes:[{nome, valor, texto, cor}]}
+             | {tipo:'barras', itens:[{nome, valor, texto}]} | {tipo:'texto', texto} */
   async function relatorio(op) {
     const [a4, a7, d4, d7, logo] = await Promise.all(['fonts/pdf/aileron-400.ttf', 'fonts/pdf/aileron-700.ttf', 'fonts/pdf/dejavu-400.ttf', 'fonts/pdf/dejavu-700.ttf', 'pdf/logotipo.json'].map(recurso));
     const F = {reg: [fonte(a4), fonte(d4)], neg: [fonte(a7), fonte(d7)]};
     const ids = new Map([[F.reg[0], 1], [F.neg[0], 2], [F.reg[1], 3], [F.neg[1], 4]]);
-    const [W, H] = A4, mE = 20 * MM, mT = 18 * MM, mB = 16 * MM, larg = W - 2 * mE;
-    const T = {tam: 19, ent: 24}, C = {tam: 11, ent: 16.5, par: 7}, P = {tam: 8.5};
-    const alturaLogo = 5.2 * MM, s = alturaLogo / logo.altura, yLogo = H - mT - alturaLogo, yRegua = yLogo - 3 * MM, yRodape = mB + 6 * MM;
+    const [W, H] = A4, mE = 18 * MM, mT = 16 * MM, mB = 15 * MM, larg = W - 2 * mE;
+    const alturaLogo = 5.2 * MM, s = alturaLogo / logo.altura, yLogo = H - mT - alturaLogo, yRegua = yLogo - 3 * MM, yRodape = mB + 6 * MM, yMin = yRodape + 5 * MM;
     const cab = op.cabecalho || '', rod = op.rodape || 'poli.living', paginas = [];
     let corpo = '', y = 0;
+    const cor = (c) => c === 'laranja' ? LARANJA : c === 'turquesa' ? TURQUESA : c === 'cinza' ? TRILHO : c === 'aco' ? STEEL : INK;
     const nova = () => {
       corpo = `q ${n3(s)} 0 0 ${n3(-s)} ${n3(mE)} ${n3(yLogo + alturaLogo)} cm ${logo.ops} Q\n`;
-      if (cab) corpo += texto(W - mE - forma(cab, F.reg).w * P.tam, yLogo + 1.2 * MM, cab, F.reg, P.tam, MUTED, ids);
+      if (cab) corpo += texto(W - mE - largura(cab, F.reg, 8.5), yLogo + 1.2 * MM, cab, F.reg, 8.5, MUTED, ids);
       corpo += `${INK} RG 0.5 w ${n3(mE)} ${n3(yRegua)} m ${n3(W - mE)} ${n3(yRegua)} l S\n`;
-      y = yRegua - 14 * MM;
+      y = yRegua - 12 * MM;
     };
-    const fecha = () => { paginas.push(corpo); };
+    const quebra = alt => { if (y - alt < yMin && y < yRegua - 12 * MM) { paginas.push(corpo); nova(); } };
+    const paragrafo = (t, fontes, tam, ent, c, x = mE, w = larg) => { const ls = linhas(t, fontes, tam, w); quebra(ls.length * ent); for (const l of ls) { corpo += texto(x, y, l, fontes, tam, c, ids); y -= ent; } };
+    const rotulo = (t, x, yy, c = MUTED) => texto(x, yy, t.toUpperCase(), F.neg, 7, c, ids, 0.6);
     nova();
-    for (const l of linhas(op.titulo, F.neg, T.tam, larg)) { corpo += texto(mE, y, l, F.neg, T.tam, INK, ids); y -= T.ent; }
-    y -= 8 * MM - T.ent + C.ent;
-    for (const p of op.paragrafos) {
-      if (!p) continue;
-      const ls = linhas(p, F.reg, C.tam, larg), alt = ls.length * C.ent;
-      if (y - alt + C.ent < yRodape + 4 * MM && y < yRegua - 14 * MM) { fecha(); nova(); y -= C.ent; }
-      for (const l of ls) { corpo += texto(mE, y, l, F.reg, C.tam, INK, ids); y -= C.ent; }
-      y -= C.par;
+    paragrafo(op.titulo, F.neg, 22, 27, INK);
+    if (op.subtitulo) { y -= 1; paragrafo(op.subtitulo, F.reg, 10, 14, MUTED); }
+    y -= 8 * MM;
+    for (const b of op.blocos || []) {
+      if (b.tipo === 'aneis') {
+        const n = b.itens.length, gap = 4 * MM, cw = (larg - gap * (n - 1)) / n, ch = 44 * MM, r = 11 * MM, esp = 2.2 * MM;
+        quebra(ch);
+        b.itens.forEach((it, k) => {
+          const x = mE + k * (cw + gap), topo = y, cx = x + cw / 2, cy = topo - 9 * MM - r;
+          corpo += `${LINHA} G 0.5 w ${n3(x)} ${n3(topo - ch)} ${n3(cw)} ${n3(ch)} re S\n`;
+          corpo += rotulo(it.rotulo, cx - largura(it.rotulo.toUpperCase(), F.neg, 7, 0.6) / 2, topo - 5.5 * MM);
+          corpo += `${TRILHO} RG ${n3(esp)} w 1 J ${arco(cx, cy, r, 1)} S\n`;
+          corpo += `${it.ok ? TURQUESA : LARANJA} RG ${n3(esp)} w 1 J ${arco(cx, cy, r, it.frac)} S\n`;
+          const g = String(it.grande), gw = largura(g, F.neg, 17);
+          corpo += texto(cx - gw / 2, cy - (it.unidade ? 1 : 6), g, F.neg, 17, INK, ids);
+          if (it.unidade) corpo += texto(cx - largura(it.unidade, F.reg, 7.5) / 2, cy - 11, it.unidade, F.reg, 7.5, MUTED, ids);
+          if (it.sub) { let yy = cy - r - 5 * MM; for (const l of linhas(it.sub, F.reg, 8, cw - 6 * MM).slice(0, 2)) { corpo += texto(cx - largura(l, F.reg, 8) / 2, yy, l, F.reg, 8, MUTED, ids); yy -= 10.5; } }
+        });
+        y -= ch + 7 * MM;
+      } else if (b.tipo === 'seccao') {
+        quebra(12 * MM);
+        corpo += rotulo(b.rotulo, mE, y);
+        y -= 6.5 * MM;
+      } else if (b.tipo === 'empilhada') {
+        const total = b.partes.reduce((a, p) => a + p.valor, 0) || 1, h = 4.5 * MM;
+        quebra(h + 12 * MM);
+        let x = mE;
+        corpo += `${TRILHO} rg ${n3(mE)} ${n3(y - h)} ${n3(larg)} ${n3(h)} re f\n`;
+        for (const p of b.partes) { const w = larg * p.valor / total; corpo += `${cor(p.cor)} rg ${n3(x)} ${n3(y - h)} ${n3(w)} ${n3(h)} re f\n`; x += w; }
+        y -= h + 5 * MM; x = mE;
+        for (const p of b.partes) {
+          corpo += `${cor(p.cor)} rg ${n3(x)} ${n3(y - 1)} 6 6 re f\n`;
+          const t = `${p.nome}  ${p.texto}`; corpo += texto(x + 10, y, t, F.reg, 9, STEEL, ids); x += 10 + largura(t, F.reg, 9) + 7 * MM;
+        }
+        y -= 9 * MM;
+      } else if (b.tipo === 'barras') {
+        const max = Math.max(...b.itens.map(i => i.valor), 1e-9), lw = 34 * MM, vw = 24 * MM, bw = larg - lw - vw - 6 * MM, h = 3.2 * MM, ent = 8 * MM;
+        quebra(b.itens.length * ent + 4 * MM);
+        for (const it of b.itens) {
+          corpo += texto(mE, y - h + 1.5, it.nome, F.reg, 9, STEEL, ids);
+          corpo += `${TRILHO} rg ${n3(mE + lw)} ${n3(y - h)} ${n3(bw)} ${n3(h)} re f ${cor(it.cor)} rg ${n3(mE + lw)} ${n3(y - h)} ${n3(bw * it.valor / max)} ${n3(h)} re f\n`;
+          corpo += texto(W - mE - largura(it.texto, F.neg, 9), y - h + 1.5, it.texto, F.neg, 9, INK, ids);
+          y -= ent;
+        }
+        y -= 4 * MM;
+      } else if (b.tipo === 'texto') {
+        if (b.texto) { paragrafo(b.texto, F.reg, 10.5, 15.5, INK); y -= 6; }
+      }
     }
-    fecha();
+    paginas.push(corpo);
     const doc = Documento();
     doc.add(''); doc.add(''); doc.add('');            /* catálogo, info e páginas: preenchidos no fim */
     const fontes = [objFonte(doc, F.reg[0], 'Aileron-Regular'), objFonte(doc, F.neg[0], 'Aileron-Bold'), objFonte(doc, F.reg[1], 'DejaVuSans'), objFonte(doc, F.neg[1], 'DejaVuSans-Bold')];
     const recs = `<< /Font << ${fontes.map((n, i) => `/F${i + 1} ${n} 0 R`).join(' ')} >> /ProcSet [/PDF /Text] >>`;
     const refs = [];
     paginas.forEach((c, i) => {
-      let p = c + `0.8 G 0.5 w ${n3(mE)} ${n3(yRodape)} m ${n3(W - mE)} ${n3(yRodape)} l S\n`;
-      p += texto(mE, mB, rod, F.reg, P.tam, MUTED, ids);
+      let p = c + `${LINHA} G 0.5 w ${n3(mE)} ${n3(yRodape)} m ${n3(W - mE)} ${n3(yRodape)} l S\n`;
+      p += texto(mE, mB, rod, F.reg, 8.5, MUTED, ids);
       const num = `${i + 1} / ${paginas.length}`;
-      p += texto(W - mE - forma(num, F.reg).w * P.tam, mB, num, F.reg, P.tam, MUTED, ids);
+      p += texto(W - mE - largura(num, F.reg, 8.5), mB, num, F.reg, 8.5, MUTED, ids);
       const cs = doc.add({stream: enc.encode(p)});
       refs.push(doc.add(`<< /Type /Page /Parent 3 0 R /MediaBox [0 0 ${n3(W)} ${n3(H)}] /Resources ${recs} /Contents ${cs} 0 R >>`));
     });

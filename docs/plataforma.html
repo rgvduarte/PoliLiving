@@ -1674,6 +1674,41 @@ function download(name, text, type) {
   a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
+/* Blocos do relatório em PDF: os mesmos números do ecrã, nos anéis e barras da plataforma */
+const PDFL = {
+  pt: {periodo: 'Novembro de 2026', leitura: 'Última leitura: 1 de dezembro de 2026, 14:15', consumo: 'Consumo do mês', media: 'Face à média', quota: 'Quota solar', hoje: 'Sol hoje', energia: 'Energia de novembro', solar: 'Solar recebido', rede: 'Energia da rede', casa: 'A sua casa', mediaEd: 'Média do edifício', resumo: 'Resumo', ed: 'do edifício', cobre: 'do consumo coberto', menos: 'menos', mais: 'mais'},
+  en: {periodo: 'November 2026', leitura: 'Last reading: 1 December 2026, 14:15', consumo: 'Use this month', media: 'vs average', quota: 'Solar share', hoje: 'Solar today', energia: 'November energy', solar: 'Solar received', rede: 'Grid energy', casa: 'Your home', mediaEd: 'Building average', resumo: 'Summary', ed: 'building', cobre: 'of use covered', menos: 'less', mais: 'more'},
+  fr: {periodo: 'Novembre 2026', leitura: 'Dernier relevé : 1er décembre 2026, 14:15', consumo: 'Conso du mois', media: 'vs moyenne', quota: 'Quote-part solaire', hoje: 'Solaire aujourd’hui', energia: 'Énergie de novembre', solar: 'Solaire reçu', rede: 'Énergie du réseau', casa: 'Votre logement', mediaEd: 'Moyenne de l’immeuble', resumo: 'Résumé', ed: 'de l’immeuble', cobre: 'de la conso couverte', menos: 'de moins', mais: 'de plus'},
+  uk: {periodo: 'Листопад 2026', leitura: 'Останнє зчитування: 1 грудня 2026, 14:15', consumo: 'За місяць', media: 'Відносно середнього', quota: 'Частка сонця', hoje: 'Сонце сьогодні', energia: 'Енергія за листопад', solar: 'Від сонця', rede: 'З мережі', casa: 'Ваша квартира', mediaEd: 'Середнє по будинку', resumo: 'Підсумок', ed: 'по будинку', cobre: 'споживання покрито', menos: 'менше', mais: 'більше'}
+};
+function pdfFracao(u, lang, lines) {
+  const T = PDFL[lang] || PDFL.pt, i = units.indexOf(u), occ = units.filter(x => x.occupied), avg = occ.reduce((a, b) => a + b.kwh, 0) / occ.length, diff = Math.round((u.kwh - avg) / avg * 100);
+  const sun = Math.round(sunShare(i)), m = month(i), top = Math.max(...occ.map(x => x.kwh));
+  return {subtitulo: `${T.periodo}. ${T.leitura}.`, blocos: [
+    {tipo: 'aneis', itens: [
+      {rotulo: T.consumo, grande: fmt(u.kwh), unidade: 'kWh', frac: u.kwh / top, ok: u.kwh <= avg},
+      {rotulo: T.media, grande: (diff <= 0 ? '−' : '+') + Math.abs(diff), unidade: '%', frac: Math.min(1, Math.abs(diff) / 50), ok: diff <= 0, sub: `${fmt(avg)}${NB}kWh ${T.ed}`},
+      {rotulo: T.quota, grande: fmt(u.pm, 1), unidade: '‰', frac: u.pm / 100, ok: true},
+      {rotulo: T.hoje, grande: sun, unidade: '%', frac: sun / 100, ok: true, sub: T.cobre}]},
+    {tipo: 'seccao', rotulo: T.energia},
+    {tipo: 'empilhada', partes: [{nome: T.solar, valor: m.sun, texto: `${fmt(m.sun)}${NB}kWh`, cor: 'laranja'}, {nome: T.rede, valor: m.grid, texto: `${fmt(m.grid)}${NB}kWh`, cor: 'aco'}]},
+    {tipo: 'barras', itens: [{nome: T.casa, valor: u.kwh, texto: `${fmt(u.kwh)}${NB}kWh`, cor: 'laranja'}, {nome: T.mediaEd, valor: avg, texto: `${fmt(avg)}${NB}kWh`, cor: 'aco'}]},
+    {tipo: 'seccao', rotulo: T.resumo},
+    ...lines.slice(1).map(t => ({tipo: 'texto', texto: t}))]};
+}
+function pdfMunicipal(lines) {
+  const occ = units.filter(u => u.occupied).length, bal = fundBalance(), emDia = maint.filter(m => m.st === 'Em dia').length, feitos = alerts.filter(a => a.done).length;
+  return {subtitulo: 'Ano de 2026. Agregado do edifício, sem dados de nenhuma fração em particular.', blocos: [
+    {tipo: 'aneis', itens: [
+      {rotulo: 'Frações ocupadas', grande: occ, unidade: `de ${units.length}`, frac: occ / units.length, ok: true},
+      {rotulo: 'Solar por ano', grande: 55, unidade: 'MWh', frac: 1, ok: false},
+      {rotulo: 'Usado no edifício', grande: 55, unidade: '%', frac: 0.55, ok: false, sub: 'da energia solar produzida'},
+      {rotulo: 'Fundo do edifício', grande: fmt(bal), unidade: '€ sem IVA', frac: Math.min(1, bal / FUND_GOAL), ok: true, sub: `objetivo ${fmt(FUND_GOAL)}${NB}€`}]},
+    {tipo: 'seccao', rotulo: 'Manutenção'},
+    {tipo: 'barras', itens: [{nome: 'Planos em dia', valor: emDia, texto: `${emDia} de ${maint.length}`, cor: 'turquesa'}, {nome: 'Ocorrências resolvidas', valor: feitos, texto: `${feitos}`, cor: 'aco'}]},
+    {tipo: 'seccao', rotulo: 'Resumo'},
+    ...lines.slice(1).map(t => ({tipo: 'texto', texto: t}))]};
+}
 function fileFor(kind) {
   if (kind === 'partilha') {
     const rows = [['Hora', 'Fração', 'Permilagem (‰)', 'Consumo (kW)', 'Quota (kW)', 'Solar recebido (kW)', 'Rede (kW)', 'AQS antecipada (kW)']];
@@ -1695,8 +1730,8 @@ function fileFor(kind) {
   if (kind === 'relatorio') {
     const muni = role === 'admin' && state.repKind === 'muni', lang = muni ? 'pt' : state.lang, u = role === 'tenant' ? U(ME) : U(state.repUnit);
     const lines = muni ? municipal() : report(u, lang), S = SHEET[lang] || SHEET.pt, nome = muni ? 'relatorio-anual-municipio-2026' : `relatorio-${u.id}-novembro-2026-${lang}`;
-    /* PDF na folha PoliLiving (pdf.js); sem o gerador ou sem rede para as fontes, segue o texto simples */
-    if (window.PoliPDF) return PoliPDF.relatorio({titulo: lines[0], paragrafos: lines.slice(1), cabecalho: S[0], lang}).then(b => [nome + '.pdf', b, 'application/pdf'])
+    /* PDF na folha PoliLiving (pdf.js), com os anéis e as barras da plataforma; sem o gerador ou sem rede para as fontes, segue o texto simples */
+    if (window.PoliPDF) return PoliPDF.relatorio(Object.assign({titulo: lines[0], cabecalho: S[0], lang}, muni ? pdfMunicipal(lines) : pdfFracao(u, lang, lines))).then(b => [nome + '.pdf', b, 'application/pdf'])
       .catch(() => [nome + '.txt', ['PoliLiving, ' + S[0], '', ...lines.flatMap(l => [l, ''])].join('\n').trimEnd() + '\n', 'text/plain']);
     return [nome + '.txt', ['PoliLiving, ' + S[0], '', ...lines.flatMap(l => [l, ''])].join('\n').trimEnd() + '\n', 'text/plain'];
   }
