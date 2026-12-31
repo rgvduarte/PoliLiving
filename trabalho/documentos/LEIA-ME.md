@@ -30,3 +30,14 @@ Os três geradores usam `papel.js`, `edificio.js` e `quantidades.js` como os res
 ## Elevador (31 de dezembro de 2026)
 
 O elevador de todos os documentos é a plataforma elevatória tipo homelift da proposta Primelift P25-0991.2, de 22 de outubro de 2025 (modelo Personlift Innova, catálogo Eleser): 450 kg, 6 pessoas, 0,15 m/s, 4 acessos, caixa de 1,60 x 1,80 m, poço de 0,20 m, altura do último piso de 2,66 m, curso de 8,93 m, central hidráulica de motor submerso, monofásica de 4 cv. A proposta e as fichas técnicas ficam fora do git, em `privado/fornecedores/elevador-primelift/`, e na Drive (05 Documentos técnicos, pasta "Elevador Primelift"). Substitui o ascensor elétrico de 630 kg que o caderno de encargos, o mapa de quantidades e o pack de especialidades diziam a 30 de dezembro.
+
+## Pacotes por terreno (31 de dezembro de 2026)
+
+Os mesmos geradores produzem o pacote de cada terreno com a variável `POLI_OBRA`: `pereiras` (Rua Quinta dos Pereiras: dois blocos iguais, fachada em painel Baupanel, frente a poente, 80 m) ou `misericordia` (Travessa da Misericórdia: três blocos iguais, fachada em painel de betão pré-fabricado de 0,20 m com lã de rocha pelo interior, frente a nascente, plataforma à cota 103,6). A configuração está em `tools/obra/docs/obra.js`; sem a variável saem os documentos genéricos de um edifício, como antes.
+
+| Pasta | Ficheiros | Gerar |
+| --- | --- | --- |
+| `rua-quinta-dos-pereiras/` | `PoliLiving-Rua-Quinta-dos-Pereiras-` + caderno de encargos, mapa de quantidades (PDF e Excel), mapa de quantidades das especialidades (capítulos 11 a 16, PDF e Excel), especialidades, pré-certificado energético | `POLI_OBRA=pereiras node tools/obra/docs/gerar-<nome>.js`; o mapa das especialidades é `gerar-mapa.js --especialidades`; o Excel é `python3 tools/obra/docs/gerar-mapa-xlsx.py <ficheiro .json>` |
+| `travessa-da-misericordia/` | `PoliLiving-Travessa-da-Misericordia-` + os mesmos documentos | `POLI_OBRA=misericordia ...` |
+
+Os mapas medem um bloco e mostram a quantidade para os 2 ou 3 blocos; o preço unitário é um só e o total pede-se para a obra inteira. Arruamentos, pátio, estacionamento, taludes e redes exteriores entre blocos ficam fora. Classe A+ em todas as frações nos dois terrenos com 21,15 kWp por bloco e XPS de 120 mm na cobertura (decisão do cliente de 31 de dezembro de 2026): com a orientação real das implantações o mínimo simulado é 18,8 kWp (Pereiras) e 19,3 kWp (Misericórdia), por isso os 47 módulos de 450 W ficam com folga.

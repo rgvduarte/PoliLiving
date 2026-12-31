@@ -5,7 +5,7 @@
    pré-instalação nos quartos, termoacumulador, sem gás, placa de indução, forno, máquinas de lavar loiça e roupa, fotovoltaico,
    plataforma, sensores por cabo e elevador. */
 'use strict';
-const E = require('./edificio.js');
+const E = require('./edificio.js'), OBRA = require('./obra.js');
 const r = (v, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 const A = E.areas, C = E.contagens, T = E.tipos, N = E.fracoes.length;
 const nT1 = C.T1, nT2 = C.T2, PD = E.dimensoes.peDireito, pisos = E.pisos;
@@ -57,7 +57,11 @@ const CAP = [
     ['Guarda das varandas e platibanda da cobertura em barras verticais de alumínio anodizado natural, altura 1,10 m, fixada aos postes', 'm', r(guardas)],
     ['Laje de piso do alpendre, patamar e rampa de acesso em betão armado, com acabamento antiderrapante e corrimão', 'vg', 1],
   ]],
-  ['04', 'Fachadas', [
+  ['04', 'Fachadas', OBRA.fachada === 'B' ? [
+    ['Fachada em painel pré-fabricado de betão de 0,20 m, C40/50, acabamento liso de molde, juntas verticais seladas, incluindo ligações às lajes e às empenas e os vãos cofrados', 'm²', r(A.fachadaOpaca)],
+    ['Pintura exterior das fachadas com tinta acrílica branca mate, primário e duas demãos', 'm²', r(A.fachadaOpaca)],
+    ['Vergas e ombreiras dos vãos no próprio painel, com pingadeira e peitoril em alumínio', 'm', r(vaos * (0.9 + 2 * 2.6))],
+  ] : [
     ['Fachada em painel Baupanel: núcleo de EPS 120 mm com malhas de aço electrossoldadas, 40 mm de microbetão projetado em cada face, incluindo reforços nos vãos, ligações às lajes e acabamento talochado para pintura', 'm²', r(A.fachadaOpaca)],
     ['Pintura exterior das fachadas com tinta acrílica branca mate, primário e duas demãos', 'm²', r(A.fachadaOpaca)],
     ['Vergas e ombreiras dos vãos em microbetão, com pingadeira e peitoril em alumínio', 'm', r(vaos * (0.9 + 2 * 2.6))],
@@ -76,7 +80,8 @@ const CAP = [
     ['Lã de rocha 100 mm (λ 0,035 W/m°C) em estrutura metálica e gesso cartonado 12,5 mm, pela face interior das empenas', 'm²', r(empenaInterior)],
     ['Lã de rocha 60 mm em estrutura metálica e gesso cartonado 12,5 mm, nas paredes das frações para a circulação comum', 'm²', r(nucleoInterior)],
     ['Lã de rocha 40 mm e gesso cartonado 12,5 mm nas duas faces da parede central entre o T1 e o T2 (isolamento acústico)', 'm²', r(centralInterior)],
-    ['Variante B (não somar): acrescentar lã de rocha 100 mm e gesso cartonado 12,5 mm pela face interior das fachadas', 'm²', r(A.fachadaOpaca), 'alternativa'],
+    OBRA.fachada === 'B' ? ['Lã de rocha 100 mm (λ 0,035 W/m°C) em estrutura metálica e gesso cartonado 12,5 mm, pela face interior das fachadas de betão pré-fabricado', 'm²', r(A.fachadaOpaca)]
+      : ['Variante B (não somar): acrescentar lã de rocha 100 mm e gesso cartonado 12,5 mm pela face interior das fachadas', 'm²', r(A.fachadaOpaca), 'alternativa'],
   ]],
   ['07', 'Divisórias interiores', [
     ['Divisórias em gesso cartonado duplo em cada face, estrutura de 48 mm com lã de rocha 40 mm, placas hidrófugas nas instalações sanitárias e cozinhas, incluindo reforços para móveis e loiças (estimativa a partir das plantas: 14,6 m no T1, 22,0 m no T2)', 'm²', r(divisorias)],
@@ -171,7 +176,7 @@ const CAP = [
 
 const capitulos = CAP.map(([n, nome, itens]) => ({ n, nome, itens: itens.map(([desc, um, q, flag], i) => ({ n: `${n}.${String(i + 1).padStart(2, '0')}`, desc, um, q, alternativa: flag === 'alternativa' })) }));
 const totais = { itens: capitulos.reduce((s, c) => s + c.itens.length, 0), capitulos: capitulos.length };
-module.exports = { capitulos, totais, kwp, modulos, medicoes: { implantacao, escavacao, lajesElevadas, paredesPre, empenaInterior, nucleoInterior, centralInterior, divisorias, rodape, circulacao, pavimentoInterior, paredesPintar, tetos, guardas } };
+module.exports = { capitulos, totais, kwp, modulos, obra: OBRA, medicoes: { implantacao, escavacao, lajesElevadas, paredesPre, empenaInterior, nucleoInterior, centralInterior, divisorias, rodape, circulacao, pavimentoInterior, paredesPintar, tetos, guardas } };
 if (require.main === module) {
   for (const c of capitulos) { console.log(`${c.n} ${c.nome}`); for (const i of c.itens) console.log(`  ${i.n} ${i.q} ${i.um}${i.alternativa ? ' (alternativa)' : ''}  ${i.desc.slice(0, 90)}`); }
   console.log(totais);
