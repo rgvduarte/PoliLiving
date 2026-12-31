@@ -277,6 +277,10 @@ Sexto pedido do cliente do mesmo dia: "quero também que dês destaque no scroll
   - as medidas foram feitas em SwiftShader: confirmar a fluidez num iPhone e num Android médio antes de publicar;
   - o ciclo de desenho do 3D corre mais ou menos a um quadro em cada dois enquanto a câmara anda: `pedir()` é chamado dentro do tick da biblioteca de animação, que já corre num pedido de animação, e o `quadro` fica para o pedido seguinte (num scroll contínuo de 2 s sem WebGL a desenhar, 38 quadros para 121 pedidos de animação, igual na versão de 4d6bc3d). Já era assim antes do passo novo; ligar o quadro ao ticker da biblioteca mexe no ritmo de toda a história e na resolução adaptativa (`rit.ema`), por isso ficou como estava.
 
+### Relatórios em PDF na plataforma
+
+O botão "Transferir PDF" das vistas Relatórios (administrador) e Relatório (inquilino) gera o PDF no navegador, com `docs/pdf.js`, sem bibliotecas: folha A4 com o logótipo em vetor, Aileron incorporada (subconjunto latino) e DejaVu Sans para o cirílico, texto pesquisável. Os recursos (`docs/fonts/pdf/*.ttf` e `docs/pdf/logotipo.json`) saem de `tools/plataforma/gera-pdf-recursos.py`; correr de novo se o logótipo ou as fontes mudarem. Sem rede para as fontes, o botão devolve o texto simples.
+
 ## Espaçamentos e alinhamentos (19 de dezembro de 2026)
 
 Pedido do cliente a 18 de dezembro de 2026: "tem atenção aos espaçamentos e alinhamentos". Medido antes e depois em 14 janelas (320 x 568, 360 x 740, 390 x 664, 390 x 844, 430 x 932, 768 x 1024, 844 x 390, 1024 x 768, 1280 x 800, 1440 x 900, 1680 x 1050, 1920 x 1080, 1920 x 1200 e 2560 x 1440), em claro e escuro (a geometria é igual nos dois temas), em cada passo em repouso e em cada secção: caixas (`getBoundingClientRect`) e a tinta real da primeira letra de cada linha dos títulos, das frases e dos papéis, rasterizada a 4x (o `measureText` do canvas arredonda a 1/64 em e não chega). O script fica fora do repositório, no scratchpad da sessão. Textos, palavras, tokens e comportamento não mudaram.
