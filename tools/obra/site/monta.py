@@ -292,7 +292,7 @@ HTML = f'''<!doctype html>
 {bloco('casas', 'Quatro casas por piso.', 'No piso tipo, dois T1 e dois T2, prontos a habitar.', 'Projeto-tipo, adaptado a cada terreno.', 'plantas', 'ml plantas', alt='Dois pisos vistos de cima, com quatro casas cada um, coloridas por tipologia.')}
 {bloco('casa', 'Uma casa onde apetece viver.', 'Luz natural e materiais que se lavam e se repõem depressa.', 'Acabamentos de referência. Mobiliário indicativo.', 'sala', 'ml', alt='Sala pronta, com pavimento claro, paredes brancas e duas portas de sacada ao fundo.')}
 {bloco('eficiente', 'Eficiente de raiz.', 'Isolamento e ventilação mecânica. O sol da cobertura é de todas as casas.', 'Disposição dos painéis indicativa.', 'cobertura', 'mr cobertura', alt='Cobertura vista de cima, com painéis solares e rede de alumínio nos bordos.')}
-{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', 'Simulação com dados fictícios.', 'plataforma', 'tr claro plataforma', '', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
+{bloco('plataforma', 'Plataforma incluída.', 'Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.', '', 'plataforma', 'tr claro plataforma', '', alt='O edifício ao anoitecer com as leituras dos sensores escritas sobre ele.')}
 {bloco('bairro', '<span class="inteira">Repete-se</span> onde for preciso.', 'Blocos iguais, lado a lado ou em fila. Custo e prazo conhecidos à partida.', 'Implantação indicativa.', 'bairro', 'br claro bairro', alt='Fileiras de blocos iguais ao anoitecer, vistas de cima, com as luzes acesas.')}
   <section class="como pagina" aria-labelledby="t-como">
     <h2 id="t-como">Chave na mão.</h2>
