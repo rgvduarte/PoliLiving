@@ -197,7 +197,7 @@
    "ordem": 6,
    "titulo": "Plataforma incluída.",
    "texto": "Sensores no edifício, alertas e manutenção organizada. O aviso chega antes do problema.",
-   "nota": "Simulação com dados fictícios.",
+   "nota": "",
    "alt": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio.",
    "foco": [
     0.5,

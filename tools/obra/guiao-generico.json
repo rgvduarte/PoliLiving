@@ -1423,7 +1423,7 @@
    "ordem": 18,
    "titulo": "O edifício avisa antes de avariar.",
    "texto": "A plataforma, incluída no preço, acompanha o edifício e organiza a manutenção. Menos visitas, menos avarias, menos custo ao longo dos anos.",
-   "nota": "Simulação com dados fictícios.",
+   "nota": "",
    "alt": "O edifício ao anoitecer, com as leituras dos sensores escritas sobre ele e ligadas por um fio ao seu sítio: fotovoltaico a produzir, tarefa na fração 3.2, alerta de humidade na fração 2.1, uma casa sem avisos e o servidor do edifício no átrio.",
    "foco": [
     0.5,

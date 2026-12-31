@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <title>PoliLiving, plataforma</title>
-<meta name="description" content="Demonstração da plataforma PoliLiving com dados fictícios: estado do edifício, partilha solar por permilagem, fundo, alertas, manutenção, frações e relatórios, nas vistas de administrador e de inquilino.">
+<meta name="description" content="Plataforma PoliLiving: estado do edifício, partilha solar por permilagem, fundo, alertas, manutenção, frações e relatórios, nas vistas de administrador e de inquilino.">
 <link rel="canonical" href="https://poli.living/plataforma.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_PT">
 <meta property="og:url" content="https://poli.living/plataforma.html">
 <meta property="og:site_name" content="PoliLiving">
 <meta property="og:title" content="PoliLiving, plataforma">
-<meta property="og:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
+<meta property="og:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino.">
 <meta property="og:image" content="https://poli.living/img/partilha.jpg?v=20261230">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Fotografia do edifício de quatro pisos ao anoitecer, com as casas acesas, ao lado do logótipo PoliLiving e da frase Acessível. Inteligente. Para durar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PoliLiving, plataforma">
-<meta name="twitter:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino. Demonstração com dados fictícios.">
+<meta name="twitter:description" content="O edifício que se mede a si próprio, visto pelo administrador e pelo inquilino.">
 <meta name="twitter:image" content="https://poli.living/img/partilha.jpg?v=20261230">
 <meta name="twitter:image:alt" content="Fotografia do edifício de quatro pisos ao anoitecer, com as casas acesas, ao lado do logótipo PoliLiving e da frase Acessível. Inteligente. Para durar.">
 <link rel="apple-touch-icon" href="img/poliliving.png">
@@ -686,15 +686,14 @@ h1{font-size:28px}
   <div class="card">
     <a class="logo" href="landing.html" translate="no"><span class="lg-sq" aria-hidden="true"></span><span class="lg-p">Poli</span><span class="lg-l">Living</span></a>
     <p class="tagline">Acessível. Inteligente. Para durar.</p>
-    <h1 id="lt">Entrar na demonstração</h1>
+    <h1 id="lt">Entrar na plataforma</h1>
     <p id="ld">Escolha um perfil para ver um edifício de renda acessível em funcionamento.</p>
-    <noscript><p>A demonstração precisa de JavaScript. Ative-o no navegador para escolher um perfil.</p></noscript>
+    <noscript><p>A plataforma precisa de JavaScript. Ative-o no navegador para escolher um perfil.</p></noscript>
     <div class="who">
       <button type="button" data-role="admin"><span class="who-t">Administrador do edifício</span><span class="who-d">Estado, energia, fundo, alertas e relatórios. Detalhe das casas só com alerta ou pedido, e motivo registado.</span></button>
       <button type="button" data-role="tenant"><span class="who-t">Inquilino da fração 2.1</span><span class="who-d">A sua casa, a sua energia, o edifício e os avisos.</span></button>
     </div>
     <p><a href="landing.html">Voltar ao site</a></p>
-    <p class="sim">Simulação. Dados fictícios.</p>
   </div>
 </div>
 <script>
@@ -775,7 +774,7 @@ const dDay = d => `${SEM[d.getDay()]}, ${d.getDate()} ${MESC[d.getMonth()]}`;
 const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
 /* Relógio da simulação: a última leitura é às 14:15 de 1 de dezembro de 2026 */
-const SIMLINE = 'Simulação com dados fictícios e valores aproximados. Última leitura às 14:15 de 1 de dezembro de 2026.';
+const SIMLINE = 'Última leitura às 14:15 de 1 de dezembro de 2026.';
 const NOW_H = 14.25;
 let simMin = 14 * 60 + 15;
 const simNow = () => { simMin += 1; return '1 dez 2026, ' + hhmm(simMin / 60); };
@@ -935,7 +934,7 @@ const holidayOn = d => HOL.find(h => sameDay(h[0], d));
 const agenda = [[inDays(2), 'Concerto de Natal da banda filarmónica', 'Teatro Municipal'], [inDays(4), 'Hora do conto para famílias', 'Biblioteca Municipal'], [inDays(6), 'Visita orientada ao centro histórico', 'Museu Municipal'], [inDays(9), 'Sessão do cineclube', 'Auditório Municipal']];
 const SIMWX = [2, 15, 7];
 let wx = {live: false, now: 13, days: [{d: t0, code: SIMWX[0], max: SIMWX[1], min: SIMWX[2]}]};
-const wxCredit = () => `Dados meteorológicos: Open-Meteo.${wx.live ? '' : ' Sem ligação ao serviço: valores simulados.'}`;
+const wxCredit = () => `Dados meteorológicos: Open-Meteo.${wx.live ? '' : ' Sem ligação ao serviço de previsão.'}`;
 function loadWeather() {
   /* Navegadores automatizados não consultam o serviço de previsão e ficam com os valores simulados. */
   if (!window.fetch || !window.AbortController || navigator.webdriver) return;
@@ -1082,7 +1081,7 @@ function rulerTxt() {
 }
 function rulerHTML() {
   const tx = rulerTxt(), q = Math.round(hour * 4);
-  return `<div class="ruler" role="group" aria-labelledby="h-hr"><div class="rhead"><h2 id="h-hr">Hora simulada</h2><span class="readout" id="hr-read">${hhmm(hour)}</span>
+  return `<div class="ruler" role="group" aria-labelledby="h-hr"><div class="rhead"><h2 id="h-hr">Hora</h2><span class="readout" id="hr-read">${hhmm(hour)}</span>
     <span class="steps"><button type="button" class="btn" data-step="-1">Menos 15 min</button><button type="button" class="btn" data-step="1">Mais 15 min</button><button type="button" class="btn" data-step="now">Agora</button></span></div>
     <div id="hr" class="track" role="slider" tabindex="0" aria-labelledby="h-hr" aria-valuemin="0" aria-valuemax="95" aria-valuenow="${q}" aria-valuetext="${hhmm(hour)}, ${tx}"><div id="hr-svg"></div></div>
     <p class="legend"><span><i class="ln"></i>Produção solar</span>${role === 'tenant' ? '' : '<span><i class="ln con"></i>Consumo do edifício</span>'}<span>kW</span></p></div>`;
@@ -1635,7 +1634,7 @@ function report(u, lang) {
   return L[lang] || L.pt;
 }
 function municipal() {
-  return ['Relatório anual agregado para o Município, 2026 (simulação)',
+  return ['Relatório anual agregado para o Município, 2026',
     `Frações: ${units.length}, das quais ${units.filter(u => u.occupied).length} ocupadas.`,
     `Energia solar: 55${NB}MWh produzidos por ano; 55${NB}% usados dentro do edifício.`,
     `Fundo do edifício: saldo de ${eur(fundBalance())}, aplicado em conservação. Valores sem IVA. ${IVA}`,
@@ -1643,10 +1642,10 @@ function municipal() {
     `Conforto: humidade fora do intervalo recomendado em menos de 2${NB}% das noites, todas tratadas.`,
     'O relatório não contém dados de nenhuma fração em particular.'];
 }
-const SHEET = {pt: ['Renda acessível, edifício de demonstração', 'Simulação. Dados fictícios.'], en: ['Affordable rent, demonstration building', 'Simulation. Fictitious data.'], fr: ['Loyer abordable, bâtiment de démonstration', 'Simulation. Données fictives.'], uk: ['Доступне житло, демонстраційний будинок', 'Симуляція. Вигадані дані.']};
+const SHEET = {pt: ['Renda acessível, edifício de demonstração', ''], en: ['Affordable rent, demonstration building', ''], fr: ['Loyer abordable, bâtiment de démonstration', ''], uk: ['Доступне житло, демонстраційний будинок', '']};
 function sheet(lines, lang = 'pt', hid = '') {
   const S = SHEET[lang] || SHEET.pt;
-  return `<article class="a4" lang="${lang}" aria-label="Pré-visualização em folha A4"><div class="a4h">${LOGO}<span>${S[0]}</span></div><h3${hid ? ` id="${hid}" tabindex="-1"` : ''}>${esc(lines[0])}</h3>${lines.slice(1).map(l => `<p>${esc(l)}</p>`).join('')}<footer>${S[1]}</footer></article>`;
+  return `<article class="a4" lang="${lang}" aria-label="Pré-visualização em folha A4"><div class="a4h">${LOGO}<span>${S[0]}</span></div><h3${hid ? ` id="${hid}" tabindex="-1"` : ''}>${esc(lines[0])}</h3>${lines.slice(1).map(l => `<p>${esc(l)}</p>`).join('')}${S[1] ? `<footer>${S[1]}</footer>` : ''}</article>`;
 }
 function moveOut(u) {
   const i = units.indexOf(u);
@@ -1686,7 +1685,7 @@ function fileFor(kind) {
   /* Cópia dos dados da casa, pedida pelo inquilino: leituras, energia do mês e registo de acessos. Só a fração do próprio inquilino */
   if (kind === 'copia-casa') {
     const u = U(ME), m = month(units.indexOf(u));
-    return [`dados-da-casa-fracao-${ME}.csv`, csv([[`Cópia dos dados da fração ${ME}`, 'Simulação, dados fictícios'], [],
+    return [`dados-da-casa-fracao-${ME}.csv`, csv([[`Cópia dos dados da fração ${ME}`], [],
       [`Leituras do interior às ${readState(u, 'sensor').txt}`], ['Divisão', 'Temperatura (°C)', 'Humidade (%)', 'CO₂ (ppm)'], ...u.rooms.map(r => [r.r, csvN(r.t, 1), csvN(r.h, 0), r.co2 ? csvN(r.co2, 0) : '']), ['Filtro da VMC (%)', u.vmc], [],
       ['Energia de novembro', 'kWh'], ['Consumo', csvN(u.kwh, 1)], ['Solar recebido', csvN(m.sun, 1)], ['Energia da rede', csvN(m.grid, 1)], [],
       ['Registo de acessos'], ['Quando', 'Quem', 'O quê', 'Motivo'], ...u.access.map(a => [a.when, a.who, a.what, a.why || ''])]), 'text/csv'];
@@ -1695,7 +1694,7 @@ function fileFor(kind) {
   if (kind === 'relatorio') {
     const muni = role === 'admin' && state.repKind === 'muni', lang = muni ? 'pt' : state.lang, u = role === 'tenant' ? U(ME) : U(state.repUnit);
     const lines = muni ? municipal() : report(u, lang), S = SHEET[lang] || SHEET.pt;
-    return [muni ? 'relatorio-anual-municipio-2026.txt' : `relatorio-${u.id}-novembro-2026-${lang}.txt`, ['PoliLiving, ' + S[0], '', ...lines.flatMap(l => [l, '']), S[1]].join('\n'), 'text/plain'];
+    return [muni ? 'relatorio-anual-municipio-2026.txt' : `relatorio-${u.id}-novembro-2026-${lang}.txt`, ['PoliLiving, ' + S[0], '', ...lines.flatMap(l => [l, ''])].join('\n').trimEnd() + '\n', 'text/plain'];
   }
   return null;
 }
@@ -2241,8 +2240,8 @@ function leitHTML(u, b) {
   const old = !b && u.from && openAlerts().some(x => (x.unit === u.id || (!x.unit && x.where === `Fração ${u.id}`)) && dParse(x.since) < u.from);
   const why = old ? 'Detalhe por divisão fechado: o alerta ou pedido em aberto é anterior à entrada do inquilino atual.'
     : !b ? 'Detalhe por divisão fechado: sem alerta nem pedido de manutenção nesta fração.'
-    : !b.open ? `Detalhe por divisão fechado: o prazo ${b.alerta ? 'do alerta' : 'do pedido'} terminou a ${b.until} (prazo de simulação).`
-    : `Com ${b.alerta ? 'o alerta ativo' : 'o pedido de manutenção em aberto'}, o detalhe por divisão abre com motivo escrito até ${b.until} (prazo de simulação).`;
+    : !b.open ? `Detalhe por divisão fechado: o prazo ${b.alerta ? 'do alerta' : 'do pedido'} terminou a ${b.until}.`
+    : `Com ${b.alerta ? 'o alerta ativo' : 'o pedido de manutenção em aberto'}, o detalhe por divisão abre com motivo escrito até ${b.until}.`;
   return `<p class="meta lt">${med} ${why}</p>`;
 }
 /* Causa provável. O assistente local corre no servidor do edifício, sem internet: cruza o alerta com os dados que pode ler,
@@ -2333,7 +2332,7 @@ function estMais() {
       <div class="c812"><p class="lbl">Usada no edifício, ${pct(used)}</p>${bullet(used, 80, `objetivo 80${NB}%`, `${pct(used)} da produção usada no edifício; objetivo de 80${NB}%`)}<p><a href="#energia">Ver a partilha solar</a></p></div>
     </div></section>
     <section class="sp" aria-labelledby="h-wx"><h2 id="h-wx">Hoje no concelho</h2>${part('wx-line', wxLine)}</section>
-    <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p>${esc(n)}</p><p class="meta">${esc(w)}. Exemplo.</p></li>`).join('')}</ul></section>
+    <section class="sp" aria-labelledby="h-ag"><h2 id="h-ag">Agenda</h2><ul class="dated compact">${agenda.slice(0, 3).map(([d, n, w]) => `<li><time>${dDay(d)}</time><p>${esc(n)}</p><p class="meta">${esc(w)}.</p></li>`).join('')}</ul></section>
     <p class="cap sp">O detalhe do interior de uma casa só abre com um alerta ou pedido de manutenção nessa fração e um motivo escrito; cada consulta fica registada e o inquilino vê-a.</p>`;
 }
 function energiaStatus() {
@@ -2433,7 +2432,7 @@ function csLine() {
 function hoje() {
   const d0 = wx.days[0], th = holidayOn(t0), nh = HOL.find(h => h[0] > t0), ag = agenda[0];
   return `<p>${un(wx.now, 0, '°C')}, ${WXT(d0.code).toLowerCase()}.${th ? ` Hoje é feriado: ${esc(th[1])}.` : ''}${nh ? ` Próximo feriado: ${dDay(nh[0])}.` : ''}</p>
-  <p class="mt16">Agenda, exemplo: ${esc(ag[1])}, ${dDay(ag[0])}.</p>
+  <p class="mt16">Agenda: ${esc(ag[1])}, ${dDay(ag[0])}.</p>
   <p class="cap">${wxCredit()}</p>`;
 }
 /* A regra do contrato numa frase, no lugar do antigo bloco de consentimento: não há autorização a dar nem a retirar */
@@ -2748,7 +2747,7 @@ function setRole(r) {
   role = r; try { sessionStorage.setItem('plv-role', r); } catch (_) {}
   $('#login').removeAttribute('data-cedo'); document.querySelectorAll('#login [aria-busy]').forEach(b => b.removeAttribute('aria-busy'));
   $('#login').hidden = true; $('#shell').inert = false;
-  $('#whoami').innerHTML = r === 'admin' ? '<strong>Administrador do edifício</strong>Renda acessível, demonstração' : `<strong>Inquilino da fração ${ME}</strong>Renda acessível, demonstração`;
+  $('#whoami').innerHTML = r === 'admin' ? '<strong>Administrador do edifício</strong>Renda acessível' : `<strong>Inquilino da fração ${ME}</strong>Renda acessível`;
   $('#who-top').textContent = r === 'admin' ? 'Administrador' : `Inquilino ${ME}`;
   $('#side-sim').textContent = SIMLINE;
   if (r === 'tenant') state.repUnit = ME;
