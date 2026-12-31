@@ -4,12 +4,13 @@
      node tools/obra/docs/gerar-certificado.js [--kwp 21] [--multisplit] [--altitude 80]   escreve trabalho/documentos/PoliLiving-pre-certificado-energetico.pdf */
 'use strict';
 const path = require('path'), fs = require('fs');
-const E = require('./edificio.js'), REH = require('./reh.js'), P = require('./papel.js');
+const E = require('./edificio.js'), REH = require('./reh.js'), P = require('./papel.js'), OBRA = require('./obra.js'), Q = require('./quantidades.js');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const KWP = +arg('--kwp', 21), ALT = +arg('--altitude', 80), MULTI = process.argv.includes('--multisplit');
-const R = REH.edificio({ kwp: KWP, multisplit: MULTI, altitude: ALT });
+const KWP = +arg('--kwp', Q.kwp), ALT = +arg('--altitude', OBRA.altitude), MULTI = process.argv.includes('--multisplit');
+const OPC = { ...OBRA.reh, altitude: ALT, multisplit: MULTI };
+const R = REH.edificio({ kwp: KWP, ...OPC });
 const { f0, f1, f2 } = P;
-const DATA = '30 de dezembro de 2026';
+const DATA = OBRA.terreno ? '31 de dezembro de 2026' : '30 de dezembro de 2026';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function escala(classe) {
@@ -22,11 +23,11 @@ const classeEdificio = R.classes.every(c => c === 'A+') ? 'A+' : R.classes.sort(
 /* página 1: resultado */
 const resultado = `
 <h2 class="cap"><small>Pré-certificado energético, simulação de projeto</small>Classe energética ${classeEdificio} em todas as frações</h2>
-<p class="lead">Edifício de habitação coletiva com 16 frações, piso 0 e três pisos, no terreno da Rua Quinta dos Pereiras, em Pombal. Cálculo pelo Regulamento de Desempenho Energético dos Edifícios de Habitação (REH), com os valores de referência em vigor desde 2016 e os sistemas previstos no projeto: tudo elétrico, termoacumulador, ar condicionado na sala e fotovoltaico partilhado na cobertura.</p>
+<p class="lead">${OBRA.blocos > 1 ? `${OBRA.blocosMai} de habitação coletiva com 16 frações cada um` : 'Edifício de habitação coletiva com 16 frações'}, piso 0 e três pisos, ${OBRA.onde}.${OBRA.blocos > 1 ? ' Os blocos são iguais e têm a mesma orientação: a simulação vale para cada um.' : ''} Cálculo pelo Regulamento de Desempenho Energético dos Edifícios de Habitação (REH), com os valores de referência em vigor desde 2016 e os sistemas previstos no projeto: tudo elétrico, termoacumulador, ar condicionado na sala e fotovoltaico partilhado na cobertura.</p>
 <div class="etiqueta">
   ${escala(classeEdificio)}
   <div class="resultado"><b class="classe">${classeEdificio}</b>
-    <p><b>R entre ${f2(melhor.R)} e ${f2(pior.R)}</b> nas 16 frações, com ${f0(KWP)} kWp de fotovoltaico no edifício. A fração mais exigente é a do ${esc(pior.f.nome.toLowerCase())}.</p>
+    <p><b>R entre ${f2(melhor.R)} e ${f2(pior.R)}</b> nas 16 frações, com ${f2(KWP)} kWp de fotovoltaico ${OBRA.blocos > 1 ? 'em cada bloco' : 'no edifício'}. A fração mais exigente é a do ${esc(pior.f.nome.toLowerCase())}.</p>
     <p>Sem o fotovoltaico, as frações ficariam entre B e B- (R ${f2(Math.min(...R.fracoes.map(x => x.semPV.R)))} a ${f2(Math.max(...R.fracoes.map(x => x.semPV.R)))}). Com ${f1(R.kwpA)} kWp todas chegam a A; com ${f1(R.kwpAmais)} kWp todas chegam a A+.</p>
   </div>
 </div>
@@ -39,10 +40,11 @@ const resultado = `
 <section><h3>Identificação</h3>
 <dl class="ficha">
   <dt>Edifício</dt><dd>${esc(E.nome)}, habitação coletiva, construção nova</dd>
-  <dt>Local</dt><dd>Rua Quinta dos Pereiras, Pombal (NUTS III ${R.clima.nuts}); altitude admitida ${R.clima.z} m</dd>
+  <dt>Local</dt><dd>${esc(OBRA.local)} (NUTS III ${R.clima.nuts}); altitude admitida ${R.clima.z} m${OBRA.id === 'misericordia' ? ' (plataforma à cota 103,6)' : ''}</dd>
   <dt>Zona climática</dt><dd>${R.clima.zonaI} e ${R.clima.zonaV}: ${f0(R.clima.GD)} graus-dias, ${R.clima.M} meses de aquecimento, temperatura exterior de verão ${f1(R.clima.Text_v)} °C</dd>
   <dt>Área útil</dt><dd>${f1(E.areas.ApTotal)} m² nas 16 frações (9 T1 de ${f1(E.tipos['T1-tras'].Ap)} m² e 7 T2 de ${f1(E.tipos['T2-tras'].Ap)} m²), pé-direito ${f2(E.dimensoes.peDireito)} m</dd>
-  <dt>Orientação admitida</dt><dd>Fachada da frente a sul, fachada de tardoz a norte, empenas a nascente e a poente (a confirmar com a implantação)</dd>
+  <dt>Orientação admitida</dt><dd>${esc(OBRA.orientacao)} (${OBRA.terreno ? 'lida da planta de implantação de dezembro de 2026; confirma-se' : 'a confirmar'} com a implantação)</dd>
+  ${OBRA.fachada === 'B' ? '<dt>Fachadas</dt><dd>Painel de betão pré-fabricado de 0,20 m com lã de rocha de 100 mm pelo interior (a solução deste terreno)</dd>' : ''}
   <dt>Inércia térmica</dt><dd>${R.INERCIA.classe}: lajes de betão à vista nos tetos, grés nos pavimentos, paredes exteriores pesadas com isolamento pelo interior</dd>
   <dt>Dono de obra e promotor</dt><dd>A indicar pela Câmara Municipal</dd>
   <dt>Data da simulação</dt><dd>${DATA}</dd>
@@ -55,7 +57,7 @@ const envolvente = `
 <h2 class="cap pag"><small>Soluções</small>Envolvente e sistemas</h2>
 <section><h3>Envolvente opaca e vãos</h3>
 <table><tr><th>Elemento</th><th>Solução</th><th class="n">U, W/m²°C</th><th class="n">U de referência</th><th class="n">U máximo</th></tr>
-<tr><td>Fachadas</td><td>${esc(S.fachada.nome)}</td><td class="n">${f2(S.fachada.U)}</td><td class="n">${f2(U.parede)}</td><td class="n">${f2(R.UMAX.parede)}</td></tr>
+<tr><td>Fachadas</td><td>${esc((OBRA.fachada === 'B' ? S.fachadaB : S.fachada).nome)}</td><td class="n">${f2((OBRA.fachada === 'B' ? S.fachadaB : S.fachada).U)}</td><td class="n">${f2(U.parede)}</td><td class="n">${f2(R.UMAX.parede)}</td></tr>
 <tr><td>Empenas</td><td>${esc(S.empena.nome)}</td><td class="n">${f2(S.empena.U)}</td><td class="n">${f2(U.parede)}</td><td class="n">${f2(R.UMAX.parede)}</td></tr>
 <tr><td>Cobertura</td><td>${esc(S.cobertura.nome)}</td><td class="n">${f2(S.cobertura.U)}</td><td class="n">${f2(U.cobertura)}</td><td class="n">${f2(R.UMAX.cobertura)}</td></tr>
 <tr><td>Pavimento térreo</td><td>${esc(S.pavTerreo.nome)}</td><td class="n">${f2(S.pavTerreo.U)}</td><td class="n">${f2(U.solo)}</td><td class="n">sem limite</td></tr>
@@ -82,9 +84,9 @@ const sistemas = `
 <p class="nota">Água quente: ${f0(40 * REH.SIS.feh)} litros por ocupante e dia (chuveiros com rótulo A de eficiência hídrica), 2 ocupantes no T1 e 3 no T2. Tubagem de água quente isolada com 25 mm no mínimo (portaria 349-B, tabela I.07). Fator de conversão em energia primária: 2,5 kWhEP/kWh para a eletricidade, 1,0 para a renovável. Só conta a produção renovável consumida no edifício, por fração e por permilagem, como manda o n.º 3.1 do Despacho 15793-I/2013.</p></section>
 <section><h3>Sensibilidade</h3>
 <table><tr><th>Cenário</th><th class="n">kWp para A em todas</th><th class="n">kWp para A+ em todas</th><th>Nota</th></tr>
-${[['Base: split na sala, termoacumulador, altitude 80 m', {}], ['Multisplit também nos quartos', { multisplit: true }], ['Altitude 150 m (zona I2 se GD > 1300)', { altitude: 150 }], ['Fachada em betão pré-fabricado de 20 cm (variante B)', { varianteB: true }], ['Frente a nascente, tardoz a poente', { frente: 'E', tras: 'W' }]].map(([n, o]) => { const r = REH.edificio({ kwp: 0, ...o }); return `<tr><td>${n}</td><td class="n">${f1(r.kwpA)}</td><td class="n">${f1(r.kwpAmais)}</td><td>${r.clima.zonaI} ${r.clima.zonaV}, Nic médio ${f1(r.medias.Nic)}, pior R sem fotovoltaico ${f2(r.piorR)}</td></tr>`; }).join('')}
+${[[`Base: split na sala, termoacumulador, altitude ${ALT} m, ${OBRA.orientacao.toLowerCase()}`, {}], ['Multisplit também nos quartos', { multisplit: true }], ['Altitude 150 m (zona I2 se GD > 1300)', { altitude: 150 }], OBRA.fachada === 'B' ? ['Fachada em painel Baupanel (variante A)', { varianteB: false }] : ['Fachada em betão pré-fabricado de 20 cm (variante B)', { varianteB: true }], OBRA.frente === 'S' ? ['Frente a nascente, tardoz a poente', { frente: 'E', tras: 'W' }] : ['Frente a sul, tardoz a norte', { frente: 'S', tras: 'N' }]].map(([n, o]) => { const r = REH.edificio({ kwp: 0, ...OPC, ...o }); return `<tr><td>${n}</td><td class="n">${f1(r.kwpA)}</td><td class="n">${f1(r.kwpAmais)}</td><td>${r.clima.zonaI} ${r.clima.zonaV}, Nic médio ${f1(r.medias.Nic)}, pior R sem fotovoltaico ${f2(r.piorR)}</td></tr>`; }).join('')}
 </table>
-<p class="nota">Conclusão de projeto: ${f0(KWP)} kWp na cobertura (cerca de ${f0(KWP / 0.45)} módulos de 450 W, ${f0(KWP / 0.45 * 2.2)} m² de módulos em ${f0(E.areas.cobertura)} m² de cobertura) garantem A+ com folga em todos os cenários, mantendo o termoacumulador e um só split por fração. A bomba de calor para água quente não é necessária para a classe.</p></section>`;
+<p class="nota">Conclusão de projeto: ${f2(KWP)} kWp na cobertura${OBRA.blocos > 1 ? ' de cada bloco' : ''} (cerca de ${f0(KWP / 0.45)} módulos de 450 W, ${f0(KWP / 0.45 * 2.2)} m² de módulos em ${f0(E.areas.cobertura)} m² de cobertura) garantem A+ com folga em todos os cenários, mantendo o termoacumulador e um só split por fração. A bomba de calor para água quente não é necessária para a classe.</p></section>`;
 
 const fracoes = `
 <h2 class="cap pag"><small>Resultados</small>As dezasseis frações</h2>
@@ -96,14 +98,14 @@ const fracoes = `
 <p class="assina">Simulação preparada pela PoliLiving para o dono de obra, ${DATA}. Método: Decreto-Lei 118/2013, Portaria 349-B/2013 (valores de 2016), Despachos 15793-F, I, J e K/2013. Não substitui o pré-certificado do SCE.</p>`;
 
 const html = P.documento({
-  tipo: 'Pré-certificado energético, simulação de projeto', titulo: `Classe energética ${classeEdificio}`,
-  sub: 'Edifício de habitação coletiva com 16 frações, Rua Quinta dos Pereiras, Pombal. Cálculo pelo REH com os sistemas previstos: tudo elétrico, termoacumulador, ar condicionado na sala e fotovoltaico partilhado.',
-  capaImg: path.join(P.RAIZ, 'docs/obra-pombal-7f3k/media/cobertura-g.webp'),
-  campos: [['Classe', classeEdificio + ' em todas as frações'], ['Fotovoltaico', f0(KWP) + ' kWp na cobertura'], ['Zona climática', `${R.clima.zonaI} ${R.clima.zonaV}, ${f0(R.clima.GD)} graus-dias`], ['Data', DATA]],
+  tipo: 'Pré-certificado energético, simulação de projeto', titulo: OBRA.terreno ? `Classe energética ${classeEdificio}: ${OBRA.terreno}` : `Classe energética ${classeEdificio}`,
+  sub: `${OBRA.blocos > 1 ? `${OBRA.blocosMai} de habitação coletiva com 16 frações cada um` : 'Edifício de habitação coletiva com 16 frações'}, ${esc(OBRA.local)}. Cálculo pelo REH com os sistemas previstos: tudo elétrico, termoacumulador, ar condicionado na sala e fotovoltaico partilhado.`,
+  capaImg: OBRA.capa('cobertura-g.webp'),
+  campos: [['Classe', classeEdificio + ' em todas as frações'], ['Fotovoltaico', f2(KWP) + ' kWp na cobertura' + (OBRA.blocos > 1 ? ' de cada bloco' : '')], ['Zona climática', `${R.clima.zonaI} ${R.clima.zonaV}, ${f0(R.clima.GD)} graus-dias`], ['Data', DATA]],
   aviso: 'Simulação de projeto. Não é um certificado do SCE: esse é emitido por um perito qualificado com a folha de cálculo oficial e o projeto de execução.',
   corpo: resultado + envolvente + sistemas + fracoes,
 });
 P.verificar(html.replace(/data:[^"')]+/g, ''));
-const alvo = path.join(P.RAIZ, 'trabalho/documentos/PoliLiving-pre-certificado-energetico.pdf');
+const alvo = OBRA.ficheiro('pre-certificado-energetico.pdf');
 fs.mkdirSync(path.dirname(alvo), { recursive: true }); fs.writeFileSync(alvo.replace(/\.pdf$/, '.html'), html);
 P.pdf(html, alvo).then(n => console.log(`${alvo}: ${n} páginas; classe ${classeEdificio}, ${KWP} kWp, R ${f2(melhor.R)} a ${f2(pior.R)}`));

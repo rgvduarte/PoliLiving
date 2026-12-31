@@ -1,0 +1,831 @@
+{
+ "data": "31 de dezembro de 2026",
+ "obra": {
+  "id": "pereiras",
+  "terreno": "Rua Quinta dos Pereiras",
+  "blocos": 2,
+  "casas": 32,
+  "T1": 18,
+  "T2": 14,
+  "fachada": "A",
+  "especialidades": false
+ },
+ "edificio": {
+  "Ap": 921.58,
+  "bruta": 1198.92,
+  "T1": 9,
+  "T2": 7,
+  "kwp": 21.15
+ },
+ "capitulos": [
+  {
+   "n": "01",
+   "nome": "Estaleiro e trabalhos preparatórios",
+   "itens": [
+    {
+     "n": "01.01",
+     "desc": "Montagem, manutenção e desmontagem do estaleiro, com vedação, instalações sociais, grua móvel para a montagem dos pré-fabricados e ligações provisórias de água e eletricidade",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "01.02",
+     "desc": "Implantação topográfica do edifício e controlo de cotas durante a obra",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "01.03",
+     "desc": "Plano de segurança e saúde em obra, coordenação de segurança e compilação técnica",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "01.04",
+     "desc": "Telas finais, manual de utilização e manutenção do edifício e fichas dos equipamentos entregues à plataforma",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "02",
+   "nome": "Movimento de terras (só fundações)",
+   "itens": [
+    {
+     "n": "02.01",
+     "desc": "Decapagem da terra vegetal na área de implantação, 0,20 m, com depósito em obra para reutilização",
+     "um": "m²",
+     "q": 345,
+     "alternativa": false
+    },
+    {
+     "n": "02.02",
+     "desc": "Escavação em terreno de qualquer natureza para fundações superficiais, profundidade máxima 0,70 m, incluindo regularização do fundo",
+     "um": "m³",
+     "q": 241.5,
+     "alternativa": false
+    },
+    {
+     "n": "02.03",
+     "desc": "Aterro com material da própria escavação, compactado em camadas de 0,30 m",
+     "um": "m³",
+     "q": 84.5,
+     "alternativa": false
+    },
+    {
+     "n": "02.04",
+     "desc": "Transporte a vazadouro licenciado do material sobrante",
+     "um": "m³",
+     "q": 196.2,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "03",
+   "nome": "Fundações e estrutura",
+   "itens": [
+    {
+     "n": "03.01",
+     "desc": "Betão de limpeza C12/15, 0,05 m, sob as fundações",
+     "um": "m²",
+     "q": 345,
+     "alternativa": false
+    },
+    {
+     "n": "03.02",
+     "desc": "Ensoleiramento geral em betão armado C30/37 XC2, 0,40 m, incluindo cofragem de bordo e cura; aço A500 NR medido à parte",
+     "um": "m³",
+     "q": 138,
+     "alternativa": false
+    },
+    {
+     "n": "03.03",
+     "desc": "Aço A500 NR em varão nas fundações, cortado, dobrado e colocado",
+     "um": "kg",
+     "q": 11729,
+     "alternativa": false
+    },
+    {
+     "n": "03.04",
+     "desc": "Filme de polietileno e camada de brita 0,15 m sob o ensoleiramento",
+     "um": "m²",
+     "q": 345,
+     "alternativa": false
+    },
+    {
+     "n": "03.05",
+     "desc": "Painéis de parede pré-fabricados em betão armado C40/50, 0,20 m, com acabamento liso de molde nas empenas (juntas verticais à vista), paredes do núcleo e parede central, incluindo ligações metálicas, selagem das juntas e montagem com grua",
+     "um": "m²",
+     "q": 960.8,
+     "alternativa": false
+    },
+    {
+     "n": "03.06",
+     "desc": "Lajes alveolares pré-esforçadas 0,25 m com camada de compressão de 0,05 m em betão C30/37 e malha electrossoldada, pisos 1 a 3 e cobertura, varandas incluídas",
+     "um": "m²",
+     "q": 1319.8,
+     "alternativa": false
+    },
+    {
+     "n": "03.07",
+     "desc": "Escada pré-fabricada em betão armado, dois lanços por piso, com patamares",
+     "um": "un",
+     "q": 3,
+     "alternativa": false
+    },
+    {
+     "n": "03.08",
+     "desc": "Lintel e maciço de fundação da caixa do elevador, com poço de 0,20 m",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "03.09",
+     "desc": "Postes contínuos em alumínio anodizado natural, secção 65 x 65 mm, do chão à cobertura, fixados a cada laje",
+     "um": "m",
+     "q": 595.8,
+     "alternativa": false
+    },
+    {
+     "n": "03.10",
+     "desc": "Guarda das varandas e platibanda da cobertura em barras verticais de alumínio anodizado natural, altura 1,10 m, fixada aos postes",
+     "um": "m",
+     "q": 156.8,
+     "alternativa": false
+    },
+    {
+     "n": "03.11",
+     "desc": "Laje de piso do alpendre, patamar e rampa de acesso em betão armado, com acabamento antiderrapante e corrimão",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "04",
+   "nome": "Fachadas",
+   "itens": [
+    {
+     "n": "04.01",
+     "desc": "Fachada em painel Baupanel: núcleo de EPS 120 mm com malhas de aço electrossoldadas, 40 mm de microbetão projetado em cada face, incluindo reforços nos vãos, ligações às lajes e acabamento talochado para pintura",
+     "um": "m²",
+     "q": 365.8,
+     "alternativa": false
+    },
+    {
+     "n": "04.02",
+     "desc": "Pintura exterior das fachadas com tinta acrílica branca mate, primário e duas demãos",
+     "um": "m²",
+     "q": 365.8,
+     "alternativa": false
+    },
+    {
+     "n": "04.03",
+     "desc": "Vergas e ombreiras dos vãos em microbetão, com pingadeira e peitoril em alumínio",
+     "um": "m",
+     "q": 335.5,
+     "alternativa": false
+    },
+    {
+     "n": "04.04",
+     "desc": "Variante B, em alternativa ao painel Baupanel (não somar): painel pré-fabricado de betão 0,20 m com acabamento liso, isolamento pelo interior medido no capítulo 06",
+     "um": "m²",
+     "q": 365.8,
+     "alternativa": true
+    }
+   ]
+  },
+  {
+   "n": "05",
+   "nome": "Cobertura",
+   "itens": [
+    {
+     "n": "05.01",
+     "desc": "Camada de forma em betão leve, pendente mínima 1,5 %, espessura média 0,08 m",
+     "um": "m²",
+     "q": 344,
+     "alternativa": false
+    },
+    {
+     "n": "05.02",
+     "desc": "Impermeabilização com duas telas asfálticas APP (4 kg/m² cada), a segunda com acabamento de xisto branco à vista, incluindo remates nas platibandas, tubos de queda e soleiras",
+     "um": "m²",
+     "q": 344,
+     "alternativa": false
+    },
+    {
+     "n": "05.03",
+     "desc": "Isolamento térmico em XPS 120 mm (λ 0,036 W/m°C), sobre a impermeabilização (cobertura invertida), com geotêxtil de separação e lastro de godo lavado 16/32, 0,05 m",
+     "um": "m²",
+     "q": 299.7,
+     "alternativa": false
+    },
+    {
+     "n": "05.04",
+     "desc": "Remate perimetral da cobertura em chapa de alumínio anodizado natural, desenvolvimento 0,50 m",
+     "um": "m",
+     "q": 69.8,
+     "alternativa": false
+    },
+    {
+     "n": "05.05",
+     "desc": "Tubos de queda em alumínio Ø 100 mm, do ralo da cobertura à caixa de pé de tubo",
+     "um": "un",
+     "q": 6,
+     "alternativa": false
+    },
+    {
+     "n": "05.06",
+     "desc": "Ralos de cobertura com grelha e ladrões",
+     "um": "un",
+     "q": 8,
+     "alternativa": false
+    },
+    {
+     "n": "05.07",
+     "desc": "Bases de apoio dos módulos fotovoltaicos e dos equipamentos exteriores, em betão, sem perfurar a impermeabilização",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "06",
+   "nome": "Isolamento e revestimento interior das paredes pesadas",
+   "itens": [
+    {
+     "n": "06.01",
+     "desc": "Lã de rocha 100 mm (λ 0,035 W/m°C) em estrutura metálica e gesso cartonado 12,5 mm, pela face interior das empenas",
+     "um": "m²",
+     "q": 316,
+     "alternativa": false
+    },
+    {
+     "n": "06.02",
+     "desc": "Lã de rocha 60 mm em estrutura metálica e gesso cartonado 12,5 mm, nas paredes das frações para a circulação comum",
+     "um": "m²",
+     "q": 224.1,
+     "alternativa": false
+    },
+    {
+     "n": "06.03",
+     "desc": "Lã de rocha 40 mm e gesso cartonado 12,5 mm nas duas faces da parede central entre o T1 e o T2 (isolamento acústico)",
+     "um": "m²",
+     "q": 159.8,
+     "alternativa": false
+    },
+    {
+     "n": "06.04",
+     "desc": "Variante B (não somar): acrescentar lã de rocha 100 mm e gesso cartonado 12,5 mm pela face interior das fachadas",
+     "um": "m²",
+     "q": 365.8,
+     "alternativa": true
+    }
+   ]
+  },
+  {
+   "n": "07",
+   "nome": "Divisórias interiores",
+   "itens": [
+    {
+     "n": "07.01",
+     "desc": "Divisórias em gesso cartonado duplo em cada face, estrutura de 48 mm com lã de rocha 40 mm, placas hidrófugas nas instalações sanitárias e cozinhas, incluindo reforços para móveis e loiças (estimativa a partir das plantas: 14,6 m no T1, 22,0 m no T2)",
+     "um": "m²",
+     "q": 770.6,
+     "alternativa": false
+    },
+    {
+     "n": "07.02",
+     "desc": "Armários e arrumos técnicos do átrio e dos patamares em gesso cartonado, com portas",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "08",
+   "nome": "Vãos exteriores e interiores",
+   "itens": [
+    {
+     "n": "08.01",
+     "desc": "Porta de sacada em alumínio anodizado natural com corte térmico, 0,90 x 2,60 m, uma folha de batente, vidro duplo baixo-emissivo 4-16 argon-4 (Uw ≤ 1,8 W/m²°C, g⊥ 0,62), grelha de admissão de ar autorregulável no aro, soleira e peitoril",
+     "um": "un",
+     "q": 55,
+     "alternativa": false
+    },
+    {
+     "n": "08.02",
+     "desc": "Estore exterior de réguas de alumínio termolacado cor clara, acionamento manual por fita, caixa isolada",
+     "um": "un",
+     "q": 55,
+     "alternativa": false
+    },
+    {
+     "n": "08.03",
+     "desc": "Porta de entrada do edifício em alumínio anodizado natural, 1,20 x 2,60 m, vidro laminado de segurança, mola e fechadura elétrica ligada ao videoporteiro",
+     "um": "un",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "08.04",
+     "desc": "Porta de entrada das frações, EI30 e 35 dB, folha lacada branca 0,90 x 2,10 m, aro metálico, fechadura de segurança e óculo",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "08.05",
+     "desc": "Porta interior lisa lacada branca 0,80 x 2,10 m (0,90 m na instalação sanitária acessível), aro e guarnições, ferragens em inox",
+     "um": "un",
+     "q": 55,
+     "alternativa": false
+    },
+    {
+     "n": "08.06",
+     "desc": "Portas técnicas dos armários dos contadores, do quadro geral e do arrumo da cobertura, metálicas lacadas",
+     "um": "un",
+     "q": 4,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "09",
+   "nome": "Revestimentos e pinturas",
+   "itens": [
+    {
+     "n": "09.01",
+     "desc": "Pavimento em grés porcelânico mate 60 x 60 cm cinza claro, 8,5 mm, R10, assente com cimento-cola C2 sobre betonilha autonivelante de 0,05 m, juntas de 2 mm",
+     "um": "m²",
+     "q": 967.8,
+     "alternativa": false
+    },
+    {
+     "n": "09.02",
+     "desc": "Rodapé em PVC branco 10 cm, colado, com cantos e topos",
+     "um": "m",
+     "q": 1200.2,
+     "alternativa": false
+    },
+    {
+     "n": "09.03",
+     "desc": "Revestimento cerâmico branco 30 x 60 cm nas paredes do duche até 2,20 m, com perfis de remate",
+     "um": "m²",
+     "q": 112,
+     "alternativa": false
+    },
+    {
+     "n": "09.04",
+     "desc": "Pintura interior de paredes com tinta branca mate lavável, primário e duas demãos, sobre gesso cartonado barrado",
+     "um": "m²",
+     "q": 3240.5,
+     "alternativa": false
+    },
+    {
+     "n": "09.05",
+     "desc": "Pintura interior de tetos com tinta branca mate, duas demãos, sobre laje alveolar regularizada",
+     "um": "m²",
+     "q": 967.8,
+     "alternativa": false
+    },
+    {
+     "n": "09.06",
+     "desc": "Pavimento das varandas e do alpendre em betonilha afagada com revestimento epóxi antiderrapante e pendente para o exterior",
+     "um": "m²",
+     "q": 172.1,
+     "alternativa": false
+    },
+    {
+     "n": "09.07",
+     "desc": "Degraus e patamares da escada comum em grés porcelânico com faixa antiderrapante",
+     "um": "un",
+     "q": 54,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "10",
+   "nome": "Cozinhas e instalações sanitárias",
+   "itens": [
+    {
+     "n": "10.01",
+     "desc": "Móveis de cozinha inferiores e superiores com frentes lisas em cinza claro, módulo do lava-loiça hidrófugo, puxadores embutidos (T1 2,40 m, T2 3,00 m de frente)",
+     "um": "m",
+     "q": 42.6,
+     "alternativa": false
+    },
+    {
+     "n": "10.02",
+     "desc": "Bancada em laminado compacto cor cimento 12 mm, com rodabancada e recorte para a placa e o lava-loiça",
+     "um": "m",
+     "q": 42.6,
+     "alternativa": false
+    },
+    {
+     "n": "10.03",
+     "desc": "Lava-loiça em inox de uma cuba com escorredor e torneira monocomando cromada",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.04",
+     "desc": "Placa de indução de quatro zonas, encastrada",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.05",
+     "desc": "Forno elétrico multifunções de medida normalizada 60 cm, encastrado",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.06",
+     "desc": "Máquina de lavar loiça de encastrar, 60 cm, linha Candy, Hisense ou Jocel, classe de eficiência energética E ou melhor",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.07",
+     "desc": "Máquina de lavar roupa, 7 a 8 kg, linha Candy, Hisense ou Jocel, no lugar previsto na planta",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.08",
+     "desc": "Sanita compacta de descarga dupla com tampo de queda amortecida",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.09",
+     "desc": "Lavatório suspenso com meia coluna e torneira monocomando cromada com rótulo A de eficiência hídrica",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.10",
+     "desc": "Base de duche cerâmica branca antiderrapante classe C3, 0,90 x 1,20 m, com válvula e resguardo de vidro temperado 8 mm de uma folha fixa",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.11",
+     "desc": "Torneira de duche monocomando cromada com chuveiro de mão de rótulo A de eficiência hídrica e suporte deslizante",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "10.12",
+     "desc": "Espelho, toalheiros, porta-rolos e acessórios em inox",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "11",
+   "nome": "Redes de águas e esgotos",
+   "itens": [
+    {
+     "n": "11.01",
+     "desc": "Ramal interior e contador totalizador do edifício, com bateria de contadores por fração no armário do átrio",
+     "um": "un",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "11.02",
+     "desc": "Contador de água individual por fração, com leitura remota ligada à plataforma",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "11.03",
+     "desc": "Coluna montante de água fria em PPR ou multicamada, isolada, do armário dos contadores aos pisos",
+     "um": "m",
+     "q": 56,
+     "alternativa": false
+    },
+    {
+     "n": "11.04",
+     "desc": "Rede interior de água fria e quente por fração em PEX multicamada, com isolamento de 25 mm na água quente, coletor por fração e torneiras de corte",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "11.05",
+     "desc": "Termoacumulador elétrico de 80 l (T1), classe de perdas estáticas Qpr < 1 kWh/24h, com válvula de segurança e vaso de expansão",
+     "um": "un",
+     "q": 9,
+     "alternativa": false
+    },
+    {
+     "n": "11.06",
+     "desc": "Termoacumulador elétrico de 100 l (T2), classe de perdas estáticas Qpr < 1 kWh/24h, com válvula de segurança e vaso de expansão",
+     "um": "un",
+     "q": 7,
+     "alternativa": false
+    },
+    {
+     "n": "11.07",
+     "desc": "Rede de esgotos domésticos por fração em PVC, com sifões, ventilação secundária e ligação à coluna",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "11.08",
+     "desc": "Colunas de esgoto doméstico em PVC Ø 110 mm, com ventilação até à cobertura",
+     "um": "m",
+     "q": 64,
+     "alternativa": false
+    },
+    {
+     "n": "11.09",
+     "desc": "Rede enterrada de esgotos domésticos sob o ensoleiramento, caixas de visita e câmara de ramal à saída do lote",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "11.10",
+     "desc": "Rede de águas pluviais da cobertura e das varandas, caixas de pé de tubo e ligação à saída do lote",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "11.11",
+     "desc": "Ponto de água e esgoto para a máquina de lavar roupa e para a máquina de lavar loiça",
+     "um": "un",
+     "q": 32,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "12",
+   "nome": "Instalações elétricas e telecomunicações",
+   "itens": [
+    {
+     "n": "12.01",
+     "desc": "Quadro geral de baixa tensão do edifício, colunas montantes, quadro dos serviços comuns e ligação à portinhola, segundo as RTIEBT",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "12.02",
+     "desc": "Quadro elétrico parcial por fração, 6,9 kVA monofásico, com disjuntores diferenciais e proteção contra sobretensões",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "12.03",
+     "desc": "Rede interior por fração: circuitos de iluminação, tomadas, cozinha, máquinas, termoacumulador e ar condicionado, em cabo H07V-U em tubo embebido, incluindo caixas",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "12.04",
+     "desc": "Aparelhagem de embeber Efapel Logus 90 branca (interruptores, comutadores, tomadas, tomadas RJ45 e TV), média de 32 pontos no T1 e 42 no T2",
+     "um": "un",
+     "q": 582,
+     "alternativa": false
+    },
+    {
+     "n": "12.05",
+     "desc": "Pontos de luz em teto com luminária LED, nas frações",
+     "um": "un",
+     "q": 110,
+     "alternativa": false
+    },
+    {
+     "n": "12.06",
+     "desc": "Pré-instalação de ar condicionado nos quartos: tubagem frigorígena isolada, cabo de interligação, dreno e tomada, até ao local da unidade exterior",
+     "um": "un",
+     "q": 23,
+     "alternativa": false
+    },
+    {
+     "n": "12.07",
+     "desc": "Iluminação LED dos espaços comuns com deteção de presença e iluminação de emergência",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "12.08",
+     "desc": "Terra de proteção, elétrodo de terra no ensoleiramento e ligações equipotenciais",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "12.09",
+     "desc": "Videoporteiro com placa de rua e monitor por fração, fechadura elétrica",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "12.10",
+     "desc": "ITED: armário de telecomunicações do edifício (ATE), colunas em fibra, coaxial e par de cobre, caixa de entrada e ligação às operadoras",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "12.11",
+     "desc": "ITED: armário de telecomunicações individual (ATI) por fração, com tomadas RJ45 e coaxial na sala e nos quartos, e cablagem",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "12.12",
+     "desc": "Cablagem estruturada para os sensores do edifício e ligação ao servidor local (categoria 6, em tubo próprio)",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "13",
+   "nome": "Climatização e ventilação",
+   "itens": [
+    {
+     "n": "13.01",
+     "desc": "Ar condicionado split ar-ar inverter na sala, 3,5 kW de arrefecimento (12 000 BTU), classe A++ (SEER ≥ 6,1, SCOP ≥ 4,0), unidade exterior na cobertura ou na varanda segundo o projeto, tubagem, dreno e comando",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "13.02",
+     "desc": "Extrator higrorregulável de baixa pressão na instalação sanitária, com conduta até à cobertura e chapéu",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "13.03",
+     "desc": "Boca de extração higrorregulável na cozinha, com conduta até à cobertura e chapéu",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "13.04",
+     "desc": "Grelha de admissão de ar autorregulável nos aros das portas de sacada (medida com os vãos; aqui só a verificação dos caudais e o equilíbrio)",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "13.05",
+     "desc": "Ventilador híbrido de baixa pressão por coluna de extração, na cobertura, com regulação",
+     "um": "un",
+     "q": 4,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "14",
+   "nome": "Fotovoltaico",
+   "itens": [
+    {
+     "n": "14.01",
+     "desc": "Módulos fotovoltaicos monocristalinos de 450 W, 47 unidades (21.15 kWp), com estrutura em alumínio lastrada sobre a cobertura, inclinação 15°, orientação sul",
+     "um": "un",
+     "q": 47,
+     "alternativa": false
+    },
+    {
+     "n": "14.02",
+     "desc": "Inversor trifásico de 20 kW com monitorização, quadro de corrente contínua e alternada, proteções e descarregadores",
+     "um": "un",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "14.03",
+     "desc": "Cablagem solar, canalizações e ligação ao quadro geral, contador de produção e contador bidirecional",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "14.04",
+     "desc": "Registo da unidade de produção para autoconsumo coletivo e configuração da partilha por permilagem na plataforma",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "15",
+   "nome": "Elevador",
+   "itens": [
+    {
+     "n": "15.01",
+     "desc": "Plataforma elevatória tipo homelift, hidráulica, 450 kg, 6 pessoas, 0,15 m/s, 4 paragens, cabina acessível 1,10 x 1,40 m, portas de patamar telescópicas de 0,80 m, central de motor submerso monofásica, Diretiva Máquinas 2006/42/CE, com telefone e ligação à plataforma",
+     "um": "un",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "16",
+   "nome": "Plataforma e sensores",
+   "itens": [
+    {
+     "n": "16.01",
+     "desc": "Servidor local do edifício com fonte ininterrupta, armário no átrio e ligação à rede do edifício",
+     "um": "un",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "16.02",
+     "desc": "Conjunto de sensores por fração ligados por cabo (humidade nas instalações sanitárias e cozinha, temperatura, juntas das lajes nas varandas), com instalação e configuração",
+     "um": "un",
+     "q": 16,
+     "alternativa": false
+    },
+    {
+     "n": "16.03",
+     "desc": "Sensores dos espaços comuns, da cobertura e dos equipamentos (elevador, fotovoltaico, bombas e quadro geral), com instalação e configuração",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "16.04",
+     "desc": "Configuração da plataforma, perfis do administrador e dos inquilinos, formação de duas sessões e um ano de acompanhamento",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  },
+  {
+   "n": "17",
+   "nome": "Limpeza e ensaios",
+   "itens": [
+    {
+     "n": "17.01",
+     "desc": "Ensaios das redes de águas, esgotos, eletricidade, ITED, ventilação, fotovoltaico e elevador, com relatórios",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "17.02",
+     "desc": "Ensaio de estanquidade da cobertura por alagamento, 24 horas",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    },
+    {
+     "n": "17.03",
+     "desc": "Limpeza final do edifício e das varandas, remoção de resíduos com guias",
+     "um": "vg",
+     "q": 1,
+     "alternativa": false
+    }
+   ]
+  }
+ ]
+}

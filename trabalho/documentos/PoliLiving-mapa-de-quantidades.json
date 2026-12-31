@@ -1,5 +1,15 @@
 {
  "data": "30 de dezembro de 2026",
+ "obra": {
+  "id": "edificio",
+  "terreno": null,
+  "blocos": 1,
+  "casas": 16,
+  "T1": 9,
+  "T2": 7,
+  "fachada": "A",
+  "especialidades": false
+ },
  "edificio": {
   "Ap": 921.58,
   "bruta": 1198.92,

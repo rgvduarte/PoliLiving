@@ -3,9 +3,9 @@
      node tools/obra/docs/gerar-especialidades.js   escreve trabalho/documentos/PoliLiving-especialidades.pdf */
 'use strict';
 const path = require('path'), fs = require('fs');
-const E = require('./edificio.js'), Q = require('./quantidades.js'), REH = require('./reh.js'), P = require('./papel.js');
+const E = require('./edificio.js'), Q = require('./quantidades.js'), REH = require('./reh.js'), P = require('./papel.js'), OBRA = require('./obra.js');
 const { f0, f1, f2 } = P, esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const DATA = '30 de dezembro de 2026', R = REH.edificio({ kwp: Q.kwp });
+const DATA = OBRA.terreno ? '31 de dezembro de 2026' : '30 de dezembro de 2026', R = REH.edificio({ kwp: Q.kwp, ...OBRA.reh });
 const T1 = E.tipos['T1-tras'], T2 = E.tipos['T2-tras'], PD = E.dimensoes.peDireito;
 const lista = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const tabela = (cab, linhas) => `<table><tr>${cab.map((c, i) => `<th class="${i ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr>${linhas.map(l => `<tr>${l.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -13,13 +13,13 @@ const cap = (n, nome, lead, corpo) => `<h2 class="cap ${n === 1 ? '' : 'seg'}"><
 const divs = t => t.divisoes.map(d => `${d.nome} ${f1(d.area)} m²`).join(', ');
 const rph = t => 0.6 * t.Ap * PD;
 
-const arq = cap(1, 'Arquitetura', 'Edifício de habitação coletiva com dezasseis frações em quatro pisos, duas fachadas com varandas corridas, duas empenas cegas, núcleo central de escada e elevador. Uma ideia por piso: quatro casas, duas de cada lado do núcleo, todas com frente de varanda.',
+const arq = cap(1, 'Arquitetura', `${OBRA.blocos > 1 ? `${OBRA.blocosMai} ${OBRA.onde}, cada um um edifício` : 'Edifício'} de habitação coletiva com dezasseis frações em quatro pisos, duas fachadas com varandas corridas, duas empenas cegas, núcleo central de escada e elevador. Uma ideia por piso: quatro casas, duas de cada lado do núcleo, todas com frente de varanda.${OBRA.terreno ? ` ${OBRA.orientacao} (implantação de dezembro de 2026).` : ''}`,
   `<section><h3>Programa e áreas</h3>${tabela(['Fração', 'Área útil', 'Área bruta', 'Varanda', 'Frente', 'Vãos', 'Divisões'], [
     ['T1 (9 frações)', f1(T1.Ap) + ' m²', f1(T1.bruta) + ' m²', f1(T1.varanda) + ' m²', f1(T1.frente) + ' m', String(T1.vaos), divs(T1)],
     ['T2 (7 frações)', f1(T2.Ap) + ' m²', f1(T2.bruta) + ' m²', f1(T2.varanda) + ' m²', f1(T2.frente) + ' m', String(T2.vaos), divs(T2)],
     ['Edifício', f1(E.areas.ApTotal) + ' m²', f1(E.areas.brutaTotal) + ' m²', f1(E.areas.varandasTotal) + ' m²', f1(E.dimensoes.exterior.x) + ' m', String(E.contagens.vaos), `Implantação ${f1(E.areas.implantacao)} m², altura ${f2(E.dimensoes.altura)} m, pé-direito ${f2(PD)} m`]])}
   <p class="nota">No piso 0 a fração à direita da entrada está desenhada como T1 e a tipologia fica por validar com o dono de obra. Áreas pelo interior das paredes, da geometria mestre do projeto (versão 1.0).</p></section>
-  <section><h3>Sistema construtivo</h3>${lista(['Estrutura: empenas, núcleo e parede central em painéis pré-fabricados de betão de 0,20 m; lajes alveolares de 0,25 m com 0,05 m de compressão, vãos de 11,2 m; ensoleiramento geral de 0,40 m em fundações superficiais até 0,70 m.', 'Fachadas recuadas 1,155 m em painel Baupanel (EPS 120 mm e microbetão), pintadas de branco; em alternativa, betão pré-fabricado de 0,20 m com lã de rocha pelo interior (variante B).', 'Postes de alumínio 65 x 65 mm contínuos do chão à cobertura e guardas em barras verticais de alumínio; a própria guarda é a platibanda da cobertura.', 'Cobertura plana invertida com tela asfáltica de xisto branco à vista e XPS 120 mm; fotovoltaico lastrado.', 'Interiores: divisórias de gesso cartonado com lã de rocha, grés porcelânico 60 x 60 cinza claro, rodapé PVC branco, portas lacadas brancas, tinta branca mate lavável.'])}</section>
+  <section><h3>Sistema construtivo</h3>${lista(['Estrutura: empenas, núcleo e parede central em painéis pré-fabricados de betão de 0,20 m; lajes alveolares de 0,25 m com 0,05 m de compressão, vãos de 11,2 m; ensoleiramento geral de 0,40 m em fundações superficiais até 0,70 m.', OBRA.fachada === 'B' ? 'Fachadas recuadas 1,155 m em painel de betão pré-fabricado de 0,20 m, como as empenas, pintadas de branco, com lã de rocha de 100 mm e gesso cartonado pelo interior.' : 'Fachadas recuadas 1,155 m em painel Baupanel (EPS 120 mm e microbetão), pintadas de branco; em alternativa, betão pré-fabricado de 0,20 m com lã de rocha pelo interior (variante B).', 'Postes de alumínio 65 x 65 mm contínuos do chão à cobertura e guardas em barras verticais de alumínio; a própria guarda é a platibanda da cobertura.', 'Cobertura plana invertida com tela asfáltica de xisto branco à vista e XPS 120 mm; fotovoltaico lastrado.', 'Interiores: divisórias de gesso cartonado com lã de rocha, grés porcelânico 60 x 60 cinza claro, rodapé PVC branco, portas lacadas brancas, tinta branca mate lavável.'])}</section>
   <section><h3>Regulamentos verificados em projeto base</h3>${tabela(['Tema', 'Exigência', 'Solução'], [
     ['RGEU', 'Pé-direito ≥ 2,40 m; quarto de casal ≥ 10,5 m²; sala ≥ 10 m²; cozinha ≥ 6 m²', `Pé-direito ${f2(PD)} m; quartos de ${f1(13.67)} a ${f1(14.15)} m²; sala-cozinha de ${f1(T1.salaArea)} e ${f1(T2.salaArea)} m²`],
     ['Acessibilidade, DL 163/2006', 'Percurso acessível, rampa ≤ 6 %, portas ≥ 0,77 m, elevador', 'Rampa de 6,0 m com 0,34 m de desnível (5,7 %), patamar, porta de entrada 1,20 m, elevador 630 kg, portas interiores 0,80 e 0,90 m, instalação sanitária com duche ao nível do pavimento'],
@@ -80,14 +80,14 @@ const pv = cap(6, 'Fotovoltaico', 'Unidade de produção para autoconsumo coleti
   <section><h3>Manutenção</h3>${lista(['Limpeza dos módulos duas vezes por ano com água; inspeção visual das fixações e dos cabos; termografia no primeiro ano e depois de cinco em cinco anos.', 'Garantias: módulos 12 anos de produto e 25 de desempenho (≥ 84,8 % aos 25 anos); inversor 10 anos; estrutura 10 anos.', 'A plataforma compara a produção com a esperada pela radiação do dia (Open-Meteo) e gera alerta quando a diferença passa 15 % durante uma semana.'])}</section>`);
 
 const html = P.documento({
-  tipo: 'Pack de especialidades, projeto base', titulo: 'Especialidades de um edifício',
+  tipo: 'Pack de especialidades, projeto base', titulo: OBRA.titulo('Especialidades'),
   sub: 'Arquitetura, ventilação, telecomunicações, eletricidade, climatização e fotovoltaico: as memórias descritivas que os projetistas de cada especialidade desenvolvem no projeto de execução.',
-  capaImg: path.join(P.RAIZ, 'docs/obra-pombal-7f3k/media/cobertura-g.webp'),
-  campos: [['Frações', `${E.contagens.T1} T1 e ${E.contagens.T2} T2`], ['Fotovoltaico', `${f2(Q.kwp)} kWp`], ['Classe energética', 'A+'], ['Data', DATA]],
+  capaImg: OBRA.capa('cobertura-g.webp'),
+  campos: [OBRA.blocos > 1 ? ['Casas', `${OBRA.casas} em ${OBRA.nBlocos}`] : ['Frações', `${E.contagens.T1} T1 e ${E.contagens.T2} T2`], ['Fotovoltaico', `${f2(Q.kwp)} kWp${OBRA.porBloco}`], ['Classe energética', 'A+'], ['Data', DATA]],
   aviso: 'Projeto base. Cada especialidade é desenvolvida e subscrita por projetista habilitado no projeto de execução; os valores aqui são de dimensionamento e confirmam-se nessa fase.',
   corpo: arq + ven + ited + ele + ac + pv + `<p class="assina">PoliLiving, ${DATA}. Fontes: geometria mestre do projeto (versão 1.0), pré-certificado energético simulado, folhas de acabamentos e de equipamentos de dezembro de 2026.</p>`,
 }).replace('</style>', 'h2.cap.seg{margin-top:10mm;break-after:avoid}section{margin-top:4.5mm}td,th{font-size:2.75mm}</style>');
 P.verificar(html.replace(/data:[^"')]+/g, ''));
-const alvo = path.join(P.RAIZ, 'trabalho/documentos/PoliLiving-especialidades.pdf');
+const alvo = OBRA.ficheiro('especialidades.pdf');
 fs.mkdirSync(path.dirname(alvo), { recursive: true });
 P.pdf(html, alvo).then(n => console.log(`${alvo}: ${n} páginas`));
