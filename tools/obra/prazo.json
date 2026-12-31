@@ -71,36 +71,37 @@
   }
  ],
  "filme": {
-  "imagens": 159,
+  "imagens": 240,
   "ips": 24,
-  "segundos": 6.625,
+  "segundos": 10.0,
+  "origem": "Filme fotorrealista da montagem (31 de dezembro de 2026), gerado a partir do filme 3D; as marcas medidas nas imagens do filme novo.",
   "marcas": [
    [
     0,
     0
    ],
    [
-    0.1772,
+    0.12,
     2.0
    ],
    [
-    0.2595,
+    0.25,
     2.4
    ],
    [
-    0.3608,
+    0.42,
     2.9
    ],
    [
-    0.4747,
+    0.6,
     3.5
    ],
    [
-    0.5696,
+    0.68,
     4.15
    ],
    [
-    0.7025,
+    0.75,
     5.0
    ],
    [
