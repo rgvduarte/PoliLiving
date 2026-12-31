@@ -14,3 +14,15 @@ Decisões do cliente incorporadas: tudo elétrico, termoacumulador, split na sal
 Hipóteses da simulação energética a confirmar no projeto de execução: altitude 80 m (zona I1 V2), frente a sul, 0,6 renovações por hora, Uw 1,6 a 1,8 W/m²°C, produção fotovoltaica de 1 400 kWh/kWp.ano.
 
 Precisa de `NODE_PATH=/home/user/PoliLiving/node_modules:/opt/node-tools/node_modules` (Playwright) e de `openpyxl` para o Excel.
+
+## Briefing, requisitos e controladores, nota aos pré-estudos (31 de dezembro de 2026)
+
+| Ficheiro | O que é | Gerar |
+| --- | --- | --- |
+| `PoliLiving-briefing-especialidades.pdf` | Briefing do promotor aos projetistas: solução regulamentar de menor custo por especialidade, com as decisões de dezembro e o anexo da infraestrutura da plataforma. Substitui o briefing de 1 de dezembro de 2026. | `node tools/obra/docs/gerar-briefing.js` |
+| `PoliLiving-especialidades-e-controladores.pdf` | Requisitos de projeto por especialidade e lista de controladores a comprar, por bloco, com sensores por cabo. Substitui a versão de 1 de dezembro de 2026. | `node tools/obra/docs/gerar-controladores.js` |
+| `PoliLiving-pre-estudos-nota-de-atualizacao.pdf` | Diferenças entre os seis pré-estudos de 28 de dezembro e os documentos de 30 de dezembro, com as decisões em aberto. | `node tools/obra/docs/gerar-nota-pre-estudos.js` |
+| `pre-estudos-28dez/` | Os seis pré-estudos para orçamentação de especialidades e o ficheiro completo, tal como emitidos a 28 de dezembro de 2026 (marca anterior; a fonte não está neste repositório). | não se gera |
+| `anterior-1dez/` | As versões de 1 de dezembro de 2026 do briefing e dos requisitos e controladores (marca anterior, ReportLab). | não se gera |
+
+Os três geradores usam `papel.js`, `edificio.js` e `quantidades.js` como os restantes, e precisam do `NODE_PATH` indicado acima.
