@@ -47,7 +47,7 @@ const circ = [['Iluminação', '10 A', '1,5 mm²', '1'], ['Tomadas gerais', '16 
 const ele = cap(4, 'Instalações elétricas', 'Edifício todo elétrico, sem gás. Cada casa tem quadro próprio com proteção diferencial e contra sobretensões, circuitos separados para a cozinha, as máquinas, a água quente e o ar condicionado, e contador inteligente. O quadro geral recebe a produção fotovoltaica e reparte-a por permilagem.',
   `<section><h3>Potências</h3>${tabela(['Instalação', 'Potência', 'Alimentação', 'Nota'], [
     ['Fração (16)', '6,9 kVA contratados, instalação para 10,35 kVA', 'Monofásica 230 V', 'Coluna dimensionada para 10,35 kVA por fração, para subir a potência sem obras'],
-    ['Serviços comuns', 'Cerca de 15 kVA', 'Trifásica 400 V', 'Elevador 5,5 kW, iluminação LED, ventiladores híbridos, servidor, portão e videoporteiro'],
+    ['Serviços comuns', 'Cerca de 15 kVA', 'Trifásica 400 V', 'Elevador hidráulico de 2,9 kW monofásico (arranque 45 A), iluminação LED, ventiladores híbridos, servidor, portão e videoporteiro'],
     ['Edifício', 'Cerca de 100 kVA com simultaneidade de 0,5 nas frações', 'Trifásica 400 V, baixa tensão', 'Portinhola e quadro de colunas no átrio; sem posto de transformação'],
     ['Fotovoltaico', `${f2(Q.kwp)} kWp, inversor 20 kW`, 'Trifásica, no quadro geral', 'Autoconsumo coletivo, contador bidirecional']])}</section>
   <section><h3>Circuitos por fração</h3>${tabela(['Circuito', 'Proteção', 'Secção', 'Quantidade'], circ)}<p class="nota">Interruptor diferencial de 30 mA tipo A por grupo de circuitos, descarregador de sobretensões tipo 2, reserva de 20 % no quadro. Aparelhagem Efapel Logus 90 branca: cerca de 32 pontos no T1 e 42 no T2.</p></section>

@@ -75,11 +75,16 @@ const ited = cap(5, 'Telecomunicações e rede técnica', 'O mínimo do Manual I
     'Acesso à internet dos serviços comuns a cargo do condomínio; o servidor funciona sem internet e sincroniza quando ela volta.'],
   null, ['Se o compartimento técnico do átrio conta como sala técnica para o ITED; se sim, encurta a rede individual.']));
 
-const elev = cap(6, 'Elevador', 'Quatro paragens, cabina acessível e saídas de estado para a plataforma.',
-  bloco(['Equipamento-tipo indicado pelo promotor: plataforma elevatória tipo homelift, hidráulica, monofásica, 450 kg, 4 paragens, ao abrigo da Diretiva Máquinas 2006/42/CE, com central e quadro de manobras no compartimento técnico do átrio.',
-    'Cabina com as dimensões mínimas de acessibilidade do Decreto-Lei 163/2006 (1,10 x 1,40 m, porta de 0,80 m) e saídas de estado por contactos secos: em serviço, avaria, alarme.',
-    'Alternativa, em linha separada: ascensor elétrico sem casa das máquinas pela EN 81-20/50, 630 kg, 1,0 m/s.'],
-  null, ['Aceitação da plataforma elevatória no licenciamento municipal e na acessibilidade antes de fechar a solução; pedir ao fornecedor a declaração CE e a norma aplicada.', 'Curso de 9,72 m: pistão de uma peça ou em duas partes, e onde passa a tubagem hidráulica.']));
+const elev = cap(6, 'Elevador', 'Decidido: a plataforma elevatória da proposta Primelift P25-0991.2, de 22 de outubro de 2025. O projeto desenha a caixa à volta dela.',
+  bloco(['Plataforma elevatória tipo homelift (modelo Personlift Innova, catálogo Eleser), hidráulica com central de motor submerso, 450 kg, 6 pessoas, 0,15 m/s, 4 acessos pelo mesmo lado, manobra automática universal, resgate automático em falta de energia, válvula de paraquedas, telefone e display.',
+    'Caixa de 1,60 x 1,80 m, poço de 0,20 m, altura do último piso de 2,66 m, curso de 8,93 m, pistão de uma só peça com cerca de 4,67 m.',
+    'Cabina de 1,10 x 1,40 m (Decreto-Lei 163/2006), portas de patamar telescópicas de duas folhas de 0,80 m, porta de cabina telescópica em inox com célula.',
+    'Alimentação monofásica dedicada do quadro de serviços comuns: motor de 4 cv, In 15 A, Ia 45 A; linha telefónica no quadro de manobras; iluminação da caixa.',
+    'Armário do quadro de manobras (0,40 x 0,26 x 0,50 m) e central hidráulica (0,68 x 0,31 x 0,75 m) no compartimento técnico do átrio, com ventilação.',
+    'Diretiva Máquinas 2006/42/CE e Portaria 135/2020; o fornecedor declara conformidade com o Decreto-Lei 163/2006. Garantia de 3 anos; manutenção trimestral.',
+    'Saídas de estado por contactos secos para a plataforma: em serviço, avaria, alarme.'],
+  ['Ascensores pela EN 81-20/50: mais caros, com mais poço e mais folga superior; só se o licenciamento recusar a plataforma elevatória.'],
+  ['A transição do piso 0 e a furação da laje de cobertura seguem o plano de instalação do fornecedor; pedir o plano antes de fabricar os painéis do núcleo.', 'Cota do poço (0,20 m) na laje de fundação e a passagem da tubagem hidráulica da central à caixa.']));
 
 const scie = cap(7, 'Incêndio, térmica e acústica', 'Categoria de risco mais baixa, classe A+ confirmada por simulação e soluções acústicas correntes.',
   bloco(['SCIE: utilização-tipo I com altura de 9,72 m, 2.ª categoria de risco a confirmar; meios de primeira intervenção e sinalética no mínimo regulamentar; estrutura R60 e portas das frações EI30 C.',

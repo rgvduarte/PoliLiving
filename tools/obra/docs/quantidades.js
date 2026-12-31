@@ -52,7 +52,7 @@ const CAP = [
     ['Painéis de parede pré-fabricados em betão armado C40/50, 0,20 m, com acabamento liso de molde nas empenas (juntas verticais à vista), paredes do núcleo e parede central, incluindo ligações metálicas, selagem das juntas e montagem com grua', 'm²', r(paredesPre)],
     ['Lajes alveolares pré-esforçadas 0,25 m com camada de compressão de 0,05 m em betão C30/37 e malha electrossoldada, pisos 1 a 3 e cobertura, varandas incluídas', 'm²', r(lajesElevadas)],
     ['Escada pré-fabricada em betão armado, dois lanços por piso, com patamares', 'un', pisos - 1],
-    ['Lintel e maciço de fundação da caixa do elevador, com poço de 1,20 m', 'vg', 1],
+    ['Lintel e maciço de fundação da caixa do elevador, com poço de 0,20 m', 'vg', 1],
     ['Postes contínuos em alumínio anodizado natural, secção 65 x 65 mm, do chão à cobertura, fixados a cada laje', 'm', r(postes * alturaPoste)],
     ['Guarda das varandas e platibanda da cobertura em barras verticais de alumínio anodizado natural, altura 1,10 m, fixada aos postes', 'm', r(guardas)],
     ['Laje de piso do alpendre, patamar e rampa de acesso em betão armado, com acabamento antiderrapante e corrimão', 'vg', 1],
@@ -154,7 +154,7 @@ const CAP = [
     ['Registo da unidade de produção para autoconsumo coletivo e configuração da partilha por permilagem na plataforma', 'vg', 1],
   ]],
   ['15', 'Elevador', [
-    ['Elevador elétrico sem casa das máquinas, 630 kg, 8 pessoas, 4 paragens, cabina acessível 1,10 x 1,40 m, portas automáticas 0,90 m, classe energética A (VDI 4707), com telealarme e ligação à plataforma', 'un', 1],
+    ['Plataforma elevatória tipo homelift, hidráulica, 450 kg, 6 pessoas, 0,15 m/s, 4 paragens, cabina acessível 1,10 x 1,40 m, portas de patamar telescópicas de 0,80 m, central de motor submerso monofásica, Diretiva Máquinas 2006/42/CE, com telefone e ligação à plataforma', 'un', 1],
   ]],
   ['16', 'Plataforma e sensores', [
     ['Servidor local do edifício com fonte ininterrupta, armário no átrio e ligação à rede do edifício', 'un', 1],

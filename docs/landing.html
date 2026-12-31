@@ -657,11 +657,11 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
         <div class="texto">
           <h2 id="t-plat">Plataforma incluída.</h2>
           <div class="frase"><p class="lead">Alertas, manutenção e relatório ao município.</p></div>
-          <p class="sr">Ecrã da plataforma com dados fictícios: as 16 casas do edifício, piso a piso; a 2.1 em alerta, com humidade de 82 % no quarto, e a 3.2 com uma tarefa de manutenção.</p>
+          <p class="sr">Ecrã da plataforma: as 16 casas do edifício, piso a piso; a 2.1 em alerta, com humidade de 82 % no quarto, e a 3.2 com uma tarefa de manutenção.</p>
           <a class="botao" href="plataforma.html?perfil=administrador#edificio">Experimentar a plataforma</a>
         </div>
         <!-- Ecrã da plataforma, só imagem: sem foco, cliques nem toque (aria-hidden, também na figura, que sem isso ficava uma "figure" sem nome na versão parada e sem JavaScript; a descrição é o p.sr do passo). Os dados seguem os alertas 1 e 2 de plataforma.html:
-             a 2.1 em alerta (prioridade Alta, humidade alta no quarto, rooms[1].h = 82) e a 3.2 com uma tarefa (prioridade Média, filtro da VMC). Mudar os dois ficheiros juntos.
+             a 2.1 em alerta (prioridade Alta, humidade alta no quarto, rooms[1].h = 82) e a 3.2 com uma tarefa (prioridade Média, extração da casa de banho a 35 % do caudal). Mudar os dois ficheiros juntos.
              Pisos de cima para baixo (3, 2, 1, 0) e frações .1 a .4, como a lista da plataforma; .1 e .3 são T2 (87 m²), .2 e .4 são T1 (66 m²) -->
         <figure class="vista ecra-fig" data-estado="4" data-ecra aria-hidden="true">
           <div class="ecra" aria-hidden="true">
@@ -676,7 +676,6 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
               <div class="ecra-leitura"><p class="ecra-id"><svg class="ecra-tri" viewBox="0 0 14 14" focusable="false"><path d="M7 1.8 12.9 12.4H1.1Z"/></svg>2.1</p><p class="ecra-fl">humidade</p><p class="ecra-v">82&nbsp;%</p></div>
             </div>
           </div>
-          <p class="aviso-fig" aria-hidden="true">Dados fictícios.</p>
         </figure>
       </section>
 
@@ -797,15 +796,14 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
     'Edifício cortado ao nível do primeiro piso, visto de cima, com mobiliário indicativo.',
     'Sensores no edifício: de humidade, nas fachadas das casas e na cobertura, e nas juntas das lajes. Painéis solares indicativos.',
     /* Passo 4, Plataforma incluída: o mesmo texto do p.sr da secção (o ecrã é só imagem e não tem cartaz) */
-    'Ecrã da plataforma com dados fictícios: as 16 casas do edifício, piso a piso; a 2.1 em alerta, com humidade de 82 % no quarto, e a 3.2 com uma tarefa de manutenção.',
+    'Ecrã da plataforma: as 16 casas do edifício, piso a piso; a 2.1 em alerta, com humidade de 82 % no quarto, e a 3.2 com uma tarefa de manutenção.',
     'Painéis solares indicativos acesos e casas preenchidas à medida do seu tamanho.',
     'O mesmo edifício repetido, com painéis solares indicativos: um bloco encostado ao lado e uma fila de blocos atrás.'
   ];
   /* O que cada passo diz por baixo do modelo e dos quadros fixos: o mobiliário indicativo nos passos 1 e 2, no passo 3 a legenda dos
-     sensores ('sensores') e, no passo 4, que os dados do ecrã da plataforma são fictícios (na versão parada esse aviso já está no HTML da
-     figura). Sem aviso de fotovoltaico nem de sensores (decisão do cliente de 18 dez 2026); um passo sem aviso não tem elemento nenhum,
+     sensores ('sensores'); o passo 4 não tem aviso (decisão do cliente de 31 dez 2026: não dizer que os dados são fictícios). Sem aviso de fotovoltaico nem de sensores (decisão do cliente de 18 dez 2026); um passo sem aviso não tem elemento nenhum,
      nem lugar guardado. A legenda tem uma amostra de cada marca do 3D (ver .leg-q) e o nome dela */
-  var AVISOS = ['', 'Mobiliário indicativo.', 'Mobiliário indicativo.', 'sensores', 'Dados fictícios.', '', ''];
+  var AVISOS = ['', 'Mobiliário indicativo.', 'Mobiliário indicativo.', 'sensores', '', '', ''];
   var LEGENDA = [['h', 'Humidade'], ['e', 'Juntas das lajes']];
   function escreverAviso(el, k) {
     var leg = AVISOS[k] === 'sensores';
@@ -960,7 +958,7 @@ a.ent::after{content:"";position:absolute;inset:min(0px, 50% - 22px) 0}
        {l: 'Privacidade', v: 'Manutenção e segurança', s: 'Cada consulta fica registada, à vista do inquilino.', f: 2, parte: 'paredes', p: [2, LJ + 1.4, ZP]}],
       /* Passo 4, Plataforma incluída: sem pontos; o único comando é o botão do passo */
       [],
-      [{l: 'Cobertura solar', v: 'Cerca de 38 kWp', s: 'A produção reparte-se pelas 16 casas.', ind: true, f: 4, parte: 'paredes', p: [-5.2, YPV, 2.2]},
+      [{l: 'Cobertura solar', v: 'Cerca de 21 kWp', s: 'A produção reparte-se pelas 16 casas.', ind: true, f: 4, parte: 'paredes', p: [-5.2, YPV, 2.2]},
        {l: 'Água quente', v: 'Elétrica', s: 'Um termoacumulador por casa, a aquecer nas horas de sol.', f: 1, parte: 'paredes', p: [5.1, LJ + 1, ZP]},
        {l: 'Ventilação', v: 'Mecânica', s: 'Ar renovado em contínuo, em todas as casas.', f: 1, parte: 'paredes', p: [-6.1, LJ + 0.8, ZP]}],
       [{l: 'Lado a lado', v: 'Empena comum', s: 'As paredes de limite deixam encostar outro bloco.', f: 0, parte: 'paredes', p: [DX / 2, LJ + 7.6, ZL]},
