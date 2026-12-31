@@ -95,8 +95,7 @@ button{font:inherit;color:inherit}
 .capa .lead{margin-top:var(--space-6);font-size:var(--fs-lead-capa);line-height:1.35;max-width:30ch}
 @media (max-width:899px){.capa .texto{max-width:calc(100% - 2 * var(--margem));margin-bottom:var(--space-12)}}
 @media (max-width:699px) and (orientation:portrait){
-  .bloco.plantas .media,.bloco.plataforma .media{aspect-ratio:4 / 5}
-  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover}
+  .bloco.plataforma .media{aspect-ratio:4 / 5}
   .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
 }
 .botoes{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
@@ -143,7 +142,7 @@ button{font:inherit;color:inherit}
 @media (max-width:899px){
   .bloco{flex-direction:column;align-items:stretch;justify-content:center;padding:var(--topo) 0 var(--space-12);background:var(--surface)} /* centrado na altura: no iPad ao alto sobra ecrã */
   /* A caixa do filme vai de borda a borda, com a proporção do filme, nunca limitada pela altura (no iPad ao alto a limitação
-     encolhia a caixa e deixava-a encostada à esquerda). Até 699 px, as plantas e a plataforma usam o filme ao alto (4:5) */
+     encolhia a caixa e deixava-a encostada à esquerda). Até 699 px, a plataforma usa o filme ao alto (4:5); as plantas ficam com o filme largo */
   .bloco .media{position:relative;inset:auto;width:100%;aspect-ratio:16 / 9;max-height:none;background:var(--concrete-100)}
   .bloco.plantas .media{left:auto;background:#d9d5d2}
   .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:center}
@@ -211,7 +210,8 @@ button{font:inherit;color:inherit}
 """
 
 def bloco(id, titulo, lead, nota, media, classe='', botoes='', alt=''):
-    alto = f' data-alto="media/{media}-m.mp4" data-alto-poster="media/{media}-m.webp"' if media in ('plantas', 'plataforma') else ''
+    # só a plataforma tem filme ao alto; as plantas usam o filme largo em todos os ecrãs (não há plantas-m.mp4: com ele em falta, o passo ficava vazio no telemóvel, 31 dez 2026)
+    alto = f' data-alto="media/{media}-m.mp4" data-alto-poster="media/{media}-m.webp"' if media in ('plataforma',) else ''
     v = f'<video muted playsinline preload="metadata" poster="media/{media}-inicio.webp" data-largo="media/{media}.mp4" data-largo-poster="media/{media}-inicio.webp"{alto} data-still="media/{media}.webp" aria-label="{alt}"><source src="media/{media}.mp4" type="video/mp4"></video><button class="repetir" type="button">Repetir</button>'
     return f'''
   <section class="bloco pagina {classe}" id="{id}" aria-labelledby="t-{id}">
