@@ -56,7 +56,7 @@ if ! grep -q "^FEITO" "$O/b/render-final.log" 2>/dev/null; then
 fi
 # 4. ciclo com vida da capa, sobre o traçado novo
 vida() {   # <vista> <res> <ficheiro mp4>
-  local v=$1 res=$2 sai=$3 d=$K/vida/$v n
+  local v=$1 res=$2 sai=$3 n; local d=$K/vida/$v   # d numa linha à parte: o bash expande $v antes de o local o definir
   [ -s "$sai" ] && return 0
   mkdir -p "$d"
   for t in 1 2 3; do nice -n 10 $PY -W ignore $K/codigo/vida.py tracar --vista $v --saida $d --amostras 48 --fios 4 >> $K/vida-$v.log 2>&1 && break; sleep 5; done
