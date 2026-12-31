@@ -117,7 +117,7 @@ const html = P.documento({
   campos: [['Frações', `${E.contagens.T1} T1 e ${E.contagens.T2} T2`], ['Energia', 'Tudo elétrico, classe A+'], ['Contacto', 'Gonçalo Duarte, goncalo.duarte@poliune.pt'], ['Data', DATA]],
   aviso: 'Substitui o briefing de 1 de dezembro de 2026. Documento do promotor para os projetistas; o que está "a validar" fica para o projeto de execução.',
   corpo: enq + agua + dren + vent + ele + ited + elev + scie + entreg + anexo + `<p class="assina">PoliLiving, ${DATA}. Fontes: geometria mestre do projeto, pré-certificado energético simulado e pack de especialidades de 30 de dezembro de 2026, pré-estudos de especialidades de 28 de dezembro de 2026.</p>`,
-}).replace('</style>', 'h2.cap.seg{margin-top:9mm;break-after:avoid}section{margin-top:4.5mm}td,th{font-size:2.8mm}dl.ficha{grid-template-columns:34mm 1fr}</style>');
+}).replace('</style>', 'h2.cap.seg{margin-top:8mm;break-after:avoid}section{margin-top:3.8mm}td,th{font-size:2.7mm}dl.ficha{grid-template-columns:34mm 1fr}p.assina{margin-top:3mm}</style>');
 P.verificar(html.replace(/data:[^"')]+/g, ''));
 const alvo = path.join(P.RAIZ, 'trabalho/documentos/PoliLiving-briefing-especialidades.pdf');
 P.pdf(html, alvo).then(n => console.log(`${alvo}: ${n} páginas`));
