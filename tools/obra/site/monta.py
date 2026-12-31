@@ -20,9 +20,10 @@ CSS = r"""
   --topo:60px;
   --ease:cubic-bezier(.2,.7,.2,1);
   /* Escala de site, não de apresentação: título da capa até 84 px, títulos de secção até 48 px, corpo 17 a 19 px */
-  --fs-display:clamp(38px,5vw,84px);
-  --fs-h2:clamp(30px,3.3vw,48px);
-  --fs-lead:clamp(17px,1.35vw,21px);
+  --fs-display:clamp(46px,7.4vw,136px);
+  --fs-h2:clamp(34px,4.6vw,74px);
+  --fs-lead:clamp(18px,1.75vw,28px);
+  --fs-lead-capa:clamp(19px,1.7vw,27px);
   --fs-p:clamp(16px,1.2vw,19px);
   --fs-s:15px;
   /* Vidro: branco translúcido com desfoque por trás; sem sombra nem gradiente, raio 0 */
@@ -94,21 +95,26 @@ button{font:inherit;color:inherit}
 .capa .lead{margin-top:var(--space-6);font-size:var(--fs-lead-capa);line-height:1.35;max-width:30ch}
 @media (max-width:899px){.capa .texto{max-width:calc(100% - 2 * var(--margem));margin-bottom:var(--space-12)}}
 @media (max-width:699px) and (orientation:portrait){
-  .bloco.plantas .media,.bloco.plataforma .media{aspect-ratio:4 / 5}
-  .bloco.plantas .media video,.bloco.plantas .media img{object-fit:cover}
+  .bloco.plataforma .media{aspect-ratio:4 / 5}
   .bloco.plataforma .media video,.bloco.plataforma .media img{object-position:center top}
 }
 .botoes{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .capa .nota{position:absolute;right:var(--margem);bottom:var(--space-4);z-index:1;font-size:13px;color:rgba(255,255,255,.78)}
 
-/* Blocos: imagem ou filme de um lado, texto do outro; alternam */
-.bloco{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-8);padding:var(--space-16) var(--margem);align-items:center;border-top:1px solid var(--line)}
-.bloco .media{position:relative;margin:0;aspect-ratio:16 / 9;overflow:hidden;background:var(--concrete-100)}
+/* Blocos: o filme é o fundo da página inteira (pedido do cliente de 30 dez 2026: "mais enquadrada no fundo do site", sem
+   quadrados). O texto assenta numa zona calma da imagem, escolhida por bloco (.tl topo esquerdo, .ml meio esquerdo, .bl baixo
+   esquerdo, .mr meio direito) e na cor que a zona pede (.claro = branco). No bloco das plantas o fundo da imagem é liso, por isso o
+   filme fica contido à direita sobre a mesma cor e parece parte da página. Nos ecrãs estreitos, o filme vai de borda a borda em
+   cima e o texto fica por baixo, no papel */
+.bloco{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--topo) + var(--space-8)) var(--margem) var(--space-12);background:var(--concrete-100)}
+.bloco .media{position:absolute;inset:0;margin:0;overflow:hidden;background:inherit}
 .bloco .media video,.bloco .media img{width:100%;height:100%;object-fit:cover}
-.bloco .texto{max-width:52ch}
+.bloco .texto{position:relative;z-index:1;max-width:46%;opacity:0;transform:translateY(12px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.bloco.visto .texto,.bloco .texto:focus-within{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bloco .texto{opacity:1;transform:none;transition:none}}
 .bloco h2{font-size:var(--fs-h2);line-height:1.05}
-.bloco .lead{margin-top:var(--space-4);font-size:var(--fs-lead);line-height:1.45;color:var(--steel)}
-.bloco .nota{margin-top:var(--space-4);font-size:var(--fs-s);color:var(--muted)}
+.bloco .lead{margin-top:var(--space-5,20px);font-size:var(--fs-lead);line-height:1.4;max-width:30ch}
+.bloco .nota{margin-top:var(--space-4);font-size:var(--fs-p);opacity:.8}
 .bloco .botoes{margin-top:var(--space-6)}
 .bloco.claro{color:var(--surface)}
 .bloco.tl{align-items:flex-start}
@@ -136,7 +142,7 @@ button{font:inherit;color:inherit}
 @media (max-width:899px){
   .bloco{flex-direction:column;align-items:stretch;justify-content:center;padding:var(--topo) 0 var(--space-12);background:var(--surface)} /* centrado na altura: no iPad ao alto sobra ecrã */
   /* A caixa do filme vai de borda a borda, com a proporção do filme, nunca limitada pela altura (no iPad ao alto a limitação
-     encolhia a caixa e deixava-a encostada à esquerda). Até 699 px, as plantas e a plataforma usam o filme ao alto (4:5) */
+     encolhia a caixa e deixava-a encostada à esquerda). Até 699 px, a plataforma usa o filme ao alto (4:5); as plantas ficam com o filme largo */
   .bloco .media{position:relative;inset:auto;width:100%;aspect-ratio:16 / 9;max-height:none;background:var(--concrete-100)}
   .bloco.plantas .media{left:auto;background:#d9d5d2}
   .bloco.plantas .media video,.bloco.plantas .media img{object-fit:contain;object-position:center}
@@ -157,7 +163,7 @@ button{font:inherit;color:inherit}
   .bloco.claro{color:var(--ink)}
 }
 /* Repetir o filme: pílula pequena sobre a imagem, só depois de o filme acabar */
-.repetir{position:absolute;right:var(--space-3);bottom:var(--space-3);display:none;align-items:center;min-height:36px;padding:0 1em;border:0;border-radius:999px;background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.repetir{position:absolute;right:var(--margem);bottom:var(--space-6);z-index:2;display:none;align-items:center;min-height:36px;padding:0 1em;border:0;border-radius:999px;background:var(--vidro);-webkit-backdrop-filter:var(--desfoque);backdrop-filter:var(--desfoque);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .media.acabou .repetir{display:inline-flex}
 
 /* Setas no ecrã (pedido do cliente de 30 dez 2026, para o telemóvel): duas pílulas de vidro fixas em baixo à direita, andam de página
@@ -168,17 +174,17 @@ button{font:inherit;color:inherit}
 .setas button svg{display:block;width:18px;height:18px}
 .setas button[hidden]{display:inline-flex;opacity:0;visibility:hidden;pointer-events:none}
 /* Chave na mão: três passos */
-.como{padding:var(--space-16) var(--margem);background:var(--concrete-100);border-top:1px solid var(--line)}
+.como{min-height:100svh;padding:calc(var(--topo) + var(--space-12)) var(--margem) var(--space-12);background:var(--concrete-100);border-top:1px solid var(--line)}
 .como h2{font-size:var(--fs-h2);line-height:1.05;text-align:center}
 .como ul{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);margin:var(--space-8) 0 0;padding:0;list-style:none}
 .como li{padding:var(--space-6) 0 0;border-top:1px solid var(--line-strong)}
-.como h3{font-size:20px;line-height:1.3}
-.como p{margin-top:var(--space-2);font-size:var(--fs-s);line-height:1.5;color:var(--steel);max-width:30ch}
-@media (min-width:900px){.como{padding-block:var(--space-24)}.como ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}.como h2{text-align:start}}
+.como h3{font-size:clamp(20px,1.6vw,26px);line-height:1.3}
+.como p{margin-top:var(--space-2);font-size:var(--fs-p);line-height:1.5;color:var(--steel);max-width:30ch}
+@media (min-width:900px){.como ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12)}.como h2{text-align:start}}
 
 /* Parceiros: copiado da landing (ver monta.py) */
 """ + CSS_QUEM + r"""
-.quem{border-top:1px solid var(--line)}
+.quem{border-top:1px solid var(--line);min-height:100svh;padding-top:calc(var(--topo) + var(--space-12))}
 
 /* Fecho e rodapé */
 .fim{display:flex;flex-direction:column;min-height:100svh}
@@ -200,13 +206,15 @@ button{font:inherit;color:inherit}
 .rodape .legal{margin-top:var(--space-2);font-size:14px}
 .acoes{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-3);margin-top:var(--space-4)}
 @media (min-width:900px){.rodape-grelha{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-16)}}
-@media (max-width:899px){.bloco,.como,.quem,.fecho{padding-block:var(--space-12)}.fecho{padding-block:var(--space-16)}}
+@media (max-width:899px){.como,.quem{padding-top:calc(var(--topo) + var(--space-8));padding-bottom:var(--space-12)}}
 """
 
 def bloco(id, titulo, lead, nota, media, classe='', botoes='', alt=''):
-    v = f'<video muted playsinline preload="metadata" poster="media/{media}-inicio.webp" data-still="media/{media}.webp" aria-label="{alt}"><source src="media/{media}.mp4" type="video/mp4"></video><button class="repetir" type="button">Repetir</button>'
+    # só a plataforma tem filme ao alto; as plantas usam o filme largo em todos os ecrãs (não há plantas-m.mp4: com ele em falta, o passo ficava vazio no telemóvel, 31 dez 2026)
+    alto = f' data-alto="media/{media}-m.mp4" data-alto-poster="media/{media}-m.webp"' if media in ('plataforma',) else ''
+    v = f'<video muted playsinline preload="metadata" poster="media/{media}-inicio.webp" data-largo="media/{media}.mp4" data-largo-poster="media/{media}-inicio.webp"{alto} data-still="media/{media}.webp" aria-label="{alt}"><source src="media/{media}.mp4" type="video/mp4"></video><button class="repetir" type="button">Repetir</button>'
     return f'''
-  <section class="bloco {classe}" id="{id}" aria-labelledby="t-{id}">
+  <section class="bloco pagina {classe}" id="{id}" aria-labelledby="t-{id}">
     <figure class="media">{v}</figure>
     <div class="texto">
       <h2 id="t-{id}">{titulo}</h2>
@@ -266,7 +274,7 @@ HTML = f'''<!doctype html>
   <a class="botao" href="{MAIL}">Pedir apresentação</a>
 </header>
 <main id="principal">
-  <section class="capa claro" id="inicio" aria-labelledby="t-capa">
+  <section class="capa claro pagina" id="inicio" aria-labelledby="t-capa">
     <div class="fundo" aria-hidden="true">
       <video autoplay muted loop playsinline preload="auto" poster="media/capa.webp" data-alto="media/capa-vida-m.mp4" data-alto-poster="media/capa-m.webp"><source src="media/capa-vida.mp4" type="video/mp4"></video>
     </div>
@@ -307,7 +315,7 @@ HTML = f'''<!doctype html>
       <a class="pilula" href="plataforma.html">Ver a plataforma</a>
     </div>
   </section>
-</main>
+</div>
 <footer class="rodape" id="contactos">
   <div class="rodape-grelha">
     <div class="coluna">
