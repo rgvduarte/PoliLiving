@@ -815,22 +815,22 @@ U('2.1').access = [
   {when: '1 dez 2026, 03:02', who: AGT, what: 'Consultou as leituras do quarto para procurar a causa provável.', why: 'Alerta ativo nesta fração: humidade alta no quarto desde 25 nov.'},
   {when: '26 nov 2026, 09:40', who: ADM, what: 'Consultou as leituras do interior.', why: 'Verificar a ventilação do quarto; alerta de humidade alta de 25 nov.'}
 ];
-U('3.2').vmc = 12;
-U('3.2').access = [{when: '1 dez 2026, 03:02', who: AGT, what: 'Leu os dados da VMC da casa para procurar a causa provável.', why: `Alerta ativo nesta fração: filtro da VMC a 12${NB}% desde 29 nov.`}];
+U('3.2').vmc = 35;
+U('3.2').access = [{when: '1 dez 2026, 03:02', who: AGT, what: 'Leu os dados da extração da casa para procurar a causa provável.', why: `Alerta ativo nesta fração: extração da casa de banho a 35${NB}% desde 29 nov.`}];
 U('0.2').occupied = false; U('0.2').since = '';
 /* O contador da fração 1.3 não comunica desde as 13:30 */
 U('1.3').read = {energy: 13 * 60 + 30};
 const envelope = {sensors: 23, online: 23};
 let alerts = [
-  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', img: 'Quarto', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a VMC do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
-  {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Filtro da VMC a 12${NB}% da vida útil`, task: 'Trocar o filtro nos próximos 12 dias.', since: '29 nov 2026', done: false, read: u => ['Filtro da VMC', pct(u.vmc)]},
+  {id: 1, pr: 'Alta', unit: '2.1', where: 'Fração 2.1', img: 'Quarto', what: 'Humidade alta no quarto em 6 noites seguidas', task: 'Verificar a ventilação do quarto e contactar o inquilino.', tenant: 'A humidade no quarto esteve alta em 6 noites. A ventilação vai ser verificada; abra a janela 10 minutos de manhã.', since: '25 nov 2026', done: false, read: u => ['Humidade no quarto', pct(u.rooms[1].h)]},
+  {id: 2, pr: 'Média', unit: '3.2', where: 'Fração 3.2', what: `Extração da casa de banho a 35${NB}% do caudal de projeto`, task: 'Limpar a boca de extração nos próximos 12 dias.', since: '29 nov 2026', done: false, read: u => ['Extração da casa de banho', pct(u.vmc)]},
   {id: 3, pr: 'Média', unit: null, where: 'Cobertura', img: 'Cobertura', what: 'Nível de água na caleira nascente acima do normal depois da chuva', task: 'Rever na próxima visita se voltar a acontecer.', since: '30 nov 2026', done: false},
   {id: 4, pr: 'Alta', unit: '1.4', where: 'Fração 1.4', img: 'Banho', what: 'Fuga de água no banho, detetada e corrigida', task: 'A válvula de corte atuou; reparação feita no mesmo dia.', since: '12 nov 2026', done: true, doneAt: '12 nov 2026, 16:40'}
 ];
 const alertRead = new Set();
 let comms = [
   {id: 1, to: 'todos', title: 'Limpeza dos painéis solares', body: 'Na quinta-feira, 3 de dezembro, das 9h às 12h, a cobertura estará em manutenção. Não há corte de energia.', date: '1 dez 2026, 09:05', read: false},
-  {id: 2, to: 'piso 2', title: 'Verificação da ventilação', body: 'Na próxima semana serão verificadas as unidades de VMC do piso 2. A visita é combinada com cada fração.', date: '30 nov 2026, 17:20', read: false}
+  {id: 2, to: 'piso 2', title: 'Verificação da ventilação', body: 'Na próxima semana serão verificadas as bocas de extração e as grelhas de entrada de ar do piso 2. A visita é combinada com cada fração.', date: '30 nov 2026, 17:20', read: false}
 ];
 const runs = [
   {t: '03:10', what: 'Relatórios mensais de 13 frações, em 4 línguas', st: 'Concluída', night: true},
@@ -842,7 +842,7 @@ const maint = [
   {what: 'Limpeza dos painéis fotovoltaicos', short: 'Painéis fotovoltaicos', freq: 'Semestral', runs: [[2026, 11, 3, 1], [2027, 5, 3, 1]], st: 'Agendada'},
   {what: 'Inspeção do elevador', short: 'Elevador', freq: 'Anual, obrigatória', runs: [[2027, 1, 15, 2]], st: 'Em dia'},
   {what: 'Revisão dos termoacumuladores', short: 'Termoacumuladores', freq: 'Anual', runs: [[2027, 2, 8, 5]], st: 'Em dia'},
-  {what: 'Troca dos filtros da VMC', short: 'Filtros da VMC', freq: 'Conforme o sensor de cada fração', runs: [[2026, 11, 13, 1]], st: 'Pendente', note: 'fração 3.2'},
+  {what: 'Limpeza das bocas de extração', short: 'Bocas de extração', freq: 'Conforme o sensor de cada fração', runs: [[2026, 11, 13, 1]], st: 'Pendente', note: 'fração 3.2'},
   {what: 'Verificação da impermeabilização da cobertura', short: 'Impermeabilização', freq: 'Anual, antes do inverno', runs: [[2026, 9, 5, 3], [2027, 9, 4, 5]], st: 'Em dia'},
   {what: 'Extintores e iluminação de emergência', short: 'Extintores e emergência', freq: 'Anual', runs: [[2027, 4, 10, 2]], st: 'Em dia'}
 ];
@@ -859,7 +859,7 @@ const works = [[2027, 'Revisão das juntas de fachada mais expostas', 1200], [20
 const FUND_GOAL = 3000;
 
 /* Sol e energia */
-const RAD = Math.PI / 180, LAT = 39.916, LON = -8.628, DAY = Date.UTC(2026, 11, 1), KWP = 38;
+const RAD = Math.PI / 180, LAT = 39.916, LON = -8.628, DAY = Date.UTC(2026, 11, 1), KWP = 21.15;
 /* Posição do sol: aproximação de ano fracionário (NOAA). Portugal continental está em UTC em dezembro. */
 function sunPosition(t, lat, lon) {
   const d = new Date(t), y0 = Date.UTC(d.getUTCFullYear(), 0, 1), doy = Math.floor((t - y0) / 864e5) + 1;
@@ -873,7 +873,7 @@ function sunPosition(t, lat, lon) {
   return {elevation: 90 - z / RAD, azimuth: az};
 }
 const sunAt = h => sunPosition(DAY + h * 3600000, LAT, LON);
-const pv = h => { const s = sunAt(h); if (s.elevation <= 0) return 0; const inc = Math.sin(s.elevation * RAD) * Math.cos(30 * RAD) + Math.cos(s.elevation * RAD) * Math.sin(30 * RAD) * Math.cos((s.azimuth - 180) * RAD); return KWP * 0.8 * Math.max(0, inc) * (1 - Math.exp(-s.elevation / 5)); };
+const pv = h => { const s = sunAt(h); if (s.elevation <= 0) return 0; const inc = Math.sin(s.elevation * RAD) * Math.cos(15 * RAD) + Math.cos(s.elevation * RAD) * Math.sin(15 * RAD) * Math.cos((s.azimuth - 180) * RAD); return KWP * 0.8 * Math.max(0, inc) * (1 - Math.exp(-s.elevation / 5)); };
 const unitLoad = (u, h) => u.occupied ? u.occ * (u.area / 76) * (0.16 + 0.42 * Math.exp(-((h - 7.8) ** 2) / 1.6) + 0.75 * Math.exp(-((h - 20.3) ** 2) / 2.6) + 0.18 * Math.exp(-((h - 13.2) ** 2) / 2.5)) : 0.04;
 const commonLoad = h => 0.5 + 0.45 * Math.exp(-((h - 8) ** 2) / 3) + 0.45 * Math.exp(-((h - 19) ** 2) / 4) + (h < 7.5 || h > 18 ? 0.35 : 0);
 const aqsFlex = (u, h) => u.occupied && h >= 10 && h <= 16.5 ? 1.1 * (u.area / 76) : 0;
@@ -1722,7 +1722,7 @@ function fileFor(kind) {
   if (kind === 'copia-casa') {
     const u = U(ME), m = month(units.indexOf(u));
     return [`dados-da-casa-fracao-${ME}.csv`, csv([[`Cópia dos dados da fração ${ME}`], [],
-      [`Leituras do interior às ${readState(u, 'sensor').txt}`], ['Divisão', 'Temperatura (°C)', 'Humidade (%)', 'CO₂ (ppm)'], ...u.rooms.map(r => [r.r, csvN(r.t, 1), csvN(r.h, 0), r.co2 ? csvN(r.co2, 0) : '']), ['Filtro da VMC (%)', u.vmc], [],
+      [`Leituras do interior às ${readState(u, 'sensor').txt}`], ['Divisão', 'Temperatura (°C)', 'Humidade (%)', 'CO₂ (ppm)'], ...u.rooms.map(r => [r.r, csvN(r.t, 1), csvN(r.h, 0), r.co2 ? csvN(r.co2, 0) : '']), ['Extração da casa de banho (% do caudal)', u.vmc], [],
       ['Energia de novembro', 'kWh'], ['Consumo', csvN(u.kwh, 1)], ['Solar recebido', csvN(m.sun, 1)], ['Energia da rede', csvN(m.grid, 1)], [],
       ['Registo de acessos'], ['Quando', 'Quem', 'O quê', 'Motivo'], ...u.access.map(a => [a.when, a.who, a.what, a.why || ''])]), 'text/csv'];
   }
@@ -2170,7 +2170,7 @@ function unitFig(u) {
   if (a && a.read) return a.read(u);
   return ['Solar hoje', kwh(DT.units[units.indexOf(u)].solar)];
 }
-const FIGW = {'Humidade no quarto': 'HR', 'Filtro da VMC': 'filtro'};
+const FIGW = {'Humidade no quarto': 'HR', 'Extração da casa de banho': 'extração'};
 function flatList() {
   let s = '', first = !U(state.unit);
   for (let f = 3; f >= 0; f--) {
@@ -2248,7 +2248,7 @@ function selDetail() {
   }
   const i = units.indexOf(u), a = openAlerts().find(x => x.unit === u.id), st = unitState(u), t = DT.units[i], figs = [];
   if (a && a.read) figs.push(a.read(u).concat('sensor'));
-  if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar), 'energy'], ['Rede hoje', kwh(t.grid), 'energy']); if (figs.length < 3) figs.push(['Filtro da VMC', pct(u.vmc), 'sensor']); }
+  if (u.occupied) { figs.push(['Solar hoje', kwh(t.solar), 'energy'], ['Rede hoje', kwh(t.grid), 'energy']); if (figs.length < 3) figs.push(['Extração da casa de banho', pct(u.vmc), 'sensor']); }
   else figs.push(['Permilagem', pml(u.pm)]);
   const b = basis(u), live = !!(b && b.open);
   /* As ações ficam no mesmo sítio: o botão Consultar leituras dá lugar ao pedido do motivo, e depois a Fechar leituras */
@@ -2290,7 +2290,7 @@ function leitHTML(u, b) {
 const VISITA = 'quarta-feira, 9 de dezembro';
 const MSG = {
   '2.1': {to: '2.1', title: 'Humidade no quarto', body: `A humidade no quarto esteve alta em 6 noites. Na ${VISITA}, entre as 9h e as 10h, o técnico vai limpar a grelha da ventilação do quarto e medir o caudal. Até lá, deixe a porta do quarto entreaberta à noite e abra a janela 10 minutos de manhã.`},
-  '3.2': {to: '3.2', title: 'Troca do filtro da ventilação', body: `Na ${VISITA}, entre as 10h e as 11h, o técnico vai trocar o filtro da ventilação da sua casa. A troca leva cerca de 20 minutos.`}
+  '3.2': {to: '3.2', title: 'Limpeza da boca de extração', body: `Na ${VISITA}, entre as 10h e as 11h, o técnico vai limpar a boca de extração da casa de banho. A limpeza leva cerca de 20 minutos.`}
 };
 function diag(u) {
   if (!u || !u.occupied) return null;
@@ -2300,29 +2300,29 @@ function diag(u) {
   if (u.id === '2.1' && a1 && ok) {
     return {
       cause: 'Ventilação fraca no quarto durante a noite.',
-      used: `Usou as leituras do quarto, os dados da VMC e os sensores da fachada. Motivo para as leituras do quarto: alerta de humidade ativo nesta fração desde ${desde(a1)}.`,
+      used: `Usou as leituras do quarto, os dados da extração e os sensores da fachada. Motivo para as leituras do quarto: alerta de humidade ativo nesta fração desde ${desde(a1)}.`,
       checks: [
-        ['Ventilação fraca no quarto', `O CO₂ do quarto chega a ${fmt(1380)}${NB}ppm nas mesmas noites e a extração da VMC está a 55${NB}% do caudal de projeto.`, 'Provável'],
+        ['Ventilação fraca no quarto', `O CO₂ do quarto chega a ${fmt(1380)}${NB}ppm nas mesmas noites a grelha de entrada de ar do quarto está fechada e a extração está a 55${NB}% do caudal de projeto.`, 'Provável'],
         ['Vapor de banhos ou de roupa a secar', 'O banho e a sala estão em valores normais.', 'Pouco provável'],
         ['Infiltração pela fachada', 'A junta do painel junto ao quarto ficou seca, mesmo com a chuva de 30 de novembro.', 'Afastada'],
         ['Fuga de água', 'Não houve alarme de fuga na 2.1 nem na 3.1, por cima.', 'Afastada'],
         ['Tempo húmido', 'Nenhuma outra fração tem alerta de humidade.', 'Afastada']
       ],
-      fix: `Limpar a grelha de extração do quarto e medir o caudal da VMC; abaixo de 80${NB}%, trocar o filtro.${a2 ? ' A troca do filtro da 3.2 fica na mesma visita.' : ''}`,
-      order: 'Verificar a VMC do quarto da fração 2.1: limpar a grelha e medir o caudal',
+      fix: `Abrir e limpar a grelha de entrada de ar do quarto e medir o caudal de extração; abaixo de 80${NB}%, verificar o ventilador da coluna.${a2 ? ' A limpeza da boca da 3.2 fica na mesma visita.' : ''}`,
+      order: 'Verificar a ventilação do quarto da fração 2.1: grelha de entrada de ar e caudal de extração',
       msgs: a2 ? [MSG['2.1'], MSG['3.2']] : [MSG['2.1']]
     };
   }
   if (u.id === '3.2' && a2 && ok) return {
-    cause: 'Filtro da VMC no fim da vida útil.',
-    used: `Usou os dados da VMC desta casa e o plano de manutenção, sem as leituras das divisões. Motivo: alerta do filtro ativo nesta fração desde ${desde(a2)}.`,
+    cause: 'Boca de extração da casa de banho obstruída.',
+    used: `Usou os dados da extração desta casa e o plano de manutenção, sem as leituras das divisões. Motivo: alerta da extração ativo nesta fração desde ${desde(a2)}.`,
     checks: [
-      ['Filtro gasto', `O filtro tem ${pct(u.vmc)} de vida e o caudal desce cerca de 3${NB}% por semana.`, 'Provável'],
+      ['Boca obstruída', `A humidade da casa de banho demora o triplo do normal a baixar depois do duche; caudal estimado a ${pct(u.vmc)} do projeto.`, 'Provável'],
       ['Pó de obras', 'Não há obras registadas no edifício.', 'Afastada'],
-      ['Sensor com defeito', 'A leitura do filtro acompanha a descida do caudal.', 'Afastada']
+      ['Sensor com defeito', 'A leitura de humidade acompanha a descida do caudal e bate certo com a temperatura.', 'Afastada']
     ],
-    fix: `Trocar o filtro antes de 13 de dezembro.${a1 ? ' A verificação da VMC da 2.1 fica na mesma visita.' : ''}`,
-    order: 'Trocar o filtro da VMC da fração 3.2',
+    fix: `Limpar a boca de extração e a grelha antes de 13 de dezembro.${a1 ? ' A verificação da ventilação da 2.1 fica na mesma visita.' : ''}`,
+    order: 'Limpar a boca de extração da casa de banho da fração 3.2',
     msgs: a1 ? [MSG['3.2'], MSG['2.1']] : [MSG['3.2']]
   };
   const rs = readState(u, 'energy');
@@ -2855,7 +2855,7 @@ document.addEventListener('click', e => {
     const box = dn.closest('#al-list, #sel, #est-al'), idx = box && box.id !== 'sel' ? [...box.querySelectorAll('[data-done]')].indexOf(dn) : -1, bid = box ? box.id : '';
     a.done = true; a.doneAt = simNow();
     if (a.id === 1) { U('2.1').rooms[1].h = 63; U('2.1').rooms[1].co2 = 820; }
-    if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Filtros da VMC'); if (m) { m.st = 'Em dia'; m.note = 'filtro da fração 3.2 trocado'; } }
+    if (a.id === 2) { U('3.2').vmc = 100; const m = maint.find(x => x.short === 'Bocas de extração'); if (m) { m.st = 'Em dia'; m.note = 'boca da fração 3.2 limpa'; } }
     /* Sem alerta nem pedido em aberto, o detalhe do interior dessa fração volta a fechar */
     ['showRooms', 'consult'].forEach(k => { if (state[k] && !(basis(U(state[k])) || {}).open) state[k] = null; });
     /* O foco fica onde estava: no alerta seguinte da lista ou na ação nova do detalhe */

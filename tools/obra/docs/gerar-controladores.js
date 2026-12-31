@@ -67,10 +67,12 @@ const rede = cap(6, 'ITED e rede técnica', 'Rede da plataforma separada da dos 
     'Internet dos serviços comuns a cargo do condomínio (fibra, com 4G de reserva se o condomínio quiser); nenhum equipamento de controlo depende da rede dos inquilinos.'])}</section>
   <section><h3>Software no servidor (código aberto)</h3><p>Mosquitto (MQTT) como barramento de mensagens; Node-RED para os drivers Modbus e as regras; TimescaleDB ou InfluxDB para as séries temporais; serviço de sincronização para a nuvem da PoliLiving. O controlo continua a funcionar sem internet.</p></section>`);
 
-const elev = cap(7, 'Elevador', 'Saídas de estado por contactos secos e contrato de manutenção desde o primeiro dia.',
-  `<section><h3>Requisitos</h3>${lista(['Equipamento-tipo indicado pelo promotor: plataforma elevatória tipo homelift, hidráulica, monofásica, 450 kg, 4 paragens, Diretiva Máquinas 2006/42/CE. Confirmar a aceitação no licenciamento e na acessibilidade (Decreto-Lei 163/2006, secções 2.6.2 e 2.6.4) e pedir a declaração CE e a norma aplicada antes de fechar; alternativa em linha separada: ascensor EN 81-20/50, 630 kg.',
-    'Cabina com 1,10 x 1,40 m e porta de 0,80 m, no mínimo.', 'Contrato de manutenção e inspeções periódicas obrigatórios; o custo anual entra no fundo do condomínio.',
-    'Comunicação de alarme da cabina por GSM ou VoIP.', 'Saídas de estado por contactos secos: em serviço, avaria, alarme de cabina.'])}</section>` +
+const elev = cap(7, 'Elevador', 'Plataforma elevatória da proposta Primelift P25-0991.2 (22 de outubro de 2025): saídas de estado por contactos secos e manutenção trimestral desde o primeiro dia.',
+  `<section><h3>Requisitos</h3>${lista(['Plataforma elevatória tipo homelift (Personlift Innova), hidráulica com motor submerso, 450 kg, 6 pessoas, 0,15 m/s, 4 acessos; caixa de 1,60 x 1,80 m, poço de 0,20 m, altura do último piso de 2,66 m, curso de 8,93 m; Diretiva Máquinas 2006/42/CE, Portaria 135/2020 e Decreto-Lei 163/2006 declarados pelo fornecedor.',
+    'Cabina de 1,10 x 1,40 m, portas de patamar de 0,80 m, telefone, display, botões em relevo, resgate automático em falta de energia.',
+    'Circuito monofásico dedicado no quadro de serviços comuns: 4 cv, In 15 A, Ia 45 A; linha telefónica no quadro de manobras; armário do quadro e central hidráulica no compartimento técnico do átrio.',
+    'Garantia de 3 anos; contrato de manutenção trimestral obrigatório, com o custo anual no fundo do condomínio.',
+    'Saídas de estado por contactos secos: em serviço, avaria, alarme de cabina; ligam ao módulo de entradas Modbus do quadro de serviços comuns.'])}</section>` +
   plat(['Estado, avarias, tempo fora de serviço e manutenção agendada.']));
 
 const env = cap(8, 'Incêndio, acústica e envolvente', 'O edifício também se mede: humidade nas fachadas, juntas das lajes e cobertura.',

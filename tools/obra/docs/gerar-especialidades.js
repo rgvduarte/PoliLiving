@@ -1,0 +1,93 @@
+/* Pack de especialidades de um edifício PoliLiving: memórias descritivas de arquitetura, ventilação, ITED, eletricidade,
+   climatização e fotovoltaico, num só PDF A4. Projeto base para o projeto de execução dos projetistas de cada especialidade.
+     node tools/obra/docs/gerar-especialidades.js   escreve trabalho/documentos/PoliLiving-especialidades.pdf */
+'use strict';
+const path = require('path'), fs = require('fs');
+const E = require('./edificio.js'), Q = require('./quantidades.js'), REH = require('./reh.js'), P = require('./papel.js');
+const { f0, f1, f2 } = P, esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const DATA = '30 de dezembro de 2026', R = REH.edificio({ kwp: Q.kwp });
+const T1 = E.tipos['T1-tras'], T2 = E.tipos['T2-tras'], PD = E.dimensoes.peDireito;
+const lista = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const tabela = (cab, linhas) => `<table><tr>${cab.map((c, i) => `<th class="${i ? 'n' : ''}">${esc(c)}</th>`).join('')}</tr>${linhas.map(l => `<tr>${l.map((c, i) => `<td class="${i ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const cap = (n, nome, lead, corpo) => `<h2 class="cap ${n === 1 ? '' : 'seg'}"><small>Especialidade ${n} de 6</small>${esc(nome)}</h2><p class="lead">${esc(lead)}</p>${corpo}`;
+const divs = t => t.divisoes.map(d => `${d.nome} ${f1(d.area)} m²`).join(', ');
+const rph = t => 0.6 * t.Ap * PD;
+
+const arq = cap(1, 'Arquitetura', 'Edifício de habitação coletiva com dezasseis frações em quatro pisos, duas fachadas com varandas corridas, duas empenas cegas, núcleo central de escada e elevador. Uma ideia por piso: quatro casas, duas de cada lado do núcleo, todas com frente de varanda.',
+  `<section><h3>Programa e áreas</h3>${tabela(['Fração', 'Área útil', 'Área bruta', 'Varanda', 'Frente', 'Vãos', 'Divisões'], [
+    ['T1 (9 frações)', f1(T1.Ap) + ' m²', f1(T1.bruta) + ' m²', f1(T1.varanda) + ' m²', f1(T1.frente) + ' m', String(T1.vaos), divs(T1)],
+    ['T2 (7 frações)', f1(T2.Ap) + ' m²', f1(T2.bruta) + ' m²', f1(T2.varanda) + ' m²', f1(T2.frente) + ' m', String(T2.vaos), divs(T2)],
+    ['Edifício', f1(E.areas.ApTotal) + ' m²', f1(E.areas.brutaTotal) + ' m²', f1(E.areas.varandasTotal) + ' m²', f1(E.dimensoes.exterior.x) + ' m', String(E.contagens.vaos), `Implantação ${f1(E.areas.implantacao)} m², altura ${f2(E.dimensoes.altura)} m, pé-direito ${f2(PD)} m`]])}
+  <p class="nota">No piso 0 a fração à direita da entrada está desenhada como T1 e a tipologia fica por validar com o dono de obra. Áreas pelo interior das paredes, da geometria mestre do projeto (versão 1.0).</p></section>
+  <section><h3>Sistema construtivo</h3>${lista(['Estrutura: empenas, núcleo e parede central em painéis pré-fabricados de betão de 0,20 m; lajes alveolares de 0,25 m com 0,05 m de compressão, vãos de 11,2 m; ensoleiramento geral de 0,40 m em fundações superficiais até 0,70 m.', 'Fachadas recuadas 1,155 m em painel Baupanel (EPS 120 mm e microbetão), pintadas de branco; em alternativa, betão pré-fabricado de 0,20 m com lã de rocha pelo interior (variante B).', 'Postes de alumínio 65 x 65 mm contínuos do chão à cobertura e guardas em barras verticais de alumínio; a própria guarda é a platibanda da cobertura.', 'Cobertura plana invertida com tela asfáltica de xisto branco à vista e XPS 120 mm; fotovoltaico lastrado.', 'Interiores: divisórias de gesso cartonado com lã de rocha, grés porcelânico 60 x 60 cinza claro, rodapé PVC branco, portas lacadas brancas, tinta branca mate lavável.'])}</section>
+  <section><h3>Regulamentos verificados em projeto base</h3>${tabela(['Tema', 'Exigência', 'Solução'], [
+    ['RGEU', 'Pé-direito ≥ 2,40 m; quarto de casal ≥ 10,5 m²; sala ≥ 10 m²; cozinha ≥ 6 m²', `Pé-direito ${f2(PD)} m; quartos de ${f1(13.67)} a ${f1(14.15)} m²; sala-cozinha de ${f1(T1.salaArea)} e ${f1(T2.salaArea)} m²`],
+    ['Acessibilidade, DL 163/2006', 'Percurso acessível, rampa ≤ 6 %, portas ≥ 0,77 m, elevador', 'Rampa de 6,0 m com 0,34 m de desnível (5,7 %), patamar, porta de entrada 1,20 m, elevador 630 kg, portas interiores 0,80 e 0,90 m, instalação sanitária com duche ao nível do pavimento'],
+    ['Incêndio, DL 220/2008', 'UT I, altura 9,72 m: 2.ª categoria de risco', 'Estrutura R60, portas das frações EI30 C, escada protegida, iluminação de emergência, extintores nos patamares, afastamento entre fachadas de prédios vizinhos a verificar na implantação'],
+    ['Acústica, DL 96/2008', 'D2m,nT,w ≥ 33 dB; DnT,w ≥ 50 dB; L\'nT,w ≤ 60 dB', 'Vidro duplo e caixa de estore isolada; parede central dupla com lã de rocha nas duas faces; betonilha flutuante sobre polietileno de 5 mm'],
+    ['Térmica, DL 118/2013', 'Classe mínima B- em edifício novo; A+ pedida pelo dono de obra', `U de 0,22 a 0,31 W/m²°C na envolvente opaca, Uw 1,6, estores exteriores; classe A+ em todas as frações com ${f2(Q.kwp)} kWp (ver pré-certificado)`]])}</section>`);
+
+const ven = cap(2, 'Ventilação', 'Ventilação híbrida de baixa pressão: o ar entra pelas grelhas autorreguláveis dos caixilhos da sala e dos quartos, atravessa a casa por baixo das portas e sai pela instalação sanitária e pela cozinha, por colunas até à cobertura com um ventilador de apoio que só arranca quando a tiragem natural não chega.',
+  `<section><h3>Caudais de projeto (0,6 renovações por hora, REH; NP 1037-1 para a distribuição)</h3>${tabela(['Fração', 'Volume', 'Caudal mínimo', 'Admissão prevista', 'Extração na instalação sanitária', 'Extração na cozinha'], [
+    ['T1', f0(T1.Ap * PD) + ' m³', f0(rph(T1)) + ' m³/h', '3 grelhas de 30 m³/h (sala 2, quarto 1) = 90 m³/h', '15 a 45 m³/h, higrorregulável', '20 a 75 m³/h, higrorregulável'],
+    ['T2', f0(T2.Ap * PD) + ' m³', f0(rph(T2)) + ' m³/h', '4 grelhas de 30 m³/h (sala 2, quartos 2) = 120 m³/h', '15 a 45 m³/h, higrorregulável', '20 a 75 m³/h, higrorregulável']])}
+  <p class="nota">A admissão iguala ou supera a extração média; as bocas higrorreguláveis abrem com a humidade, por isso o caudal de ponta no duche e ao cozinhar é maior sem gastar energia o resto do tempo.</p></section>
+  <section><h3>Rede</h3>${lista(['Quatro colunas de extração, duas por lado do núcleo, uma por par de frações sobrepostas (instalação sanitária e cozinha ligam à mesma coluna por boca própria, sem comunicação entre fogos: ligação por ramal individual com válvula antirretorno).', 'Condutas verticais de Ø 160 mm em chapa galvanizada ou PVC rígido, nas courettes junto ao núcleo, até à cobertura; chapéu com ventilador híbrido de baixa pressão (≤ 0,03 W por m³/h), regulado pelo detetor de humidade da coluna.', 'Folga de 1 cm sob as portas interiores; sem exaustor de cozinha com motor próprio (a boca higrorregulável faz a extração), o que mantém o edifício em depressão controlada.', 'A ventilação da caixa do elevador e dos arrumos técnicos é natural, por grelhas na cobertura.'])}</section>
+  <section><h3>Verificação na entrega</h3>${lista(['Medição dos caudais em todas as bocas de extração e grelhas de admissão com anemómetro de funil; relatório por fração.', 'A plataforma recebe o estado dos ventiladores híbridos e a humidade das instalações sanitárias: um valor alto durante horas sem extração gera alerta de manutenção.'])}</section>`);
+
+const ited = cap(3, 'Telecomunicações (ITED)', 'Infraestrutura de telecomunicações pelo Manual ITED 4.ª edição: armário de edifício no átrio, três colunas (fibra, coaxial e cobre) e um armário individual por casa com tomadas na sala e em cada quarto. A plataforma usa a mesma rede cablada, em tubo próprio.',
+  `<section><h3>Rede coletiva</h3>${lista(['Entrada subterrânea pela câmara de visita à porta do lote (a fazer pela Câmara ou pela operadora) até ao ATE no átrio, com tubos de Ø 50 mm para três operadores.', 'ATE com repartidor geral de fibra, de coaxial e de pares de cobre, tomada elétrica e terra; colunas montantes nas courettes do núcleo com caixas de passagem por piso.', 'Fibra ótica: 2 fibras por fração (32 no total) mais reserva; coaxial: distribuição em estrela a partir do ATE, com amplificador se a atenuação exigir; par de cobre: 1 par por fração.', 'Antena de televisão terrestre e pré-instalação para parabólica na cobertura, sem perfurar a tela (base lastrada).'])}</section>
+  <section><h3>Rede individual</h3>${tabela(['Fração', 'ATI', 'Tomadas RJ45 (cat. 6)', 'Tomadas coaxiais', 'Tubagem'], [
+    ['T1', '1, na entrada, com tomada elétrica', '4 (sala 2, quarto 1, cozinha 1)', '2 (sala, quarto)', 'Ø 20 mm por tomada, em estrela desde o ATI'],
+    ['T2', '1, na entrada, com tomada elétrica', '5 (sala 2, quartos 2, cozinha 1)', '3 (sala, quartos)', 'Ø 20 mm por tomada, em estrela desde o ATI']])}
+  <p class="nota">Totais: ${E.contagens.T1 * 4 + E.contagens.T2 * 5} tomadas RJ45 e ${E.contagens.T1 * 2 + E.contagens.T2 * 3} coaxiais nas frações; videoporteiro em rede própria.</p></section>
+  <section><h3>Rede da plataforma</h3>${lista(['Cablagem categoria 6 blindada, em tubo separado da ITED, do armário do servidor (junto ao ATE) a cada fração e aos equipamentos comuns; um ponto por fração junto ao ATI e um por sensor fixo.', 'A ligação à internet do edifício é do condomínio (único encargo da plataforma); o servidor funciona sem internet e sincroniza quando ela volta.', 'Projeto ITED e termo de responsabilidade por projetista inscrito na ANACOM; certificação da instalação por instalador inscrito.'])}</section>`);
+
+const circ = [['Iluminação', '10 A', '1,5 mm²', '1'], ['Tomadas gerais', '16 A', '2,5 mm²', '2'], ['Tomadas da cozinha', '16 A', '2,5 mm²', '1'], ['Placa de indução', '32 A', '6 mm²', '1'], ['Forno', '16 A', '2,5 mm²', '1'], ['Máquina de lavar loiça', '16 A', '2,5 mm²', '1'], ['Máquina de lavar roupa', '16 A', '2,5 mm²', '1'], ['Termoacumulador', '16 A', '2,5 mm²', '1'], ['Ar condicionado da sala', '16 A', '2,5 mm²', '1'], ['Pré-instalação de ar condicionado nos quartos', '16 A', '2,5 mm²', '1 por quarto'], ['Videoporteiro e ATI', '10 A', '1,5 mm²', '1']];
+const ele = cap(4, 'Instalações elétricas', 'Edifício todo elétrico, sem gás. Cada casa tem quadro próprio com proteção diferencial e contra sobretensões, circuitos separados para a cozinha, as máquinas, a água quente e o ar condicionado, e contador inteligente. O quadro geral recebe a produção fotovoltaica e reparte-a por permilagem.',
+  `<section><h3>Potências</h3>${tabela(['Instalação', 'Potência', 'Alimentação', 'Nota'], [
+    ['Fração (16)', '6,9 kVA contratados, instalação para 10,35 kVA', 'Monofásica 230 V', 'Coluna dimensionada para 10,35 kVA por fração, para subir a potência sem obras'],
+    ['Serviços comuns', 'Cerca de 15 kVA', 'Trifásica 400 V', 'Elevador hidráulico de 2,9 kW monofásico (arranque 45 A), iluminação LED, ventiladores híbridos, servidor, portão e videoporteiro'],
+    ['Edifício', 'Cerca de 100 kVA com simultaneidade de 0,5 nas frações', 'Trifásica 400 V, baixa tensão', 'Portinhola e quadro de colunas no átrio; sem posto de transformação'],
+    ['Fotovoltaico', `${f2(Q.kwp)} kWp, inversor 20 kW`, 'Trifásica, no quadro geral', 'Autoconsumo coletivo, contador bidirecional']])}</section>
+  <section><h3>Circuitos por fração</h3>${tabela(['Circuito', 'Proteção', 'Secção', 'Quantidade'], circ)}<p class="nota">Interruptor diferencial de 30 mA tipo A por grupo de circuitos, descarregador de sobretensões tipo 2, reserva de 20 % no quadro. Aparelhagem Efapel Logus 90 branca: cerca de 32 pontos no T1 e 42 no T2.</p></section>
+  <section><h3>Espaços comuns e segurança</h3>${lista(['Iluminação LED 4000 K com deteção de presença nos patamares e na escada; iluminação de emergência e sinalização de saída pelo DL 220/2008; blocos autónomos de 1 hora.', 'Terra de proteção em anel no ensoleiramento ligada à estrutura; ligações equipotenciais nas instalações sanitárias.', 'Contadores inteligentes por fração no armário do átrio, com leitura pela plataforma; contador dos serviços comuns e contador de produção.', 'Certificação da instalação por entidade inspetora (DGEG) antes da ligação; projeto e termo de responsabilidade por técnico habilitado.'])}</section>`);
+
+const ac = cap(5, 'Climatização', 'Ar condicionado só na sala, que é a divisão onde se está: um split inverter de classe A++ por casa, com tubagem pré-instalada até aos quartos para quem quiser montar uma unidade mais tarde. O cálculo energético conta com esta solução e chega à classe A+.',
+  `<section><h3>Cargas e seleção</h3>${tabela(['Compartimento', 'Área', 'Carga de arrefecimento estimada', 'Carga de aquecimento estimada', 'Unidade'], [
+    ['Sala-cozinha T1', f1(T1.salaArea) + ' m²', f1(T1.salaArea * 0.07) + ' kW (70 W/m²)', f1(T1.salaArea * 0.05) + ' kW (50 W/m²)', 'Split 3,5 kW frio / 4,0 kW calor, A++'],
+    ['Sala-cozinha T2', f1(T2.salaArea) + ' m²', f1(T2.salaArea * 0.07) + ' kW', f1(T2.salaArea * 0.05) + ' kW', 'Split 3,5 kW frio / 4,0 kW calor, A++'],
+    ['Quarto (pré-instalação)', '13,7 a 14,2 m²', '1,0 kW', '0,7 kW', 'Futuro: 2,0 kW / 2,5 kW; sem unidade nesta fase']])}
+  <p class="nota">Cargas unitárias conservadoras para a envolvente deste projeto (U de 0,22 a 0,31 W/m²°C, vidro duplo com estores exteriores). Uma só referência de split em todo o edifício simplifica a manutenção e as peças.</p></section>
+  <section><h3>Eficiência exigida</h3>${tabela(['Parâmetro', 'Exigido', 'Usado no cálculo energético', 'Referência regulamentar'], [
+    ['SEER (arrefecimento)', '≥ 6,1 (A++)', f1(REH.SIS.ac.SEER), 'EER 3,0, classe B da tabela I.11 da Portaria 349-B/2013'],
+    ['SCOP (aquecimento, clima médio)', '≥ 4,0 (A++)', f1(REH.SIS.ac.SCOP), 'COP 3,4, classe B'],
+    ['Ruído interior', '≤ 24 dB(A) na velocidade mínima', '', 'RGR, DL 9/2007: ≤ 27 dB(A) à noite nos quartos vizinhos'],
+    ['Fluido', 'R32', '', 'Regulamento F-Gas']])}</section>
+  <section><h3>Implantação</h3>${lista(['Unidades exteriores na cobertura, agrupadas por lado do núcleo, sobre apoios antivibráticos e caminho de manutenção, com os tubos nas courettes; em alternativa, na varanda de cada casa, numa caixa de alumínio igual às guardas, se a Câmara preferir não ocupar a cobertura.', 'Tubagem frigorígena de cobre isolada (9 mm no mínimo), dreno de condensados ao esgoto com sifão, cabo de interligação e tomada; comprimento máximo de 15 m por circuito.', 'Comando por fio na parede da sala; sem termóstatos sem fios nem aplicações obrigatórias. A plataforma lê o consumo elétrico do circuito e não o comando do aparelho.', 'Água quente à parte, por termoacumulador elétrico (projeto de águas): não há bomba de calor para água quente nem gás.'])}</section>`);
+
+const prodAno = Q.kwp * REH.SIS.pv.producao, consReg = R.fracoes.reduce((s, x) => s + x.consumo * x.Ap, 0);
+const pv = cap(6, 'Fotovoltaico', 'Unidade de produção para autoconsumo coletivo na cobertura, dimensionada para a classe A+ de todas as frações e partilhada pelas casas por permilagem através da plataforma. Só fotovoltaico: sem solar térmico, por decisão do dono de obra.',
+  `<section><h3>Dimensionamento</h3>${tabela(['Parâmetro', 'Valor', 'Nota'], [
+    ['Potência instalada', `${f2(Q.kwp)} kWp`, `${Q.modulos} módulos de 450 W; mínimo para A+ em todas as frações: ${f1(R.kwpAmais)} kWp; para A: ${f1(R.kwpA)} kWp`],
+    ['Produção anual esperada', `${f0(prodAno)} kWh`, `${f0(REH.SIS.pv.producao)} kWh/kWp.ano em Pombal, orientação sul, 15°, sem sombras (PVGIS; confirmar com a implantação)`],
+    ['Consumo regulado das 16 frações', `${f0(consReg)} kWh/ano`, 'Aquecimento, arrefecimento, água quente e ventilação pelo REH; os eletrodomésticos e a iluminação acrescem'],
+    ['Área de módulos', `${f0(Q.modulos * 2.0)} m²`, `Cerca de ${f0(Q.modulos * 2.0 * 1.8)} m² de cobertura com os corredores entre filas, em ${f0(E.areas.cobertura)} m² disponíveis`],
+    ['Inversor', '20 kW trifásico', 'Rácio CC/CA 1,06; monitorização por rede; proteções e descarregadores no quadro CC e CA'],
+    ['Estrutura', 'Alumínio lastrado a 15°', 'Blocos de betão sobre proteção da tela; cálculo ao vento do local; sem perfurar a impermeabilização'],
+    ['Contagem', 'Contador de produção e contador bidirecional', 'Leitura pela plataforma em tempo real']])}</section>
+  <section><h3>Partilha e regime</h3>${lista(['Autoconsumo coletivo pelo Decreto-Lei 15/2022: uma unidade de produção, dezasseis consumidores mais os serviços comuns, coeficientes de partilha fixos por permilagem de área útil (T1 cerca de 54 ‰, T2 cerca de 73 ‰), ajustáveis em assembleia.', 'A plataforma é a entidade gestora do autoconsumo coletivo: regista a produção, aplica os coeficientes, mostra a cada casa a sua parte e guarda o histórico para a certificação energética e para a Câmara.', 'O excedente vai para a rede com venda ao comercializador ou injeção sem remuneração, à escolha do condomínio; não entra no cálculo da classe energética.', 'Registo da UPAC na plataforma eletrónica da DGEG antes da ligação; certificado de exploração pela entidade inspetora.'])}</section>
+  <section><h3>Manutenção</h3>${lista(['Limpeza dos módulos duas vezes por ano com água; inspeção visual das fixações e dos cabos; termografia no primeiro ano e depois de cinco em cinco anos.', 'Garantias: módulos 12 anos de produto e 25 de desempenho (≥ 84,8 % aos 25 anos); inversor 10 anos; estrutura 10 anos.', 'A plataforma compara a produção com a esperada pela radiação do dia (Open-Meteo) e gera alerta quando a diferença passa 15 % durante uma semana.'])}</section>`);
+
+const html = P.documento({
+  tipo: 'Pack de especialidades, projeto base', titulo: 'Especialidades de um edifício',
+  sub: 'Arquitetura, ventilação, telecomunicações, eletricidade, climatização e fotovoltaico: as memórias descritivas que os projetistas de cada especialidade desenvolvem no projeto de execução.',
+  capaImg: path.join(P.RAIZ, 'docs/obra-pombal-7f3k/media/cobertura-g.webp'),
+  campos: [['Frações', `${E.contagens.T1} T1 e ${E.contagens.T2} T2`], ['Fotovoltaico', `${f2(Q.kwp)} kWp`], ['Classe energética', 'A+'], ['Data', DATA]],
+  aviso: 'Projeto base. Cada especialidade é desenvolvida e subscrita por projetista habilitado no projeto de execução; os valores aqui são de dimensionamento e confirmam-se nessa fase.',
+  corpo: arq + ven + ited + ele + ac + pv + `<p class="assina">PoliLiving, ${DATA}. Fontes: geometria mestre do projeto (versão 1.0), pré-certificado energético simulado, folhas de acabamentos e de equipamentos de dezembro de 2026.</p>`,
+}).replace('</style>', 'h2.cap.seg{margin-top:10mm;break-after:avoid}section{margin-top:4.5mm}td,th{font-size:2.75mm}</style>');
+P.verificar(html.replace(/data:[^"')]+/g, ''));
+const alvo = path.join(P.RAIZ, 'trabalho/documentos/PoliLiving-especialidades.pdf');
+fs.mkdirSync(path.dirname(alvo), { recursive: true });
+P.pdf(html, alvo).then(n => console.log(`${alvo}: ${n} páginas`));

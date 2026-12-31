@@ -26,3 +26,7 @@ Precisa de `NODE_PATH=/home/user/PoliLiving/node_modules:/opt/node-tools/node_mo
 | `anterior-1dez/` | As versões de 1 de dezembro de 2026 do briefing e dos requisitos e controladores (marca anterior, ReportLab). | não se gera |
 
 Os três geradores usam `papel.js`, `edificio.js` e `quantidades.js` como os restantes, e precisam do `NODE_PATH` indicado acima.
+
+## Elevador (31 de dezembro de 2026)
+
+O elevador de todos os documentos é a plataforma elevatória tipo homelift da proposta Primelift P25-0991.2, de 22 de outubro de 2025 (modelo Personlift Innova, catálogo Eleser): 450 kg, 6 pessoas, 0,15 m/s, 4 acessos, caixa de 1,60 x 1,80 m, poço de 0,20 m, altura do último piso de 2,66 m, curso de 8,93 m, central hidráulica de motor submerso, monofásica de 4 cv. A proposta e as fichas técnicas ficam fora do git, em `privado/fornecedores/elevador-primelift/`, e na Drive (05 Documentos técnicos, pasta "Elevador Primelift"). Substitui o ascensor elétrico de 630 kg que o caderno de encargos, o mapa de quantidades e o pack de especialidades diziam a 30 de dezembro.

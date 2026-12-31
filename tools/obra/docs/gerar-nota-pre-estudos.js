@@ -22,10 +22,9 @@ const e1 = cap(1, 'Arquitetura', 'Base económica para as especialidades e mapa 
   est(['Fogos-tipo, núcleo central, courettes junto ao núcleo, parede central dupla de 0,21 m, empenas em betão à vista, estores exteriores, rampa e escada.', 'Compartimento técnico no átrio com contadores, ATE, bastidor e central do elevador.'],
     [['Cobertura', 'Telas autoprotegidas sobre 80 mm de isolamento (U 0,35), sem godo', 'Cobertura invertida: XPS de 120 mm sobre tela asfáltica de xisto branco, sem gravilha; é a base do pré-certificado A+'],
      ['Isolamento das paredes', 'Mínimo do REH com pequena margem (U 0,40)', 'Lã de rocha de 100 mm pelo interior dos painéis de betão; fachadas em Baupanel (variante A) ou betão de 0,20 m (variante B)'],
-     ['Elevador', 'Plataforma elevatória tipo homelift, hidráulica, 450 kg, 0,15 m/s, do tipo que o cliente vai instalar', 'Ascensor elétrico sem casa das máquinas, 630 kg, 1,0 m/s, EN 81-20/50, 4 paragens'],
+     ['Elevador', 'Plataforma elevatória tipo homelift, hidráulica, 450 kg, 0,15 m/s, do tipo que o cliente vai instalar', 'Diziam ascensor elétrico de 630 kg; corrigidos a 31 de dezembro para a plataforma elevatória da proposta de 22 de outubro de 2025 (450 kg, 6 pessoas, poço de 0,20 m)'],
      ['Área', '921,6 m² úteis e 1 198,9 m² brutos por bloco', `${P.f1(E.areas.ApTotal)} m² úteis e ${P.f1(E.areas.brutaTotal)} m² brutos na geometria mestre`]],
-    ['Elevador: confirmar que a plataforma elevatória é aceite no licenciamento e na acessibilidade; se for, corrigir o caderno de encargos e o mapa de quantidades; se não, o pré-estudo passa a orçar o ascensor como base.',
-     'Isolamento: manter as espessuras do pré-certificado (A+) ou aceitar a redução do pré-estudo e perder classe. O briefing de 31 de dezembro pede ao projetista a simulação antes de reduzir.']));
+    ['Isolamento: manter as espessuras do pré-certificado (A+) ou aceitar a redução do pré-estudo e perder classe. O briefing de 31 de dezembro pede ao projetista a simulação antes de reduzir.']));
 
 const e2 = cap(2, 'Renovação de ar', 'Extração mecânica coletiva por coluna, com entradas de ar não temperado.',
   est(['Quatro colunas de extração, um ventilador por coluna na cobertura, bocas na cozinha e na instalação sanitária, entradas de ar nos caixilhos, exaustor sem conduta própria, manutenção sem entrar nas casas.', 'Duplo fluxo com recuperação de calor só como opção.'],
@@ -67,7 +66,7 @@ const html = P.documento({
   tipo: 'Nota de atualização', titulo: 'Pré-estudos de especialidades: o que mudou desde 28 de dezembro',
   sub: 'Lista das diferenças entre os seis pré-estudos para orçamentação (28 de dezembro de 2026) e o caderno de encargos, o mapa de quantidades, o pack de especialidades e o pré-certificado energético (30 de dezembro de 2026), com os pontos que o promotor tem de decidir.',
   capaImg: path.join(P.RAIZ, 'docs/media/cobertura-g.webp'),
-  campos: [['Pré-estudos', 'Seis, 92 páginas, 28 de dezembro de 2026'], ['Documentos de referência', 'Quatro, 30 de dezembro de 2026'], ['Decisões em aberto', 'Elevador, isolamento, caudal de ventilação, sensores, potência fotovoltaica'], ['Data', DATA]],
+  campos: [['Pré-estudos', 'Seis, 92 páginas, 28 de dezembro de 2026'], ['Documentos de referência', 'Quatro, 30 de dezembro de 2026'], ['Decisões em aberto', 'Isolamento, caudal de ventilação, sensores, potência fotovoltaica'], ['Data', DATA]],
   aviso: 'Nota interna. Não substitui os pré-estudos nem os documentos de 30 de dezembro: diz onde divergem e o que falta decidir.',
   corpo: enq + e1 + e2 + e3 + e4 + e5 + e6 + `<p class="assina">PoliLiving, ${DATA}. Fontes: os seis pré-estudos de 28 de dezembro de 2026, caderno de encargos, mapa de quantidades, pack de especialidades e pré-certificado energético de 30 de dezembro de 2026, geometria mestre do projeto.</p>`,
 }).replace('</style>', 'h2.cap.seg{margin-top:9mm;break-after:avoid}section{margin-top:4.5mm}td,th{font-size:2.7mm}td:first-child{font-weight:600;width:26mm}</style>');
