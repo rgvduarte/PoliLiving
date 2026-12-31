@@ -30,7 +30,7 @@ compor() {   # <vista> <res> <pasta do traçado> <mp4 final>
     [ "$n" = 240 ] || { mv "$p" "$p.incompleta"; return 1; }
   done
   printf "file '%s'\n" $K/media/capa-vida-$v-parte0.mp4 $K/media/capa-vida-$v-parte1.mp4 $K/media/capa-vida-$v-parte2.mp4 > $K/media/lista-$v.txt
-  ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i $K/media/lista-$v.txt -c copy -movflags +faststart "$sai.parte" && mv "$sai.parte" "$sai"
+  ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i $K/media/lista-$v.txt -c copy -movflags +faststart -f mp4 "$sai.parte" && mv "$sai.parte" "$sai"
   diz "$sai pronto ($(($(stat -c %s "$sai") / 1024)) KB, $(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "$sai") imagens)"
 }
 diz "ARRANQUE vida-fim (pid $$)"
